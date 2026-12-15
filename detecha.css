@@ -249,3 +249,22 @@ a{color:var(--dt-green)}
 .products-block .prices{min-width:0;white-space:normal}
 .products-block .price-final{white-space:nowrap}
 .products-block .p-bottom>div{flex-wrap:nowrap}
+/* v6 informacni stranky (Obchodni podminky, Doprava a platba, Reklamace, Odstoupeni, GDPR, Kontakty) */
+.dt-draft{padding:12px 16px;border:2px dashed #9A7B00;border-radius:10px;background:#FFF6C7;color:#2E2600;font-weight:600;margin:0 0 24px}
+.dt-lead{font-size:18px;line-height:1.55;margin:0 0 24px;max-width:760px}
+.text h2{font-size:24px;margin:32px 0 12px}
+.text h3{font-size:19px;margin:24px 0 10px}
+.text p,.text li{line-height:1.6}
+.text ol.dt-steps{margin:8px 0 20px;max-width:760px}
+.dt-form{max-width:760px;padding:20px 22px;border:1px solid var(--dt-line);border-radius:12px;background:var(--dt-soft);margin:12px 0 24px}
+.dt-form p{margin:0 0 10px}
+.dt-contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px;margin:0 0 32px}
+.dt-contact-box{padding:22px 24px;border:1px solid var(--dt-line);border-radius:14px;background:#fff}
+.dt-contact-box h2{font-size:20px;margin:0 0 12px}
+.dt-contact-big{font-family:Ubuntu,sans-serif;font-size:22px;font-weight:600;margin:4px 0}
+.dt-contact-big a{color:var(--dt-ink);text-decoration:none}
+.dt-contact-big a:hover{color:var(--dt-green)}
+/* paticka - platby a doprava */
+.dt-pay{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.dt-pay span{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:6px;background:rgba(255,255,255,.12);color:#fff;font-size:13px;font-weight:600}
+.dt-legal .dt-gdpr{opacity:.85}
