@@ -239,3 +239,10 @@ a{color:var(--dt-green)}
 @media (max-width:767px){.dt-rec .products-block{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .products-block .prices{flex:1 1 auto;width:auto!important;white-space:nowrap}
 .products-block .p-in-in{padding:0!important}
+/* v5.3 */
+.products-block>.product>.p{border:1px solid var(--dt-line)!important;border-radius:14px!important;background:#fff!important}
+.products-block>.product>.p:hover{border-color:#B9C2B1!important}
+.products-block .p-in-in{min-height:0!important;height:auto!important}
+.products-block .p-in{min-height:0!important}
+.products-block .p-tools,.products-block .p:hover .p-tools{display:block!important;opacity:1!important;visibility:visible!important;position:static!important;transform:none!important;width:auto!important}
+.products-block .p-bottom,.products-block .p-bottom.single-button{position:static!important;min-height:0}
