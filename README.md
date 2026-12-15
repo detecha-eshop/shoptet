@@ -3,29 +3,26 @@
 - `detecha.css` – vlastní styly podle schváleného návrhu
 - `detecha.js` – vlastní skripty (bloky titulky, patička, odstíny jako dlaždice, balení jako tlačítka, záložka Ke stažení, kalkulačka spotřeby, Poradna)
 
-Shoptet soubory načítá přes jsDelivr z větve `main`
-(Vzhled a obsah → Editor → HTML kód):
+Shoptet soubory načítá přes jsDelivr z konkrétního commitu
+(Vzhled a obsah → Editor → HTML kód, poslední řádek záhlaví a zápatí):
 
-Záhlaví:
 ```html
-<script>(function(){var v=/dtnocache/.test(location.search)?Date.now():Math.floor(Date.now()/6e5);document.write('<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/detecha-eshop/shoptet@main/detecha.css?v='+v+'">');})();</script>
-```
-
-Zápatí:
-```html
-<script>(function(){var v=/dtnocache/.test(location.search)?Date.now():Math.floor(Date.now()/6e5);var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/detecha-eshop/shoptet@main/detecha.js?v='+v;document.body.appendChild(s);})();</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/detecha-eshop/shoptet@<commit>/detecha.css">
+<script src="https://cdn.jsdelivr.net/gh/detecha-eshop/shoptet@<commit>/detecha.js" defer></script>
 ```
 
 ## Jak nasadit změnu
 1. Upravit `detecha.css` / `detecha.js` a uložit (commit) do větve `main`.
-2. Otevřít v prohlížeči (vyčistí cache jsDelivr):
-   - https://purge.jsdelivr.net/gh/detecha-eshop/shoptet@main/detecha.css
-   - https://purge.jsdelivr.net/gh/detecha-eshop/shoptet@main/detecha.js
-3. Zákazníkům se změna projeví do 10 minut. Hned ji uvidíte s parametrem `?dtnocache=1` v adrese.
+2. V Shoptetu v obou řádcích přepsat `<commit>` na nový (celý 40znakový kód commitu) a Uložit.
 
-V Shoptetu se při běžných změnách nic přepisovat nemusí.
+Větev `@main` se nepoužívá: jsDelivr ji drží v cache i po vyčištění, změny se pak neprojeví.
 
-Ladění: `?dtdebug=<css selektor>` vypíše HTML daného prvku na začátek stránky.
+Ladění: `?dtdebug=<css selektor>` v adrese vypíše HTML daného prvku na začátek stránky.
+
+## Co je nastavené v Shoptetu (ne v kódu)
+- Produkty → Titulní strana: skupina „Doporučujeme“ (max. 4 produkty), skupina „Akční zboží“ prázdná.
+- Příznaky (Nastavení → Produkty → Parametry a příznaky → Příznaky): Atest SZÚ (custom2), Syntetická (custom3), Vodou ředitelná (vodou-reditelna). Barvy štítků určuje `detecha.css`.
+- Uvítací text titulky je skrytý, nadpis H1 je v úvodním pruhu (hero) z `detecha.js`. Hero je zástupný, nahradí ho banner od grafika.
 
 ## Konvence pro obsah (Správce souborů v Shoptetu)
 - Obrázky odstínů: `odstiny/<url-produktu>/<odstin-bez-diakritiky>.jpg`
