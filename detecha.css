@@ -209,3 +209,24 @@ a{color:var(--dt-green)}
 .dt-post p{font-size:15px;color:var(--dt-muted);margin:0}
 /* detail - galerie zustava na miste pri scrollovani */
 @media (min-width:992px){.type-detail .p-image-wrapper{position:sticky;top:20px;align-self:flex-start}}
+/* v5.1 karty podle navrhu */
+.dt-hero-pic img{mix-blend-mode:multiply}
+.benefitBanner__item{align-items:center}
+.dt-hp-head .dt-more{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border:1.5px solid var(--dt-line);border-radius:8px;background:#fff;color:var(--dt-ink)!important;text-decoration:none!important}
+.dt-hp-head .dt-more:hover{border-color:var(--dt-green);color:var(--dt-green)!important}
+.products-block .p{display:flex;flex-direction:column;height:100%;text-align:left}
+.products-block .p .image{position:relative}
+.products-block .p .flags{position:absolute;top:12px;left:12px;display:flex;gap:6px;flex-wrap:wrap;z-index:1}
+.products-block .p-in{display:flex;flex-direction:column;flex:1;padding:16px 18px 18px;text-align:left}
+.products-block .p-in-in{text-align:left}
+.products-block .p .name,.products-block .p .name span{display:block;height:auto!important;max-height:none!important;overflow:visible!important;-webkit-line-clamp:unset!important;text-align:left;line-height:1.25}
+.products-block .p .name .product-appendix{margin-top:4px;font-family:"Source Sans 3",sans-serif;font-size:14.5px;font-weight:400;color:var(--dt-muted)}
+.products-block .stars-placeholder,.products-block .ratings-wrapper:empty{display:none}
+.products-block .ratings-wrapper{margin:0;padding:0;min-height:0}
+.products-block .p-bottom{margin-top:auto;padding-top:10px}
+.products-block .p-bottom>div{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.products-block .prices{text-align:left;margin:0}
+.products-block .price-final small{font-size:inherit;font-weight:inherit}
+.products-block .prices .availability{margin-top:2px;font-size:13.5px;font-weight:600;color:#2C6B2F;text-align:left}
+.products-block .p-tools{margin:0;flex:none}
+.products-block .p-tools .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;font-size:15px}
