@@ -114,5 +114,10 @@ ready(function(){
     aI.addEventListener('input',calc);lI.addEventListener('change',calc);calc();
     var anchorEl=document.querySelector('.dt-packs');if(anchorEl&&anchorEl.parentNode)anchorEl.parentNode.insertBefore(c,anchorEl.nextSibling);
   })();
+  /* Ladeni: ?dtdebug=<css selektor> vypise HTML prvku na zacatek stranky */
+  (function(){var m=location.search.match(/[?&]dtdebug=([^&]+)/);if(!m)return;var q=decodeURIComponent(m[1]);
+    var pre=document.createElement('pre');pre.id='dt-debug';pre.style.cssText='white-space:pre-wrap;font-size:11px;padding:10px;background:#fff;border:2px solid red';
+    var out=[];document.querySelectorAll(q).forEach(function(e,i){if(i<3)out.push(e.outerHTML.replace(/\s+/g,' ').slice(0,5000));});
+    pre.textContent='['+q+'] '+out.length+'\n'+out.join('\n----\n');document.body.insertBefore(pre,document.body.firstChild);})();
 });
 })();
