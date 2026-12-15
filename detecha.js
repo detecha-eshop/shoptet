@@ -12,6 +12,13 @@ var DT={
   '</div><div class="dt-legal"><p><strong>Prodávající a provozovatel obchodu:</strong> KVADRANT ČÁSLAV, s.r.o., se sídlem Husova 215/37, 286 01 Čáslav, IČO 26482967, DIČ CZ26482967, zapsaná v obchodním rejstříku vedeném Městským soudem v Praze, oddíl C, vložka 85103.</p><p><strong>Výrobce a vlastník značky Detecha:</strong> DETECHA, chemické výrobní družstvo, Husovo náměstí 1208, 549 01 Nové Město nad Metují, IČO 00029785.</p></div></div>';}
 };
 ready(function(){
+  /* Ladeni: ?dtdebug=<css selektor> vypise HTML prvku na zacatek stranky */
+  (function(){var m=location.search.match(/[?&]dtdebug=([^&]+)/);if(!m)return;var q=decodeURIComponent(m[1]);
+    var pre=document.createElement('pre');pre.id='dt-debug';pre.style.cssText='white-space:pre-wrap;font-size:11px;padding:10px;background:#fff;border:2px solid red';
+    var out=[];document.querySelectorAll(q).forEach(function(e,i){if(i<3)out.push(e.outerHTML.replace(/\s+/g,' ').slice(0,5000));});
+    pre.textContent='['+q+'] '+out.length+'\n'+out.join('\n----\n');document.body.insertBefore(pre,document.body.firstChild);})();
+});
+ready(function(){
   var b=document.body;
   /* Kontakt v hlavicce */
   var nb=document.querySelector('.navigation-buttons');
@@ -114,10 +121,5 @@ ready(function(){
     aI.addEventListener('input',calc);lI.addEventListener('change',calc);calc();
     var anchorEl=document.querySelector('.dt-packs');if(anchorEl&&anchorEl.parentNode)anchorEl.parentNode.insertBefore(c,anchorEl.nextSibling);
   })();
-  /* Ladeni: ?dtdebug=<css selektor> vypise HTML prvku na zacatek stranky */
-  (function(){var m=location.search.match(/[?&]dtdebug=([^&]+)/);if(!m)return;var q=decodeURIComponent(m[1]);
-    var pre=document.createElement('pre');pre.id='dt-debug';pre.style.cssText='white-space:pre-wrap;font-size:11px;padding:10px;background:#fff;border:2px solid red';
-    var out=[];document.querySelectorAll(q).forEach(function(e,i){if(i<3)out.push(e.outerHTML.replace(/\s+/g,' ').slice(0,5000));});
-    pre.textContent='['+q+'] '+out.length+'\n'+out.join('\n----\n');document.body.insertBefore(pre,document.body.firstChild);})();
 });
 })();
