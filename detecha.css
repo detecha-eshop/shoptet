@@ -268,3 +268,15 @@ a{color:var(--dt-green)}
 .dt-pay{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .dt-pay span{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:6px;background:rgba(255,255,255,.12);color:#fff;font-size:13px;font-weight:600}
 .dt-legal .dt-gdpr{opacity:.85}
+/* v6.1 stranky: obsah je v .type-page [itemprop=about] */
+.type-page [itemprop="about"]{max-width:860px}
+.type-page [itemprop="about"] table{width:100%;border-collapse:collapse;margin:12px 0 22px;font-size:15px}
+.type-page [itemprop="about"] th,.type-page [itemprop="about"] td{border:1px solid var(--dt-line);padding:10px 12px;text-align:left;vertical-align:top}
+.type-page [itemprop="about"] th{background:var(--dt-soft);font-weight:700}
+.type-page [itemprop="about"] h2{font-size:24px;margin:32px 0 12px}
+.type-page [itemprop="about"] h3{font-size:19px;margin:24px 0 10px}
+.type-page [itemprop="about"] p,.type-page [itemprop="about"] li{line-height:1.6}
+.type-page [itemprop="about"] ul{padding-left:20px}
+.type-page [itemprop="about"] ul li{list-style:disc}
+.type-page [itemprop="about"] ul li::before{content:none!important;display:none!important}
+.type-page [itemprop="about"] ol.dt-steps{margin:8px 0 20px}
