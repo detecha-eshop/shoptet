@@ -246,3 +246,6 @@ a{color:var(--dt-green)}
 .products-block .p-in{min-height:0!important}
 .products-block .p-tools,.products-block .p:hover .p-tools{display:block!important;opacity:1!important;visibility:visible!important;position:static!important;transform:none!important;width:auto!important}
 .products-block .p-bottom,.products-block .p-bottom.single-button{position:static!important;min-height:0}
+.products-block .prices{min-width:0;white-space:normal}
+.products-block .price-final{white-space:nowrap}
+.products-block .p-bottom>div{flex-wrap:nowrap}
