@@ -13,10 +13,10 @@ var DT={
 };
 ready(function(){
   /* Ladeni: ?dtdebug=<css selektor> vypise HTML prvku na zacatek stranky */
-  (function(){var m=location.search.match(/[?&]dtdebug=([^&]+)/);if(!m)return;var q=decodeURIComponent(m[1]);
+  setTimeout(function(){var m=location.search.match(/[?&]dtdebug=([^&]+)/);if(!m)return;var q=decodeURIComponent(m[1]);
     var pre=document.createElement('pre');pre.id='dt-debug';pre.style.cssText='white-space:pre-wrap;font-size:11px;padding:10px;background:#fff;border:2px solid red';
-    var out=[];document.querySelectorAll(q).forEach(function(e,i){if(i<3)out.push(e.outerHTML.replace(/\s+/g,' ').slice(0,5000));});
-    pre.textContent='['+q+'] '+out.length+'\n'+out.join('\n----\n');document.body.insertBefore(pre,document.body.firstChild);})();
+    var out=[];document.querySelectorAll(q).forEach(function(e,i){if(i<3)out.push(e.outerHTML.replace(/\s+/g,' ').replace(/<svg.*?<\/svg>/g,'<svg/>').slice(0,6000));});
+    pre.textContent='['+q+'] '+out.length+'\n'+out.join('\n----\n');document.body.insertBefore(pre,document.body.firstChild);},2500);
 });
 ready(function(){
   var b=document.body;
@@ -156,6 +156,7 @@ ready(function(){
     /* puvodni uvitaci nadpis skryt (H1 je v heru) */
     document.querySelectorAll('#content h1, .welcome h1, .welcome-wrapper h1').forEach(function(x){if(!x.closest('.dt-hero')){var w=x.closest('.welcome-wrapper,.welcome')||x;w.classList.add('dt-hide');}});
     var sec=document.querySelector('.dt-hp .dt-hp-sec');if(sec)sec.id='dt-povrch';
+    document.querySelectorAll('.welcome-wrapper').forEach(function(w){w.classList.add('dt-hide');});
   });
   /* Doporucujeme: nadpis jako v navrhu + odkaz */
   step(function(){
@@ -163,8 +164,9 @@ ready(function(){
       if(el.children.length||el.closest('.dt-hp,.dt-hero,.dt-sec-head'))return;
       if((el.textContent||'').trim()!=='Doporučujeme')return;
       var hd=head('Doporučujeme','/vsechny-produkty/','Všechny produkty');el.parentNode.insertBefore(hd,el);el.classList.add('dt-hide');
-      var blk=hd.nextElementSibling;while(blk&&!/product/.test(blk.className))blk=blk.nextElementSibling;
-      var wrap=document.createElement('section');wrap.className='dt-rec';hd.parentNode.insertBefore(wrap,hd);wrap.appendChild(hd);if(blk)wrap.appendChild(blk);
+      var blk=document.querySelector('#content .products-block')||document.querySelector('#content .products');
+      var wrap=document.createElement('section');wrap.className='dt-rec';
+      if(blk){blk.parentNode.insertBefore(wrap,blk);wrap.appendChild(hd);wrap.appendChild(blk);}else{hd.parentNode.insertBefore(wrap,hd);wrap.appendChild(hd);}
     });
   });
   /* Z poradny: 3 nejnovejsi clanky */
