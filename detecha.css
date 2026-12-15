@@ -160,7 +160,7 @@ a{color:var(--dt-green)}
 .dt-calc-out{flex-basis:100%;margin:4px 0 0;font-size:16px}
 .dt-calc-note{flex-basis:100%;margin:0;font-size:13px;color:var(--dt-muted)}
 /* ===== v5: titulka podle navrhu ===== */
-.dt-hidden-native{display:none!important}
+.dt-hide{display:none!important}
 .dt-ghost{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border:1.5px solid var(--dt-line);border-radius:8px;background:#fff;color:var(--dt-ink)!important;font-weight:600;text-decoration:none!important}
 .dt-ghost:hover{border-color:var(--dt-green);color:var(--dt-green)!important}
 .dt-sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}

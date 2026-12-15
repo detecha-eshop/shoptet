@@ -154,7 +154,7 @@ ready(function(){
       '<div class="dt-hero-pic" aria-hidden="true"><span class="dt-hero-bg"></span>'+imgs.map(function(u){return '<img src="'+u+'" alt="">';}).join('')+'</div></div>';
     anc.parentNode.insertBefore(h,anc);
     /* puvodni uvitaci nadpis skryt (H1 je v heru) */
-    document.querySelectorAll('#content h1, .welcome h1, .welcome-wrapper h1').forEach(function(x){if(!x.closest('.dt-hero')){var w=x.closest('.welcome-wrapper,.welcome')||x;w.classList.add('dt-hidden-native');}});
+    document.querySelectorAll('#content h1, .welcome h1, .welcome-wrapper h1').forEach(function(x){if(!x.closest('.dt-hero')){var w=x.closest('.welcome-wrapper,.welcome')||x;w.classList.add('dt-hide');}});
     var sec=document.querySelector('.dt-hp .dt-hp-sec');if(sec)sec.id='dt-povrch';
   });
   /* Doporucujeme: nadpis jako v navrhu + odkaz */
@@ -162,7 +162,7 @@ ready(function(){
     document.querySelectorAll('#content *').forEach(function(el){
       if(el.children.length||el.closest('.dt-hp,.dt-hero,.dt-sec-head'))return;
       if((el.textContent||'').trim()!=='Doporučujeme')return;
-      var hd=head('Doporučujeme','/vsechny-produkty/','Všechny produkty');el.parentNode.insertBefore(hd,el);el.classList.add('dt-hidden-native');
+      var hd=head('Doporučujeme','/vsechny-produkty/','Všechny produkty');el.parentNode.insertBefore(hd,el);el.classList.add('dt-hide');
       var blk=hd.nextElementSibling;while(blk&&!/product/.test(blk.className))blk=blk.nextElementSibling;
       var wrap=document.createElement('section');wrap.className='dt-rec';hd.parentNode.insertBefore(wrap,hd);wrap.appendChild(hd);if(blk)wrap.appendChild(blk);
     });
