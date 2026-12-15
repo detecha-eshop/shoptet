@@ -230,3 +230,12 @@ a{color:var(--dt-green)}
 .products-block .prices .availability{margin-top:2px;font-size:13.5px;font-weight:600;color:#2C6B2F;text-align:left}
 .products-block .p-tools{margin:0;flex:none}
 .products-block .p-tools .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;font-size:15px}
+/* v5.2 Doporucujeme jako mrizka (ne slider) */
+.dt-rec{padding-left:0!important;padding-right:0!important;overflow:visible!important}
+.dt-rec .product-slider{width:auto!important;overflow:visible!important}
+.dt-rec .products-block{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;width:auto!important;transform:none!important;margin:0}
+.dt-rec .products-block .product{width:auto!important;margin:0!important;padding:0!important;float:none!important}
+.dt-rec .product-slider-navigation,.dt-rec .slider-navigation,.dt-rec [class*="slider-arrow"],.dt-rec [class*="slider-nav"]{display:none!important}
+@media (max-width:767px){.dt-rec .products-block{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.products-block .prices{flex:1 1 auto;width:auto!important;white-space:nowrap}
+.products-block .p-in-in{padding:0!important}

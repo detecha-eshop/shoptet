@@ -142,7 +142,8 @@ ready(function(){
     var sp=document.createElement('span');sp.className='dt-ico';sp.innerHTML='<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">'+ICO[k]+'</svg>';
     pic.parentNode.replaceChild(sp,pic);});});
   /* karty produktu: dostupnost pod cenu (jako v navrhu) */
-  step(function(){document.querySelectorAll('.products-block .p').forEach(function(p){var av=p.querySelector('.p-in-in .availability'),pr=p.querySelector('.prices');if(av&&pr)pr.appendChild(av);});});
+  function cards(){document.querySelectorAll('.products-block .p').forEach(function(p){var av=p.querySelector('.p-in-in .availability'),pr=p.querySelector('.prices');if(av&&pr)pr.appendChild(av);});}
+  step(cards);window.addEventListener('load',function(){step(cards);});setTimeout(function(){step(cards);},1500);
   if(!b.classList.contains('type-index'))return;
   /* hero (zastupna podoba, nahradi ho banner od grafika) */
   step(function(){
