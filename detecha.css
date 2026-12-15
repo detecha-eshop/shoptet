@@ -1,0 +1,161 @@
+/* DETECHA e-shop – vlastni styly (Disco) */
+:root{--dt-green:#006B2D;--dt-green-d:#00561F;--dt-ink:#1D1D1B;--dt-muted:#5B6159;--dt-line:#E3E6E1;--dt-soft:#F3F6F1}
+body{color:var(--dt-ink)}
+h1,h2,h3,h4,.h1,.h2,.h3,.h4{color:var(--dt-ink)}
+a{color:var(--dt-green)}
+/* horni lista -> zeleny prouzek */
+.top-navigation-bar{background:var(--dt-green)!important;border:0}
+.top-navigation-bar .container{display:flex;justify-content:center;align-items:center;min-height:34px}
+.top-navigation-bar .top-navigation-menu,.top-navigation-bar .top-navigation-tools{display:none!important}
+.top-navigation-bar .container::before{content:"Doprava zdarma od 2 500 Kč";color:#fff;font-weight:600;font-size:14px;letter-spacing:.01em}
+/* hlavicka */
+.dt-contact{display:inline-flex;align-items:center;gap:6px;margin-right:18px;color:var(--dt-ink);font-weight:600;text-decoration:none}
+.dt-contact:hover{color:var(--dt-green)}
+#navigation .menu-level-1>li>a{font-family:Ubuntu,sans-serif;font-weight:500;padding-left:14px;padding-right:14px}
+#navigation .menu-level-1>li>a:hover{color:var(--dt-green)}
+.header-bottom{border-bottom:1px solid var(--dt-line)}
+/* vyhody */
+.benefitBanner__title{color:var(--dt-ink)}
+/* titulka - bloky */
+.dt-hp{margin:8px 0 24px}
+.dt-hp h2{font-size:26px;margin:0}
+.dt-hp-sec{margin:40px 0}
+.dt-hp-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px;margin-bottom:18px}
+.dt-hp-head p{margin:6px 0 0;color:var(--dt-muted);flex-basis:100%;order:2}
+.dt-hp-head .dt-more{order:1;font-weight:600}
+.dt-cats{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.dt-cat{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:180px;padding:18px;border-radius:12px;background:var(--dt-green);color:#fff!important;text-decoration:none!important;overflow:hidden}
+.dt-cat::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:rgba(255,255,255,.08);clip-path:polygon(0 100%,100% 27%,100% 100%)}
+.dt-cat:hover{background:var(--dt-green-d)}
+.dt-cat-t{position:relative;z-index:1;font-family:Ubuntu,sans-serif;font-size:19px;font-weight:700;line-height:1.2}
+.dt-cat-s{position:relative;z-index:1;margin-top:6px;font-size:14px;opacity:.9}
+.dt-tasks{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.dt-tasks a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--dt-line);border-radius:22px;background:#fff;color:var(--dt-ink);font-weight:600;text-decoration:none}
+.dt-tasks a:hover{border-color:var(--dt-green);color:var(--dt-green)}
+.dt-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px 28px;border-radius:12px;background:var(--dt-soft)}
+.dt-cta p{margin:6px 0 0;color:var(--dt-muted)}
+.dt-btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:8px;background:var(--dt-green);color:#fff!important;font-weight:700;text-decoration:none!important}
+.dt-btn:hover{background:var(--dt-green-d)}
+@media (max-width:991px){.dt-cats{grid-template-columns:repeat(2,1fr)}.dt-cat{min-height:130px}}
+/* detail produktu */
+.p-detail .social-buttons-wrapper{display:none}
+.p-detail-inner-header h1{font-size:32px}
+.dt-swatch-name{display:block;margin-top:4px;font-size:12px;line-height:1.2;color:var(--dt-muted);text-align:center}
+.dt-packs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
+.dt-pack{min-width:84px;min-height:44px;padding:6px 14px;border:1.5px solid var(--dt-line);border-radius:8px;background:#fff;color:var(--dt-ink);font-weight:600;cursor:pointer}
+.dt-pack:hover{border-color:var(--dt-green)}
+.dt-pack.is-on{border-color:var(--dt-green);box-shadow:inset 0 0 0 1px var(--dt-green);color:var(--dt-green)}
+/* paticka */
+#footer{background:var(--dt-green);color:#fff}
+#footer a,#footer h3,#footer .pageElement__heading{color:#fff}
+#footer .footer-bottom{background:var(--dt-green-d)}
+.dt-shades{display:flex;flex-wrap:wrap;gap:12px 10px;margin:6px 0 10px}
+.dt-shade{display:flex;flex-direction:column;align-items:center;gap:6px;width:76px;padding:0;border:0;background:none;cursor:pointer;font:inherit;color:var(--dt-ink,#1D1D1B)}
+.dt-shade-img{display:block;width:76px;height:76px;border-radius:4px;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.dt-shade-n{font-size:13px;line-height:1.2;text-align:center}
+.dt-shade:hover .dt-shade-img{box-shadow:0 0 0 2px #fff,0 0 0 4px #B9C2B1}
+.dt-shade.is-on .dt-shade-img{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--dt-green,#006B2D)}
+.dt-shade.is-on .dt-shade-n{font-weight:700;color:var(--dt-green,#006B2D)}
+.dt-hidden-native{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important}
+
+/* ===== detail: popis ===== */
+.dt-desc{max-width:860px;font-size:16px;line-height:1.6}
+.dt-desc h2{font-size:22px;margin:32px 0 12px}
+.dt-apply{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:4px 0 8px}
+.dt-apply-l{font-weight:700}
+.dt-apply-i{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.dt-apply-i img{width:40px;height:40px}
+.dt-uses{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.dt-uses li{padding:6px 14px;border-radius:18px;background:var(--dt-soft);font-weight:600;font-size:15px}
+.dt-checks{list-style:none;padding:0;margin:0}
+.dt-checks li{position:relative;padding:4px 0 4px 30px}
+.dt-checks li::before{content:"";position:absolute;left:4px;top:9px;width:14px;height:8px;border-left:3px solid var(--dt-green);border-bottom:3px solid var(--dt-green);transform:rotate(-45deg)}
+.dt-steps{list-style:none;counter-reset:s;padding:0;margin:0}
+.dt-steps li{counter-increment:s;position:relative;padding:6px 0 10px 46px}
+.dt-steps li::before{content:counter(s);position:absolute;left:0;top:4px;width:32px;height:32px;border-radius:50%;background:var(--dt-green);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.dt-tip{margin:28px 0;padding:6px 24px 14px;border-radius:12px;background:var(--dt-soft);border-left:4px solid var(--dt-green)}
+.dt-tip h2{display:inline-block;margin:16px 0 8px;padding:4px 12px;background:var(--dt-green);color:#fff;font-size:17px}
+.dt-video{position:relative;padding-top:56.25%;max-width:860px}
+.dt-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:8px}
+.dt-files{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:10px;list-style:none;padding:0;margin:0}
+.dt-files a{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 14px;border:1px solid var(--dt-line);border-radius:8px;color:var(--dt-ink);font-weight:600;text-decoration:none}
+.dt-files a::before{content:"PDF";flex:none;width:38px;height:38px;border-radius:6px;background:var(--dt-green);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.dt-files a:hover{border-color:var(--dt-green)}
+.dt-clp{padding:16px 20px;border:1px solid var(--dt-line);border-radius:8px;font-size:14px;color:var(--dt-muted)}
+.dt-clp strong{color:var(--dt-ink)}
+/* zalozky */
+#p-detail-tabs .shp-tab a{font-weight:700}
+#p-detail-tabs .shp-tab.active a{color:var(--dt-green);border-color:var(--dt-green)}
+/* ===== paticka podle navrhu ===== */
+.dt-foot{display:grid;grid-template-columns:1.3fr 1fr 1.2fr 1.3fr;gap:32px;padding:44px 0 28px;color:#fff;font-size:15px}
+.dt-foot h2{color:#fff;font-size:17px;margin:0 0 12px}
+.dt-foot ul{list-style:none;padding:0;margin:0}
+.dt-foot li{margin:6px 0}
+.dt-foot a{color:#fff;text-decoration:none}
+.dt-foot a:hover{text-decoration:underline}
+.dt-foot-logo{display:inline-block;padding:10px 14px;background:#fff;border-radius:8px;margin-bottom:12px}
+.dt-foot-logo img{display:block;height:34px;width:auto}
+.dt-legal{padding:18px 0 24px;border-top:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.85);font-size:13px;line-height:1.55}
+.dt-legal p{margin:4px 0}
+#footer .footer-rows .custom-footer,#footer .footer-links-icons{display:none}
+@media (max-width:991px){.dt-foot{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.dt-foot{grid-template-columns:1fr}}
+
+/* ===== opravy v2 ===== */
+.dt-uses li::before,.dt-files li::before{content:none!important;display:none!important}
+.dt-uses li,.dt-files li{margin:0!important;background-image:none!important}
+.dt-files li{padding:0!important}
+#tab-content .dt-files,.dt-desc .dt-files{display:grid!important}
+/* tabulky v popisech a clancich */
+.dt-desc table,.description-inner table,.news-item-detail table,.text table{width:100%;border-collapse:collapse;margin:12px 0 22px;font-size:15px}
+.dt-desc th,.dt-desc td,.description-inner th,.description-inner td,.news-item-detail th,.news-item-detail td,.text th,.text td{border:1px solid var(--dt-line);padding:10px 12px;text-align:left;vertical-align:top}
+.dt-desc th,.description-inner th,.news-item-detail th,.text th{background:var(--dt-soft);font-weight:700}
+/* kategorie: filtr Na sklade pryc (sklad neevidujeme) */
+#filters .filter-section-boolean{display:none!important}
+
+/* ===== v3: dokumenty, FAQ, clanky ===== */
+#dt-tab-files .dt-files{grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))!important;width:100%;max-width:none}
+.dt-files li{width:auto!important;float:none!important}
+.dt-files a{width:100%}
+.dt-faq{max-width:860px;margin:36px 0}
+.dt-faq h2{font-size:24px;margin:0 0 14px}
+.dt-faq details{border:1px solid var(--dt-line);border-radius:10px;margin:0 0 10px;background:#fff}
+.dt-faq summary{list-style:none;cursor:pointer;padding:16px 48px 16px 18px;font-weight:700;position:relative}
+.dt-faq summary::-webkit-details-marker{display:none}
+.dt-faq summary::after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:24px;color:var(--dt-green);font-weight:400}
+.dt-faq details[open] summary::after{content:"−"}
+.dt-faq details p{margin:0;padding:0 18px 16px;color:var(--dt-muted)}
+.dt-faq-more{margin-top:14px;color:var(--dt-muted)}
+.dt-art{max-width:860px;font-size:17px;line-height:1.65}
+.dt-art h2{font-size:24px;margin:34px 0 12px}
+.dt-art-meta{color:var(--dt-muted);font-size:15px}
+.dt-answer{margin:18px 0 22px;padding:18px 22px;border-radius:12px;background:var(--dt-soft);border-left:4px solid var(--dt-green)}
+.dt-answer strong{display:block;margin-bottom:6px;color:var(--dt-green);text-transform:uppercase;font-size:13px;letter-spacing:.04em}
+.dt-answer p{margin:0}
+.dt-toc{margin:0 0 10px;padding:16px 22px;border:1px solid var(--dt-line);border-radius:12px}
+.dt-toc strong{display:block;margin-bottom:6px}
+.dt-toc ol{margin:0;padding-left:20px}
+.dt-toc a{color:var(--dt-ink)}
+.dt-art .dt-cta{margin:28px 0}
+.dt-art .dt-cta h2{margin:0;font-size:20px}
+.dt-checks--x li::before{border:0;transform:none;content:"×";color:#B3261E;font-weight:700;font-size:20px;top:2px;left:6px;width:auto;height:auto}
+
+/* ===== v4: poradna, kalkulacka ===== */
+.dt-por-intro{font-size:18px;color:var(--dt-muted);max-width:760px;margin:0 0 24px}
+.dt-por-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:start;margin-bottom:32px}
+.dt-por-grid h2{font-size:22px;margin:0 0 10px}
+.dt-por-h{font-size:26px;margin:8px 0 18px}
+@media (max-width:991px){.dt-por-grid{grid-template-columns:1fr}}
+#newsWrapper .news-item .description p{color:var(--dt-muted)}
+#newsWrapper .news-item h2 a{color:var(--dt-ink)}
+#newsWrapper .news-item h2 a:hover{color:var(--dt-green)}
+.dt-calc{margin:6px 0 14px}
+.dt-calc-box{border:1px solid var(--dt-line);border-radius:10px;background:var(--dt-soft)}
+.dt-calc-box summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font-weight:700}
+.dt-calc-box summary::-webkit-details-marker{display:none}
+.dt-calc-box summary span{color:var(--dt-green);font-size:14px}
+.dt-calc-in{display:flex;flex-wrap:wrap;gap:12px 16px;padding:0 16px 14px}
+.dt-calc-in label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+.dt-calc-in input,.dt-calc-in select{width:140px;min-height:42px;padding:6px 10px;border:1px solid var(--dt-line);border-radius:8px;background:#fff;font:inherit}
+.dt-calc-out{flex-basis:100%;margin:4px 0 0;font-size:16px}
+.dt-calc-note{flex-basis:100%;margin:0;font-size:13px;color:var(--dt-muted)}
