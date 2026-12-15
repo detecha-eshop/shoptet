@@ -122,4 +122,71 @@ ready(function(){
     var anchorEl=document.querySelector('.dt-packs');if(anchorEl&&anchorEl.parentNode)anchorEl.parentNode.insertBefore(c,anchorEl.nextSibling);
   })();
 });
+
+/* ===== v5: titulka podle navrhu (hero, Doporucujeme, Z poradny), ikony vyhod ===== */
+function step(f){try{f();}catch(e){if(window.console)console.warn('DT',e);}}
+var ICO={
+ 'Originální':'<path d="M3 21V10l6 4V10l6 4V6h6v15z"/>',
+ 'Poradíme':'<path d="M4 5h16v11H9l-5 4z"/>',
+ 'Technické':'<path d="M7 3h7l5 5v13H7z M14 3v5h5 M10 13h6 M10 17h6"/>',
+ 'Doprava':'<path d="M2 6h12v10H2z M14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>'
+};
+var ARR='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+function head(title,href,label){var d=document.createElement('div');d.className='dt-sec-head';d.innerHTML='<h2>'+title+'</h2><a class="dt-ghost" href="'+href+'">'+label+ARR+'</a>';return d;}
+ready(function(){
+  var b=document.body;
+  /* ikony vyhod v barve znacky */
+  step(function(){document.querySelectorAll('.benefitBanner__item').forEach(function(it){
+    var t=(it.textContent||'').trim(),k=null;for(var x in ICO){if(t.indexOf(x)===0)k=x;}if(!k)return;
+    var pic=it.querySelector('.benefitBanner__picture')||it.querySelector('img');if(!pic||it.querySelector('.dt-ico'))return;
+    var sp=document.createElement('span');sp.className='dt-ico';sp.innerHTML='<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">'+ICO[k]+'</svg>';
+    pic.parentNode.replaceChild(sp,pic);});});
+  if(!b.classList.contains('type-index'))return;
+  /* hero (zastupna podoba, nahradi ho banner od grafika) */
+  step(function(){
+    if(document.querySelector('.dt-hero'))return;
+    var anc=document.querySelector('.benefitBanner');if(!anc)return;
+    var imgs=[];document.querySelectorAll('.products-block .p .image img, .products .product img').forEach(function(i){var u=i.getAttribute('data-src')||i.getAttribute('src');if(u&&imgs.indexOf(u)<0&&imgs.length<3)imgs.push(u);});
+    var h=document.createElement('section');h.className='dt-hero';
+    h.innerHTML='<div class="dt-hero-in"><div class="dt-hero-txt"><span class="dt-badge">Oficiální e-shop značky Detecha</span>'+
+      '<h1>Poctivé české barvy<br>a nátěry DETECHA®</h1><p>Barvy na beton, kov, dřevo a střechy z Nového Města nad Metují. Vysoká kvalita, příznivá cena a výborné užitné vlastnosti.</p>'+
+      '<div class="dt-hero-btns"><a class="dt-btn" href="#dt-povrch">Vybrat podle povrchu</a><a class="dt-ghost" href="/kontakty/">Poradit s výběrem</a></div></div>'+
+      '<div class="dt-hero-pic" aria-hidden="true"><span class="dt-hero-bg"></span>'+imgs.map(function(u){return '<img src="'+u+'" alt="">';}).join('')+'</div></div>';
+    anc.parentNode.insertBefore(h,anc);
+    /* puvodni uvitaci nadpis skryt (H1 je v heru) */
+    document.querySelectorAll('#content h1, .welcome h1, .welcome-wrapper h1').forEach(function(x){if(!x.closest('.dt-hero')){var w=x.closest('.welcome-wrapper,.welcome')||x;w.classList.add('dt-hidden-native');}});
+    var sec=document.querySelector('.dt-hp .dt-hp-sec');if(sec)sec.id='dt-povrch';
+  });
+  /* Doporucujeme: nadpis jako v navrhu + odkaz */
+  step(function(){
+    document.querySelectorAll('#content *').forEach(function(el){
+      if(el.children.length||el.closest('.dt-hp,.dt-hero,.dt-sec-head'))return;
+      if((el.textContent||'').trim()!=='Doporučujeme')return;
+      var hd=head('Doporučujeme','/vsechny-produkty/','Všechny produkty');el.parentNode.insertBefore(hd,el);el.classList.add('dt-hidden-native');
+      var blk=hd.nextElementSibling;while(blk&&!/product/.test(blk.className))blk=blk.nextElementSibling;
+      var wrap=document.createElement('section');wrap.className='dt-rec';hd.parentNode.insertBefore(wrap,hd);wrap.appendChild(hd);if(blk)wrap.appendChild(blk);
+    });
+  });
+  /* Z poradny: 3 nejnovejsi clanky */
+  step(function(){
+    if(document.querySelector('.dt-blog')||!window.fetch||!window.DOMParser)return;
+    var box=document.createElement('section');box.className='dt-blog';
+    var after=document.querySelector('.dt-rec')||document.querySelector('.dt-hp');if(!after)return;
+    after.parentNode.insertBefore(box,after.nextSibling);
+    fetch('/poradna/',{credentials:'same-origin'}).then(function(r){return r.text();}).then(function(html){
+      var d=new DOMParser().parseFromString(html,'text/html');var items=[].slice.call(d.querySelectorAll('#newsWrapper .news-item')).slice(0,3);
+      if(!items.length){box.remove();return;}
+      var cards=items.map(function(it){
+        var a=it.querySelector('a[href*="/poradna/"]')||it.querySelector('a');var href=a?a.getAttribute('href'):'/poradna/';
+        var t=it.querySelector('.title, h2, h3');var title=(t?t.textContent:(a?a.textContent:'')).trim();
+        var im=it.querySelector('img');var src=im?(im.getAttribute('data-src')||im.getAttribute('src')):'';
+        var dt=it.querySelector('time, .date, [class*="date"]');var date=dt?dt.textContent.trim():'';
+        var ds=it.querySelector('.dt-answer p')||it.querySelector('.description');var txt=ds?ds.textContent.trim().replace(/\s+/g,' '):'';if(txt.length>140)txt=txt.slice(0,137).replace(/\s\S*$/,'')+'…';
+        return '<a class="dt-card dt-post" href="'+href+'">'+(src?'<span class="dt-post-img"><img src="'+src+'" alt="" loading="lazy"></span>':'')+
+          '<span class="dt-post-b">'+(date?'<span class="dt-post-d">'+date+'</span>':'')+'<h3>'+title+'</h3>'+(txt?'<p>'+txt+'</p>':'')+'</span></a>';});
+      box.appendChild(head('Z poradny','/poradna/','Všechny návody'));
+      var g=document.createElement('div');g.className='dt-blog-grid';g.innerHTML=cards.join('');box.appendChild(g);
+    }).catch(function(){box.remove();});
+  });
+});
 })();
