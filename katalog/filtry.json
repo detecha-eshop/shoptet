@@ -1,0 +1,293 @@
+{
+ "karbolineum-extra": {
+  "povrch": [
+   "drevo",
+   "strechy"
+  ],
+  "typ-nateru": [
+   "synteticky"
+  ],
+  "kde-pouzit": [
+   "ploty",
+   "pergoly-a-altany",
+   "drevostavby-a-zahradni-domky",
+   "sindelove-strechy",
+   "podhledy"
+  ]
+ },
+ "karbolineum-olej": {
+  "povrch": [
+   "drevo"
+  ],
+  "typ-nateru": [
+   "synteticky"
+  ],
+  "kde-pouzit": [
+   "drevene-podlahy-a-terasy",
+   "zahradni-nabytek"
+  ]
+ },
+ "fest-primer": {
+  "povrch": [
+   "kov"
+  ],
+  "typ-nateru": [
+   "synteticky"
+  ],
+  "kde-pouzit": [
+   "ploty",
+   "zabradli",
+   "ocelove-konstrukce",
+   "plechove-strechy",
+   "zlaby-a-svody",
+   "zarubne-a-vrata"
+  ]
+ },
+ "superkov": {
+  "povrch": [
+   "kov",
+   "strechy"
+  ],
+  "typ-nateru": [
+   "synteticky"
+  ],
+  "kde-pouzit": [
+   "plechove-strechy",
+   "ploty",
+   "zlaby-a-svody",
+   "zarubne-a-vrata",
+   "ocelove-konstrukce",
+   "zabradli"
+  ]
+ },
+ "superkov-satin": {
+  "povrch": [
+   "kov",
+   "strechy"
+  ],
+  "typ-nateru": [
+   "synteticky"
+  ],
+  "kde-pouzit": [
+   "plechove-strechy",
+   "ploty",
+   "zlaby-a-svody",
+   "zarubne-a-vrata",
+   "ocelove-konstrukce",
+   "zabradli"
+  ]
+ },
+ "superfest": {
+  "povrch": [
+   "kov",
+   "strechy"
+  ],
+  "typ-nateru": [
+   "synteticky"
+  ],
+  "kde-pouzit": [
+   "plechove-strechy",
+   "ploty",
+   "zlaby-a-svody",
+   "ocelove-konstrukce"
+  ]
+ },
+ "aluna": {
+  "povrch": [
+   "kov",
+   "strechy"
+  ],
+  "typ-nateru": [
+   "synteticky"
+  ],
+  "kde-pouzit": [
+   "ploty",
+   "zabradli",
+   "zlaby-a-svody",
+   "plechove-strechy",
+   "ocelove-konstrukce"
+  ]
+ },
+ "ekoban-lak": {
+  "povrch": [
+   "beton-a-podlahy"
+  ],
+  "typ-nateru": [
+   "vodou-reditelny"
+  ],
+  "kde-pouzit": [
+   "zdivo-a-omitky",
+   "sklepy",
+   "obytne-mistnosti"
+  ]
+ },
+ "ekoban": {
+  "povrch": [
+   "beton-a-podlahy"
+  ],
+  "typ-nateru": [
+   "vodou-reditelny"
+  ],
+  "kde-pouzit": [
+   "sklepy",
+   "obytne-mistnosti",
+   "zdivo-a-omitky"
+  ]
+ },
+ "ekoban-forte": {
+  "povrch": [
+   "beton-a-podlahy"
+  ],
+  "typ-nateru": [
+   "vodou-reditelny"
+  ],
+  "kde-pouzit": [
+   "sklepy",
+   "schody",
+   "dilny",
+   "zdivo-a-omitky"
+  ]
+ },
+ "ekoban-forte-plus": {
+  "povrch": [
+   "beton-a-podlahy"
+  ],
+  "typ-nateru": [
+   "vodou-reditelny"
+  ],
+  "kde-pouzit": [
+   "garaze",
+   "dilny",
+   "balkony-a-lodzie",
+   "schody",
+   "sklepy"
+  ]
+ },
+ "izoban": {
+  "povrch": [
+   "beton-a-podlahy"
+  ],
+  "typ-nateru": [
+   "synteticky"
+  ],
+  "kde-pouzit": [
+   "garaze",
+   "bazeny-a-jimky",
+   "balkony-a-lodzie",
+   "sklepy",
+   "dilny",
+   "zdivo-a-omitky"
+  ]
+ },
+ "epoxyban": {
+  "povrch": [
+   "beton-a-podlahy"
+  ],
+  "typ-nateru": [
+   "epoxidovy"
+  ],
+  "kde-pouzit": [
+   "garaze",
+   "dilny",
+   "komercni-prostory",
+   "sklepy",
+   "bazeny-a-jimky"
+  ]
+ },
+ "estedien-ek-90": {
+  "povrch": [
+   "beton-a-podlahy"
+  ],
+  "typ-nateru": [
+   "synteticky"
+  ],
+  "kde-pouzit": [
+   "zamkova-dlazba",
+   "zdivo-a-omitky",
+   "bazeny-a-jimky",
+   "sklepy"
+  ]
+ },
+ "protiskluzova-prisada": {
+  "povrch": [
+   "beton-a-podlahy"
+  ],
+  "typ-nateru": [
+   "pripravky-a-prisady"
+  ],
+  "kde-pouzit": [
+   "garaze",
+   "dilny",
+   "schody",
+   "balkony-a-lodzie",
+   "sklepy"
+  ]
+ },
+ "tlumex-plast": {
+  "povrch": [
+   "kov"
+  ],
+  "typ-nateru": [
+   "synteticky"
+  ],
+  "kde-pouzit": [
+   "podvozek-auta",
+   "ocelove-konstrukce"
+  ]
+ },
+ "tlumex-plast-plus": {
+  "povrch": [
+   "kov"
+  ],
+  "typ-nateru": [
+   "synteticky"
+  ],
+  "kde-pouzit": [
+   "podvozek-auta",
+   "ocelove-konstrukce",
+   "zlaby-a-svody",
+   "bazeny-a-jimky"
+  ]
+ },
+ "detastop": {
+  "povrch": [
+   "plisne"
+  ],
+  "typ-nateru": [
+   "pripravky-a-prisady"
+  ],
+  "kde-pouzit": [
+   "obytne-mistnosti",
+   "koupelny-a-pradelny",
+   "sklepy",
+   "fasady-a-exterier"
+  ]
+ },
+ "detastop-koncentrat": {
+  "povrch": [
+   "plisne"
+  ],
+  "typ-nateru": [
+   "pripravky-a-prisady"
+  ],
+  "kde-pouzit": [
+   "fasady-a-exterier",
+   "obytne-mistnosti",
+   "koupelny-a-pradelny",
+   "sklepy"
+  ]
+ },
+ "detakryl-protiplisnovy": {
+  "povrch": [
+   "plisne"
+  ],
+  "typ-nateru": [
+   "vodou-reditelny"
+  ],
+  "kde-pouzit": [
+   "obytne-mistnosti",
+   "koupelny-a-pradelny",
+   "sklepy"
+  ]
+ }
+}
