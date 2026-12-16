@@ -1,0 +1,40 @@
+/* v27 hlavička – kompaktnější řádek, kontakt na zákaznickou péči, plovoucí hlavička */
+#header .dt-contact{display:none!important}
+#header .navigation-buttons .dt-hcall{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:12px;width:auto!important;height:auto!important;margin:0 6px 0 0;padding:4px 10px 4px 4px!important;border-radius:12px;text-align:left!important;white-space:nowrap;color:var(--dt-ink)!important;text-decoration:none!important}
+#header .navigation-buttons .dt-hcall:hover{background:#F2F4EF}
+.dt-hcall-pic{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#E2EDD8;color:var(--dt-green)}
+.dt-hcall-pic img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.dt-hcall-pic::after{content:"";position:absolute;right:-1px;bottom:1px;width:12px;height:12px;border-radius:50%;background:#A4A9A0;border:2px solid #fff}
+.dt-hcall.is-open .dt-hcall-pic::after{background:#2E9E4F}
+.dt-hcall-txt{display:flex;flex-direction:column;line-height:1.2}
+.dt-hcall-txt b{font-family:Ubuntu,sans-serif;font-size:16px;font-weight:600;color:var(--dt-green);white-space:nowrap}
+.dt-hcall-txt small{margin-top:2px;font-size:13px;color:var(--dt-muted);white-space:nowrap}
+.dt-hcall-ico{display:none}
+@media (min-width:768px){
+#header .header-top{padding:4px 0!important}
+#header .header-top-wrapper{min-height:64px!important}
+#header .site-name img{max-height:38px!important}
+#header .navigation-buttons{gap:8px!important}
+#header .navigation-buttons>a,#header .navigation-buttons>button{margin-left:0!important}
+#header .navigation-buttons .dt-user{display:inline-flex!important;width:44px!important;height:44px!important;border-radius:12px}
+#header .navigation-buttons .dt-user:hover{background:#F2F4EF}
+}
+@media (max-width:767px){
+#header .navigation-buttons .dt-hcall{margin:0;padding:0!important;width:44px!important;height:44px!important;justify-content:center;gap:0}
+.dt-hcall-pic,.dt-hcall-txt{display:none}
+.dt-hcall-ico{display:inline-flex}
+}
+/* plovoucí hlavička */
+.dt-hsp{height:0}
+#header .header-top{background:#fff}
+#header .header-top.dt-hfix{position:fixed;top:0;left:0;right:0;z-index:1001;box-shadow:0 1px 0 #E3E5DF,0 4px 14px rgba(31,42,28,.06)}
+#header .header-bottom.dt-hfix,.dt-mbar .dt-chips.dt-hfix{position:fixed!important;left:0!important;right:0!important;width:auto!important;max-width:none!important;margin:0!important;z-index:1000;background:#fff!important;transform:translateY(-100%)!important;visibility:hidden!important;transition:transform .22s ease,visibility 0s linear .22s;box-shadow:0 4px 14px rgba(31,42,28,.06)}
+#header .header-bottom.dt-hfix.dt-hshow,.dt-mbar .dt-chips.dt-hfix.dt-hshow{transform:none!important;visibility:visible!important;transition:transform .22s ease,visibility 0s}
+.dt-fopen #header .dt-hfix,.dt-fopen .dt-mbar .dt-hfix{z-index:1!important}
+html{scroll-padding-top:calc(var(--dt-hoff,0px) + 12px)}
+@media (min-width:992px){.type-detail .p-image-wrapper{top:calc(var(--dt-hoff,0px) + 20px)}}
+@media (prefers-reduced-motion:reduce){#header .header-bottom.dt-hfix,.dt-mbar .dt-chips.dt-hfix{transition:none}}
+@media (min-width:768px){#header .cart-count{height:44px!important;min-height:44px!important}}
+@media (min-width:1100px){#header .header-bottom.dt-hfix~.dt-mega{position:fixed!important;top:var(--dt-mtop,124px)!important;max-height:calc(100vh - var(--dt-mtop,124px));overflow-y:auto}}
+/* mobil: Shoptet při scrollu dolů hlavičku schovává – necháme ji vždy viditelnou (jako Denatura) */
+html.scrolled-down #header{transform:none!important}
