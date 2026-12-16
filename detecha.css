@@ -2859,3 +2859,4 @@ body:has(.dt-porfaq) .listingControls:not(:has(a)){display:none!important}
 .dt-faq2 .dt-faq-l{margin:0 0 14px!important}
 .dt-faq2 .dt-faq-l h2{margin:0!important;line-height:1.15!important}
 .dt-porfaq.dt-faq2{margin-top:40px!important}
+.dt-faq2 .dt-faq-l p,.dt-faq2 .dt-faq-more{margin:0!important}
