@@ -123,7 +123,7 @@ ready(function(){
       '<div class="dt-calc-out"></div><p class="dt-calc-note">Vydatnost '+String(cov).replace('.',',')+' m² z 1 kg na jednu vrstvu. Skutečná spotřeba závisí na savosti podkladu.</p></div></details>';
     var aI=c.querySelector('.dt-calc-a'),lI=c.querySelector('.dt-calc-l'),out=c.querySelector('.dt-calc-out');lI.value=String(L);
     function best(need){var bestC=null,mx=packs[packs.length-1],N=packs.map(function(p){return Math.ceil(need/p)+1;});
-      (function rec(i,cnt,kg){if(i===packs.length){if(kg>=need-1e-9){var n=cnt.reduce(function(s,v){return s+v;},0),pr=havePR?cnt.reduce(function(s,v,j){return s+v*PR[j];},0):0,sc=havePR?pr+n*0.01:kg+0.5*n;if(!bestC||sc<bestC.sc-1e-9)bestC={kg:kg,n:n,sc:sc,pr:pr,cnt:cnt.slice()};}return;}
+      (function rec(i,cnt,kg){if(cnt.filter(function(v){return v>0;}).length>1)return;if(i===packs.length){if(kg>=need-1e-9){var n=cnt.reduce(function(s,v){return s+v;},0),pr=havePR?cnt.reduce(function(s,v,j){return s+v*PR[j];},0):0,sc=havePR?pr+n*0.01:kg+0.5*n;if(!bestC||sc<bestC.sc-1e-9)bestC={kg:kg,n:n,sc:sc,pr:pr,cnt:cnt.slice()};}return;}
         for(var k=0;k<=N[i];k++){cnt[i]=k;if(kg+k*packs[i]>need+2*mx)break;rec(i+1,cnt,kg+k*packs[i]);}cnt[i]=0;})(0,packs.map(function(){return 0;}),0);
       return bestC;}
     function fmt(v){return String(Math.round(v*10)/10).replace('.',',');}
@@ -466,7 +466,7 @@ window.DT=DT;
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&B.classList.contains('dt-fopen'))fopen(false);});
   }
   function fopen(v){drawer();B.classList.toggle('dt-fopen',v);var b=document.querySelector('.dt-fbtn');if(b)b.setAttribute('aria-expanded',v?'true':'false');upd();if(v){var x=dh.querySelector('.dt-fx');if(x)x.focus();}}
-  function upd(){if(!df)return;var n=total();df.querySelector('.dt-fshow').textContent='Zobrazit '+n+' '+pl(n);df.querySelector('.dt-fclear').style.visibility=active()?'visible':'hidden';}
+  function upd(){if(!df)return;var n=total();df.querySelector('.dt-fshow').textContent='Zobrazit '+n+' '+pl(n);df.querySelector('.dt-fclear').style.display=active()?'':'none';}
   function fhead(){var f=document.getElementById('filters');if(!f)return;var w=f.parentNode;
     var h=w.querySelector('.dt-fh');if(!h){h=document.createElement('div');h.className='dt-fh';h.innerHTML='<h2>Filtrovat</h2><a class="dt-fclear" href="'+location.pathname+'">Zrušit vše</a>';w.insertBefore(h,f);}
     h.querySelector('.dt-fclear').hidden=!active();}
@@ -825,7 +825,7 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
     try{tags();}catch(e){}
     var pr=document.getElementById('products'),em=document.querySelector('.dt-cempty');
     if(pr&&sel.length&&!vis){if(!em){em=document.createElement('div');em.className='dt-cempty';em.innerHTML='<p>V této kombinaci filtrů nemáme žádný nátěr.</p><button type="button">Zrušit výběr barvy</button>';em.querySelector('button').addEventListener('click',function(){sel=[];sync();});pr.parentNode.insertBefore(em,pr);}}else if(em)em.remove();
-    var url=location.pathname+location.search+(sel.length?'#barva='+sel.join(','):'');if(location.hash!==(sel.length?'#barva='+sel.join(','):'')&&history.replaceState)history.replaceState(history.state,'',url);}
+    if(location.hash&&!/^#barva=/.test(location.hash))return;var url=location.pathname+location.search+(sel.length?'#barva='+sel.join(','):'');if(location.hash!==(sel.length?'#barva='+sel.join(','):'')&&history.replaceState)history.replaceState(history.state,'',url);}
   function tags(){var pr=document.getElementById('products');if(!pr)return;var w=document.querySelector('.dt-ftags');var items=[];
     sel.forEach(function(k){var f=FAM.filter(function(x){return x[0]===k;})[0];if(f)items.push({t:f[1],c:f[2],k:k});});
     document.querySelectorAll('#filters input[type=checkbox]:checked').forEach(function(i){var l=document.querySelector('label[for="'+i.id+'"]')||i.parentNode.querySelector('label');if(!l)return;var t=(l.childNodes[0]&&l.childNodes[0].nodeType===3?l.childNodes[0].nodeValue:l.textContent).replace(/\s+/g,' ').replace(/\d+$/,'').trim();items.push({t:t,i:i});});
@@ -935,7 +935,7 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
     plisen:{q:'Co potřebujete?',o:[['r:detastop','Odstranit plíseň z menší plochy (koupelna, spáry)'],['r:detastop-k','Ošetřit velkou plochu (fasáda, střecha, sklep)'],['r:detakryl','Přemalovat stěnu, aby se plíseň nevracela']]}
   };
   var PROT=['protiskluzova-prisada','Do barvy přidejte Protiskluzovou přísadu – podlaha méně klouže a pneumatiky méně pískají.'];
-  var DETA=['detakryl-protiplisnovy','Po ošetření přemalujte protiplísňovou barvou Detakryl.'];
+  var DETA=['detakryl-protiplisnovy','V interiéru pak přemalujte protiplísňovou barvou Detakryl.'];
   var R={
     'karb-extra':['karbolineum-extra','Impregnační, ochranná a dekorativní lazura 3 v 1 v 11 odstínech. Na ploty, pergoly, dřevostavby i šindelové střechy.'],
     'karb-olej':['karbolineum-olej','Olej na dřevěné podlahy, terasy a zahradní nábytek. Bezbarvý nebo ve 3 odstínech.'],
@@ -952,7 +952,7 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
     'epoxyban':['epoxyban','Dvousložkový epoxidový nátěr pro extrémní zatížení, i jako litá podlaha. 11 odstínů.',PROT],
     'estedien':['estedien-ek-90','Bezbarvý impregnační lak na beton, dlažbu a zdivo s atestem na styk s potravinami.'],
     'detastop':['detastop','Přípravek k přímému použití proti plísním, řasám a mechům v interiéru i exteriéru.',DETA],
-    'detastop-k':['detastop-koncentrat','Koncentrát se ředí vodou, 1 litr vystačí na 100–200 m².',DETA],
+    'detastop-k':['detastop-koncentrat','Koncentrát se ředí vodou, 1 litr vystačí na 100–200 m².'],
     'detakryl':['detakryl-protiplisnovy','Sněhobílá malířská barva s preventivním účinkem proti plísním.',['detastop','Plíseň nejdřív odstraňte přípravkem Detastop.']]
   };
   var NAMES={'karbolineum-extra':'Karbolineum extra','karbolineum-olej':'Karbolineum olej','superkov':'Superkov','superkov-satin':'Superkov satin','fest-primer':'Fest primer','aluna':'Aluna','tlumex-plast':'Tlumex plast','tlumex-plast-plus':'Tlumex plast plus','superfest':'Superfest','ekoban':'Ekoban','ekoban-forte':'Ekoban forte','ekoban-forte-plus':'Ekoban forte plus','izoban':'Izoban','epoxyban':'Epoxyban','estedien-ek-90':'Estedien EK 90','detastop':'Detastop','detastop-koncentrat':'Detastop koncentrát','detakryl-protiplisnovy':'Detakryl protiplísňový','protiskluzova-prisada':'Protiskluzová přísada'};
@@ -972,16 +972,17 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
     var h='<h2 id="dt-wz-h">'+esc(t.q)+'</h2><div class="dt-wz-os'+(k==='start'?' dt-wz-os-ic':'')+'">';
     t.o.forEach(function(o){h+='<button type="button" class="dt-wz-o" data-k="'+o[0]+'">'+(IC[o[0]]?'<span class="dt-wz-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[o[0]]+'</svg></span>':'')+'<span class="dt-wz-ot"><b>'+esc(o[1])+'</b>'+(o[2]?'<small>'+esc(o[2])+'</small>':'')+'</span><span class="dt-wz-ar" aria-hidden="true">→</span></button>';});
     box.innerHTML=h+'</div><p class="dt-wz-foot">Nevíte? <a href="/kontakty/#napiste-nam">Napište nám</a>, poradíme.</p>';var f=box.querySelector('.dt-wz-o');if(f)f.focus();}
-  function card(slug,why,main){var p=prod(slug);return '<a class="dt-wz-r'+(main?' is-main':'')+'" href="'+p.u+'">'+(p.img?'<img src="'+esc(p.img)+'" alt="" width="80" height="80">':'<span class="dt-wz-noimg"></span>')+'<span class="dt-wz-rt"><b>'+esc(p.n)+'</b><span>'+esc(why)+'</span>'+(main?'<em>Vybrat odstín a balení →</em>':'')+'</span></a>';}
+  function card(slug,why,main){var p=prod(slug);return '<a class="dt-wz-r'+(main?' is-main':'')+'" href="'+p.u+'">'+(p.img?'<img src="'+esc(p.img)+'" alt="" width="80" height="80">':'<span class="dt-wz-noimg"></span>')+'<span class="dt-wz-rt"><b>'+esc(p.n)+'</b><span>'+esc(why)+'</span>'+(main?'<em>'+(/^(ekoban|aluna|tlumex-plast|tlumex-plast-plus|detakryl-protiplisnovy|ekoban-forte|ekoban-lak|estedien-ek-90|fest-primer)$/.test(slug)?'Vybrat balení →':'Vybrat odstín a balení →')+'</em>':'')+'</span></a>';}
   function render(k){var r=R[k];if(!r)return;box.dataset.res=k;head('', 'Průvodce výběrem · doporučení');
     var h='<h2 id="dt-wz-h">Doporučujeme</h2>'+card(r[0],r[1],true);if(r[2])h+='<p class="dt-wz-plus">Hodí se k tomu</p>'+card(r[2][0],r[2][1],false);
     h+='<div class="dt-wz-acts"><button type="button" class="dt-wz-again">Začít znovu</button><a href="/kontakty/#napiste-nam">Chci poradit od člověka</a></div>';box.innerHTML=h;var m=box.querySelector('.dt-wz-r');if(m)m.focus();}
-  function open(){build();loadInfo();ret=document.activeElement;hist=[];node('start');dlg.hidden=false;requestAnimationFrame(function(){dlg.classList.add('is-on');});document.documentElement.classList.add('dt-wz-open');var f=box.querySelector('.dt-wz-o');if(f)f.focus();}
-  function close(){if(!dlg)return;dlg.classList.remove('is-on');dlg.hidden=true;document.documentElement.classList.remove('dt-wz-open');if(location.hash==='#pruvodce'&&history.replaceState)history.replaceState(history.state,'',location.pathname+location.search);if(ret&&ret.focus)ret.focus();}
+  var pushed=false;function open(){build();loadInfo();try{var nc=document.querySelector('.navigation-close');var nv=document.getElementById('navigation');if(nc&&nv&&nv.getBoundingClientRect().width>100)nc.click();}catch(e){}if(!pushed&&history.pushState){history.pushState({dtwz:1},'');pushed=true;}ret=document.activeElement;hist=[];node('start');dlg.hidden=false;requestAnimationFrame(function(){dlg.classList.add('is-on');});document.documentElement.classList.add('dt-wz-open');var f=box.querySelector('.dt-wz-o');if(f)f.focus();}
+  function close(fromPop){if(!dlg)return;if(pushed&&!fromPop){pushed=false;history.back();}pushed=false;dlg.classList.remove('is-on');dlg.hidden=true;document.documentElement.classList.remove('dt-wz-open');if(location.hash==='#pruvodce'&&history.replaceState)history.replaceState(history.state,'',location.pathname+location.search);if(ret&&ret.focus)ret.focus();}
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$="#pruvodce"]');if(!a)return;var u=a.getAttribute('href');if(u!=='#pruvodce'&&u.replace(/#pruvodce$/,'')!==location.pathname)return;e.preventDefault();open();});
   function boot(){if(location.hash==='#pruvodce')open();}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
   window.addEventListener('hashchange',function(){if(location.hash==='#pruvodce')open();});
+  window.addEventListener('popstate',function(){if(dlg&&dlg.classList.contains('is-on')){pushed=false;close(true);}});
   window.DT=window.DT||{};window.DT.wizard=open;
 })();
 
@@ -1062,7 +1063,8 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
 /* v58 výchozí pořadí ve výpisech: hlavní barvy dopředu, doplňky na konec (jen u výchozího řazení) */
 (function(){
   var P=['karbolineum-extra','superkov','ekoban-forte-plus','izoban','superkov-satin','superfest','detastop','karbolineum-olej','epoxyban','ekoban-forte','ekoban','aluna','fest-primer','tlumex-plast','tlumex-plast-plus','detakryl-protiplisnovy','detastop-koncentrat','estedien-ek-90','ekoban-lak','protiskluzova-prisada'];
-  function rank(c){var a=c.querySelector('a.name')||c.querySelector('a[href*="/detecha-"]');var m=a&&(a.getAttribute('href')||'').match(/\/detecha-([a-z0-9-]+)\/?$/);var i=m?P.indexOf(m[1]):-1;return i<0?99:i;}
+  var CP={'/proti-plisnim/':['detastop','detastop-koncentrat','detakryl-protiplisnovy'],'/barvy-na-drevo/':['karbolineum-extra','karbolineum-olej']};var PP2=CP[location.pathname]||[];
+  function rank(c){var a=c.querySelector('a.name')||c.querySelector('a[href*="/detecha-"]');var m=a&&(a.getAttribute('href')||'').match(/\/detecha-([a-z0-9-]+)\/?$/);if(m&&PP2.indexOf(m[1])>-1)return -50+PP2.indexOf(m[1]);var i=m?P.indexOf(m[1]):-1;return i<0?99:i;}
   function run(){var pr=document.querySelector('#products.products-page, .products-page#products');if(!pr)return;if(/[?&]order=/.test(location.search))return;
     var cur=document.querySelector('.listSorting__control--current');if(cur&&cur.getAttribute('data-sort')&&!/bestseller|default|most/i.test(cur.getAttribute('data-sort')))return;
     var cards=[].slice.call(pr.children).filter(function(e){return e.classList.contains('product');});var key=cards.map(rank).join(',');if(pr.dataset.dtOrd===key)return;
@@ -1076,3 +1078,19 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
   f.querySelectorAll('.dt-pack').forEach(function(b){if(b.querySelector('.dt-pack-p')||!b.dataset.v)return;var re=new RegExp('(^|-)'+b.dataset.v.replace(/[^\w-]/g,'')+'$');var ps=[];hs.forEach(function(h){if(!h.className.split(/\s+/).some(function(t){return re.test(t);}))return;var m=(h.textContent||'').replace(/\s+/g,'').match(/(\d+)Kč/);if(m)ps.push(parseInt(m[1],10));});if(!ps.length)return;
     var mn=Math.min.apply(null,ps),mx=Math.max.apply(null,ps);var sp=document.createElement('span');sp.className='dt-pack-p';sp.textContent=(mn<mx?'od ':'')+mn.toLocaleString('cs-CZ')+'\u00a0Kč';b.appendChild(sp);});}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();setTimeout(run,600);setTimeout(run,1500);})();
+
+/* v60 opravy z 2. kola QA: ceny balení podle odstínu, prázdné odznaky, jednohodnotové filtry, názvy dlaždic */
+(function(){
+  function packs(){var f=document.getElementById('product-detail-form');if(!f)return;var hs=f.querySelectorAll('.price-final-holder.parameter-dependent');if(!hs.length)return;
+    var r=f.querySelector('.variant-list input[type=radio]:checked');var sv=r&&r.value?r.value.replace(/[^\w-]/g,''):'';var sre=sv?new RegExp('(^|-)'+sv+'(-|$)'):null;
+    f.querySelectorAll('.dt-pack').forEach(function(b){var sp=b.querySelector('.dt-pack-p');if(!sp||!b.dataset.v)return;var re=new RegExp('(^|-)'+b.dataset.v.replace(/[^\w-]/g,'')+'$');var ps=[];
+      hs.forEach(function(h){var tk=h.className.split(/\s+/);if(!tk.some(function(t){return re.test(t)&&(!sre||sre.test(t));}))return;var m=(h.textContent||'').replace(/\s+/g,'').match(/(\d+)Kč/);if(m)ps.push(parseInt(m[1],10));});
+      if(!ps.length)return;var mn=Math.min.apply(null,ps),mx=Math.max.apply(null,ps);var t=(mn<mx?'od ':'')+mn.toLocaleString('cs-CZ')+'\u00a0Kč';if(sp.textContent!==t)sp.textContent=t;});}
+  function flags(){document.querySelectorAll('.products-block .p').forEach(function(p){if(p.querySelector('.dt-flags-m'))return;var fl=p.querySelector('.image .flags');if(fl&&fl.children.length)return;var nm=p.querySelector('.p-in-in, .p-in');if(!nm)return;var d=document.createElement('div');d.className='flags dt-flags-m dt-flags-0';d.setAttribute('aria-hidden','true');nm.insertBefore(d,nm.firstChild);});}
+  function single(){document.querySelectorAll('#filters .filter-section').forEach(function(sec){if(sec.classList.contains('dt-fbarva'))return;var n=sec.querySelectorAll('input[type=checkbox]').length;if(n===1&&!sec.querySelector('input:checked'))sec.classList.add('dt-f1');else sec.classList.remove('dt-f1');});}
+  function tiles(){document.querySelectorAll('a.dt-tile').forEach(function(a){if(!a.getAttribute('aria-label'))a.setAttribute('aria-label',(a.textContent||'').replace(/\s+/g,' ').trim());});}
+  function run(){try{packs();}catch(e){}try{flags();}catch(e){}try{single();}catch(e){}try{tiles();}catch(e){}}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();setTimeout(run,900);
+  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#product-detail-form'))setTimeout(packs,300);});
+  var t;if(window.MutationObserver)new MutationObserver(function(m){for(var i=0;i<m.length;i++){var n=m[i].target;if(n.closest&&n.closest('.dt-pack,.dt-flags-0'))continue;clearTimeout(t);t=setTimeout(run,200);return;}}).observe(document.body,{childList:true,subtree:true});
+})();

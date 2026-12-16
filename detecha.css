@@ -1769,3 +1769,13 @@ form.dt-buy.dt-novar .p-to-cart-block{border-top:0!important;padding-top:0!impor
 .dt-pack.is-on .dt-pack-p{color:var(--dt-green)}
 .dt-calc-tip{margin:10px 0 0;padding:10px 12px;border-radius:8px;background:#FFF6E0;color:#5A4300;font-size:14.5px}
 .dt-calc-alt{margin-left:6px;padding:4px 10px;border:1px solid #C9A33A;border-radius:6px;background:#fff;font:inherit;font-size:14px;font-weight:600;color:#5A4300;cursor:pointer}
+/* v60 opravy z 2. kola QA */
+.dt-wz-o:hover{border-color:#DDE2D8;background:#fff}
+@media (hover:hover) and (pointer:fine){.dt-wz-o:hover{border-color:var(--dt-green);background:#F7F9F5}}
+.products-block .p .btn:hover,.products-page .p .btn:hover,.products-block .p .btn:focus,.products-page .p .btn:focus{color:#fff!important}
+.dt-flags-0{visibility:hidden;min-height:24px}
+#filters .filter-section.dt-f1{display:none!important}
+.dt-sw em{margin-right:8px}
+.dt-calc-alt{min-height:44px}
+@media (max-width:767px){.cart-table .remove-item{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}.dt-mnav-k a{display:flex;align-items:center;min-height:44px}.dt-wz-acts a{display:inline-flex;align-items:center;min-height:44px}}
+.dt-vat,.dt-pack-p,.dt-wz-step{font-size:13.5px!important}
