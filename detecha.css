@@ -985,10 +985,12 @@ form.dt-buy .dt-vat{font-size:14.5px;color:#5B6159}
 .p-detail-inner-header-mobile .dt-rlink{margin:6px 0 4px}
 .p-detail-inner-header-mobile{margin-bottom:16px!important}
 .dt-relband .p-bottom,.dt-relband .availability{text-align:left!important}
+@media (max-width:767px){
 .p-detail-inner-header-mobile{display:flex!important;flex-direction:column;align-items:flex-start;gap:4px}
 .p-detail-inner-header-mobile>*{margin-top:0!important;margin-bottom:0!important}
 .p-detail-inner-header-mobile .dt-pflags{margin-bottom:6px!important}
 .p-detail-inner-header-mobile>*:empty{display:none!important}
+}
 /* v17 Poradna podle návrhu */
 .dt-por-head{flex-direction:row!important;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:24px 32px!important;padding:24px 0 40px!important;margin:0 0 40px!important}
 .dt-por-l{flex:1 1 560px;display:flex;flex-direction:column;gap:12px;min-width:0}
@@ -1106,3 +1108,8 @@ form.dt-buy .dt-vat{font-size:14.5px;color:#5B6159}
 .dt-art table{display:table!important;width:100%!important}
 .dt-art ol.dt-steps{width:100%}
 @media (max-width:767px){.dt-art table{display:block!important;overflow-x:auto}}
+/* v19 košík a pokladna – sjednocení s webem */
+.ordering-process .cart-content .step.active .step-number,.ordering-process .step.active>span:first-child,.cart-header .step.active span,.ordering-process [class*=step].active .step-number{color:#fff!important}
+.ordering-process .btn,.ordering-process .next-step-button,.ordering-process a.btn-conversion,.ordering-process .btn-conversion{border-radius:10px!important;text-transform:none!important;letter-spacing:0!important;font-weight:700!important}
+.ordering-process .quantity,.ordering-process .cart-table .quantity{border-radius:10px!important;overflow:hidden}
+.ordering-process .form-control,.ordering-process input[type=text],.ordering-process input[type=email],.ordering-process input[type=tel]{border-radius:10px!important}
