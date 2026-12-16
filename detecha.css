@@ -2669,3 +2669,5 @@ body:has(form.dt-buy.dt-onreq) .dt-mprice{display:none!important}
 #footer .dt-f-ret b{display:block;font-size:14px!important;color:#E4EBDF;font-weight:600;margin-bottom:2px}
 #footer .dt-foot2 .dt-follow-h,#footer .dt-foot2 .dt-follow{margin-left:80px!important}
 @media (max-width:767px){#footer .dt-f-ret,#footer .dt-f-ret b{font-size:15px!important}}
+#footer .dt-f-ret{padding-left:0!important}
+#footer .dt-foot2 .dt-follow-h,#footer .dt-foot2 .dt-follow{margin-left:0!important}
