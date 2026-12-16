@@ -2456,3 +2456,29 @@ html.dt-noscroll,html.dt-noscroll body{overflow:hidden}
 /* pokladna: „ZDARMA“ normálně */
 .ordering-process .shipping-billing-table .payment-info,.ordering-process .price-free,.ordering-process [class*="free"]{text-transform:none!important}
 ul.dt-ut-ap li svg{flex:none;width:28px;height:28px;padding:4px;border:1px solid #C9CEC4;border-radius:50%;background:#fff}
+/* v122 QA2: layout opravy */
+.dt-cinfo span{white-space:nowrap}
+#content form input.form-control,#content form select.form-control,#content form textarea.form-control{max-width:100%;box-sizing:border-box}
+@media (max-width:767px){#content form.login-form .form-control,#content form .form-control{width:100%!important}#content form[action*="Registration"] .btn,#content form[action*="Registr"] .btn-primary,#content form .submit-wrapper .btn{width:100%}}
+html.dt-sb-on body{padding-bottom:84px}
+@media (min-width:768px){.dt-sbar{padding:12px max(24px,calc((100vw - 1232px) / 2))!important}}
+form.dt-buy .availability-label,form.dt-buy .availability-value,form.dt-buy .p-variant-availability{background:transparent!important}
+form.dt-buy .dt-packs{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(84px,1fr))!important;gap:8px!important}
+form.dt-buy .dt-pack{width:100%!important;min-width:0!important}
+.dt-pack-p{white-space:nowrap}
+.type-detail .p-thumbnails-inner>div{scrollbar-width:none}
+.type-detail .p-thumbnails-inner>div::-webkit-scrollbar{display:none}
+.type-detail .shp-tabs-wrapper,.type-detail .p-detail-tabs-wrapper{margin-top:48px!important}
+.dt-prefs{margin-bottom:0!important}
+.dt-tips-g{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))!important}
+p,li,dd{text-wrap:pretty}
+.dt-params th{width:220px;white-space:nowrap}
+@media (max-width:767px){.dt-params th{width:118px;white-space:normal}}
+.cart-table th.cart-total,.cart-table th[class*="price"],.cart-table td.p-total{text-align:right!important}
+.type-detail .quantity,.type-detail .quantity input,.type-detail .quantity button{min-height:52px}
+@media (max-width:767px){
+  .dt-sortbar,.dt-sorts{padding-right:20px!important}
+  #footer li{margin-bottom:12px!important}
+  .dt-hp-head .dt-more,.dt-sec-head .dt-more{width:100%;justify-content:center}
+  .type-blog .news-wrapper,#newsWrapper{margin-top:40px!important}
+}
