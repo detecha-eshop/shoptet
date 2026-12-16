@@ -1996,3 +1996,6 @@ form.search-form .searchWhisperer:not(:empty){position:absolute!important;left:0
 .dt-more-row .dt-rlink{margin:0!important;min-height:0;font-size:15px}
 .dt-more-sep{color:#A3A99E}
 .dt-usetop{margin:20px 0 22px!important;row-gap:14px!important}
+#header .search{position:relative}
+#header .search>.searchWhisperer{position:absolute!important;left:0!important;right:0!important;top:calc(100% + 6px)!important;width:auto!important;max-width:none!important;transform:none!important;margin:0!important;padding:20px!important;border:1px solid #D3D8CF!important;border-radius:14px!important;box-shadow:0 12px 32px rgba(29,29,27,.12)!important;background:#fff!important;z-index:1000;text-align:left}
+#header .search>.searchWhisperer:empty{display:none!important}
