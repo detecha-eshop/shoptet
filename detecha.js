@@ -845,3 +845,50 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
   if(window.MutationObserver)new MutationObserver(function(m){for(var i=0;i<m.length;i++){var n=m[i].target;if(n.closest&&n.closest('.dt-fbarva,.dt-count,.dt-fdf,.dt-cempty'))continue;later();return;}}).observe(document.body,{childList:true,subtree:true});
   ['ShoptetDOMPageContentLoaded','ShoptetDOMPageMoreProductsLoaded'].forEach(function(ev){document.addEventListener(ev,later);});
 })();
+
+/* v43 Beton: srovnávací tabulka nátěrů podle zátěže */
+(function(){
+  if(!/^\/natery-na-beton-a-podlahy\/?$/.test(location.pathname))return;
+  var R=[
+    ['ekoban','Ekoban','Mírná – pěší provoz','Sklepy, dílny, balkóny','Voda','5,5–7 m²','Mat','1'],
+    ['ekoban-forte','Ekoban forte','Střední, odolný olejům','Dílny, sklady, schody','Voda','6–7,5 m²','Polomat','1'],
+    ['ekoban-forte-plus','Ekoban forte plus','Vyšší – auta','Garáže, vjezdy','Voda','6–7,5 m²','Polomat','4'],
+    ['izoban','Izoban','Vysoká + trvale mokro','Garáže, bazény, jímky (atest SZÚ)','S 6005','6–8 m²','Hedvábný lesk','9'],
+    ['epoxyban','Epoxyban','Extrémní','Provozy, sklady, litá podlaha','S 6300','3,5 m²','Lesk','11'],
+    ['estedien-ek-90','Estedien EK 90','Impregnace, bez barvy','Beton, dlažba, zdivo (styk s potravinami)','S 6005','2–5 m²','–','bezbarvý']
+  ];
+  function build(){var cw=document.getElementById('content-wrapper');if(!cw||document.getElementById('dt-srovnani'))return;var ins=cw.querySelector(':scope > .content-wrapper-in');if(!ins)return;
+    var h='<section class="dt-cmp" id="dt-srovnani" aria-labelledby="dt-cmp-h"><div class="dt-cmp-head"><h2 id="dt-cmp-h">Který nátěr na beton vybrat?</h2><p>Rozhoduje hlavně zátěž: co po podlaze bude chodit nebo jezdit a jestli na ni poteče voda.</p></div><div class="dt-cmp-scroll" tabindex="0" role="region" aria-label="Srovnání nátěrů na beton (posuňte do strany)"><table><thead><tr><th scope="col">Nátěr</th><th scope="col">Zátěž</th><th scope="col">Typicky na</th><th scope="col">Ředidlo</th><th scope="col">Vydatnost z 1 kg<br><small>(1 vrstva)</small></th><th scope="col">Lesk</th><th scope="col">Odstíny</th></tr></thead><tbody>';
+    R.forEach(function(r){h+='<tr><th scope="row"><a href="/detecha-'+r[0]+'/">'+r[1]+'</a></th><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td><td>'+r[5]+'</td><td>'+r[6]+'</td><td>'+r[7]+'</td></tr>';});
+    h+='</tbody></table></div><p class="dt-cmp-note">Vydatnost je orientační, záleží na savosti a stavu betonu. Přesné údaje jsou v technickém listu u každého produktu. Nevíte si rady? <a href="/kontakty/#napiste-nam">Napište nám</a>.</p></section>';
+    var w=document.createElement('div');w.innerHTML=h;var sec=w.firstChild;var faq=cw.querySelector(':scope > .dt-faq2');
+    if(faq)cw.insertBefore(sec,faq);else ins.parentNode.insertBefore(sec,ins.nextSibling);}
+  function run(){try{build();var s=document.getElementById('dt-srovnani'),cw=document.getElementById('content-wrapper'),faq=cw&&cw.querySelector(':scope > .dt-faq2');if(s&&faq&&s.nextElementSibling!==faq)cw.insertBefore(s,faq);}catch(e){}}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+  setTimeout(run,600);setTimeout(run,1500);
+})();
+
+/* v44 detail produktu: upozornění k odstínům + lepivý pruh „Do košíku“ na mobilu */
+(function(){
+  var form;function txt(e){return e?(e.textContent||'').replace(/\s+/g,' ').trim():'';}
+  function note(){form=document.getElementById('product-detail-form');if(!form)return;var sh=form.querySelector('.dt-shades');if(!sh||form.querySelector('.dt-shnote'))return;
+    var p=document.createElement('p');p.className='dt-shnote';p.textContent='Odstíny na obrazovce jsou orientační. Výsledný vzhled ovlivní podklad, jeho savost a počet vrstev.';sh.parentNode.insertBefore(p,sh.nextSibling);}
+  var bar,blk,vis=false;
+  function price(){var p=document.querySelector('.p-detail .p-final-price-wrapper .price-final')||document.querySelector('.p-final-price-wrapper .price-final')||document.querySelector('.price-final');return txt(p).replace(/^od\s*/i,'od ');}
+  function upd(){if(!bar||!form)return;var ready=form.classList.contains('is-ready');var steps=[].slice.call(form.querySelectorAll('.variant-list .dt-step'));
+    var vals=steps.map(function(l){var v=l.querySelector('.dt-stepv');return txt(v).replace(/^·\s*/,'');}).filter(Boolean);
+    var miss=steps.filter(function(l){return !l.classList.contains('is-done');}).map(function(l){return /odstín/i.test(txt(l))?'odstín':'balení';});
+    var v=ready||!steps.length?vals.join(' · '):(miss.length===steps.length?'Vyberte '+miss.join(' a '):'Ještě vyberte '+miss.join(' a '));
+    bar.querySelector('.dt-sb-p').textContent=price();bar.querySelector('.dt-sb-v').textContent=v;bar.querySelector('.dt-sb-b').textContent=ready||!steps.length?'Do košíku':'Vybrat';}
+  function show(v){if(!bar||v===vis)return;vis=v;bar.classList.toggle('is-on',v);bar.setAttribute('aria-hidden',v?'false':'true');document.documentElement.classList.toggle('dt-sb-on',v);if(v)upd();}
+  function sticky(){if(bar||!form)return;blk=form.querySelector('.p-to-cart-block');var btn=form.querySelector('.add-to-cart-button');if(!blk||!btn)return;
+    bar=document.createElement('div');bar.className='dt-sbar';bar.setAttribute('aria-hidden','true');
+    bar.innerHTML='<div class="dt-sb-t"><b class="dt-sb-p"></b><span class="dt-sb-v"></span></div><button type="button" class="dt-sb-b">Do košíku</button>';
+    document.body.appendChild(bar);
+    bar.querySelector('.dt-sb-b').addEventListener('click',function(){var b=form.querySelector('.add-to-cart-button');if(!form.classList.contains('is-ready')){var miss=form.querySelector('.variant-list .dt-step:not(.is-done)');(miss||blk).scrollIntoView({behavior:'smooth',block:'center'});if(b)b.click();return;}if(b)b.click();});
+    if('IntersectionObserver' in window){new IntersectionObserver(function(en){en.forEach(function(e){show(window.innerWidth<768&&!e.isIntersecting&&e.boundingClientRect.top<0);});}).observe(blk);}
+    form.addEventListener('click',function(){setTimeout(upd,250);});form.addEventListener('change',function(){setTimeout(upd,250);});}
+  function run(){try{note();}catch(e){}try{sticky();}catch(e){}}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+  setTimeout(run,800);setTimeout(run,2000);
+})();
