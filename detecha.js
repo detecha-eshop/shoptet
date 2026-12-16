@@ -1431,3 +1431,8 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
   document.addEventListener('ShoptetVariantAvailable',function(){setTimeout(av,50);});
   var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(av,200);}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
 })();
+
+/* v117 kategorie s max. 3 produkty: bez filtrů (nemají co filtrovat) */
+(function(){if(!document.body||!document.body.classList.contains('type-category'))return;
+  function run(){var n=document.querySelectorAll('.products-page .product, #products .product').length;if(n&&n<=3)document.body.classList.add('dt-fewp');}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();setTimeout(run,800);})();

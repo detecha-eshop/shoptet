@@ -2390,3 +2390,10 @@ h1,h2,h3{text-wrap:balance}
 /* košík: větší miniatury, bez výchozího textu o souvisejících produktech */
 .cart-table td.cart-p-image img{width:72px!important;height:auto!important}
 .cart-related-info,.cart-related-products-info,.related-products-info{display:none!important}
+/* v117 */
+body.dt-fewp .sidebar,body.dt-fewp .dt-fbtn{display:none!important}
+@media (min-width:992px){body.dt-fewp #content,body.dt-fewp .content{flex:1 1 100%!important;max-width:100%!important;width:100%!important;margin-left:0!important}}
+@media (max-width:767px){.dt-hp-head,.dt-sec-head{flex-direction:column!important;align-items:flex-start!important;gap:14px!important}.dt-hp-head .dt-more,.dt-sec-head .dt-more{order:3!important}}
+.dt-relband .products-block{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))!important;gap:16px!important}
+.dt-relband .products-block>.product{width:auto!important;max-width:none!important;flex:none!important}
+@media (max-width:767px){.dt-relband .products-block{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}}
