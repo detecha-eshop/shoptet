@@ -1333,3 +1333,14 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
   window.addEventListener('load',function(){go();setTimeout(go,1500);});
   var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(go,400);}).observe(document.documentElement,{childList:true,subtree:true});
 })();
+
+/* v108 detail: po výběru balení se ukáže fotka právě toho balení (podle "-2-5-kg" v názvu obrázku); když fotka balení není, ukáže se hlavní */
+(function(){
+  if(!document.body||!document.body.classList.contains('type-detail'))return;
+  function slug(t){var m=(t||'').replace(/\s+/g,' ').match(/(\d+(?:[.,]\d+)?)\s*(kg|g|l|ml)\b/i);return m?('-'+m[1].replace(/[.,]/,'-')+'-'+m[2].toLowerCase()):null;}
+  function thumbs(){return [].slice.call(document.querySelectorAll('.p-thumbnails-inner a.p-thumbnail'));}
+  function show(a){if(!a)return;try{a.click();}catch(e){}}
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.dt-pack');if(!b)return;var s=slug(b.textContent);if(!s)return;
+    setTimeout(function(){var th=thumbs();if(!th.length)return;var re=new RegExp(s.replace(/[-]/g,'\\-')+'\\.(jpe?g|png|webp)(\\?|$)','i');
+      var hit=th.filter(function(a){return re.test(a.getAttribute('href')||'');})[0];show(hit||th[0]);},60);},true);
+})();
