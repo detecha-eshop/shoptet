@@ -1168,3 +1168,4 @@ form.dt-buy .dt-vat{font-size:14.5px;color:#5B6159}
 .ordering-process .remove-item{min-width:44px;min-height:44px}
 }
 .breadcrumbs .appendix{display:none!important}
+.dt-art ol.dt-steps,.dt-art ul.dt-checks,.dt-art p{max-width:none!important}
