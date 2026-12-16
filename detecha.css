@@ -1861,3 +1861,13 @@ form.dt-buy.dt-onreq .add-to-cart-button,form.dt-buy.dt-onreq .quantity,form.dt-
   ul.dt-mega-cat.dt-mega-tiles .dt-mega-ci{aspect-ratio:1/1}
   ul.dt-mega-cat.dt-mega-tiles .dt-mega-ci img,.dt-mega-all .dt-mega-ci img{width:80%!important;height:80%!important;max-width:none;border-radius:0!important;background:none!important}
 }
+/* v69c „Všechny produkty" jako jemná pilulka s šipkou místo hamburgeru (podle Denatury) */
+@media (min-width:1100px){
+  #navigation .menu-level-1>li.menu-item-707>a{padding:0 14px 0 16px!important;height:40px!important;min-height:0!important;line-height:40px!important;margin-right:4px;border-radius:999px;background:#EEF3EA;color:var(--dt-ink)!important;display:inline-flex!important;align-items:center;transition:background .15s}
+  #navigation .menu-level-1>li.menu-item-707>a:hover,#navigation .menu-level-1>li.menu-item-707>a.is-open{background:#E0EBD8;color:var(--dt-green)!important}
+  #navigation .menu-level-1>li.menu-item-707>a::after{display:none!important}
+  #navigation .menu-level-1>li.menu-item-707>a b::before{display:none!important}
+  #navigation .menu-level-1>li.menu-item-707>a b::after{content:"";width:10px;height:10px;margin-left:2px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .2s}
+  #navigation .menu-level-1>li.menu-item-707>a.is-open b::after{transform:rotate(180deg)}
+  #navigation .menu-level-1>li.menu-item-707::after{display:none!important}
+}
