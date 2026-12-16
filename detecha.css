@@ -1550,3 +1550,6 @@ ul.dt-mega-cat img{padding:3px!important}
   #filters .filter-label,.dt-sw{font-size:14.5px!important}
   .dt-sw{min-height:30px;padding:4px 0}
 }
+
+/* v41 Poradna: úvod na jeden řádek, otázky v mřížce 2×2 */
+@media (min-width:768px){.dt-por-intro{max-width:none!important}.dt-por-links{display:grid;grid-template-columns:repeat(2,max-content);gap:2px 32px}}
