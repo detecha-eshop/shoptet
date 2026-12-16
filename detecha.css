@@ -883,3 +883,13 @@ ul.dt-mega-cat{max-width:1272px!important;padding-left:10px!important;padding-ri
 #filters fieldset>div>input[type=checkbox]{clip:auto!important;clip-path:none!important;opacity:1!important;appearance:auto!important;-webkit-appearance:checkbox!important;overflow:visible!important}
 .type-category .benefitBanner{display:none!important}
 .dt-faq.dt-faq2{margin:8px 0 64px}
+/* v15.2 patka karty: cena + tlačítko v řádku, dostupnost pod nimi přes celou šířku */
+@media (min-width:768px){
+.products-block .p-bottom>div[data-micro]{display:grid!important;grid-template-columns:1fr auto;grid-template-areas:"pr bt" "av av";align-items:center;gap:8px 10px;width:100%}
+.products-block .p-bottom .prices{display:contents!important}
+.products-block .p-bottom .price-final{grid-area:pr;margin:0!important}
+.products-block .p-bottom .availability{grid-area:av;margin:0!important;font-size:13.5px!important;line-height:1.35}
+.products-block .p-bottom .p-tools{grid-area:bt;margin:0!important}
+.products-block .p-bottom .p-tools .btn{min-height:44px;padding:0 18px!important;width:auto!important;min-width:0!important}
+}
+.dt-faq.dt-faq2{margin:56px 0 64px!important}
