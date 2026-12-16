@@ -1321,6 +1321,11 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);else all();window.addEventListener('load',all);setTimeout(all,1500);
   var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){document.querySelectorAll(SEL).forEach(fit);},150);});
   var t;if(window.MutationObserver)new MutationObserver(function(){clearTimeout(t);t=setTimeout(all,250);}).observe(document.body,{childList:true,subtree:true});
+  /* v108c: při přepnutí hlavní fotky nejdřív schovat, pak srovnat a ukázat (žádné probliknutí s cizím zvětšením) */
+  function watch(){var pi=document.querySelector('.type-detail .p-image');if(!pi||!window.MutationObserver||pi.dataset.dtW)return;pi.dataset.dtW='1';
+    new MutationObserver(function(ms){ms.forEach(function(m){var im=m.target;if(!im||im.tagName!=='IMG')return;im.style.transition='opacity .15s';im.style.opacity='0';im.style.transform='';
+      var done=function(){fit(im);im.style.opacity='1';};if(im.complete&&im.naturalWidth)setTimeout(done,0);else{im.addEventListener('load',done,{once:true});setTimeout(function(){im.style.opacity='1';},2500);}});}).observe(pi,{attributes:true,attributeFilter:['src','srcset'],subtree:true});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch);else watch();
 })();
 
 /* v107 pojistka MOBIL: cokoli viditelného pod 14 px (mimo štítky a „Menu“) dostane 15 px */
@@ -1341,6 +1346,8 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
   function thumbs(){return [].slice.call(document.querySelectorAll('.p-thumbnails-inner a.p-thumbnail'));}
   function show(a){if(!a)return;try{a.click();}catch(e){}}
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.dt-pack');if(!b)return;var s=slug(b.textContent);if(!s)return;
-    setTimeout(function(){var th=thumbs();if(!th.length)return;var re=new RegExp('[^0-9]'+s.replace(/[-]/g,'\\-')+'\\.(jpe?g|png|webp)(\\?|$)','i');
-      var hit=th.filter(function(a){return re.test(a.getAttribute('href')||'');})[0];show(hit||th[0]);},60);},true);
+    function go(){var th=thumbs();if(!th.length)return;var re=new RegExp('[^0-9]'+s.replace(/[-]/g,'\\-')+'\\.(jpe?g|png|webp)(\\?|$)','i');
+      var hit=th.filter(function(a){return re.test(a.getAttribute('href')||'');})[0]||th[0];var nm=(hit.getAttribute('href')||'').split('?')[0].split('/').pop();
+      var main=document.querySelector('.p-image img');if(main&&nm&&((main.currentSrc||main.src||'').indexOf(nm)>=0))return;show(hit);}
+    [80,700,1600].forEach(function(d){setTimeout(go,d);});},true);
 })();
