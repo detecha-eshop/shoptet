@@ -2219,3 +2219,8 @@ img.dt-fit{transition:none}
   .dt-hero2 .dt-hero-in{padding:36px 0 40px!important}
   .dt-ht:nth-child(odd){margin-top:28px}.dt-ht:nth-child(2){margin-bottom:28px}
 }
+/* v105b 992–1199 px: rozestupy v menu plynule, aby se vešel i Kontakt (bez „Více“) */
+@media (min-width:992px) and (max-width:1199px){
+  #navigation .menu-level-1>li>a{padding:0 clamp(11px,calc((100vw - 1040px)/9),18px)!important;font-size:15px!important}
+  #navigation .menu-level-1>li>a::after{left:clamp(11px,calc((100vw - 1040px)/9),18px)!important;right:clamp(11px,calc((100vw - 1040px)/9),18px)!important}
+}
