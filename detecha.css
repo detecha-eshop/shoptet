@@ -1880,3 +1880,7 @@ form.dt-buy.dt-onreq .add-to-cart-button,form.dt-buy.dt-onreq .quantity,form.dt-
 .dt-dlv-t>span{font-size:14px;line-height:1.4;color:#454B43}
 .dt-dlv+.dt-trust,.dt-dlv~.dt-trust{border-top:0!important;padding-top:4px!important}
 .product .p .availability.dt-av-dlv,.product .p .availability.dt-av-dlv span{color:#2C6B2F!important;font-weight:600}
+/* v70b vyhledávání: světlejší rámeček, ať netáhne pozornost od menu */
+#header .search-form fieldset,.dt-msearch{border-color:#D3D8CF!important}
+#header .search-form fieldset:hover,.dt-msearch:hover{border-color:#B5BBB0!important}
+#header .search-form fieldset:focus-within,.dt-msearch:focus-within{border-color:var(--dt-green)!important}
