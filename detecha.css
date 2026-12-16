@@ -660,3 +660,15 @@ form.dt-buy table.detail-parameters td{color:var(--dt-muted);font-weight:600}
 .dt-mega-in{grid-template-columns:repeat(5,minmax(0,1fr))}
 .dt-mega{position:relative;z-index:50}
 @media (min-width:1100px){.dt-mega{position:absolute;left:0;right:0}.header-bottom{position:relative}}
+/* v12.1 nabídka kategorie */
+.dt-mega-top{max-width:1178px;margin:0 auto;padding:20px 20px 4px;display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.dt-mega-top .dt-mega-h{font-size:18px;margin:0}
+.dt-mega-more{font-weight:700;color:var(--dt-green)!important;text-decoration:none!important;font-size:15px}
+ul.dt-mega-cat{list-style:none;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 20px;padding:10px 20px 22px}
+ul.dt-mega-cat li a{display:flex;align-items:center;gap:14px;padding:8px 10px;border-radius:12px}
+ul.dt-mega-cat li a:hover{background:#F5F4EF}
+ul.dt-mega-cat img,ul.dt-mega-cat .dt-mega-noimg{width:64px;height:64px}
+.dt-mega-t{display:flex;flex-direction:column;gap:2px}
+.dt-mega-t b{font-size:15.5px;color:var(--dt-ink)}
+.dt-mega-t small{font-size:13.5px;line-height:1.35;color:var(--dt-muted)}
+.dt-mega li a:hover b{color:var(--dt-green)}
