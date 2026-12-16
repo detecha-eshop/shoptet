@@ -2249,3 +2249,28 @@ img.dt-fit{transition:none}
   body.dt-kontakty #content span,body.dt-kontakty #content p,body.dt-kontakty #content a,body.dt-kontakty #content label,body.dt-kontakty .form-group{font-size:max(15px,1em)}
   .consents,.consents *,.form-group .consent,.dt-consent,.dt-consent *{font-size:15px!important}
 }
+/* v109 Kontakty na mobilu 1:1 podle Denatury (struktura); formulář vycentrovaný */
+.dt-kp-chev{display:none}
+.dt-kp-lab{text-transform:none!important;letter-spacing:0!important}
+@media (max-width:767px){
+  body.dt-kontakty .dt-kp-lab{font-family:Ubuntu,sans-serif;font-weight:500!important;font-size:20px!important;color:var(--dt-ink)!important;margin:0 0 18px!important}
+  body.dt-kontakty .dt-kp-lab2{font-size:17px!important;font-weight:500!important;margin:36px 0 16px!important}
+  body.dt-kontakty .dt-kp-c span{font-size:16px!important;color:#454B43}
+  /* odstup tlačítko → FAQ jako Denatura */
+  body.dt-kontakty .dt-kp-faq{margin-top:56px!important}
+  body.dt-kontakty .dt-kp-faq summary{font-weight:500!important}
+  body.dt-kontakty .dt-kp-faq summary::after{content:""!important;width:10px;height:10px;border-right:2px solid var(--dt-green);border-bottom:2px solid var(--dt-green);transform:translateY(-70%) rotate(45deg)!important;font-size:0!important;transition:transform .2s}
+  body.dt-kontakty .dt-kp-faq details[open] summary::after{transform:translateY(-20%) rotate(225deg)!important}
+  /* Důležité odkazy: bílé pozadí, nadpis na střed, karty pod sebou se šipkou */
+  body.dt-kontakty .dt-kp-band{background:transparent!important;box-shadow:none!important;padding:8px 0 24px!important;margin-top:48px!important}
+  body.dt-kontakty .dt-kp-links h2{text-align:center!important;margin-bottom:24px!important}
+  body.dt-kontakty .dt-kp-lgrid{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+  body.dt-kontakty .dt-kp-lgrid a{position:relative;padding:18px 52px 18px 22px!important;border:1px solid #E6E9E2!important;border-radius:16px!important;gap:2px}
+  body.dt-kontakty .dt-kp-lgrid strong{font-size:17px!important}
+  body.dt-kontakty .dt-kp-lgrid span{font-size:16px!important;color:var(--dt-green)!important;text-decoration:underline;text-underline-offset:3px}
+  body.dt-kontakty .dt-kp-chev{display:block;position:absolute;right:24px;top:50%;width:11px;height:11px;border-right:2px solid #A9C29A;border-top:2px solid #A9C29A;transform:translateY(-50%) rotate(45deg)}
+  /* Údaje o firmách: bez karty, na střed, oddělené linkou */
+  body.dt-kontakty .dt-kp-co{background:transparent!important;padding:40px 0 8px!important;margin-top:40px!important;border-top:2px solid #EFEFEC;border-radius:0!important;text-align:center;row-gap:32px!important}
+  body.dt-kontakty .dt-kp-co h3{font-size:19px!important;font-weight:500!important}
+  body.dt-kontakty .dt-kp-co p{font-size:16px!important}
+}
