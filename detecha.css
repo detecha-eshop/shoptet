@@ -2044,3 +2044,4 @@ input[aria-invalid=true]{border-color:#B3261E!important}
   #navigation .menu-level-1>li>a{min-height:64px!important}
   #navigation .menu-level-1>li>a::after{left:18px!important;right:18px!important}
 }
+@media (min-width:992px) and (max-width:1099px){#navigation .menu-level-1>li>a{padding:0 11px!important;font-size:15px!important}#navigation .menu-level-1>li>a::after{left:11px!important;right:11px!important}}
