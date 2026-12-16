@@ -1,0 +1,1 @@
+Výstražné symboly GHS (CLP). Zdroj: npm @ghs-hazard-pictograms/assets 2.1.0 (MIT), soubory převzaté z Wikimedia Commons (public domain). Na e-shopu se používají kopie ve Správci souborů: /user/documents/upload/detecha/ghs/GHS0x.svg
