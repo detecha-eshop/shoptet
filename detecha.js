@@ -818,9 +818,17 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
     var fb=document.querySelector('.dt-fbtn');if(fb){var f0=document.getElementById('filters'),na=(f0?f0.querySelectorAll('input[type=checkbox]:checked').length:0)+sel.length,bd=fb.querySelector('.dt-fbadge');if(na){if(!bd){bd=document.createElement('b');bd.className='dt-fbadge';fb.appendChild(bd);}bd.textContent=na;}else if(bd&&!/[?&](priceMin|priceMax)/.test(location.search))bd.remove();}
     var fc=document.querySelector('.dt-fh .dt-fclear');if(fc&&sel.length)fc.hidden=false;
     var sh=document.querySelector('.dt-fdf .dt-fshow');if(sh&&n!==null)sh.textContent='Zobrazit '+n+' '+pl(n);
+    try{tags();}catch(e){}
     var pr=document.getElementById('products'),em=document.querySelector('.dt-cempty');
     if(pr&&sel.length&&!vis){if(!em){em=document.createElement('div');em.className='dt-cempty';em.innerHTML='<p>V této kombinaci filtrů nemáme žádný nátěr.</p><button type="button">Zrušit výběr barvy</button>';em.querySelector('button').addEventListener('click',function(){sel=[];sync();});pr.parentNode.insertBefore(em,pr);}}else if(em)em.remove();
     var url=location.pathname+location.search+(sel.length?'#barva='+sel.join(','):'');if(location.hash!==(sel.length?'#barva='+sel.join(','):'')&&history.replaceState)history.replaceState(history.state,'',url);}
+  function tags(){var pr=document.getElementById('products');if(!pr)return;var w=document.querySelector('.dt-ftags');var items=[];
+    sel.forEach(function(k){var f=FAM.filter(function(x){return x[0]===k;})[0];if(f)items.push({t:f[1],c:f[2],k:k});});
+    document.querySelectorAll('#filters input[type=checkbox]:checked').forEach(function(i){var l=document.querySelector('label[for="'+i.id+'"]')||i.parentNode.querySelector('label');if(!l)return;var t=(l.childNodes[0]&&l.childNodes[0].nodeType===3?l.childNodes[0].nodeValue:l.textContent).replace(/\s+/g,' ').replace(/\d+$/,'').trim();items.push({t:t,i:i});});
+    if(!items.length){if(w)w.remove();return;}
+    if(!w){w=document.createElement('div');w.className='dt-ftags';pr.parentNode.insertBefore(w,pr);w.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.k){var j=sel.indexOf(b.dataset.k);if(j>-1)sel.splice(j,1);sync();}else if(b._i){b._i.click();}else if(b.classList.contains('dt-ftag-all')){var a=document.querySelector('.dt-fclear');sel=[];if(a&&document.querySelector('#filters input:checked'))location.href=a.getAttribute('href');else sync();}});}
+    w.innerHTML='';items.forEach(function(it){var b=document.createElement('button');b.type='button';b.className='dt-ftag';b.setAttribute('aria-label','Zrušit filtr '+it.t);b.innerHTML=(it.k?'<i style="background:'+(it.c||'repeating-conic-gradient(#DCDCD4 0 25%,#fff 0 50%) 0 0/8px 8px')+'"></i>':'')+'<span></span><b aria-hidden="true">×</b>';b.querySelector('span').textContent=it.t;if(it.k)b.dataset.k=it.k;else b._i=it.i;w.appendChild(b);});
+    if(items.length>1){var a=document.createElement('button');a.type='button';a.className='dt-ftag-all';a.textContent='Zrušit vše';w.appendChild(a);}}
   function sync(){document.querySelectorAll('.dt-sw').forEach(function(b){var on=sel.indexOf(b.dataset.f)>-1;b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',on?'true':'false');});apply();}
   function build(){var f=document.getElementById('filters'),pr=document.getElementById('products');if(!f||!pr)return;
     var cards=document.querySelectorAll('#products .product');if(!cards.length)return;

@@ -1754,3 +1754,10 @@ form.dt-buy.dt-novar .p-to-cart-block{border-top:0!important;padding-top:0!impor
   .dt-hero-pic img{width:34%!important}
   .dt-hero-pic img:nth-of-type(2){width:38%!important}
 }
+/* v55 aktivní filtry jako štítky nad výpisem */
+.dt-ftags{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px}
+.dt-ftag{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border:1px solid var(--dt-green);border-radius:18px;background:#F3F7F1;color:var(--dt-ink);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+.dt-ftag i{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.dt-ftag b{font-size:18px;line-height:1;color:var(--dt-green)}
+.dt-ftag:hover{background:#E7F0E3}
+.dt-ftag-all{border:0;background:none;padding:0 4px;min-height:36px;font:inherit;font-size:14.5px;font-weight:600;color:var(--dt-green);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
