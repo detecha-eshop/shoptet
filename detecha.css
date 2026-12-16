@@ -475,3 +475,4 @@ body.type-index #content-wrapper,body.type-index #content{padding-top:0!importan
 .dt-checks li::before{top:10px}
 /* v10.2 košík a pokladna: bez vyhledávání a kategorií (soustředění na dokončení objednávky) */
 body.ordering-process .dt-msearch,body.ordering-process .dt-chips{display:none!important}
+.dt-checks li::before{margin:0!important}
