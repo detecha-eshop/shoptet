@@ -1658,9 +1658,9 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
     t.innerHTML='<a href="/login/"'+(isL?' aria-current="page"':'')+'>Přihlášení</a><a href="/registrace/"'+(isR?' aria-current="page"':'')+'>Registrace</a>';
     h1.parentNode.insertBefore(t,h1);
     h1.textContent=isL?'Přihlášení do účtu':'Nový zákaznický účet';
-    var lead=document.createElement('p');lead.className='dt-acc-lead';lead.textContent=isL?'Máte u nás účet? Přihlaste se e-mailem a heslem.':'Založení zabere minutu. V účtu uvidíte své objednávky a adresu nebudete muset vyplňovat znovu.';h1.parentNode.insertBefore(lead,h1.nextSibling);
+    var lead=document.createElement('p');lead.className='dt-acc-lead';lead.textContent=isL?'Máte u nás účet? Přihlaste se e-mailem a heslem.':'Založení zabere minutu a příští nákup zvládnete na pár kliknutí.';h1.parentNode.insertBefore(lead,h1.nextSibling);
     if(isR){var f=document.getElementById('register-form');if(f&&!f.querySelector('.dt-acc-alt')){var p=document.createElement('p');p.className='dt-acc-alt';p.innerHTML='Už máte účet? <a href="/login/">Přihlaste se</a>';f.appendChild(p);}}
-    if(isL){var fm=c.querySelector('form.login-form');var alt=fm&&fm.querySelector('.dt-alt-reg');if(alt&&!fm.querySelector('.dt-acc-new')){var box=document.createElement('div');box.className='dt-acc-new';box.innerHTML='<h2>Nemáte u nás účet?</h2><p>V účtu uvidíte své objednávky a adresu nebudete muset vyplňovat znovu.</p><a class="dt-btn dt-btn-o" href="/registrace/">Zaregistrovat se</a>';alt.style.display='none';fm.parentNode.insertBefore(box,fm.nextSibling);}}}
+    if(isL){var fm=c.querySelector('form.login-form');var alt=fm&&fm.querySelector('.dt-alt-reg');if(alt&&!fm.querySelector('.dt-acc-new')){var box=document.createElement('div');box.className='dt-acc-new';box.innerHTML='<h2>Nemáte u nás účet? Zaregistrujte se</h2><ul class="dt-acc-ben"><li>Příští nákup zvládnete na pár kliknutí</li><li>Všechny objednávky a faktury na jednom místě</li><li>Snadno zjistíte, jakou barvu jste minule kupovali</li></ul><a class="dt-btn dt-btn-o" href="/registrace/">Zaregistrovat se</a>';alt.style.display='none';fm.parentNode.insertBefore(box,fm.nextSibling);}}}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('load',run);setTimeout(run,1600);
 })();
 
@@ -1674,4 +1674,15 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
     row.addEventListener('scroll',upd,{passive:true});addEventListener('resize',function(){setTimeout(upd,50);});setTimeout(upd,700);upd();}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(run,1500);});else setTimeout(run,1500);window.addEventListener('load',function(){setTimeout(run,800);setTimeout(run,3000);});
   document.addEventListener('dt:prefs',function(){setTimeout(run,50);});
+})();
+
+/* v134 mobilní menu: pod telefonem i e-mail (proklik), fotka/ikona na středu obou; FAQ první otázka otevřená */
+(function(){
+  function menu(){var a=document.querySelector('#navigation a.dt-mcall');if(!a||a.dataset.dtM)return;a.dataset.dtM='1';
+    var w=document.createElement('div');w.className='dt-mcall dt-mcall2';var pic=a.querySelector('.dt-mcall-pic');var b=a.querySelector('b'),sm=a.querySelector('small');
+    w.innerHTML='<span class="dt-mcall-pic">'+(pic?pic.innerHTML:'')+'</span><span class="dt-mcall-t"><a href="'+a.getAttribute('href')+'"><b>'+(b?b.textContent:'')+'</b></a><small>'+(sm?sm.textContent:'')+'</small><a class="dt-mcall-m" href="mailto:eshop@detecha.cz"><b>eshop@detecha.cz</b></a><small>odpovídáme v pracovní dny</small></span>';
+    a.parentNode.replaceChild(w,a);}
+  function faq1(){document.querySelectorAll('.dt-pfaq .dt-faq-r').forEach(function(r){if(r.dataset.dtF1)return;var d=r.querySelector('details');if(!d)return;r.dataset.dtF1='1';d.open=true;});}
+  function run(){try{menu();faq1();}catch(e){}}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('load',run);setTimeout(run,1500);setTimeout(run,3500);setTimeout(run,6000);
 })();

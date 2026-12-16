@@ -2702,3 +2702,36 @@ form.login-form .dt-alt{border:0}
 @media (max-width:767px){.dt-prefs-arr-l{left:4px}.dt-prefs-wrap::before{width:48px}}
 .dt-prefs-wrap.dt-end .dt-prefs-arr-l{opacity:1!important;pointer-events:auto!important}
 .dt-prefs-wrap.dt-start .dt-prefs-arr-l{opacity:0!important;pointer-events:none!important}
+/* v134 */
+@media (max-width:767px){
+  body.navigation-window-visible #navigation .menu-level-1>li>a{font-size:16px!important}
+  body.navigation-window-visible .dt-mnav-info>.dt-mcall2{display:flex!important}
+  .dt-mcall2{align-items:center!important;gap:14px!important}
+  .dt-mcall2 .dt-mcall-pic{width:52px!important;height:52px!important}
+  .dt-mcall2 .dt-mcall-t a{display:inline-flex;min-height:0!important;text-decoration:none!important}
+  .dt-mcall2 .dt-mcall-t b{font:700 17px/1.25 Ubuntu,sans-serif!important;color:var(--dt-green)!important}
+  .dt-mcall2 .dt-mcall-t small{font-size:15px!important;color:#5B6159;margin-bottom:2px}
+  .dt-mcall2 .dt-mcall-m{margin-top:8px}
+}
+/* účet – motivační přínosy, krátké texty na 1 řádek */
+.dt-acc-new{max-width:620px!important}
+.dt-acc-new h2{white-space:nowrap}
+.dt-acc-ben{list-style:none;margin:0 0 18px!important;padding:0!important;display:flex;flex-direction:column;gap:8px}
+.dt-acc-ben li{position:relative;padding-left:28px!important;font-size:15.5px;color:#2B302A;margin:0!important}
+.dt-acc-ben li::before{content:"";position:absolute;left:3px;top:6px;width:13px;height:7px;border-left:2.5px solid var(--dt-green);border-bottom:2.5px solid var(--dt-green);transform:rotate(-45deg)}
+.dt-acc-lead{max-width:none!important}
+@media (max-width:767px){.dt-acc-new h2{white-space:normal;font-size:19px!important}}
+/* Kontakty – popisky pod telefonem a e-mailem stejně */
+.dt-kp-row .dt-kp-c span{font-size:15px!important;line-height:1.5!important}
+/* Přednosti na desktopu ve 3 sloupcích */
+@media (min-width:1100px){.dt-desc .dt-checks{columns:3!important;column-gap:36px!important}}
+/* Příběh a Časté dotazy – stejné mezery, jedna čára */
+.dt-story.dt-story-open{margin:40px 0 0!important}
+.dt-pfaq.dt-faq2{border-top:0!important;padding-top:0!important;margin-top:56px!important}
+.dt-pfaq .dt-faq-r p{padding-bottom:12px!important;margin-bottom:0!important}
+.dt-faq2 details[open] summary{padding-bottom:6px!important}
+/* Bezpečnostní informace – jeden sloupec přes celou šířku */
+@media (min-width:992px){.dt-clpsec .dt-clp{display:block!important}}
+.dt-clpsec .dt-clp-ca,.dt-clpsec .dt-clp-cb,.dt-clpsec .dt-clp-cc{max-width:none}
+/* patička – jen jedna čára */
+#footer .dt-legal{border-top:0!important;padding-top:4px!important}
