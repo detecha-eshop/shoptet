@@ -2735,3 +2735,14 @@ form.login-form .dt-alt{border:0}
 .dt-clpsec .dt-clp-ca,.dt-clpsec .dt-clp-cb,.dt-clpsec .dt-clp-cc{max-width:none}
 /* patička – jen jedna čára */
 #footer .dt-legal{border-top:0!important;padding-top:4px!important}
+/* v134b */
+@media (min-width:1100px){.dt-desc .dt-checks{columns:auto!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 36px;max-width:none!important;width:100%!important}.dt-desc .dt-checks li{margin:0!important}}
+@media (min-width:768px) and (max-width:1099px){.dt-desc .dt-checks{max-width:none!important}}
+.dt-clpsec .dt-clp-cb{margin-top:12px}
+.dt-pfaq.dt-faq2{margin-top:40px!important}
+@media (max-width:767px){
+  body.navigation-window-visible #navigation,html.dt-mh2 #navigation{width:310px!important;max-width:84vw!important}
+  .dt-mcall2 .dt-mcall-pic{width:44px!important;height:44px!important}
+  .dt-mcall2{gap:12px!important}
+  .dt-mcall2 .dt-mcall-t small{white-space:nowrap}
+}
