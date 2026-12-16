@@ -1154,7 +1154,9 @@ form.dt-buy .dt-vat{font-size:14.5px;color:#5B6159}
 .ordering-process .summary-wrapper .price,.ordering-process .recapitulation-single .price,.ordering-process [class*=recapitulation] td:last-child,.ordering-process [class*=recapitulation] .price{padding-left:12px!important;white-space:nowrap}
 /* mobil: jednotné okraje 20 px, velikosti nadpisů, dotykové plochy */
 @media (max-width:767px){
-#content-wrapper.container,.overall-wrapper>.container,#footer .container,.dt-mbar{padding-left:20px!important;padding-right:20px!important}
+#content-wrapper.container,.overall-wrapper>.container,#footer .container{padding-left:20px!important;padding-right:20px!important}
+.dt-mbar .dt-msearch{margin-left:20px!important;margin-right:20px!important}
+.dt-mbar .dt-chips{padding-left:20px!important;padding-right:20px!important}
 .dt-hero h1{font-size:34px!important}
 .dt-hp-head h2{font-size:30px!important}
 .dt-sec-head h2{font-size:28px!important}
