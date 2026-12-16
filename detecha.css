@@ -985,3 +985,7 @@ form.dt-buy .dt-vat{font-size:14.5px;color:#5B6159}
 .p-detail-inner-header-mobile .dt-rlink{margin:6px 0 4px}
 .p-detail-inner-header-mobile{margin-bottom:16px!important}
 .dt-relband .p-bottom,.dt-relband .availability{text-align:left!important}
+.p-detail-inner-header-mobile{display:flex!important;flex-direction:column;align-items:flex-start;gap:4px}
+.p-detail-inner-header-mobile>*{margin-top:0!important;margin-bottom:0!important}
+.p-detail-inner-header-mobile .dt-pflags{margin-bottom:6px!important}
+.p-detail-inner-header-mobile>*:empty{display:none!important}
