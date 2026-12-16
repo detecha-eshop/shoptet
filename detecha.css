@@ -2653,3 +2653,15 @@ body:has(form.dt-buy.dt-onreq) .dt-mprice{display:none!important}
 #footer .dt-fbar-r{font-size:14px!important}
 @media (max-width:767px){#footer .dt-foot2 .dt-f-kl small,#footer .dt-fbar-r{font-size:15px!important}#footer .dt-foot2 a.dt-f-big{font-size:17px!important}}
 .type-register h1,body:has(#register-form) #content h1{margin-bottom:20px!important}
+/* v129 patička – kontakt 1:1 podle Denatury (fotka/ikona, telefon s dobou, jeden e-mail, pod tím sítě) */
+.dt-f-card{display:flex;align-items:flex-start;gap:16px}
+.dt-f-av{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:#E8F1E1;color:#2C5C1B;overflow:hidden}
+.dt-f-av img{width:100%;height:100%;object-fit:cover}
+.dt-f-dot{position:absolute;right:3px;bottom:3px;width:12px;height:12px;border-radius:50%;background:#6FBF4A;box-shadow:0 0 0 2px #1F2A1C}
+.dt-f-cl{display:flex;flex-direction:column;min-width:0}
+#footer .dt-f-cl a.dt-f-big{font-size:16.5px!important;font-weight:700!important;color:#fff!important;text-decoration:underline!important;text-underline-offset:3px;line-height:1.3;min-height:0!important}
+#footer .dt-f-cl small{font-size:14px!important;color:#B9C6B2;line-height:1.35;margin:2px 0 0}
+#footer .dt-f-cl a.dt-f-mail{margin-top:10px}
+#footer .dt-foot2 .dt-follow-h{margin:24px 0 12px!important;font-size:15px!important}
+#footer .dt-follow a{border-radius:50%!important}
+@media (max-width:767px){#footer .dt-f-cl small{font-size:15px!important}#footer .dt-f-cl a.dt-f-big{font-size:17px!important}}
