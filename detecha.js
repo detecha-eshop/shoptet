@@ -1009,7 +1009,7 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
 
 /* v49b bez variant: skrýt prázdný blok variant; nulové hodnocení u nadpisu skrýt */
 (function(){function run(){var f=document.getElementById('product-detail-form');if(f&&!f.querySelector('.variant-list'))f.classList.add('dt-novar');
-  document.querySelectorAll('.p-detail-inner-header a, .p-detail-inner-header span, .p-detail-inner-header div').forEach(function(e){if(/^Zatím bez hodnocení/.test((e.textContent||'').trim())&&!e.closest('.dt-norate')){var b=e.closest('.stars-wrapper,.p-detail-rating,.ratings-and-brand,[class*=rating]')||e;b.classList.add('dt-norate');}});}
+  document.querySelectorAll('.p-detail-inner-header a, .p-detail-inner-header span').forEach(function(e){var t=(e.textContent||'').trim();if(!/^Zatím bez hodnocení/.test(t)||e.closest('.dt-norate'))return;var b=e;while(b.parentElement&&b.parentElement!==document.body&&!b.parentElement.matches('.p-detail-inner-header,h1')&&(b.parentElement.textContent||'').trim().length<70)b=b.parentElement;b.classList.add('dt-norate');});}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();setTimeout(run,800);})();
 
 /* v50 články: výzva k fotce podle reality formuláře */
