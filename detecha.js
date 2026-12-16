@@ -753,11 +753,11 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
     '<div class="dt-kp-faq dt-faq"><h2>Nejčastěji se ptáte</h2><p>Odpovědi na nejčastější dotazy najdete rovnou tady.</p><div class="dt-kp-faqlist">'+
       FAQ.map(function(q,i){return '<details'+(i===0?' open':'')+'><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>';}).join('')+
       '<a class="dt-kp-more" href="/poradna/">Další odpovědi v Poradně '+ARR+'</a></div></div></section>'+
-    '<section class="dt-kp-links"><h2>Důležité odkazy</h2><div class="dt-kp-lgrid">'+LINKS.map(function(l){return '<a href="'+l[0]+'"><strong>'+l[1]+'</strong><span>'+l[2]+'</span></a>';}).join('')+'</div></section>'+
+    '<div class="dt-kp-band"><section class="dt-kp-links"><h2>Důležité odkazy</h2><div class="dt-kp-lgrid">'+LINKS.map(function(l){return '<a href="'+l[0]+'"><strong>'+l[1]+'</strong><span>'+l[2]+'</span></a>';}).join('')+'</div></section>'+
     '<section class="dt-kp-co">'+
       '<div><h3>Prodávající a provozovatel e-shopu</h3><p>KVADRANT ČÁSLAV, s.r.o.<br>Husova 215/37<br>286 01 Čáslav<br>IČO 26482967, DIČ CZ26482967</p><p class="dt-kp-co-n">Vyřizuje objednávky, platby, dopravu, reklamace i vrácení zboží. Zapsaná u Městského soudu v Praze, oddíl C, vložka 85103.</p></div>'+
       '<div><h3>Adresa pro vrácení zboží</h3><p>KVADRANT ČÁSLAV, s.r.o.<br>Husova 215/37<br>286 01 Čáslav</p><p class="dt-kp-co-n">Než zboží pošlete, dejte nám prosím vědět – poradíme, jak hořlavé zboží bezpečně zabalit.</p></div>'+
-      '<div><h3>Výrobce a vlastník značky</h3><p>DETECHA, chemické výrobní družstvo<br>Husovo náměstí 1208<br>549 01 Nové Město nad Metují<br>IČO 00029785</p><p class="dt-kp-co-n">Barvy a nátěry vyrábíme od roku 1954.</p></div></section>';
+      '<div><h3>Výrobce a vlastník značky</h3><p>DETECHA, chemické výrobní družstvo<br>Husovo náměstí 1208<br>549 01 Nové Město nad Metují<br>IČO 00029785</p><p class="dt-kp-co-n">Barvy a nátěry vyrábíme od roku 1954.</p></div></section></div>';
     host.innerHTML='';host.appendChild(w);
     if(location.hash==='#napiste-nam'){var go=function(){var t=document.getElementById('napiste-nam');if(t)window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--dt-hoff'))||72)-16});};setTimeout(go,80);setTimeout(go,700);}if(h1&&!w.contains(h1))h1.style.display='none';
     document.body.classList.add('dt-kontakty');
@@ -1135,11 +1135,15 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
 /* v66 karty produktů: při najetí myší druhá fotka produktu (jen zařízení s myší) */
 (function(){
   if(!window.matchMedia||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
-  var M={"karbolineum-extra":"44_detecha-karbolineum-extra---lazura-na-drevo-3v1--prednosti-a-spotreba.png","karbolineum-olej":"50_detecha-karbolineum-olej---olej-na-terasy-a-zahradni-nabytek--prednosti-a-spotreba.png","fest-primer":"47_detecha-fest-primer---zaklad-na-rez-a-stare-natery--prednosti-a-spotreba.png","superkov":"53-1_detecha-superkov---strechy-chatek-pred-a-po-nateru.png","superkov-satin":"56_detecha-superkov-satin---antikorozni-barva-s-pololeskem--prednosti-a-spotreba.png","superfest":"59-1_detecha-superfest---plechova-strecha-pred-a-po-nateru.png","aluna":"62_detecha-aluna---hlinikova-barva-nejen-na-pozink--prednosti-a-spotreba.png","ekoban-lak":"65_detecha-ekoban-lak---lak-na-beton--kamen-i-drevo--prednosti-a-spotreba.png","ekoban":"68_detecha-ekoban---barva-na-beton-do-interieru--prednosti-a-spotreba.png","ekoban-forte":"71_detecha-ekoban-forte---barva-na-beton-do-sklepa-a-dilny--prednosti-a-spotreba.png","ekoban-forte-plus":"74_detecha-ekoban-forte-plus---barva-na-beton-do-garaze--prednosti-a-spotreba.png","izoban":"77_detecha-izoban---barva-na-beton-i-pod-vodu--prednosti-a-spotreba.png","epoxyban":"80-1_detecha-epoxyban---betonova-podlaha-haly-pred-a-po-nateru.png","estedien-ek-90":"83_detecha-estedien-ek-90---impregnace-betonu-a-dlazby--prednosti-a-spotreba.png","protiskluzova-prisada":"86_detecha-protiskluzova-prisada---podlaha--ktera-neklouze--prednosti-a-spotreba.png","tlumex-plast":"89_detecha-tlumex-plast---ochrana-podvozku-proti-korozi--prednosti-a-spotreba.png","tlumex-plast-plus":"92_detecha-tlumex-plast-plus---ochrana-podvozku-i-zlabu--prednosti-a-spotreba.png","detastop":"95_detecha-detastop---proti-plisnim-v-dome--prednosti-a-spotreba.png","detastop-koncentrat":"98_detecha-detastop-koncentrat---proti-mechu-a-plisnim--prednosti-a-spotreba.png","detakryl-protiplisnovy":"101_detecha-detakryl-protiplisnovy---malirska-barva-proti-plisnim--prednosti-a-spotreba.png"};
+  /* v81: nové obrázky 4:3 JPG; číslo za id se dohledá (n = 2,3,1,4…) */
+  var ID={"karbolineum-extra":44,"fest-primer":47,"karbolineum-olej":50,"superkov":53,"superkov-satin":56,"superfest":59,"aluna":62,"ekoban-lak":65,"ekoban":68,"ekoban-forte":71,"ekoban-forte-plus":74,"izoban":77,"epoxyban":80,"estedien-ek-90":83,"protiskluzova-prisada":86,"tlumex-plast":89,"tlumex-plast-plus":92,"detastop":95,"detastop-koncentrat":98,"detakryl-protiplisnovy":101};
+  var PP={"superkov":1,"superfest":1,"epoxyban":1};
+  var M={};Object.keys(ID).forEach(function(k){M[k]=1;});
+  function cands(k){var suf=PP[k]?'---pred-a-po-natreni.jpg':'---prednosti--spotreba-a-pouziti.jpg';return [3,2,4,1,5].map(function(n){return ID[k]+'-'+n+'_detecha-'+k+suf;});}
   var BASE='https://cdn.myshoptet.com/usr/833470.myshoptet.com/user/shop/detail/';
   function run(){document.querySelectorAll('.products-block .p a.image, .products-page .p a.image').forEach(function(a){if(a.dataset.dtAlt)return;var m=(a.getAttribute('href')||'').match(/\/detecha-([a-z0-9-]+)\/?$/);if(!m||!M[m[1]])return;var img=a.querySelector('img');if(!img)return;a.dataset.dtAlt='1';
-    var b=document.createElement('img');b.className='dt-img2';b.alt='';b.loading='lazy';b.setAttribute('aria-hidden','true');b.dataset.src=BASE+M[m[1]];a.classList.add('dt-has2');a.appendChild(b);
-    a.closest('.p').addEventListener('mouseenter',function(){if(!b.src)b.src=b.dataset.src;},{once:true});});}
+    var b=document.createElement('img');b.className='dt-img2';b.alt='';b.loading='lazy';b.setAttribute('aria-hidden','true');b.dataset.k=m[1];a.classList.add('dt-has2');a.appendChild(b);
+    a.closest('.p').addEventListener('mouseenter',function(){if(b.src)return;var c=cands(b.dataset.k),q=0;b.onerror=function(){q++;if(q<c.length)b.src=BASE+c[q];else b.remove();};b.src=BASE+c[0];},{once:true});});}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
   var t;if(window.MutationObserver)new MutationObserver(function(){clearTimeout(t);t=setTimeout(run,200);}).observe(document.body,{childList:true,subtree:true});
 })();
@@ -1204,4 +1208,20 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
   window.addEventListener('load',go);
   var t;if(window.MutationObserver)new MutationObserver(function(ms){for(var k=0;k<ms.length;k++){if(ms[k].addedNodes.length){clearTimeout(t);t=setTimeout(go,200);return;}}}).observe(document.body,{childList:true,subtree:true});
+})();
+
+/* v81 galerie na detailu: 1. balení, 2. infografika, 3. před/po; staré čtvercové PNG pryč; náhledy 4:3 vyplní rámeček */
+(function(){
+  function run(){var inner=document.querySelector('.p-thumbnails-inner > div');if(!inner||inner.dataset.dtOrd)return;inner.dataset.dtOrd='1';
+    var th=[].slice.call(inner.querySelectorAll('a.p-thumbnail'));if(th.length<2)return;
+    function pair(a){var c=a.nextElementSibling;return (c&&c.classList.contains('cbox-gal'))?[a,c]:[a];}
+    var info=null,pp=null;
+    th.forEach(function(a){var h=a.getAttribute('href')||'';
+      if(/prednosti-a-spotreba\.png|pred-a-po-nateru\.png/.test(h)){pair(a).forEach(function(e){e.remove();});return;}
+      if(/prednosti--spotreba-a-pouziti\.jpg/.test(h))info=a;else if(/pred-a-po-natreni\.jpg/.test(h))pp=a;});
+    var first=inner.querySelector('a.p-thumbnail');if(!first)return;var after=pair(first);after=after[after.length-1];
+    [info,pp].forEach(function(a){if(!a)return;var pr=pair(a);pr.forEach(function(e){after.parentNode.insertBefore(e,after.nextSibling);after=e;});});
+    inner.querySelectorAll('a.p-thumbnail img').forEach(function(im){var u=(im.getAttribute('src')||'').replace('/related/','/detail/').split('?')[0];im.setAttribute('src',u);im.setAttribute('data-src',u);im.removeAttribute('width');im.removeAttribute('height');});
+    document.documentElement.classList.add('dt-gal43');}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();setTimeout(run,600);
 })();

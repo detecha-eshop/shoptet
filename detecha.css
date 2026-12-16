@@ -1961,3 +1961,20 @@ html.dt-has-usetop .p-data-wrapper .p-short-description p{-webkit-line-clamp:2}
 .dt-keytab tr.dt-moved-top,.dt-keys.dt-keys-empty{display:none!important}
 /* v79 odkaz pod FAQ na Kontaktech lícuje s texty otázek */
 .dt-kp-faq .dt-kp-more{margin-left:21px!important}
+/* v80 Kontakty: Důležité odkazy a údaje o firmách na vlastním podkladu přes celou šířku */
+.dt-kp-band{position:relative;margin-top:56px;padding:48px 0 56px;background:#F5F4EF;box-shadow:0 0 0 100vmax #F5F4EF;clip-path:inset(0 -100vmax)}
+.dt-kp-band .dt-kp-links{margin-top:0!important;padding-top:0!important;border-top:0!important}
+.dt-kp-band .dt-kp-links h2{margin-top:0!important}
+.dt-kp-band .dt-kp-lgrid a{border-color:#E3E2DA}
+.dt-kp-band .dt-kp-co{background:#fff;margin-top:28px!important}
+@media (max-width:767px){.dt-kp-band{margin-top:40px;padding:32px 0 40px}}
+/* v81 náhledy galerie 4:3 – obrázek vyplní celý rámeček */
+.type-detail .p-thumbnail{height:auto!important;aspect-ratio:4/3;padding:0!important}
+.type-detail .p-thumbnail img{width:100%!important;height:100%!important;max-height:none!important;max-width:none!important;object-fit:contain}
+@media (max-width:767px){.type-detail .p-thumbnail{height:auto!important}.type-detail .p-thumbnail img{max-height:none!important}}
+/* v81 karty: obrázek 4:3, druhá fotka (infografika, před/po) vyplní celé pole */
+@media (min-width:768px){.products-page .p a.image,.products-block .p a.image{aspect-ratio:4/3;height:auto!important;display:flex!important;align-items:center;justify-content:center}
+.products-page .p a.image>img:not(.dt-img2),.products-block .p a.image>img:not(.dt-img2){max-height:100%;object-fit:contain}
+.p a.image .dt-img2{object-fit:cover!important}}
+/* v81 našeptávač hledání: stejně široký jako pole hledání, zaoblený */
+#header .search-whisperer,.search-whisperer{left:0!important;right:0!important;width:100%!important;max-width:none!important;margin-top:6px!important;border:1px solid #D3D8CF!important;border-radius:14px!important;box-shadow:0 12px 32px rgba(29,29,27,.12)!important;overflow:hidden;background:#fff!important}
