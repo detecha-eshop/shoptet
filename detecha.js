@@ -747,7 +747,7 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
     var w=document.createElement('div');w.className='dt-kp';
     w.innerHTML=
     '<section class="dt-kp-hero"><div class="dt-kp-hero-t">'+
-      '<h1>Kontakt</h1><p class="dt-kp-lead">Potřebujete poradit s výběrem barvy, spotřebou nebo s objednávkou? Ozvěte se nám, rádi pomůžeme.</p>'+
+      '<h1>Kontakt</h1><p class="dt-kp-lead">Potřebujete poradit? Máte otázky k našim barvám a nátěrům?</p>'+
       '<p class="dt-kp-lab">Zákaznická péče</p>'+
       '<div class="dt-kp-row"><span class="dt-kp-pic'+(open()?' is-open':'')+'" aria-hidden="true">'+HEAD+'</span>'+
         '<div class="dt-kp-c"><a class="dt-kp-big" href="tel:'+TEL+'">'+PHONE+'</a><span>'+HOURS+'</span></div>'+
