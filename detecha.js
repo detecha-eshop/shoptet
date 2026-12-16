@@ -11,7 +11,7 @@ var DT={
   '<div><a class="dt-foot-logo" href="/">'+(logo?'<img src="'+logo+'" alt="Detecha">':'DETECHA')+'</a><p>Oficiální e-shop značky Detecha. Prodej a dopravu zajišťuje KVADRANT ČÁSLAV, s.r.o.</p><h2 class="dt-follow-h">Sledujte nás</h2><div class="dt-follow"><a href="https://www.facebook.com/detecha.cz" target="_blank" rel="noopener" aria-label="Detecha na Facebooku (otevře se v novém okně)" title="Facebook"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg></a><a href="https://www.instagram.com/detecha.cz/" target="_blank" rel="noopener" aria-label="Detecha na Instagramu (otevře se v novém okně)" title="Instagram"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a></div></div>'+
   '<div><h2>Sortiment</h2><ul><li><a href="/vsechny-produkty/">Všechny produkty</a></li><li><a href="/barvy-na-drevo/">Barvy na dřevo</a></li><li><a href="/barvy-na-kov/">Barvy na kov</a></li><li><a href="/barvy-na-strechy/">Barvy na střechy</a></li><li><a href="/natery-na-beton-a-podlahy/">Nátěry na beton a podlahy</a></li><li><a href="/proti-plisnim/">Proti plísním</a></li><li><a href="/poradna/">Poradna</a></li></ul></div>'+
   '<div><h2>Nákup a reklamace</h2><ul><li><a href="/obchodni-podminky/">Obchodní podmínky</a></li><li><a href="/doprava-a-platba/">Doprava a platba</a></li><li><a href="/reklamace/">Reklamace a záruka</a></li><li><a href="/odstoupeni-od-smlouvy/">Odstoupení od smlouvy do 14 dnů</a></li><li><a href="/odstoupeni-od-smlouvy/#formular">Formulář pro odstoupení</a></li><li><a href="/podminky-ochrany-osobnich-udaju/">Ochrana osobních údajů</a></li><li><a href="/podminky-ochrany-osobnich-udaju/#cookies">Zásady cookies</a></li></ul></div>'+
-  '<div><h2>Kontakt</h2><ul><li><a href="tel:+420601203005">+420 601 203 005</a> (Po–Pá 7–16)</li><li><a href="mailto:eshop@detecha.cz">eshop@detecha.cz</a><br><small>objednávky, reklamace i odborné dotazy</small></li><li>Vrácení zboží: Husova 215/37, 286 01 Čáslav</li></ul><div class="dt-pay" aria-label="Platby a doprava"><span>GoPay</span><span>Visa</span><span>Mastercard</span><span>PPL</span><span>Zásilkovna</span></div></div>'+
+  '<div><h2>Kontakt</h2><ul><li><a href="tel:+420777777777">+420 777 777 777</a> (Po–Pá 8–16)</li><li><a href="mailto:eshop@detecha.cz">eshop@detecha.cz</a><br><small>objednávky, reklamace i odborné dotazy</small></li><li>Vrácení zboží: Husova 215/37, 286 01 Čáslav</li></ul><div class="dt-pay" aria-label="Platby a doprava"><span>GoPay</span><span>Visa</span><span>Mastercard</span><span>PPL</span><span>Zásilkovna</span></div></div>'+
   '</div><div class="dt-legal"><p><strong>Prodávající a provozovatel obchodu:</strong> KVADRANT ČÁSLAV, s.r.o., se sídlem Husova 215/37, 286 01 Čáslav, IČO 26482967, DIČ CZ26482967, zapsaná v obchodním rejstříku vedeném Městským soudem v Praze, oddíl C, vložka 85103.</p><p><strong>Výrobce a vlastník značky Detecha:</strong> DETECHA, chemické výrobní družstvo, Husovo náměstí 1208, 549 01 Nové Město nad Metují, IČO 00029785.</p><p class="dt-gdpr">Osobní údaje z objednávek zpracovává prodávající. Měření návštěvnosti zpracovává Detecha. Podrobnosti v <a href="/podminky-ochrany-osobnich-udaju/">Ochraně osobních údajů</a>.</p></div></div>';}
 };
 ready(function(){
@@ -699,4 +699,59 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
     var f=document.createElement('figure');f.className='dt-art-hero';f.innerHTML='<img src="'+p.src+'" alt="'+p.alt+'" width="1600" height="900">';
     var per=document.querySelector('.dt-art-perex');if(per&&per.parentNode)per.parentNode.insertBefore(f,per.nextSibling);else art.insertBefore(f,art.firstChild);}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(run,60);});else setTimeout(run,60);
+})();
+
+/* v32 stránka Kontakty – lidská verze (podle Denatury): kontakt s fotkou, sociální sítě, formulář, časté dotazy, důležité odkazy, údaje firem */
+(function(){
+  if(!/^\/kontakty\/?$/.test(location.pathname))return;
+  var PHONE='+420 777 777 777',TEL='+420777777777',HOURS='Po–Pá 8:00–16:00',MAIL='eshop@detecha.cz';
+  var IMG='https://images.unsplash.com/photo-1560793385-81f522e9b4d8?w=1100&q=80&auto=format&fit=crop';
+  var HEAD='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.5-2 2.5-5 2.5"/></svg>';
+  var FB='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg>';
+  var IG='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>';
+  var ARR='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  function open(){try{var d=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Prague'}));var w=d.getDay(),m=d.getHours()*60+d.getMinutes();return w>=1&&w<=5&&m>=480&&m<960;}catch(e){return false;}}
+  var FAQ=[
+    ['Jak rychle zboží odešlete?','Objednávky odesíláme do 3 pracovních dnů. Při nákupu nad 2 500 Kč máte dopravu zdarma. Možnosti dopravy a ceny najdete na stránce <a href="/doprava-a-platba/">Doprava a platba</a>.'],
+    ['Kolik barvy potřebuji?','Na stránce každého produktu je kalkulačka spotřeby. Zadáte plochu a počet vrstev a ukáže vám, jaké balení koupit. Na savém nebo starém podkladu počítejte s větší spotřebou.'],
+    ['Jakou barvu zvolit na můj povrch?','Napište nám, co natíráte, a ideálně přiložte fotku. Poradíme vám konkrétní nátěr i postup. Návody krok za krokem najdete také v <a href="/poradna/">Poradně</a>.'],
+    ['Kde najdu technický a bezpečnostní list?','U každého produktu v záložce <strong>Ke stažení</strong>. Najdete tam technický list, bezpečnostní list a další dokumenty ke stažení v PDF.'],
+    ['Jak můžu vrátit zboží?','Nepoužité zboží můžete vrátit do 14 dnů od převzetí bez udání důvodu. Postup a formulář najdete na stránce <a href="/odstoupeni-od-smlouvy/">Odstoupení od smlouvy</a>.']
+  ];
+  var LINKS=[['/doprava-a-platba/','Doprava a platba','Možnosti dopravy a způsoby platby'],['/reklamace/','Reklamace a záruka','Jak postupovat, když něco nesedí'],['/odstoupeni-od-smlouvy/','Vrácení zboží','Do 14 dnů bez udání důvodu'],['/obchodni-podminky/','Obchodní podmínky','Pravidla nákupu na e-shopu'],['/poradna/','Poradna','Návody a odpovědi na časté otázky'],['/vsechny-produkty/','Všechny produkty','Barvy a nátěry Detecha']];
+  function build(){
+    var host=document.querySelector('#content .content-inner, #content [itemprop="about"], #content .pageArticleDetail, #content article')||document.querySelector('#content');
+    if(!host||document.querySelector('.dt-kp'))return;
+    var h1=document.querySelector('#content h1');
+    var w=document.createElement('div');w.className='dt-kp';
+    w.innerHTML=
+    '<section class="dt-kp-hero"><div class="dt-kp-hero-t">'+
+      '<h1>Kontakt</h1><p class="dt-kp-lead">Potřebujete poradit s výběrem barvy, spotřebou nebo s objednávkou? Ozvěte se nám, rádi pomůžeme.</p>'+
+      '<p class="dt-kp-lab">Zákaznická péče</p>'+
+      '<div class="dt-kp-row"><span class="dt-kp-pic'+(open()?' is-open':'')+'" aria-hidden="true">'+HEAD+'</span>'+
+        '<div class="dt-kp-c"><a class="dt-kp-big" href="tel:'+TEL+'">'+PHONE+'</a><span>'+HOURS+'</span></div>'+
+        '<div class="dt-kp-c"><a class="dt-kp-big" href="mailto:'+MAIL+'">'+MAIL+'</a><span>odpovídáme v pracovní dny</span></div></div>'+
+      '<p class="dt-kp-lab dt-kp-lab2">Sledujte nás</p><div class="dt-kp-soc">'+
+        '<a href="https://www.facebook.com/detecha.cz" target="_blank" rel="noopener" aria-label="Detecha na Facebooku (otevře se v novém okně)">'+FB+'<span>Facebook</span></a>'+
+        '<a href="https://www.instagram.com/detecha.cz/" target="_blank" rel="noopener" aria-label="Detecha na Instagramu (otevře se v novém okně)">'+IG+'<span>Instagram</span></a></div>'+
+    '</div><div class="dt-kp-hero-i"><img src="'+IMG+'" alt="Natírání dřevěného prvku štětcem" width="1100" height="733"></div></section>'+
+    '<section class="dt-kp-two"><div class="dt-kp-form"><h2>Napište nám zprávu</h2><p>Máte otázku k produktu nebo objednávce? Napište nám. Pokud řešíte konkrétní povrch, popište, co natíráte.</p><div class="dt-kp-formbox"><p class="dt-kp-load">Načítám formulář…</p></div></div>'+
+    '<div class="dt-kp-faq dt-faq"><h2>Nejčastěji se ptáte</h2><p>Odpovědi na nejčastější dotazy najdete rovnou tady.</p>'+
+      FAQ.map(function(q,i){return '<details'+(i===0?' open':'')+'><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>';}).join('')+
+      '<a class="dt-kp-more" href="/poradna/">Další odpovědi v Poradně '+ARR+'</a></div></section>'+
+    '<section class="dt-kp-links"><h2>Důležité odkazy</h2><div class="dt-kp-lgrid">'+LINKS.map(function(l){return '<a href="'+l[0]+'"><strong>'+l[1]+'</strong><span>'+l[2]+'</span></a>';}).join('')+'</div></section>'+
+    '<section class="dt-kp-co"><div><h3>Prodávající a provozovatel e-shopu</h3><p>KVADRANT ČÁSLAV, s.r.o.<br>Husova 215/37, 286 01 Čáslav<br>IČO 26482967, DIČ CZ26482967<br>Městský soud v Praze, oddíl C, vložka 85103</p><p>Vyřizuje objednávky, platby, dopravu, reklamace a vrácení zboží.</p></div>'+
+      '<div><h3>Adresa pro vrácení zboží</h3><p>KVADRANT ČÁSLAV, s.r.o.<br>Husova 215/37<br>286 01 Čáslav</p><p>Zboží vracejte až po domluvě e-mailem nebo telefonem.</p></div>'+
+      '<div><h3>Výrobce a vlastník značky</h3><p>DETECHA, chemické výrobní družstvo<br>Husovo náměstí 1208<br>549 01 Nové Město nad Metují<br>IČO 00029785</p><p>Barvy a nátěry vyrábíme od roku 1954.</p></div></section>';
+    host.innerHTML='';host.appendChild(w);if(h1&&!w.contains(h1))h1.style.display='none';
+    document.body.classList.add('dt-kontakty');
+    fetch('/napiste-nam/',{credentials:'same-origin'}).then(function(r){return r.text();}).then(function(t){
+      var d=new DOMParser().parseFromString(t,'text/html');var f=d.querySelector('form[action*="MailForm"]');var box=w.querySelector('.dt-kp-formbox');
+      if(!f){box.innerHTML='<p>Napište nám na <a href="mailto:'+MAIL+'">'+MAIL+'</a>.</p>';return;}
+      f.classList.add('dt-kp-f');box.innerHTML='';box.appendChild(document.importNode(f,true));
+      var b=box.querySelector('button[type="submit"]');if(b){b.className='dt-btn';b.textContent='Odeslat zprávu';}
+      box.querySelectorAll('textarea').forEach(function(x){x.rows=5;});
+    }).catch(function(){var box=w.querySelector('.dt-kp-formbox');if(box)box.innerHTML='<p>Napište nám na <a href="mailto:'+MAIL+'">'+MAIL+'</a>.</p>';});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
 })();
