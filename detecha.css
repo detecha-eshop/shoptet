@@ -1446,3 +1446,4 @@ a[href^="tel:"],a[href^="mailto:"],a[href^="tel:"]:hover,a[href^="mailto:"]:hove
 .dt-kp-f .form-group,.dt-kp-f .form-control-wrapper{width:100%!important;float:none!important}
 @media (max-width:991px){.dt-kp-hero,.dt-kp-two{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:767px){.dt-kp-lgrid,.dt-kp-co{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:767px){.dt-kp-lgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.dt-kp-lgrid a{padding:14px}}
