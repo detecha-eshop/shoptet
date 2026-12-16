@@ -2810,5 +2810,5 @@ form.login-form .dt-alt{border:0}
 .dt-faq2 .dt-faq-all{align-self:flex-start;margin-top:6px}
 @media (max-width:767px){.dt-faq2 .dt-faq-l h2{font-size:24px!important}.dt-faq2 details{padding:0 16px!important}}
 /* křížek zavření červeně všude (i FAQ mimo dt-faq2) */
-details[open]>summary::after{color:#B3261E!important}
+.dt-faq details[open]>summary::after,.dt-kp-faq details[open]>summary::after,.dt-art .dt-faq details[open]>summary::after{color:#B3261E!important}
 .dt-cmp+.dt-faq2,.dt-cmp~.dt-faq2{margin-top:64px!important}
