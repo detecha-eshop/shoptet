@@ -2152,3 +2152,9 @@ input[aria-invalid=true]{border-color:#B3261E!important}
   .dt-ct-i img{transform:scale(1.55)}
 }
 .dt-mcall,.dt-mcall *{text-decoration:none!important;border-bottom:0!important}
+/* v94 dlaždice kategorií: bez vnitřního čtverce, produkt volně na bílé */
+@media (max-width:767px){
+  .dt-ctiles a{gap:6px;padding:6px 12px 6px 4px;overflow:hidden}
+  .dt-ct-i{width:58px!important;height:64px!important;background:none!important;border-radius:0!important;overflow:visible!important}
+  .dt-ct-i img{transform:scale(1.45)!important;mix-blend-mode:multiply}
+}
