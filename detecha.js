@@ -178,7 +178,7 @@ ready(function(){
     var h=document.createElement('section');h.className='dt-hero dt-hero2';
     /* v85 nový hero: text + 3 dlaždice podle povrchu (černobílá fotka, barevný produkt; po najetí se fotka probarví) */
     var HB='https://cdn.jsdelivr.net/gh/detecha-eshop/shoptet@0d5ef5550581e1ca2dbaf7b79f2071c25e47c7c3/img/';
-    var T=[['/barvy-na-drevo/','Na dřevo','drevo-real','karbolineum-extra','Detecha Karbolineum extra'],['/barvy-na-kov/','Na kov','kov-real','superkov','Detecha Superkov'],['/natery-na-beton-a-podlahy/','Na beton','beton-real','epoxyban','Detecha Epoxyban']];
+    var T=[['/barvy-na-drevo/','Na dřevo','drevo','karbolineum-extra','Detecha Karbolineum extra'],['/barvy-na-kov/','Na kov','kov','superkov','Detecha Superkov'],['/natery-na-beton-a-podlahy/','Na beton','beton','epoxyban','Detecha Epoxyban']];
     h.innerHTML='<div class="dt-hero-in"><div class="dt-hero-txt"><span class="dt-hero-eye">Česká výroba od roku 1954</span>'+
       '<h1>Poctivé české barvy<br>a nátěry DETECHA®</h1><p>Barvy na dřevo, kov, střechy i beton přímo od výrobce z Nového Města nad Metují. Vysoká kvalita, příznivá cena a výborné užitné vlastnosti.</p>'+
       '<div class="dt-hero-btns"><a class="dt-btn" href="#dt-povrch">Vybrat podle povrchu</a><a class="dt-ghost" href="#pruvodce">Poradit s výběrem</a></div></div>'+

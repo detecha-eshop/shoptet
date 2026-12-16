@@ -2208,3 +2208,8 @@ html,body{overscroll-behavior:none}
 /* v99 rámečky obrázků ořezávají zvětšený packshot */
 .type-detail .p-image,.type-detail .p-image #wrap,.type-detail .p-image a.p-main-image,.type-detail .p-thumbnail,.products-block .p a.image,.products-page .p a.image{overflow:hidden!important}
 img.dt-fit{transition:none}
+/* v103 vzdušnější hlavní menu na desktopu: pilulka má nad i pod sebou stejných 18 px */
+@media (min-width:992px){
+  #navigation,.header-bottom-wrapper,.menu-helper{height:80px!important;min-height:80px!important}
+  #navigation .menu-level-1>li>a{min-height:80px!important}
+}
