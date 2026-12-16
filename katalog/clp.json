@@ -1,0 +1,535 @@
+{
+"superkov": {
+"signal": "Nebezpečí",
+"picto": [
+"GHS02",
+"GHS08",
+"GHS09"
+],
+"obsahuje": "nízkovroucí hydrogenovaná benzínová frakce",
+"H": [
+"H226 Hořlavá kapalina a páry.",
+"H304 Při požití a vniknutí do dýchacích cest může způsobit smrt.",
+"H372 Způsobuje poškození orgánů při prodloužené nebo opakované expozici.",
+"H411 Toxický pro vodní organismy, s dlouhodobými účinky."
+],
+"P": [
+"P101 Je-li nutná lékařská pomoc, mějte po ruce obal nebo štítek výrobku.",
+"P102 Uchovávejte mimo dosah dětí.",
+"P280 Používejte ochranné rukavice/ochranné brýle/ochranný oděv.",
+"P301+P310 PŘI POŽITÍ: Okamžitě volejte lékaře.",
+"P312 Necítíte-li se dobře, volejte TOXIKOLOGICKÉ INFORMAČNÍ STŘEDISKO/lékaře.",
+"P331 NEVYVOLÁVEJTE zvracení.",
+"P391 Uniklý produkt seberte.",
+"P501 Odstraňte obsah/obal předáním oprávněné osobě k nakládání s odpady nebo vrácením dodavateli."
+],
+"EUH": [
+"EUH211 Pozor! Při postřiku se mohou vytvářet nebezpečné respirabilní kapičky. Nevdechujte aerosoly nebo mlhu.",
+"EUH208 Obsahuje EO bis(benzotriazolyl)phenylpropionát. Může vyvolat alergickou reakci."
+]
+},
+"fest-primer": {
+"signal": "Nebezpečí",
+"picto": [
+"GHS02",
+"GHS06",
+"GHS08"
+],
+"obsahuje": "(4-methylbenzensulfonyl)isokyanát; 4-methyl-m-fenylen-diisokyanát; toluen-2,4-di-isokyanát; 2,2'-methylendifenyl-diisokyanát; aromatický prepolymer polyisokyanátu; difenylmetandiisokyanát, isomery a homology; 4,4'-methylendifenyl-diisokyanát; difenylmethan-4,4'-diisokyanát; o-(p-isokyanatobenzyl)fenyl-isokyanát; difenylmethan-2,4'-diisokyanát",
+"H": [
+"H226 Hořlavá kapalina a páry.",
+"H315 Dráždí kůži.",
+"H317 Může vyvolat alergickou kožní reakci.",
+"H319 Způsobuje vážné podráždění očí.",
+"H331 Toxický při vdechování.",
+"H334 Při vdechování může vyvolat příznaky alergie nebo astmatu nebo dýchací potíže.",
+"H335 Může způsobit podráždění dýchacích cest.",
+"H351 Podezření na vyvolání rakoviny.",
+"H373 Může způsobit poškození orgánů při prodloužené nebo opakované expozici.",
+"H412 Škodlivý pro vodní organismy, s dlouhodobými účinky."
+],
+"P": [
+"P101 Je-li nutná lékařská pomoc, mějte po ruce obal nebo štítek výrobku.",
+"P102 Uchovávejte mimo dosah dětí.",
+"P280 Používejte ochranné rukavice/ochranné brýle/ochranný oděv.",
+"P304+P340 PŘI VDECHNUTÍ: Přeneste osobu na čerstvý vzduch a ponechte ji v poloze usnadňující dýchání.",
+"P405 Skladujte uzamčené.",
+"P501 Odstraňte obsah/obal předáním oprávněné osobě k nakládání s odpady nebo vrácením dodavateli."
+],
+"EUH": [
+"EUH204 Obsahuje isokyanáty. Může vyvolat alergickou reakci."
+]
+},
+"karbolineum-olej": {
+"signal": "Nebezpečí",
+"picto": [
+"GHS02",
+"GHS07",
+"GHS08",
+"GHS09"
+],
+"obsahuje": "petrolej (ropný), hydrogenačně odsířený; uhlovodíky, C9-C12, n-alkany, isoalkany, cyklické aromáty (2–25 %)",
+"H": [
+"H226 Hořlavá kapalina a páry.",
+"H304 Při požití a vniknutí do dýchacích cest může způsobit smrt.",
+"H315 Dráždí kůži.",
+"H336 Může způsobit ospalost nebo závratě.",
+"H373 Může způsobit poškození orgánů při prodloužené nebo opakované expozici.",
+"H411 Toxický pro vodní organismy, s dlouhodobými účinky."
+],
+"P": [
+"P101 Je-li nutná lékařská pomoc, mějte po ruce obal nebo štítek výrobku.",
+"P102 Uchovávejte mimo dosah dětí.",
+"P301+P310 PŘI POŽITÍ: Okamžitě volejte lékaře.",
+"P331 NEVYVOLÁVEJTE zvracení.",
+"P391 Uniklý produkt seberte.",
+"P501 Odstraňte obsah/obal předáním oprávněné osobě k nakládání s odpady nebo vrácením dodavateli."
+],
+"EUH": []
+},
+"superkov-satin": {
+"signal": "Nebezpečí",
+"picto": [
+"GHS02",
+"GHS08",
+"GHS09"
+],
+"obsahuje": "nízkovroucí hydrogenovaná benzínová frakce; oxid křemičitý amorfní; EO bis(benzotriazolyl)phenylpropionát",
+"H": [
+"H226 Hořlavá kapalina a páry.",
+"H304 Při požití a vniknutí do dýchacích cest může způsobit smrt.",
+"H372 Způsobuje poškození orgánů při prodloužené nebo opakované expozici.",
+"H411 Toxický pro vodní organismy, s dlouhodobými účinky."
+],
+"P": [
+"P101 Je-li nutná lékařská pomoc, mějte po ruce obal nebo štítek výrobku.",
+"P102 Uchovávejte mimo dosah dětí.",
+"P210 Chraňte před teplem, horkými povrchy, jiskrami, otevřeným ohněm a jinými zdroji zapálení. Zákaz kouření.",
+"P271 Používejte pouze venku nebo v dobře větraných prostorách.",
+"P280 Používejte ochranné rukavice.",
+"P301+P310 PŘI POŽITÍ: Okamžitě volejte lékaře.",
+"P301+P330+P331 PŘI POŽITÍ: Vypláchněte ústa. NEVYVOLÁVEJTE zvracení.",
+"P312 Necítíte-li se dobře, volejte TOXIKOLOGICKÉ INFORMAČNÍ STŘEDISKO/lékaře.",
+"P391 Uniklý produkt seberte.",
+"P501 Odstraňte obsah/obal předáním oprávněné osobě k nakládání s odpady nebo vrácením dodavateli."
+],
+"EUH": [
+"EUH211 Pozor! Při postřiku se mohou vytvářet nebezpečné respirabilní kapičky. Nevdechujte aerosoly nebo mlhu.",
+"EUH208 Obsahuje EO bis(benzotriazolyl)phenylpropionát. Může vyvolat alergickou reakci."
+]
+},
+"superfest": {
+"signal": "Nebezpečí",
+"picto": [
+"GHS02",
+"GHS07",
+"GHS08",
+"GHS09"
+],
+"obsahuje": "nízkovroucí hydrogenovaná benzínová frakce; křemen (SiO2); fosforečnan zinečnatý",
+"H": [
+"H226 Hořlavá kapalina a páry.",
+"H304 Při požití a vniknutí do dýchacích cest může způsobit smrt.",
+"H336 Může způsobit ospalost nebo závratě.",
+"H351 Podezření na vyvolání rakoviny při vdechování.",
+"H372 Způsobuje poškození orgánů při prodloužené nebo opakované expozici.",
+"H411 Toxický pro vodní organismy, s dlouhodobými účinky."
+],
+"P": [
+"P102 Uchovávejte mimo dosah dětí.",
+"P210 Chraňte před teplem, horkými povrchy, jiskrami, otevřeným ohněm a jinými zdroji zapálení. Zákaz kouření.",
+"P271 Používejte pouze venku nebo v dobře větraných prostorách.",
+"P280 Používejte ochranné rukavice/ochranný oděv/ochranné brýle/obličejový štít.",
+"P301+P330+P331 PŘI POŽITÍ: Vypláchněte ústa. NEVYVOLÁVEJTE zvracení.",
+"P302+P352 PŘI STYKU S KŮŽÍ: Omyjte velkým množstvím vody a mýdla.",
+"P305+P351+P338 PŘI ZASAŽENÍ OČÍ: Několik minut opatrně vyplachujte vodou. Vyjměte kontaktní čočky, jsou-li nasazeny a pokud je lze vyjmout snadno. Pokračujte ve vyplachování.",
+"P312 Necítíte-li se dobře, volejte TOXIKOLOGICKÉ INFORMAČNÍ STŘEDISKO/lékaře.",
+"P501 Odstraňte obsah/obal předáním oprávněné osobě k nakládání s odpady nebo vrácením dodavateli."
+],
+"EUH": [
+"EUH211 Pozor! Při postřiku se mohou vytvářet nebezpečné respirabilní kapičky. Nevdechujte aerosoly nebo mlhu.",
+"EUH208 Obsahuje mastné kyseliny, C18-nenasycené, dimery, sloučeniny s kokoalkylaminem; ftalanhydrid. Může vyvolat alergickou reakci."
+]
+},
+"aluna": {
+"signal": "Varování",
+"picto": [
+"GHS02",
+"GHS09"
+],
+"obsahuje": "xylen technický; chloralkány, C14-17",
+"H": [
+"H226 Hořlavá kapalina a páry.",
+"H362 Může poškodit kojence prostřednictvím mateřského mléka.",
+"H411 Toxický pro vodní organismy, s dlouhodobými účinky."
+],
+"P": [
+"P101 Je-li nutná lékařská pomoc, mějte po ruce obal nebo štítek výrobku.",
+"P102 Uchovávejte mimo dosah dětí.",
+"P210 Chraňte před teplem, horkými povrchy, jiskrami, otevřeným ohněm a jinými zdroji zapálení. Zákaz kouření.",
+"P263 Zabraňte styku během těhotenství a kojení.",
+"P280 Používejte ochranné rukavice/ochranný oděv/ochranné brýle.",
+"P312 Necítíte-li se dobře, volejte TOXIKOLOGICKÉ INFORMAČNÍ STŘEDISKO/lékaře.",
+"P391 Uniklý produkt seberte.",
+"P501 Odstraňte obsah/obal předáním oprávněné osobě k nakládání s odpady nebo vrácením dodavateli."
+],
+"EUH": []
+},
+"ekoban-lak": {
+"signal": "Varování",
+"picto": [
+"GHS07"
+],
+"obsahuje": "2-methylisothiazol-3(2H)-on; 1,2-benzoisothiazol-3(2H)-on",
+"H": [
+"H317 Může vyvolat alergickou kožní reakci."
+],
+"P": [
+"P101 Je-li nutná lékařská pomoc, mějte po ruce obal nebo štítek výrobku.",
+"P102 Uchovávejte mimo dosah dětí.",
+"P261 Zamezte vdechování mlhy/par/aerosolů.",
+"P280 Používejte ochranné rukavice.",
+"P333+P313 Při podráždění kůže nebo vyrážce: Vyhledejte lékařskou pomoc/ošetření.",
+"P501 Odstraňte obsah/obal předáním oprávněné osobě k nakládání s odpady nebo vrácením dodavateli."
+],
+"EUH": []
+},
+"ekoban": {
+"signal": "Varování",
+"picto": [
+"GHS07"
+],
+"obsahuje": "2-methylisothiazol-3(2H)-on; 1,2-benzoisothiazol-3(2H)-on",
+"H": [
+"H317 Může vyvolat alergickou kožní reakci."
+],
+"P": [
+"P102 Uchovávejte mimo dosah dětí.",
+"P260 Nevdechujte prach/dým/plyn/mlhu/páry/aerosoly.",
+"P273 Zabraňte uvolnění do životního prostředí.",
+"P280 Používejte ochranné rukavice/ochranný oděv/ochranné brýle/obličejový štít.",
+"P301+P330+P331 PŘI POŽITÍ: Vypláchněte ústa. NEVYVOLÁVEJTE zvracení.",
+"P303+P361+P353 PŘI STYKU S KŮŽÍ (nebo s vlasy): Veškeré kontaminované části oděvu okamžitě svlékněte. Opláchněte kůži vodou nebo osprchujte.",
+"P305+P351+P338 PŘI ZASAŽENÍ OČÍ: Několik minut opatrně vyplachujte vodou. Vyjměte kontaktní čočky, jsou-li nasazeny a pokud je lze vyjmout snadno. Pokračujte ve vyplachování.",
+"P501 Odstraňte obsah/obal předáním oprávněné osobě k nakládání s odpady nebo vrácením dodavateli."
+],
+"EUH": [
+"EUH211 Pozor! Při postřiku se mohou vytvářet nebezpečné respirabilní kapičky. Nevdechujte aerosoly nebo mlhu."
+]
+},
+"ekoban-forte": {
+"signal": "Nebezpečí",
+"picto": [
+"GHS07",
+"GHS08"
+],
+"obsahuje": "chloritan; křemen; slída; 2-methylisothiazol-3(2H)-on; 1,2-benzoisothiazol-3(2H)-on",
+"H": [
+"H317 Může vyvolat alergickou kožní reakci.",
+"H372 Způsobuje poškození orgánů při prodloužené nebo opakované expozici."
+],
+"P": [
+"P101 Je-li nutná lékařská pomoc, mějte po ruce obal nebo štítek výrobku.",
+"P102 Uchovávejte mimo dosah dětí.",
+"P260 Nevdechujte mlhu/páry/aerosoly.",
+"P280 Používejte ochranné rukavice/ochranné brýle.",
+"P314 Necítíte-li se dobře, vyhledejte lékařskou pomoc/ošetření.",
+"P501 Odstraňte obsah/obal předáním oprávněné osobě k nakládání s odpady nebo vrácením dodavateli."
+],
+"EUH": [
+"EUH211 Pozor! Při postřiku se mohou vytvářet nebezpečné respirabilní kapičky. Nevdechujte aerosoly nebo mlhu."
+]
+},
+"ekoban-forte-plus": {
+"signal": "Varování",
+"picto": [
+"GHS07",
+"GHS08"
+],
+"obsahuje": "chloritan; křemen; 1,2-benzoisothiazol-3(2H)-on; 2-methylisothiazol-3(2H)-on",
+"H": [
+"H317 Může vyvolat alergickou kožní reakci.",
+"H319 Způsobuje vážné podráždění očí.",
+"H373 Může způsobit poškození orgánů při prodloužené nebo opakované expozici."
+],
+"P": [
+"P101 Je-li nutná lékařská pomoc, mějte po ruce obal nebo štítek výrobku.",
+"P102 Uchovávejte mimo dosah dětí.",
+"P260 Nevdechujte mlhu/páry/aerosoly.",
+"P264 Po manipulaci důkladně omyjte ruce a zasažené části těla.",
+"P280 Používejte ochranné rukavice/ochranné brýle.",
+"P501 Odstraňte obsah/obal předáním oprávněné osobě k nakládání s odpady nebo vrácením dodavateli."
+],
+"EUH": [
+"EUH211 Pozor! Při postřiku se mohou vytvářet nebezpečné respirabilní kapičky. Nevdechujte aerosoly nebo mlhu."
+]
+},
+"izoban": {
+"signal": "Varování",
+"picto": [
+"GHS02",
+"GHS09"
+],
+"obsahuje": "xylen technický; chloralkány, C14-17",
+"H": [
+"H226 Hořlavá kapalina a páry.",
+"H362 Může poškodit kojence prostřednictvím mateřského mléka.",
+"H411 Toxický pro vodní organismy, s dlouhodobými účinky."
+],
+"P": [
+"P101 Je-li nutná lékařská pomoc, mějte po ruce obal nebo štítek výrobku.",
+"P102 Uchovávejte mimo dosah dětí.",
+"P260 Nevdechujte prach/mlhu.",
+"P263 Zabraňte styku během těhotenství a kojení.",
+"P391 Uniklý produkt seberte.",
+"P501 Odstraňte obsah/obal předáním oprávněné osobě k nakládání s odpady nebo vrácením dodavateli."
+],
+"EUH": [
+"EUH211 Pozor! Při postřiku se mohou vytvářet nebezpečné respirabilní kapičky. Nevdechujte aerosoly nebo mlhu."
+]
+},
+"estedien-ek-90": {
+"signal": "Nebezpečí",
+"picto": [
+"GHS02",
+"GHS07",
+"GHS08",
+"GHS09"
+],
+"obsahuje": "xylen; ethylbenzen; chloralkány, C14-17",
+"H": [
+"H226 Hořlavá kapalina a páry.",
+"H304 Při požití a vniknutí do dýchacích cest může způsobit smrt.",
+"H315 Dráždí kůži.",
+"H332 Zdraví škodlivý při vdechování.",
+"H362 Může poškodit kojence prostřednictvím mateřského mléka.",
+"H373 Může způsobit poškození sluchového ústrojí při prodloužené nebo opakované expozici.",
+"H411 Toxický pro vodní organismy, s dlouhodobými účinky."
+],
+"P": [
+"P101 Je-li nutná lékařská pomoc, mějte po ruce obal nebo štítek výrobku.",
+"P102 Uchovávejte mimo dosah dětí.",
+"P260 Nevdechujte mlhu/páry/aerosoly.",
+"P271 Používejte pouze venku nebo v dobře větraných prostorách.",
+"P280 Používejte ochranné rukavice/ochranný oděv/ochranné brýle.",
+"P301+P310 PŘI POŽITÍ: Okamžitě volejte lékaře.",
+"P312 Necítíte-li se dobře, volejte TOXIKOLOGICKÉ INFORMAČNÍ STŘEDISKO/lékaře.",
+"P331 NEVYVOLÁVEJTE zvracení.",
+"P501 Odstraňte obsah/obal předáním oprávněné osobě k nakládání s odpady nebo vrácením dodavateli."
+],
+"EUH": []
+},
+"epoxyban-A": {
+"signal": "Varování",
+"picto": [
+"GHS07",
+"GHS09"
+],
+"obsahuje": "epoxidová pryskyřice z bisfenolu A a epichlorhydrinu (průměrná početní molekulová hmotnost ≤ 700); formaldehyd, oligomerní reakční produkty s 1-chlor-2,3-epoxypropanem a fenolem; (alkoxymethyl)oxiran (alkyl C12-C14)",
+"H": [
+"H315 Dráždí kůži.",
+"H317 Může vyvolat alergickou kožní reakci.",
+"H319 Způsobuje vážné podráždění očí.",
+"H411 Toxický pro vodní organismy, s dlouhodobými účinky."
+],
+"P": [
+"P102 Uchovávejte mimo dosah dětí.",
+"P103 Před použitím si přečtěte údaje na štítku.",
+"P261 Zamezte vdechování mlhy/par/aerosolů.",
+"P273 Zabraňte uvolnění do životního prostředí.",
+"P280 Používejte ochranné rukavice/ochranný oděv/ochranné brýle/obličejový štít.",
+"P301+P330+P331 PŘI POŽITÍ: Vypláchněte ústa. NEVYVOLÁVEJTE zvracení.",
+"P302+P352 PŘI STYKU S KŮŽÍ: Omyjte velkým množstvím vody a mýdla.",
+"P305+P351+P338 PŘI ZASAŽENÍ OČÍ: Několik minut opatrně vyplachujte vodou. Vyjměte kontaktní čočky, jsou-li nasazeny a pokud je lze vyjmout snadno. Pokračujte ve vyplachování.",
+"P333+P313 Při podráždění kůže nebo vyrážce: Vyhledejte lékařskou pomoc/ošetření.",
+"P337+P313 Přetrvává-li podráždění očí: Vyhledejte lékařskou pomoc/ošetření.",
+"P362 Kontaminovaný oděv svlékněte.",
+"P501 Odstraňte obsah/obal předáním oprávněné osobě k nakládání s odpady nebo vrácením dodavateli."
+],
+"EUH": [
+"EUH205 Obsahuje epoxidové složky. Může vyvolat alergickou reakci."
+]
+},
+"epoxyban-B": {
+"signal": "Nebezpečí",
+"picto": [
+"GHS05",
+"GHS07",
+"GHS08"
+],
+"obsahuje": "polyoxypropylendiamin (reakční produkty di-, tri- a tetra-propoxylovaného propan-1,2-diolu s amoniakem); benzylalkohol; m-fenylenbis(methylamin); kyselina salicylová",
+"H": [
+"H314 Způsobuje těžké poleptání kůže a poškození očí.",
+"H317 Může vyvolat alergickou kožní reakci.",
+"H361d Podezření na poškození plodu v těle matky.",
+"H412 Škodlivý pro vodní organismy, s dlouhodobými účinky."
+],
+"P": [
+"P262 Zabraňte styku s očima, kůží nebo oděvem.",
+"P273 Zabraňte uvolnění do životního prostředí.",
+"P280 Používejte ochranné rukavice/ochranný oděv/ochranné brýle/obličejový štít.",
+"P302+P352 PŘI STYKU S KŮŽÍ: Omyjte velkým množstvím vody.",
+"P305+P351+P338 PŘI ZASAŽENÍ OČÍ: Několik minut opatrně vyplachujte vodou. Vyjměte kontaktní čočky, jsou-li nasazeny a pokud je lze vyjmout snadno. Pokračujte ve vyplachování.",
+"P308+P313 PŘI expozici nebo podezření na ni: Vyhledejte lékařskou pomoc/ošetření.",
+"P310 Okamžitě volejte TOXIKOLOGICKÉ INFORMAČNÍ STŘEDISKO/lékaře.",
+"P391 Uniklý produkt seberte.",
+"P501 Odstraňte obsah/obal předáním oprávněné osobě k nakládání s odpady nebo vrácením dodavateli."
+],
+"EUH": []
+},
+"tlumex-plast": {
+"signal": "Nebezpečí",
+"picto": [
+"GHS02",
+"GHS07",
+"GHS08",
+"GHS09"
+],
+"obsahuje": "uhlovodíky, C9-C12, n-alkany, isoalkany, cyklické aromáty (2–25 %); benzínová frakce (ropná), hydrogenačně odsířená, těžká",
+"H": [
+"H226 Hořlavá kapalina a páry.",
+"H304 Při požití a vniknutí do dýchacích cest může způsobit smrt.",
+"H336 Může způsobit ospalost nebo závratě.",
+"H372 Způsobuje poškození orgánů při prodloužené nebo opakované expozici.",
+"H411 Toxický pro vodní organismy, s dlouhodobými účinky."
+],
+"P": [
+"P101 Je-li nutná lékařská pomoc, mějte po ruce obal nebo štítek výrobku.",
+"P102 Uchovávejte mimo dosah dětí.",
+"P210 Chraňte před teplem, horkými povrchy, jiskrami, otevřeným ohněm a jinými zdroji zapálení. Zákaz kouření.",
+"P260 Nevdechujte mlhu/páry/aerosoly.",
+"P280 Používejte ochranné rukavice/ochranný oděv/ochranné brýle/obličejový štít.",
+"P301+P310 PŘI POŽITÍ: Okamžitě volejte TOXIKOLOGICKÉ INFORMAČNÍ STŘEDISKO/lékaře.",
+"P301+P330+P331 PŘI POŽITÍ: Vypláchněte ústa. NEVYVOLÁVEJTE zvracení.",
+"P391 Uniklý produkt seberte.",
+"P501 Odstraňte obsah/obal předáním oprávněné osobě k nakládání s odpady nebo vrácením dodavateli."
+],
+"EUH": [
+"EUH208 Obsahuje amidy, C18 nenasycené, N-[3-(dimethylamino)propyl]; 1,2-benzisothiazol-3(2H)-on; reakční směs: 5-chlor-2-methylisothiazol-3(2H)-on [číslo ES 247-500-7] a 2-methylisothiazol-3(2H)-on [číslo ES 220-239-6] (3:1). Může vyvolat alergickou reakci."
+]
+},
+"tlumex-plast-plus": {
+"signal": "Nebezpečí",
+"picto": [
+"GHS02",
+"GHS07",
+"GHS08"
+],
+"obsahuje": "xylen technický (směs xylenu a ethylbenzenu); benzínová frakce (ropná), hydrogenačně odsířená, těžká; ethylbenzen",
+"H": [
+"H226 Hořlavá kapalina a páry.",
+"H304 Při požití a vniknutí do dýchacích cest může způsobit smrt.",
+"H315 Dráždí kůži.",
+"H373 Může způsobit poškození orgánů při prodloužené nebo opakované expozici.",
+"H412 Škodlivý pro vodní organismy, s dlouhodobými účinky."
+],
+"P": [
+"P101 Je-li nutná lékařská pomoc, mějte po ruce obal nebo štítek výrobku.",
+"P102 Uchovávejte mimo dosah dětí.",
+"P210 Chraňte před teplem, horkými povrchy, jiskrami, otevřeným ohněm a jinými zdroji zapálení. Zákaz kouření.",
+"P260 Nevdechujte prach/dým/plyn/mlhu/páry/aerosoly.",
+"P271 Používejte pouze venku nebo v dobře větraných prostorách.",
+"P280 Používejte ochranné rukavice/ochranný oděv/ochranné brýle/obličejový štít.",
+"P301+P310 PŘI POŽITÍ: Okamžitě volejte lékaře.",
+"P302+P352 PŘI STYKU S KŮŽÍ: Omyjte velkým množstvím vody a mýdla.",
+"P305+P351+P338 PŘI ZASAŽENÍ OČÍ: Několik minut opatrně vyplachujte vodou. Vyjměte kontaktní čočky, jsou-li nasazeny a pokud je lze vyjmout snadno. Pokračujte ve vyplachování.",
+"P501 Odstraňte obal předáním oprávněné osobě k nakládání s odpady nebo vrácením dodavateli."
+],
+"EUH": [
+"EUH208 Obsahuje mastné kyseliny, C18 (nenasycené), reakční produkty s diethylenetriaminem; amidy, C18 nenasycené, N-[3-(dimethylamino)propyl]; N-formylmorfolin. Může vyvolat alergickou reakci."
+]
+},
+"protiskluzova-prisada": {
+"signal": null,
+"picto": [],
+"obsahuje": null,
+"nonclass": "Směs není klasifikovaná jako nebezpečná podle nařízení (ES) č. 1272/2008.",
+"H": [],
+"P": [
+"P102 Uchovávejte mimo dosah dětí.",
+"P103 Před použitím si přečtěte údaje na štítku.",
+"P210 Chraňte před teplem, horkými povrchy, jiskrami, otevřeným ohněm a jinými zdroji zapálení. Zákaz kouření.",
+"P260 Nevdechujte prach."
+],
+"EUH": []
+},
+"detastop": {
+"signal": "Varování",
+"picto": [
+"GHS07",
+"GHS09"
+],
+"obsahuje": "2-oktyl-2H-isothiazol-3-on",
+"H": [
+"H315 Dráždí kůži.",
+"H317 Může vyvolat alergickou kožní reakci.",
+"H319 Způsobuje vážné podráždění očí.",
+"H400 Vysoce toxický pro vodní organismy.",
+"H411 Toxický pro vodní organismy, s dlouhodobými účinky."
+],
+"P": [
+"P101 Je-li nutná lékařská pomoc, mějte po ruce obal nebo štítek výrobku.",
+"P102 Uchovávejte mimo dosah dětí.",
+"P264 Po manipulaci důkladně omyjte ruce a zasažené části těla.",
+"P280 Používejte ochranné brýle/ochranné rukavice/ochranný oděv.",
+"P305+P351+P338 PŘI ZASAŽENÍ OČÍ: Několik minut opatrně vyplachujte vodou. Vyjměte kontaktní čočky, jsou-li nasazeny a pokud je lze vyjmout snadno. Pokračujte ve vyplachování.",
+"P333+P313 Při podráždění kůže nebo vyrážce: Vyhledejte lékařskou pomoc/ošetření.",
+"P391 Uniklý produkt seberte.",
+"P501 Odstraňte obsah/obal předáním oprávněné osobě k nakládání s odpady nebo vrácením dodavateli."
+],
+"EUH": []
+},
+"detastop-koncentrat": {
+"signal": "Nebezpečí",
+"picto": [
+"GHS02",
+"GHS05",
+"GHS07",
+"GHS09"
+],
+"obsahuje": "didecyl(dimethyl)amonium-chlorid; propan-2-ol; 2-oktyl-2H-isothiazol-3-on",
+"H": [
+"H226 Hořlavá kapalina a páry.",
+"H302 Zdraví škodlivý při požití.",
+"H314 Způsobuje těžké poleptání kůže a poškození očí.",
+"H317 Může vyvolat alergickou kožní reakci.",
+"H336 Může způsobit ospalost nebo závratě.",
+"H410 Vysoce toxický pro vodní organismy, s dlouhodobými účinky."
+],
+"P": [
+"P101 Je-li nutná lékařská pomoc, mějte po ruce obal nebo štítek výrobku.",
+"P102 Uchovávejte mimo dosah dětí.",
+"P280 Používejte ochranné rukavice/ochranné brýle/ochranný oděv/obličejový štít.",
+"P301+P330+P331 PŘI POŽITÍ: Vypláchněte ústa. NEVYVOLÁVEJTE zvracení.",
+"P303+P361+P353 PŘI STYKU S KŮŽÍ (nebo s vlasy): Veškeré kontaminované části oděvu okamžitě svlékněte. Opláchněte kůži vodou nebo osprchujte.",
+"P305+P351+P338 PŘI ZASAŽENÍ OČÍ: Několik minut opatrně vyplachujte vodou. Vyjměte kontaktní čočky, jsou-li nasazeny a pokud je lze vyjmout snadno. Pokračujte ve vyplachování.",
+"P310 Okamžitě volejte lékaře.",
+"P501 Odstraňte obsah/obal předáním oprávněné osobě k nakládání s odpady nebo vrácením dodavateli."
+],
+"EUH": [
+"EUH071 Způsobuje poleptání dýchacích cest."
+]
+},
+"detakryl-protiplisnovy": {
+"signal": "Varování",
+"picto": [
+"GHS07"
+],
+"obsahuje": "N-(3-aminopropyl)-N-dodecylpropan-1,3-diamin; 1,2-benzoisothiazol-3(2H)-on; 2-methyl-2H-isothiazol-3-on; oktilinon (ISO)",
+"H": [
+"H317 Může vyvolat alergickou kožní reakci.",
+"H412 Škodlivý pro vodní organismy, s dlouhodobými účinky."
+],
+"P": [
+"P101 Je-li nutná lékařská pomoc, mějte po ruce obal nebo štítek výrobku.",
+"P102 Uchovávejte mimo dosah dětí.",
+"P280 Používejte ochranné rukavice.",
+"P333+P313 Při podráždění kůže nebo vyrážce: Vyhledejte lékařskou pomoc/ošetření.",
+"P362+P364 Kontaminovaný oděv svlékněte a před opětovným použitím vyperte.",
+"P501 Odstraňte obsah/obal předáním oprávněné osobě k nakládání s odpady nebo vrácením dodavateli."
+],
+"EUH": [
+"EUH211 Pozor! Při postřiku se mohou vytvářet nebezpečné respirabilní kapičky. Nevdechujte aerosoly nebo mlhu."
+]
+}
+}
