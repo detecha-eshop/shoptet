@@ -1930,3 +1930,4 @@ html.dt-has-usetop .p-data-wrapper .p-short-description p{-webkit-line-clamp:2}
 .dt-mega li a:hover>span.dt-mega-t,.dt-mega li a:hover>span.dt-mega-ci,.dt-mega li a:hover small{text-decoration:none!important}
 /* v72 hover: infografika / před-po přes celou plochu obrázku */
 .p a.image .dt-img2{background:#F5F4EF!important;object-fit:contain}
+.p a.image .dt-img2{left:0!important;top:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;transform:none!important}
