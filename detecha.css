@@ -1279,3 +1279,12 @@ form.dt-buy .dt-calc-below{grid-column:1/-1;margin:16px 0 0!important}
 #ratingTab #rate-form,#ratingTab #formRating,#ratingTab .rate-wrapper{width:100%!important;max-width:none!important;float:none!important}
 .dt-rsum-r .dt-stars svg{width:20px;height:20px}
 #formRating .form-group,#formRating .form-control-wrapper,#formRating .form-control,#formRating textarea{width:100%!important;max-width:none!important}
+/* v28 výhody na titulce – obsah svisle na střed mezi hero a čárou (Shoptet přidával položkám spodní okraj 15 px) */
+.position--benefitHomepage .benefitBanner__item{margin:0!important}
+@media (min-width:1200px){.position--benefitHomepage .benefitBanner__item{padding:24px 8px!important}}
+@media (min-width:768px) and (max-width:1199px){.position--benefitHomepage.benefitBanner{padding:28px 0!important}}
+/* v28 karty článků – nadpis vždy na 2 řádky, perex pak začíná u všech karet na stejné výšce */
+@media (min-width:600px){
+.dt-post h3{min-height:2.3em}
+.news-wrapper .news-item h2{min-height:2.3em}
+}
