@@ -1533,7 +1533,7 @@ ul.dt-mega-cat img{padding:3px!important}
 .dt-swd-0{background:repeating-conic-gradient(#E6E9E2 0 25%,#fff 0 50%) 0 0/8px 8px}
 .dt-sw.is-on span{font-weight:600}
 .dt-sw.is-on .dt-swd{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--dt-green)}
-.dt-sw:hover span{color:var(--dt-green)}
+@media (hover:hover){.dt-sw:hover span{color:var(--dt-green)}}
 .dt-sw:focus-visible{outline:2px solid var(--dt-green);outline-offset:2px;border-radius:6px}
 #products .product.dt-chide{display:none!important}
 .dt-cempty{padding:28px 24px;margin:0 0 24px;border:1px dashed #C9CFC3;border-radius:12px;text-align:center;font-size:15px;color:#454B43}
