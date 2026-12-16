@@ -1933,3 +1933,11 @@ html.dt-has-usetop .p-data-wrapper .p-short-description p{-webkit-line-clamp:2}
 .p a.image .dt-img2{left:0!important;top:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;transform:none!important}
 /* v73 zarovnání: benefity na titulce lícují s textem nad nimi */
 @media (min-width:768px){.position--benefitHomepage .benefitBanner__item{padding-left:0!important;padding-right:16px!important}}
+/* v75 mega menu s víc než 6 produkty: 2 řádky vodorovných dlaždic (nízké, celé popisy) */
+@media (min-width:1100px){
+  .dt-mega ul.dt-mega-cat.dt-mega-2r{grid-template-columns:repeat(var(--n,4),minmax(0,1fr))!important;gap:14px 22px!important}
+  .dt-mega ul.dt-mega-2r li a{flex-direction:row!important;align-items:center!important;text-align:left!important;gap:14px!important}
+  .dt-mega ul.dt-mega-2r .dt-mega-ci{flex:0 0 104px!important;width:104px!important;height:104px!important;aspect-ratio:1/1;margin:0!important}
+  .dt-mega ul.dt-mega-2r .dt-mega-t{align-items:flex-start!important;text-align:left!important;min-width:0}
+  .dt-mega ul.dt-mega-2r .dt-mega-t small{-webkit-line-clamp:3!important;text-align:left}
+}
