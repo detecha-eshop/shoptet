@@ -1149,7 +1149,7 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
   function dstr(d,t){var tm=new Date(t.getFullYear(),t.getMonth(),t.getDate()+1);if(same(d,tm))return 'zítra';return DV[d.getDay()]+' '+d.getDate()+'. '+(d.getMonth()+1)+'.';}
   function sstr(d,t){if(same(d,t))return 'ještě dnes';var tm=new Date(t.getFullYear(),t.getMonth(),t.getDate()+1);if(same(d,tm))return 'zítra';return DV[d.getDay()]+' '+d.getDate()+'. '+(d.getMonth()+1)+'.';}
   function lft(m){var h=Math.floor(m/60),mm=m%60;return (h?h+' h ':'')+mm+' min';}
-  var TR='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7"/><circle cx="7" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></svg>';
+  var TR='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/></svg>';
   function pdp(){var f=document.getElementById('product-detail-form');if(!f||f.classList.contains('dt-onreq'))return;var c=calc();
     var box=f.querySelector('.dt-dlv');if(!box){var b=f.querySelector('.p-to-cart-block');if(!b)return;box=document.createElement('div');box.className='dt-dlv';box.setAttribute('aria-live','polite');b.parentNode.insertBefore(box,b.nextSibling);}
     var tr=f.querySelector('.dt-trust');if(tr&&box.nextElementSibling!==tr)tr.parentNode.insertBefore(box,tr);
