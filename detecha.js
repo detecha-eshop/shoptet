@@ -1450,10 +1450,10 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
     function k(e){if(e.key==='Escape')close();}
     d.addEventListener('click',function(e){if(e.target===d||e.target.closest('.dt-refm-x'))close();});document.addEventListener('keydown',k);
     document.body.appendChild(d);document.documentElement.classList.add('dt-noscroll');d.querySelector('.dt-refm-x').focus();}
-  function refs(list){if(!list||!list.length||document.querySelector('.dt-refs'))return;var host=tabsHost();if(!host)return;
+  function refs(list){if(!list||!list.length||document.querySelector('.dt-refs'))return;var pdi=document.querySelector('.p-detail-inner');var host=pdi?{parentNode:pdi.parentNode}:null;if(!host)return;
     var s=document.createElement('section');s.className='dt-refs';s.id='reference';
     s.innerHTML='<div class="dt-refs-h"><h2>Kde už naše barva slouží</h2><p>Skutečné realizace zákazníků a aplikačních firem.</p></div><div class="dt-refs-row">'+list.map(function(r,i){return '<button type="button" class="dt-ref" data-i="'+i+'"><span class="dt-ref-img"><img src="'+esc(r.m)+'" alt="'+esc(r.t)+'" loading="lazy" width="610" height="488" onerror="this.onerror=null;this.src=\''+esc(r.i[0])+'\'">'+(r.ba?'<em>Před a po</em>':'')+(r.i.length>1?'<i>'+r.i.length+' fotek</i>':'')+'</span><span class="dt-ref-t">'+esc(r.t)+'</span>'+(r.p&&r.t.indexOf(r.p)<0?'<span class="dt-ref-p">'+esc(r.p)+'</span>':'')+'</button>';}).join('')+'</div>';
-    host.parentNode.insertBefore(s,host);
+    pdi.parentNode.insertBefore(s,pdi.nextSibling);
     s.addEventListener('click',function(e){var b=e.target.closest('.dt-ref');if(b)modal(list[+b.dataset.i]);});}
   function tips(list){if(!list||!list.length||document.querySelector('.dt-tips'))return;var anchor=document.querySelector('.dt-pfaq')||document.querySelector('.dt-relband');var host=tabsHost();
     var s=document.createElement('section');s.className='dt-tips';s.innerHTML='<h2>Tipy od specialistů Detechy</h2><div class="dt-tips-g">'+list.map(function(t){return '<div class="dt-tipc"><strong>'+esc(t[0])+'</strong><p>'+esc(t[1])+'</p></div>';}).join('')+'</div>';
@@ -1463,8 +1463,10 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
       sec.innerHTML='<div class="dt-faq-l"><h2>Časté dotazy</h2><p class="dt-faq-more">Odpovídají specialisté Detechy. Nenašli jste odpověď? <a href="mailto:poradna@detecha.cz">Napište do poradny</a>.</p></div><div class="dt-faq-r"></div>';
       if(anchor)anchor.parentNode.insertBefore(sec,anchor);else if(host)host.parentNode.insertBefore(sec,host.nextSibling);else return;}
     var r=sec.querySelector('.dt-faq-r');if(!r||r.dataset.dtMore)return;r.dataset.dtMore='1';
-    var have={};r.querySelectorAll('summary').forEach(function(s){have[s.textContent.trim().toLowerCase()]=1;});
-    list.forEach(function(q){if(have[q[0].toLowerCase()])return;var d=document.createElement('details');d.innerHTML='<summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p>';r.appendChild(d);});
+    function tk(x){return x.toLowerCase().replace(/[^a-zá-ž0-9 ]/g,' ').split(/\s+/).filter(function(w){return w.length>3;});}
+    var seen=[].map.call(r.querySelectorAll('summary'),function(s){return tk(s.textContent);});
+    function dup(t){return seen.some(function(o){var c=t.filter(function(w){return o.indexOf(w)>=0;}).length;return c/Math.max(1,Math.min(t.length,o.length))>=0.6;});}
+    list.forEach(function(q){var t=tk(q[0]);if(dup(t))return;seen.push(t);var d=document.createElement('details');d.innerHTML='<summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p>';r.appendChild(d);});
     var all=r.querySelectorAll('details');if(all.length>8){[].slice.call(all,8).forEach(function(d){d.classList.add('dt-faq-hid');});var b=document.createElement('button');b.type='button';b.className='dt-faq-all';b.textContent='Zobrazit další dotazy ('+(all.length-8)+')';b.addEventListener('click',function(){r.querySelectorAll('.dt-faq-hid').forEach(function(d){d.classList.remove('dt-faq-hid');});b.remove();});r.appendChild(b);}
     try{var ld={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[].map.call(r.querySelectorAll('details'),function(d){return {"@type":"Question","name":d.querySelector('summary').textContent,"acceptedAnswer":{"@type":"Answer","text":d.querySelector('p').textContent}};})};document.querySelectorAll('script[data-dt-faq]').forEach(function(x){x.remove();});var sc=document.createElement('script');sc.type='application/ld+json';sc.setAttribute('data-dt-faq','1');sc.textContent=JSON.stringify(ld);document.head.appendChild(sc);}catch(e){}}
   function go(){fetch(base.replace(/\/$/,'')+'/data/pdp.json').then(function(r){return r.json();}).then(function(d){var p=d[slug];if(!p)return;try{refs(p.refs);}catch(e){}try{faq(p.faq);}catch(e){}try{tips(p.tips);}catch(e){}}).catch(function(){});}

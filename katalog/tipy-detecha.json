@@ -1,1397 +1,1561 @@
 {
-  "_meta": {
-    "source": "https://www.detecha.cz/tipy-a-triky/",
-    "scraped": "2026-12-16",
-    "tips_tags_source": "site (tagy z filtru na webu, ověřeno proti všem 31 filtrovacím URL /tipyatriky/<slug>/)",
-    "qa_tags_source": "inferred (web Q&A neštítkuje – produkty/povrchy odvozeny z textu otázky a odpovědi)",
-    "surfaces_vocab": [
-      "auto",
-      "balkon",
-      "bazen",
-      "beton",
-      "drevo",
-      "garaz",
-      "kov",
-      "proti-plisni",
-      "rez",
-      "sklep",
-      "strecha"
-    ],
-    "not_sold_products": [
-      "tlumex-special"
-    ],
-    "notes": "Texty doslovně z webu (innerText, odstavce oddělené \\n\\n). answer_short_cs a question_cs jsou redakční shrnutí, ne citace."
-  },
-  "tips": [
-    {
-      "title": "Estedien EK 90 – správná penetrace",
-      "text": "Estedien EK 90 lze použít na různé druhy savých materiálů – jako beton, kámen, zámková dlažba – vždy penetrujte pouze naředěnou barvou v poměru 1 : 1 s ředidlem S 6005. Nepoužívejte penetrace od jiných výrobců!",
-      "products": [
-        "estedien-ek-90"
-      ],
-      "surfaces": [
-        "beton"
-      ]
-    },
-    {
-      "title": "Jak opravit praskliny v betonu",
-      "text": "Výtluky a praskliny v betonovém podkladu lze vyspravit přímo naším Epoxybanem, který můžete zahustit křemičitým pískem. Nejdříve ovšem penetrujte naředěnou a natuženou barvou.",
-      "products": [
-        "epoxyban"
-      ],
-      "surfaces": [
-        "balkon",
-        "beton",
-        "garaz",
-        "sklep"
-      ]
-    },
-    {
-      "title": "Natíráte žumpu, jímku, septik?",
-      "text": "Ideální odolnost a izolační vlastnosti má Tlumex plast plus.",
-      "products": [
-        "tlumex-plast-plus"
-      ],
-      "surfaces": []
-    },
-    {
-      "title": "Máte dřevo natřené tenkovrstvou lazurou a chcete nátěr obnovit?",
-      "text": "Po jemném zbroušení lze použít naše Karbolineum extra.",
-      "products": [
-        "karbolineum-extra"
-      ],
-      "surfaces": [
-        "drevo"
-      ]
-    },
-    {
-      "title": "Ekoban lak – pozor na vlhkost v podkladu",
-      "text": "Dávejte pozor na případnou vlhkost v podkladu, nátěr by mohl udělat mléčné mapy.",
-      "products": [
-        "ekoban-lak"
-      ],
-      "surfaces": [
-        "beton"
-      ]
-    },
-    {
-      "title": "Co dělat s málo savou stěrkou",
-      "text": "Zde nejlépe použít dvousložkový nátěr Epoxyban.",
-      "products": [
-        "epoxyban"
-      ],
-      "surfaces": [
-        "beton",
-        "garaz",
-        "sklep"
-      ]
-    },
-    {
-      "title": "Slabší vrstvy dříve uschnou",
-      "text": "Vždy je lepší dělat více slabších vrstev, než méně silnějších.",
-      "products": [
-        "izoban"
-      ],
-      "surfaces": [
-        "balkon",
-        "bazen",
-        "garaz"
-      ]
-    },
-    {
-      "title": "Beton je potřeba mít odizolovaný",
-      "text": "Jinak hrozí spodní vlhkost a po nátěru případné problémy s odlupováním barvy.",
-      "products": [
-        "ekoban",
-        "ekoban-forte",
-        "ekoban-forte-plus",
-        "ekoban-lak",
-        "epoxyban",
-        "estedien-ek-90",
-        "izoban"
-      ],
-      "surfaces": [
-        "beton",
-        "garaz"
-      ]
-    },
-    {
-      "title": "Zbavte se plísně na stěnách jednou provždy",
-      "text": "Detastop plíseň zlikviduje, malířský nátěr Detakryl má vysoké překrývací schopnosti a preventivní účinky.",
-      "products": [
-        "detakryl-protiplisnovy",
-        "detastop",
-        "detastop-koncentrat"
-      ],
-      "surfaces": [
-        "proti-plisni"
-      ]
-    },
-    {
-      "title": "Černý nátěr na lepenkovou střechu?",
-      "text": "Tlumex plast plus je ideální volbou.",
-      "products": [
-        "tlumex-plast-plus"
-      ],
-      "surfaces": [
-        "strecha"
-      ]
-    },
-    {
-      "title": "Komfortnější nátěr než Izoban?",
-      "text": "Přetřete ho Epoxybanem (bez ředění).",
-      "products": [
-        "epoxyban",
-        "izoban"
-      ],
-      "surfaces": [
-        "balkon",
-        "bazen",
-        "garaz"
-      ]
-    },
-    {
-      "title": "Chcete stříbrný nátěr na střechu?",
-      "text": "Použijte Alunu – neloupe se a má dlouhou životnost.",
-      "products": [
-        "aluna"
-      ],
-      "surfaces": [
-        "kov",
-        "strecha"
-      ]
-    },
-    {
-      "title": "Jak opravit nesoudržný podklad v bazénu a vylepšit jeho izolační vlastnosti?",
-      "text": "Doporučujeme pod Izoban použít hydroizolační hmotu od firmy WEBER – a to TERIZOL. Soudržnost těchto hmot je odzkoušena z praxe. Penetraci na stěrku provádějte přímo naředěným Izobanem.",
-      "products": [
-        "izoban"
-      ],
-      "surfaces": [
-        "bazen"
-      ]
-    },
-    {
-      "title": "Jak vyspravit mikrotrhliny na balkóně?",
-      "text": "Na balkóny s terasovou dlažbou můžete použít Estedien EK 90 – vyspraví trhliny a zlepší izolační vlastnosti. Podklad musí být ovšem savý!",
-      "products": [
-        "estedien-ek-90"
-      ],
-      "surfaces": [
-        "balkon"
-      ]
-    },
-    {
-      "title": "Jak opravit poškozenou lepenkovou střechu?",
-      "text": "Na opravu a nátěr poškozené lepenkové střechy lze použít Tlumex plast plus. Lokální prasklinky v lepence lze opravit samotnou barvou zahuštěnou dřevěnými pilinami, případně kaolínem apod. Následně přetřete celistvě samotnou barvou.",
-      "products": [
-        "tlumex-plast-plus"
-      ],
-      "surfaces": [
-        "strecha"
-      ]
-    },
-    {
-      "title": "S vodou ředitelnými barvami se v interiéru lépe pracuje",
-      "text": "Neobtěžuje vás zápach z rozpouštědel.",
-      "products": [
-        "ekoban",
-        "ekoban-forte",
-        "ekoban-forte-plus",
-        "ekoban-lak"
-      ],
-      "surfaces": []
-    },
-    {
-      "title": "Ani ta nejlepší barva nedokáže zpevnit nesoudržný beton",
-      "text": "Vždy je potřeba mechanicky nesoudržné části betonu odstranit. Následně lokálně opravit pevnou stěrkou, tmelem, nivelační hmotou, apod. Až poté provést samotný nátěr.",
-      "products": [
-        "ekoban",
-        "ekoban-forte",
-        "ekoban-forte-plus",
-        "ekoban-lak",
-        "epoxyban",
-        "estedien-ek-90",
-        "izoban"
-      ],
-      "surfaces": [
-        "beton",
-        "garaz",
-        "sklep"
-      ]
-    },
-    {
-      "title": "Pokud nespotřebujete celý obsah balení, pečlivě jej uzavřete",
-      "text": "Zabráníte tak jeho znehodnocení.",
-      "products": [
-        "aluna",
-        "detakryl-protiplisnovy",
-        "detastop",
-        "detastop-koncentrat",
-        "ekoban",
-        "ekoban-forte",
-        "ekoban-forte-plus",
-        "ekoban-lak",
-        "epoxyban",
-        "estedien-ek-90",
-        "fest-primer",
-        "izoban",
-        "karbolineum-extra",
-        "protiskluzova-prisada",
-        "superfest",
-        "superkov",
-        "superkov-satin",
-        "tlumex-plast",
-        "tlumex-plast-plus",
-        "tlumex-special"
-      ],
-      "surfaces": [
-        "auto",
-        "balkon",
-        "bazen",
-        "beton",
-        "drevo",
-        "garaz",
-        "kov",
-        "proti-plisni",
-        "rez",
-        "sklep",
-        "strecha"
-      ],
-      "generic": true,
-      "not_sold_products": [
-        "tlumex-special"
-      ]
-    },
-    {
-      "title": "Pozor na teplotu při natírání",
-      "text": "Zejména v letním období nenatírejte při vysokých letních teplotách, barva by vám zvrásněla.",
-      "products": [
-        "superfest",
-        "superkov",
-        "superkov-satin"
-      ],
-      "surfaces": [
-        "kov",
-        "strecha"
-      ]
-    },
-    {
-      "title": "Víte, že 90 % úspěchu je dáno správnou přípravou podkladu?",
-      "text": "Věnujte ji prosím velkou pozornost. Pečlivá příprava se vyplatí.",
-      "products": [
-        "aluna",
-        "detakryl-protiplisnovy",
-        "detastop",
-        "detastop-koncentrat",
-        "ekoban",
-        "ekoban-forte",
-        "ekoban-forte-plus",
-        "ekoban-lak",
-        "epoxyban",
-        "estedien-ek-90",
-        "fest-primer",
-        "izoban",
-        "karbolineum-extra",
-        "protiskluzova-prisada",
-        "superfest",
-        "superkov",
-        "superkov-satin",
-        "tlumex-plast",
-        "tlumex-plast-plus",
-        "tlumex-special"
-      ],
-      "surfaces": [
-        "auto",
-        "balkon",
-        "bazen",
-        "beton",
-        "drevo",
-        "garaz",
-        "kov",
-        "proti-plisni",
-        "rez",
-        "sklep",
-        "strecha"
-      ],
-      "generic": true,
-      "not_sold_products": [
-        "tlumex-special"
-      ]
-    },
-    {
-      "title": "Rosa ráno i večer nadělá při natírání střechy velkou neplechu",
-      "text": "Doporučujeme nenatírat brzy ráno nebo pozdě večer.",
-      "products": [
-        "superfest",
-        "superkov",
-        "superkov-satin"
-      ],
-      "surfaces": [
-        "kov",
-        "strecha"
-      ]
-    },
-    {
-      "title": "Zbavte se plísně na stěnách jednou provždy",
-      "text": "Detastop bude mít ještě spolehlivější účinek, pokud ho aplikujete na vlhký poklad nebo při vyšší vlhkosti vzduchu.",
-      "products": [
-        "detastop",
-        "detastop-koncentrat"
-      ],
-      "surfaces": [
-        "proti-plisni"
-      ]
-    }
+ "_meta": {
+  "source": "https://www.detecha.cz/tipy-a-triky/",
+  "scraped": "2026-12-16",
+  "tips_tags_source": "site (tagy z filtru na webu, ověřeno proti všem 31 filtrovacím URL /tipyatriky/<slug>/)",
+  "qa_tags_source": "inferred (web Q&A neštítkuje – produkty/povrchy odvozeny z textu otázky a odpovědi)",
+  "surfaces_vocab": [
+   "auto",
+   "balkon",
+   "bazen",
+   "beton",
+   "drevo",
+   "garaz",
+   "kov",
+   "proti-plisni",
+   "rez",
+   "sklep",
+   "strecha"
   ],
-  "qa": [
-    {
-      "question": "Pred pár mesiacmi som natrel betónovú podlahu v garáži náterom Izoban (penetrácia + tri vrstvy). Podlahu som nechal vyschnúť niekoľko dní, potom som tam bežne parkoval auto (vačšinou na noc). Po pár dňoch sa mi na miestach pod kolesami začali objavovať na farbe pľuzgiere a na jednom mieste sa farba na kúsku odlúpila. Chcel by som sa Vás spýtať, či by som mohol natrieť dva pásy pod kolesá náterom Epoxyban, ktorý by mohol zvládnuť zaťaženie kolies, priamo na už existujúci Izoban náter? Bude potrebné existujúci Izoban náter nejako zdrsniť napr. drôtenou kefou? Bude potrebný penetračný náter?",
-      "lang": "sk",
-      "question_cs": "Můžu na garážovou podlahu natřenou Izobanem přetřít pásy pod kola Epoxybanem a je potřeba starý nátěr zdrsnit nebo penetrovat?",
-      "answer": "Epoxyban můžete přes Izoban použít, ovšem bez ředění. Dále je důležité, aby byl nátěr Izobanem dostatečně vyzrálý a neobsahoval žádná neodtěkaná rozpouštědla. To by po takové době nemělo hrozit.\n\nNesoudržná místa určitě mechanicky odstraňte. Lehké zdrsnění brusným papírem také můžete provést. Důsledně ovšem odsajte nečistoty, zbytky barev a rovněž co nejlépe odmastěte natíraný povrch.",
-      "answer_short_cs": "Epoxyban lze přes Izoban použít, ale bez ředění; nátěr Izobanem musí být dostatečně vyzrálý a bez neodtěkaných rozpouštědel. Nesoudržná místa mechanicky odstraňte, povrch můžete lehce zdrsnit brusným papírem, pak důkladně odsajte nečistoty a odmastěte.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "epoxyban",
-        "izoban"
-      ],
-      "surfaces": [
-        "garaz",
-        "beton"
-      ]
-    },
-    {
-      "question": "Mám dotaz ohledně nátěru betonové podlahy v garáži, podlaha je kletovaná a tím pádem moc nesavá. Podle Vaší poradny jsem vyčetl, že bych měl podlahu natřít rovnou nátěrem a nedávat penetraci 1 : 1 Izoban s ředidlem. Pokud bych se rozhodl i tak pro penetraci a až potom na klasický nátěr neředěným Izobanem, jak dlouho musím čekat na vytvrdnutí mezi jednotlivými vrstvami? Pro představu, natřu podlahu penetrací = Izoban s ředidlem a počkám jak dlouho než provedu nátěr neředěným? A pokud se rozhodnu dát i druhou vrstvu jak dlouho musím počkat?",
-      "answer": "Prvním penetračním, tedy naředěným Izobanem určitě nic nezkazíte.\n\nNásledné vrstvy by se měli aplikovat po odtěkání rozpouštědel. Toho známkou je, že nátěr je nelepivý. Zpravidla se k následné vrstvě přistupuje druhý den. Lépe je vždy nanášet slabší vrstvu. Silnou vrstvou může dojít k tomu, že barva déle dozrává a nátěr může být naměklý. Takže raději celkem 3 vrstvy (včetně penetrační), než pouze 2 silné.",
-      "answer_short_cs": "Penetrace naředěným Izobanem nic nezkazí. Další vrstvy nanášejte po odtěkání rozpouštědel (nátěr je nelepivý), zpravidla druhý den. Lepší jsou slabší vrstvy – raději celkem 3 vrstvy (včetně penetrační) než 2 silné.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "izoban"
-      ],
-      "surfaces": [
-        "garaz",
-        "beton"
-      ]
-    },
-    {
-      "question": "Chystám se na nátěr nově stavěného dřevníku a vnějších přesahů krovů na domě (cca 15 let stará konstrukce). Dostal jsem tip na Karbolineum a jeho vlastnosti mne natolik zaujaly, že jsem se rozhodl ho použít. Preferuji bezbarvý nátěr pro zachování přirozeného vzhledu dřeva. V technickém listu jsem se dočetl, že bezbarvá varianta postrádá UV ochranu a měla by se použít v kombinaci s jinou pigmentovanou variantou. Prosím o vysvětlení… Znamená to, že pokud použiji v exteriéru pouze bezbarvý nátěr (dvě vrstvy), že bude ochrana nedostatečná, nebo bude potřeba obnovovat nátěr častěji? Prosím o vysvětlení v čem bude rozdíl.",
-      "answer": "Rozdíl je v tom, že pod bezbarvým provedením dřevo dříve zešedne. Někdo ovšem preferuje přirozené stárnutí dřeva a tento proces mu nevadí. UV ochranu v nátěru tvoří právě pigmenty. Preventivní ochrana proti plísním, mechům a houbám je stejná u tónovaných odstínů i u bezbarvé.",
-      "answer_short_cs": "Pod bezbarvým Karbolineem dřevo dříve zešedne, protože UV ochranu tvoří pigmenty. Preventivní ochrana proti plísním, mechům a houbám je u bezbarvého i tónovaných odstínů stejná.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "karbolineum-extra"
-      ],
-      "surfaces": [
-        "drevo"
-      ]
-    },
-    {
-      "question": "Zakoupil jsem barvu na podlahu, při čištění betonu jsem zjistil, že bude potřebovat srovnat podlahu, místy mám rozdíl výšky až 1cm. Bude se jednat o podlahu v dílně (cca 20 m2), kde bude stát mimo jiné i motocykl. Dokážete mi doporučit nějakou vhodnou stěrku pod barvu a dobu jejího zrání?",
-      "answer": "Důležité je, aby stěrka byla savá a měla pevnostní parametry na uvedený typ zátěže. Dobré reference jsme měli na stěrku od firmy MAPEI s názvem NOVOPLAN maxi. Stěrku nechte vyzrát alespoň 10 dní po aplikaci.\n\nDoporučuji stěrku neuzavírat žádnou penetrací. Penetrujete přímo naředěným Epoxybanem v doporučeném poměru naředění 2 : 1 s ředidlem S 6300.",
-      "answer_short_cs": "Stěrka musí být savá a mít pevnost na danou zátěž – dobré zkušenosti jsou s MAPEI NOVOPLAN maxi; nechte ji vyzrát alespoň 10 dní. Stěrku neuzavírejte penetrací, penetrujte přímo Epoxybanem naředěným 2 : 1 s ředidlem S 6300.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "epoxyban"
-      ],
-      "surfaces": [
-        "beton",
-        "garaz"
-      ]
-    },
-    {
-      "question": "Natírám palubky do podhledu střechy Karbolineem. První nátěr se dokonale vsákl do dřeva. Druhou vrstvu jsem natíral min. 2 dny po prvním, takže první vrstva měla dostatek času se vsáknout a uschnout. Zasychání druhé vrstvy trvá podstatně déle a i přesto, že jsem myslím, dodržel postup výrobce, zůstávají lesklá místa. Tak co jsem udělal špatně?",
-      "answer": "Důležité je před nátěrem palubky přebrousit. Sjednotíte tím více savost podkladu. Karbolineum má vlastnost delšího dosychání než jiné obdobné lazury. Je to úmyslně, aby se účinné látky vsákly co nejhlouběji do dřeva.\nProblém lesklých skvrn vznikl podle všeho z důvodu, že v těchto místech byla savost dřeva nižší a na povrchu zůstalo více nátěrové hmoty. I z tohoto důvodu to chtělo nanášet Karbolineum v druhé vrstvě pouze, dokud má podklad ještě tendenci vsakovat nátěr. Takže tam přišlo více barvy, než bylo žádoucí. Jediná možnost na nápravu je, pokud není ještě nátěr doschlý, zlehka setřít přebytečnou hmotu štětcem, nebo opatrně např. houbičkou či kusem látky, která nepouští vlákna.",
-      "answer_short_cs": "Palubky před nátěrem přebruste, sjednotíte savost. Karbolineum záměrně dosychá déle; druhou vrstvu nanášejte jen dokud ji podklad vsakuje. Přebytek na lesklých místech lze, dokud nátěr nezaschl, zlehka setřít štětcem, houbičkou nebo látkou, která nepouští vlákna.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "karbolineum-extra"
-      ],
-      "surfaces": [
-        "drevo"
-      ]
-    },
-    {
-      "question": "Máme zakoupenou lazuru Karbolineum extra odstín Pinie. Máme dřevem obložen dům, barva se loupe a je vyšisovaná. Obrousíme a budeme natírat. Zajímá mě, do jak vysoké venkovní teploty se doporučuje barvu používat a po jaké době po prvním nátěru uskutečnit nátěr druhý.",
-      "answer": "Postup obroušením je určitě správný. Co se týká teplot, tak nějaký určitý limit není určený. Je to spíše na pocitu, tak aby barva ještě při vyšších teplotách měla dobrý rozliv a dřevo nebylo příliš rozpálené.\n\nNa druhou stranu pozor na zbytkovou vlhkost ve dřevě. Zejména při současném počasí vlivem deště a vysoké vlhkosti dřeva se tak může stát. S tím souvisí i delší dosychání nátěrů obecně. První vrstva se zpravidla vsákne velmi rychle. Záleží samozřejmě na kondici dřeva. Takže ve chvíli, kdy nátěr nedolepuje a opravdu vidíte, že se vsáknul, tak můžete aplikovat druhou vrstvu. Zpravidla to bývá po 1 až 3 dnech.\n\nRovněž si pohlídejte, abyste při druhé vrstvě nenanesla moc lazury. Natírejte do chvíle, kdy ještě lazura vsakuje do podkladu. Nános by neměl tvořit lesklý film. Přebytečnou barvu setřete hadrem.",
-      "answer_short_cs": "Pevný teplotní limit není – barva musí mít dobrý rozliv a dřevo nemá být příliš rozpálené; pozor na zbytkovou vlhkost dřeva. Druhou vrstvu naneste, až se první vsákne a nedolepuje, zpravidla po 1 až 3 dnech. Nános nemá tvořit lesklý film, přebytek setřete hadrem.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "karbolineum-extra"
-      ],
-      "surfaces": [
-        "drevo"
-      ]
-    },
-    {
-      "question": "Řeším čím utěsnit (přetřít) starou nezastřešenou balkonovou dlažbu. Nevím totiž, kde ve spárách zatéká a nechce se mi celou plochu demontovat a dělat novu izolaci. Dlažba je na jedné straně u domu a na druhé se svažuje k okapu. Jde mi o to, zdali nejdřív na přechodu domu (nad dlažbou u domu je do výšky 10 cm omítka a nad ní už nová fasáda) a dlažby nejprve použít např. nějaký těsnící pás a poté Izoban na podlahy, nebo mi doporučíte jiný výrobek typu Tekutá dlažba.",
-      "answer": "Na omítku můžete Izoban bez problému použít. Pouze je třeba počítat s tím, že není paropropustný.\n\nS dlažbou je to složitější. Pokud je glazovaná, to znamená hladká, nesavá, tak bych to nedoporučoval. Pokud by se jednalo např. o teraso, které není glazované a má jakousi pórovitost, pak by to mohlo fungovat. Izoban má izolační vlastnosti, takže nějakým průsakům je schopen zamezit.",
-      "answer_short_cs": "Izoban lze použít na omítku, ale není paropropustný. Na glazovanou (hladkou, nesavou) dlažbu ho nedoporučujeme; na neglazovanou pórovitou dlažbu (např. teraso) může fungovat a díky izolačním vlastnostem zamezí průsakům.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "izoban"
-      ],
-      "surfaces": [
-        "balkon"
-      ]
-    },
-    {
-      "question": "Jaký je prosím rozdíl mezi barvou SUPERKOV a SUPERKOV SATIN? Mám to na starší vodorovnou plechovou střechu.",
-      "answer": "Superkov mat je matný a Superkov satin hedvábně lesklý. Oba jsou to alkydové syntetické nátěry. Superkov Satin je navíc uretizovaný. To znamená, že má o něco lepší rozliv a kryvost. Takže jako hlavní ukazatel bych pro Vás viděl, zda nátěr chcete v matu. Mat také rovněž o něco rychleji dosychá.",
-      "answer_short_cs": "Superkov (mat) je matný, Superkov satin hedvábně lesklý; oba jsou alkydové syntetické nátěry. Satin je navíc uretizovaný, takže má o něco lepší rozliv a kryvost; mat o něco rychleji dosychá.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "superkov",
-        "superkov-satin"
-      ],
-      "surfaces": [
-        "kov",
-        "strecha"
-      ]
-    },
-    {
-      "question": "Je možné na betonový povrch natřený barvou Betex 2 v 1 provést nátěr dvousložkovou barvou Epoxyban? Tento nátěr málo odolává pneumatikám.",
-      "answer": "Neměl by to být problém. Je ovšem nutné nanést Epoxyban na soudržnou vrstvu, která se neolupuje. Případně nátěr odstranit. Pokud budete dávat Epoxyban přímo přes Betex, tak určitě bez ředění!",
-      "answer_short_cs": "Ano, ale Epoxyban nanášejte jen na soudržnou vrstvu, která se neolupuje (jinak starý nátěr odstraňte). Přímo přes Betex vždy bez ředění.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "epoxyban"
-      ],
-      "surfaces": [
-        "beton",
-        "garaz"
-      ]
-    },
-    {
-      "question": "Mám dotaz k výrobku Tlumex plast. Na etiketě je napsáno, že výrobek je určen k přímému použití a nemusí se ředit. Tekutý vypadá celkem dobře, ale stříkací pistole nemůže barvu nasát – vzduch jde zpět do barvy. Tlak vzduchu je dostatečný. Řidší barvu pistole natáhne bez problémů. Znamená to, že bych měl Tlumex plast také naředit? Chtěl bych nastříkat přeci jen silnější vrstvu a při naředění se bojím stékání.",
-      "answer": "Na stříkání je lepší Tlumex plast plus. Z tohoto důvodu bych doporučil použít ten. Navíc na Tlumex plast plus máme udělané atesty na stříkací techniku od firmy Wagner. Atest je uložen na našich stránkách přímo u výrobku.",
-      "answer_short_cs": "Na stříkání je lepší Tlumex plast plus, který má atesty na stříkací techniku Wagner (atest je na webu u výrobku).",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "tlumex-plast",
-        "tlumex-plast-plus"
-      ],
-      "surfaces": [
-        "auto"
-      ]
-    },
-    {
-      "question": "Rád bych si podlahu v dílně natřel Izobanem. Mám dva dotazy. První je, že jsem podlahu v dílně vybetonoval a nakonec vylil nivelační stěrkou. Je potřeba před prvním nátěrem podlahu zdrsnit a pak penetrovat? Druhý dotaz je, zda mohu použít do Izobanu použít Detecha protiskluzová přísadu, podle návodu na vašich stránkách se zmiňujete pouze o Epoxybanu, ale je uvedeno, že lze použít i do jiných nátěrových hmot.",
-      "answer": "U nivelační stěrky je podstatné, aby měla savé vlastnosti. Zbroušení před samotným nátěrem není od věci a můžete tím zlepšit pórovitost podkladu. Díky tomu se nátěr ještě lépe zapenetruje do podkladu. Před první naředěnou vrstvou ovšem důkladně odsajte prach. Protiskluzovou přísadu lze aplikovat i do Izobanu. Přidává se do poslední vrstvy.",
-      "answer_short_cs": "Nivelační stěrka musí být savá; zbroušení před nátěrem zlepší pórovitost a penetraci, před první naředěnou vrstvou důkladně odsajte prach. Protiskluzovou přísadu lze přidat i do Izobanu – přidává se do poslední vrstvy.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "izoban",
-        "protiskluzova-prisada"
-      ],
-      "surfaces": [
-        "beton"
-      ]
-    },
-    {
-      "question": "Pokud použiju Tlumex plast plus na opravu staré střechy s lepenkou a betonem, je potom možné na Tlumex plast plus nanést adhezní můstek a na adhezní můstek betonový potěr na to flexi lepidlo a pak dlažbu?",
-      "answer": "Záleží o jaký adhezní můstek by se jednalo. To byste musel konzultovat s výrobcem tohoto produktu. Je třeba si uvědomit, že Tlumex plast plus je asfaltový nátěr a ten se s mnoha materiály nesnáší.",
-      "answer_short_cs": "Záleží na konkrétním adhezním můstku – konzultujte to s jeho výrobcem. Tlumex plast plus je asfaltový nátěr a ten se s mnoha materiály nesnáší.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "tlumex-plast-plus"
-      ],
-      "surfaces": [
-        "strecha"
-      ]
-    },
-    {
-      "question": "V garáži mám novou betonovou podlahu od loňského podzimu a chtěl bych ji natřít epoxidovým nátěrem Detecha Epoxyban. Bohužel jsem si při stěhování nevšiml, že se mi tam rozlil motorový olej, který tam byl celou zimu až do minulého týdne. Mám v plánu povrchově obrousit beton, aby se očistil, ale bojím se že to bude nasáklé do hloubky. Máte s hloubkovým vyčištěním takovéhoto povrchu od oleje nějaké zkušenosti? Aby na to nátěr přilnul. Nerad bych odbrušoval několik cm v tom místě, nemám představu do jaké hloubky mohl olej nasáknout.",
-      "answer": "Bohužel mne nenapadá jiné řešení. Odmaštění saponátem má v případě olejů své limity a navíc je, jak píšete beton kontaminovaný olejem do hloubky. Povrchové zbroušení je určitě správná volba a následně bych znova beton odmastil. Zkuste perchloretylen, to je velmi dobré odmašťovadlo.\n\nNásledný postup standardní. Barvu 1. nátěrem naředěnou zapenetrovat a pak postupovat dle našeho návodu. Na našich stránkách najdete aplikační video.",
-      "answer_short_cs": "Beton povrchově zbruste a znovu odmastěte – velmi dobré odmašťovadlo je perchloretylen (saponát má u olejů limity). Pak standardně: 1. nátěr naředěný jako penetrace a dál podle návodu (aplikační video je na webu).",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "epoxyban"
-      ],
-      "surfaces": [
-        "garaz",
-        "beton"
-      ]
-    },
-    {
-      "question": "Mám chalupu, kde jsou staré parkety. Zkoušel jsem vzorek natřít a super, ale nikde jsem se nedočetl, jestli se to může natírat v místnosti, kde mohu být celý den?",
-      "answer": "Karbolineum je syntetický nátěr, takže než se odpaří rozpouštědla a barva doschne, tak je samozřejmě cítit. Zejména ve vnitřních prostorech, kde je omezeno větrání a cirkulace vzduchu, tak zápach může přetrvávat i několik dní. Karbolineum má ještě vlastnost v delším dosychání, zejména po 2. vrstvě. Takže je otázkou, zda by Vám to nevadilo z hlediska nutného pochozu po podlaze. Tam je s tím také potřeba počítat.",
-      "answer_short_cs": "Karbolineum je syntetický nátěr – v interiéru s omezeným větráním může zápach přetrvávat i několik dní. Navíc déle dosychá, zejména po 2. vrstvě, s čímž je třeba počítat u pochozí podlahy.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "karbolineum-extra"
-      ],
-      "surfaces": [
-        "drevo"
-      ]
-    },
-    {
-      "question": "Vlastním dřevostavbu, která má dřevěnou fasádu z cedrového dřeva, viditelné jsou rovněž konstrukce ze smrkového dřeva. Po 13 letech bych rád obnovil nátěry, na fasádu jsem po doporučení použil olej OSMO pro exteriér, na konstrukce barvy od firmy Düfa. Uvažuji o Karbolineu extra. Je tato lazura pro zamýšlenou obnovu nátěru fasády a konstrukcí vhodná s ohledem na dříve použité nátěrové hmoty?",
-      "answer": "Přes olej by Karbolineum neměl být problém použít. Pouze bych to nedoporučoval po kratší době, dejme tomu do 1 roku po natření olejem. Od Düffy nepíšete, co jste použil.\n\nPokud by se jednalo o tenkovrstvou lazuru, tak rovněž nevidím problém.\nKaždopádně bych doporučil odzkoušet Karbolineum nejdříve na malé ploše. Důvodem je posouzení výsledného odstínu přes starší nátěry a také délka dosychání.",
-      "answer_short_cs": "Přes olej lze Karbolineum použít, ne však dříve než cca 1 rok po natření olejem; přes tenkovrstvou lazuru také. Vždy ho nejdřív vyzkoušejte na malé ploše kvůli výslednému odstínu a délce dosychání.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "karbolineum-extra"
-      ],
-      "surfaces": [
-        "drevo"
-      ]
-    },
-    {
-      "question": "Koupil jsem barvu IZOBAN 5kg. Garáž má necelých 22m2 a má jako koncový povrch betonovou stěrku. Podle návodu jsem pochopil, že je povrch v garáži neošetřený a je tedy třeba ho penetrovat. Podle spotřeby 1kg na 6-8m2 by mělo stačit na penetraci 1,5 kg barvy a 1,5 l ředidla. Zbylých 3,5 kg barvy by mělo vystačit na nátěr. Bere se penetrace jak jsem popsal jako jedna vrstva nátěru nebo mám dokoupit další barvu na druhou vrstvu nátěru?",
-      "answer": "Při Vámi uvedené ploše budete potřebovat cca 7 až 10 kg barvy celkem. Myšleno tedy na penetraci a následně 2 neředěné vrstvy. Velmi záleží na pórovitosti a savosti podkladu.",
-      "answer_short_cs": "Na necelých 22 m² budete potřebovat celkem cca 7 až 10 kg barvy – na penetraci a následně 2 neředěné vrstvy. Hodně záleží na pórovitosti a savosti podkladu.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "izoban"
-      ],
-      "surfaces": [
-        "garaz",
-        "beton"
-      ]
-    },
-    {
-      "question": "Máme v garáži starý beton, který pod koly auta je poškozený do výtluků. Jinak je dobrý a hladký. Chceme místa  poškození opravit maltou např. Spravbeton a pak celé natřít, hlavně barvou odolnou soli (z úkapů v zimě). Zvažuji barvu Izoban nebo Epoxyban. Která z nich bude proti soli odolnější? A bude stačit u nátěru Epoxyban penetrace a jeden nátěr?",
-      "answer": "Při opravě betonu je důležité použít materiál, který bude pevný, soudržný a mechanicky odolný vůči uvažované zátěži. Pro nátěr naší barvou je rovněž potřeba, aby měl alespoň částečnou savost.\n\nDoporučil bych použít Epoxyban, který má větší odolnost proti solím a jiným látkám nejen v garážích. První nátěr proveďte ředěný a následně 1 až 2 vrstvy.\n\nUrčitě se koukněte na produktové stránce Epoxybanu na aplikační video.",
-      "answer_short_cs": "Opravný materiál musí být pevný, soudržný a alespoň částečně savý. Doporučujeme Epoxyban, který má větší odolnost proti solím; první nátěr ředěný a následně 1 až 2 vrstvy.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "epoxyban",
-        "izoban"
-      ],
-      "surfaces": [
-        "garaz",
-        "beton"
-      ]
-    },
-    {
-      "question": "Mám dřevěnou chatu (palubky borovice) v lese. Použil jsem několikrát  bezbarvý IMPRANAL. Můžu po obroušení použít Karbolku? Opět bezbarvou?",
-      "answer": "Neměl by v tom být problém. Pouze upozorňuji, že bezbarvé provedení nemá v sobě UV filtr. To je ovšem stejné i u jiných výrobců.",
-      "answer_short_cs": "Ano, po obroušení to problém není. Bezbarvé provedení ale nemá UV filtr (stejně jako u jiných výrobců).",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "karbolineum-extra"
-      ],
-      "surfaces": [
-        "drevo"
-      ]
-    },
-    {
-      "question": "Ráda bych se zeptala, zda je možné Detastop využít na odstranění mechu a „zelenání“ na dřevěném  zahradním nábytku případně lokálně na konstrukci dětského dřevěného hřiště? Spadá dřevo do kategorie jiných savých a nesavých podkladů?",
-      "answer": "Určitě tento přípravek na Vámi zmiňovaný problém můžete použít. Mechy a lišejníky dokáže likvidovat velmi účinně. Použití na dřevo v návodu nemůžeme zmiňovat z legislativních důvodů.",
-      "answer_short_cs": "Ano, Detastop mechy a lišejníky likviduje velmi účinně i na dřevě. Použití na dřevo nemůžeme v návodu uvádět z legislativních důvodů.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "detastop"
-      ],
-      "surfaces": [
-        "drevo",
-        "proti-plisni"
-      ]
-    },
-    {
-      "question": "Po prozkoumání nabízené lazury Karbolineum extra mě napadl tento dotaz: Je vhodné použít lazuru Karbolineum extra v odstínu “třešeň” pro nátěry nových dřevěných oken (smrkové dřevo)? Kolik nátěrů a za jakých specifických podmínek doporučujete provést? Jinak plánuji nátěr palubek (dřevo modřín) v exteriéru dřevostavby touto lazurou v odstínu „jantar“. Je to vhodné?",
-      "answer": "Ani v jednom případě nevidím žádný zásadní problém. U nového, ničím neošetřeného dřeva doporučujeme 2 vrstvy. Relativní vlhkost dřeva max. 15 %.",
-      "answer_short_cs": "Obojí je vhodné. Na nové, ničím neošetřené dřevo doporučujeme 2 vrstvy, relativní vlhkost dřeva max. 15 %.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "karbolineum-extra"
-      ],
-      "surfaces": [
-        "drevo"
-      ]
-    },
-    {
-      "question": "Čím nejlépe natřít betonové stěny žumpy? Na několika místech je beton vyspraven gumoasfaltem. Na vašich web stránkách doporučujete na žumpu Tlumex plast plus, soused dostal od prodejce doporučení na Estedien EK 90,  který též doporučujete na jímky a kterým si v několika vrstvách natřel svou novou žumpu. Lze Estedien použít na podlahovou sádrovou stěrku, na níž se místy pod novým PVC tvoří slabě růžové a šedé skvrny, které po ošetření savem proti plísním zmizí, ale po čase se zase objeví. Vyřešil by tento problém Detasop a na něj Estedien? Co byste mi poradili?",
-      "answer": "Pokud máte místy povrch již natřen Gumoasfaltem, pak bych doporučil použít spíše Tlumex plast plus. Důvod je ten, že Gumoasfalt je asfaltový nátěr a přes ten by přetření Estedienem mohl být problém.\nTlumex plast plus je rovněž asfaltový nátěr, takže se oba produkty bez problému snesou.\n\nDruhá záležitost se zřejmě podle Vašeho vyjádření týká podlahy. Popsaný problém zřejmě spočívá v tvorbě plísně. Zde by opravdu byl lepším řešením než Savo náš Detastop. Otázkou je spíše důvod tvoření plísní. Podle všeho se může jednat o vzlínání zemní vlhkosti a příčinou je tvoření plísní. To už je spíše stavební problém a ten Detastop zcela nevyřeší. Další problém může nastat v momentě, kdy podlahu uzavřete nátěrem a vlhkost se může začít vrážet do stěn. Další problém může nastat u samotné barvy, která se vlivem vlhkosti může začít olupovat. Ideální by bylo změřit procento vlhkosti vlhkoměrem.",
-      "answer_short_cs": "Na beton místy opravený gumoasfaltem použijte Tlumex plast plus – je také asfaltový, takže se snesou (Estedien by přes asfalt mohl dělat problém). Na plíseň je lepší Detastop než Savo, ale příčinou je zřejmě vzlínající zemní vlhkost, kterou nátěr nevyřeší – doporučujeme změřit vlhkost vlhkoměrem.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "tlumex-plast-plus",
-        "estedien-ek-90",
-        "detastop"
-      ],
-      "surfaces": [
-        "beton",
-        "proti-plisni"
-      ]
-    },
-    {
-      "question": "Chcem použiť Epoxyban do garáže a otvoreného skladu. Podlahy mám vyrovnané a obrúsené ale vlhké? 1. Musím podlahu natrieť niečím proti vlhkosti? Môže to byť aj gumoasfalt? Ak hej môžem potom na gumoasfalt nanášať penetráciu? 2. Páčia sa mi dekoratívne čipsy, môžem ich presypať po natretí? 3. Môžem to aj nalakovať alebo netreba a ak použijem čipsy tak musím? 4. Ak použijem protišmyk a nalakujem to, stratí to vlastnosť protišmyku",
-      "lang": "sk",
-      "question_cs": "Můžu dát Epoxyban na vlhkou podlahu v garáži (případně na gumoasfalt) a jde do něj přidat dekorativní čipsy nebo ho přelakovat?",
-      "answer": "1/ S vlhkostí v podkladu je problém. Spodní vlhkost bude působit na nátěr negativně. V horším případě nemusí barva z důvodu vlhkého podkladu ani dozrát, případně se může po čase začít odlupovat. Zmíněný Gumoasfalt určitě pod Epoxyban nemůžete dát. To by nefungovalo. V případě garáže se Vám vlhkost po uzavření betonu nátěrem může začít tlačit do stěn.\n\n2+3+4/ Čipsy do nátěru můžete přidat, ale přímo při natírání. Pak již začne barva tvrdnout a čipsy by se tam nezakotvily. Přelakovat Epoxyban podle mého názoru nemá žádný význam. Navíc byste ztratil částečně mechanickou odolnost samotného systému",
-      "answer_short_cs": "Vlhkost v podkladu je problém – barva nemusí dozrát nebo se může odlupovat a gumoasfalt pod Epoxyban dát nelze. Dekorativní čipsy přidávejte přímo při natírání, pak už se nezakotví. Přelakování Epoxybanu nemá význam a částečně by snížilo mechanickou odolnost systému.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "epoxyban",
-        "protiskluzova-prisada"
-      ],
-      "surfaces": [
-        "garaz",
-        "beton"
-      ]
-    },
-    {
-      "question": "Mám dotaz co se stane když jsem na nátěr Izoban na beton použil omylem k ředění ředidlo 6006 místo 6005?",
-      "answer": "Záměna ředidla způsobí trochu delší dosychání, ale zejména může být problém ve výsledných mechanických vlastnostech. Nátěr může zůstat naměklý a ovlivní to jeho zátěžovost.",
-      "answer_short_cs": "Záměna ředidla (S 6006 místo S 6005) způsobí delší dosychání a hlavně horší mechanické vlastnosti – nátěr může zůstat naměklý a sníží se jeho zátěžovost.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "izoban"
-      ],
-      "surfaces": [
-        "beton"
-      ]
-    },
-    {
-      "question": "Dobrý den, mám dotaz, zda můžu natřít osb desky barvou karbolineum 3 v 1, díky za odpověď.",
-      "answer": "V tom bych problém neviděl. Spíše je otázkou kde OSB desky máte umístěné. Také počítejte s tím, že Karbolineum nemá krycí schopnosti. Jedná se o tenkovrstvou lazuru.",
-      "answer_short_cs": "OSB desky natřít lze, záleží spíš na tom, kde jsou umístěné. Karbolineum nemá krycí schopnosti – je to tenkovrstvá lazura.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "karbolineum-extra"
-      ],
-      "surfaces": [
-        "drevo"
-      ]
-    },
-    {
-      "question": "Jakou krycí barvu byste mi poradili na natření staré kachlíkové podlahy na balkonu? Chci použít béžovou na tmavší podklad. Jde především o vzhledovou stránku, balkon se téměř nepoužívá tzn., že nemusí být moc otěruvzdorná.",
-      "answer": "Na dlažbu, zejména glazovanou bych z důvodu přilnavosti od nás nic osobně nedoporučoval. Pokud by dlažba nebyla glazovaná a měla nějakou pórovitost, pak by šel použít Epoxyban. Zde ovšem počítejte, že vlivem UV záření nátěr křídovatí a tím pádem ztrácí lest a žloutne.",
-      "answer_short_cs": "Na glazovanou dlažbu kvůli přilnavosti nic nedoporučujeme. Na neglazovanou pórovitou dlažbu lze použít Epoxyban, který ale vlivem UV křídovatí, ztrácí lesk a žloutne.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "epoxyban"
-      ],
-      "surfaces": [
-        "balkon"
-      ]
-    },
-    {
-      "question": "Chci obnovit nátěr na dřevěném obložení chaty. Předchozí nátěr byl proveden Luxolem. Chtěl jsem se zeptat, zda je lepší provést obnovu opět Luxolem nebo mohu použít Karbolineum extra? Jaký je rozdíl mezi těmi přípravky?",
-      "answer": "Karbolineum extra lze přes Luxol bez problémů použít. Luxol má stejnou vlastnost jako Karbolineum, to znamená, že se nijak zásadně neolupuje. Degraduje vlivem času pouze sprašováním nátěru. To znamená, že není potřeba starou barvu před aplikací Karbolinea nijak brousit. Povrch zbavte pouze prachu, nečistot, případně mechů a lišejníků. Zlehka přebrousit rovněž můžete, ale není to zpravidla potřeba.\n\nRozdíl mezi těmito přípravky je v obsahu sušiny. Karbolineum má oproti Luxolu o dosti vyšší obsah sušiny. To jsou látky, které ve dřevě zůstávají po odpaření rozpouštědel. Dále náš přípravek obsahuje navíc látky, které preventivně chrání proti napadení plísněmi, mechy a řasami. Tím pádem zároveň plní i funkci napouštědla. Karbolineum je díky svému obsahu\ni mastnější, což vylepšuje vodoodpudivost.",
-      "answer_short_cs": "Karbolineum extra lze přes Luxol použít bez broušení – stačí odstranit prach, nečistoty, mechy a lišejníky. Oproti Luxolu má výrazně vyšší obsah sušiny, obsahuje látky preventivně chránící proti plísním, mechům a řasám (funguje i jako napouštědlo) a je mastnější, což zlepšuje vodoodpudivost.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "karbolineum-extra"
-      ],
-      "surfaces": [
-        "drevo"
-      ]
-    },
-    {
-      "question": "Prosím o radu, jaký nátěr či penetrace byste doporučili na podlahu garáže, kde je vydrolená původní barva. Betonový podklad má mírnou tendenci k drolení, ale nechci jít cestou nové stěrky.",
-      "answer": "Na nesoudžný povrch neexistuje ideální barva. Vždy může dojít k problému, že se barva olupuje i s betonem.\nVyspravit by to dokázal Epoxyban, ale nejdříve se musíte dostat na soudržný beton, případně vystěrkovat znova.",
-      "answer_short_cs": "Na nesoudržný povrch neexistuje ideální barva – může se olupovat i s betonem. Nejprve se dostaňte na soudržný beton (případně znovu vystěrkujte), pak lze vyspravit Epoxybanem.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "epoxyban"
-      ],
-      "surfaces": [
-        "garaz",
-        "beton"
-      ]
-    },
-    {
-      "question": "Chci se dotázat, zda mohu použít Karbolineum na vyvýšené záhony ve kterých se bude pěstovat zelenina?",
-      "answer": "Karbolineum mimo jiné obsahuje i biocidní látky z tohoto důvodu nemá přípravek atest na potraviny. Na druhou stranu by se z lazury v zaschlém stavu neměli žádné škodlivé látky uvolňovat. Karbolineum velmi dobře odolává vlhkosti. Samozřejmě jsou na trhu i šetrnější přípravky. Pokud nebude zelenina přímo v kontaktu s nátěrem, tak by problém být neměl.",
-      "answer_short_cs": "Karbolineum obsahuje biocidní látky, a proto nemá atest na potraviny; v zaschlém stavu by se z něj neměly uvolňovat škodlivé látky. Pokud zelenina nebude v přímém kontaktu s nátěrem, problém by být neměl.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "karbolineum-extra"
-      ],
-      "surfaces": [
-        "drevo"
-      ]
-    },
-    {
-      "question": "Natřel jsem pergolu Karbolineem mahagon a ženě se to nelíbí. Dá se to přetřít zase Karbolineem palisandr?",
-      "answer": "Přetřít to určitě můžete. Je třeba ovšem počítat s tím, že i přetření odstínem palisandr bude do jisté míry odstínově ovlivněno již natřeným odstínem mahagon. Ale myslím, že to nebude nic zásadního, jelikož palisandr je poměrně tmavý odstín. Každopádně bych si to odzkoušel nejdříve na malé ploše. Kupte si nejdříve malé balení 0,7 kg a uvidíte. Ještě pozor na velké vrstvení nátěrů. Pak by již mohla jít lazura až do lesku a navíc by do budoucna hrozilo možné olupování. To jinak Karbolineum nedělá, pokud máte natřené 2 až 3 vrstvy.",
-      "answer_short_cs": "Přetřít palisandrem lze, výsledek bude mírně ovlivněn mahagonem; nejdřív vyzkoušejte na malé ploše (balení 0,7 kg). Pozor na velké vrstvení – lazura by šla do lesku a hrozilo by olupování; při 2 až 3 vrstvách to Karbolineum nedělá.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "karbolineum-extra"
-      ],
-      "surfaces": [
-        "drevo"
-      ]
-    },
-    {
-      "question": "Je možné použít Fest primer takovým způsobem, že ho aplikuji na materiál a poté aplikuji Superkov Satin až řekněme po 48h? V návodu Fest primer je napsáno, že vrchní vrstva barvy se má aplikovat v rozmezí 2–24h  když ještě lepí.",
-      "answer": "Přetření Fest primeru v doporučeném intervalu je z důvodu lepší provázanosti s následnou barvou, ve Vašem případě Superkovem satin. Myslím, že určitě nebudete první ani poslední, kdo tento interval nedodrží.\nMůže to mít do budoucna vliv na kratší životnost celého nátěrového systému. Vždy je samozřejmě lepší dodržet doporučení výrobce, ale i delší prodleva by každopádně neměla způsobit nějaké brzké odlupování nátěru.",
-      "answer_short_cs": "Přetření Fest primeru v intervalu 2–24 h zajišťuje lepší provázanost s vrchní barvou (Superkov satin). Delší prodleva (např. 48 h) může zkrátit životnost nátěrového systému, ale neměla by způsobit brzké odlupování.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "fest-primer",
-        "superkov-satin"
-      ],
-      "surfaces": [
-        "kov",
-        "rez"
-      ]
-    },
-    {
-      "question": "Rád bych se zeptal k výrobku Ekoban forte. V popisu se píše „Doporučujeme penetraci + dvě vrstvy nátěru.“, ale zároveň „Penetrace a vrchní nátěr jednou barvou.“ Jak to tedy je s penetrací? Je třeba před samotnou barvou nějaká penetrace? Nebo se jako penetrace bere první nátěr barvou Ekoban forte?",
-      "answer": "Penetrace je myšlena tak, že 1. nátěr se ředí v poměru 1:5 až 1:10 s vodou. Myšleno, že vody je větší obsah. Ředění je odvislé od savosti a pórovitosti podkladu. Čím méně savý, tím větší obsah vody.\n\nV případě hodně savých podkladů se může penetrace i zopakovat. Následně pak alespoň 2 vrstvy neředěné samotné barvy.",
-      "answer_short_cs": "Penetrací je myšlen 1. nátěr samotným Ekobanem forte ředěným vodou v poměru 1:5 až 1:10 (vody je víc) – čím méně savý podklad, tím víc vody. U hodně savých podkladů lze penetraci zopakovat, pak alespoň 2 neředěné vrstvy.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "ekoban-forte"
-      ],
-      "surfaces": [
-        "beton"
-      ]
-    },
-    {
-      "question": "Po třiceti letech znovu natírám pozinkovanou střechu, po ošetření míst s korozí – barvou na rez, jako 1. a 2. nátěr používám vaši barvu Superkov mat. Po prvém nátěru mám ale problém s opadavou částí stromů (listí, okvětí a pod.), které se na matném nátěru drží i při větru a dešti. Sklon střechy je 15 stupňů. Chystám se třetí nátěr provést lesklou barvou syntetickou Colorlak SU2013 LESK vrchní universální, na kov a dřevo. Očekávám odstranění usazenin. Můj dotaz – můžete toto řešení doporučit, nebo navrhujete jiný postup?",
-      "answer": "Pravdou je, že na matných nátěrech jsou obecně více vidět nečistoty a jejich udržovatelnost je trochu horší než je to u lesklých barev. Superkov by neměl být problém přetřít vrchní barvou uvedeného typu.\n\nZ našeho portfolia můžeme ovšem nabídnou barvu Superkov satin, která má velmi slušný stupeň lesku. Svým odleskem je tak trochu kompromis mezi uvedenými dvěma barvami. Navíc máte jistotu, že se barvy mezi sebou snesou.\n\nKaždopádně v případě použití dalšího nátěru by měl stačit Superkov mat natřít pouze v jedné vrstvě. Velké vrstvení barev také není úplně optimální. Celý nátěrový systém může částečně ztratit mezivrstvou pružnost.",
-      "answer_short_cs": "Na matných nátěrech ulpívají nečistoty víc; Superkov lze přetřít lesklou vrchní barvou, z naší nabídky doporučujeme Superkov satin (kompromis v lesku a jistá snášenlivost). Při dalším nátěru by měl Superkov mat stačit v jedné vrstvě – velké vrstvení není optimální.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "superkov",
-        "superkov-satin"
-      ],
-      "surfaces": [
-        "kov",
-        "strecha"
-      ]
-    },
-    {
-      "question": "Prosím o informaci, jak postupovat při nátěrů čerstvých smrkových trámů. Je možné provést nátěr ihned, nebo až po aspoň částečném vyschnutí?",
-      "answer": "Vlhkost ve dřevě není žádoucí při jakémkoliv nátěru. Takže určitě bych nějaký čas počkal. Pokud jsou trámy čerstvě nařezané, tak určitě při dobrém počasí čím déle, tím lepé. Vlhkost se dá změřit vlhkoměrem, ale chápu, že ne každý má tu možnost. Karbolineum je tenkovrstvá lazura a je schopna ještě část vlhkosti propustit ven a nechá dřevo tzv. dýchat. Ovšem i to má své limity. Ve chvíli, kdy se rozhodnete natírat, tak bych ve vašem případě dal pouze 1 vrstvu a třeba před zimou přidal druhý nátěr.",
-      "answer_short_cs": "Vlhkost dřeva není žádoucí – čerstvé trámy nechte za dobrého počasí co nejdéle vyschnout. Karbolineum jako tenkovrstvá lazura část vlhkosti propustí; zpočátku naneste jen 1 vrstvu a druhou třeba před zimou.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "karbolineum-extra"
-      ],
-      "surfaces": [
-        "drevo"
-      ]
-    },
-    {
-      "question": "Potřebuji zakoupit na nátěr dřevěných plotovek vhodnou lazuru. Plot byl již 2x natírán tenkovrstvou lazurou Primalex-odstín dub světlý. Poprvé jako nový a stejně tak cca po 6 letech jsem lazurou Primalex nátěr plotu před 3 lety obnovoval. Nyní asi po  třech létech se mě na plotovkách ze severní strany objevil zelený potah a nevím, zda jde o plíseň, či počínající lišejník. Zatím jsem namíchal 5% roztok skalice modré a po dvojím natření plotu to zelené svinstvo většinou zmizelo. Plot máme 9 let, ale tohle se na něm objevilo poprvé.  A tak nátěr plotu budu muset obnovit. Ptám se, bude na to vhodná tenkovrstvá lazura Karbolineum extra ?",
-      "answer": "Karbolineum extra lze použít i na starší nátěry. Důležité je, aby předchozí nátěr neměl tendenci se olupovat. To zpravidla dělají laky, nebo silnovrstvé lazury. Ve Vašem případě podle všeho tomu tak není.\n\nUrčitě není od věci stávající plochu připravit, jak sám píšete alespoň lehkým přebroušením. To i z důvodu problému s lišejníky. Mimo jiné velmi dobrý přípravek na takto napadené plochy je náš Detastop koncentrát.\n\nNásledně pak můžete Karbolineum extra použít. Záleží na míře savosti podkladu, ale předpokládám, že to bude chtít 2 vrstvy naší barvy. Je třeba ovšem počítat, že Karbolineum je tenkovrstvá lazura. To znamená, že podklad z hlediska odstínu a odlesku zcela nesjednotí. Důvodem je různá savost a stav plochy ovlivněný předchozími nátěry a zřejmě již i zešednutím dřeva vlivem času. Pravdou je, že lépe to dokáží tmavší odstíny.",
-      "answer_short_cs": "Karbolineum extra lze použít i přes starší tenkovrstvou lazuru, pokud se neolupuje; plochu lehce přebruste a na lišejníky použijte Detastop koncentrát. Počítejte nejspíš se 2 vrstvami; podklad zcela nesjednotí, lépe to zvládnou tmavší odstíny.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "karbolineum-extra",
-        "detastop-koncentrat"
-      ],
-      "surfaces": [
-        "drevo",
-        "proti-plisni"
-      ]
-    },
-    {
-      "question": "Prosím o informaci, jestli lze barvu Karbolineum extra použít též v interiéru na dřevěné trámy. Jde o to, zda neobsahuje toxické látky, které by mohly mít negativní vliv na zdraví.",
-      "answer": "Karbolineum lze použít i do interiéru. Je třeba pouze počítat s tím, že se jedná o syntetický nátěr a při zasychání je nějaký čas cítit. Po dokonalém proschnutí se ovšem z lazury nic neuvolňuje a tudíž by neměla mít ani negativní vliv na zdraví. Na druhou stranu je díky této své vlastnosti s delším dosycháním používaná zejména v exteriéru. Otázkou je, zda prostory již používáte k bydlení, nebo jsou ve stadiu stavby. Pak bych v tom zase takový problém neviděl.",
-      "answer_short_cs": "Karbolineum lze použít i v interiéru; jako syntetický nátěr je při zasychání nějaký čas cítit, po dokonalém proschnutí se z něj nic neuvolňuje. Kvůli delšímu dosychání se používá hlavně v exteriéru.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "karbolineum-extra"
-      ],
-      "surfaces": [
-        "drevo"
-      ]
-    },
-    {
-      "question": "Máme koupený Izoban na nátěr podezdívky pod budoucí plot. Jak dlouho po dešti můžeme beton natírat? A jak dlouho cca by neměl zmoknout? Je to skoro 50 metrů, takže zakrýt to nemůžeme.",
-      "answer": "Otázkou je nejenom jak dlouho po dešti natírat, ale také jaká je momentální vzdušná vlhkost, teplota, atd. My uvádíme maximální vlhkost podkladu cca 15 % relativní vlhkosti. Chápu ovšem, že málo kdo má možnost vlhkost změřit. Proto doporučuji počkat na lepší, slunečné počasí a třeba alespoň až po 3 dnech natírat. To souvisí i s doschnutím barvy – cca minimálně 24 hodin aby nepršelo.",
-      "answer_short_cs": "Maximální vlhkost podkladu je cca 15 %; bez vlhkoměru doporučujeme počkat na slunečné počasí a natírat alespoň po 3 dnech od deště. Po nátěru by mělo minimálně cca 24 hodin nepršet.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "izoban"
-      ],
-      "surfaces": [
-        "beton"
-      ]
-    },
-    {
-      "question": "Mohu použít nátěr Detecha Izoban do garáže na Anhydrit?",
-      "answer": "Z důvodů minimální pórovitosti je omezená savost podlahy a barva není schopna zakotvit v podkladu jako např. na betonu. Ve finále to může ovlivnit zátěžovost a životnost nátěru. Z tohoto důvodu by nebylo od věci před nátěrem podlahu přebrousit. Důvodem je i to, že se často tyto podlahy uzavírají jakousi penetrací a i ta ovlivňuje chování barvy.\n\nJeště lepší řešení by bylo použití našeho dvousložkového nátěru Epoxyban.",
-      "answer_short_cs": "Anhydrit má minimální pórovitost a savost, takže barva v něm hůř zakotví – podlahu před nátěrem přebruste (bývá uzavřená penetrací). Ještě lepší řešení je dvousložkový Epoxyban.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "izoban",
-        "epoxyban"
-      ],
-      "surfaces": [
-        "garaz"
-      ]
-    },
-    {
-      "question": "Při rekonstrukci betonové podlahy v garáži bych rád využil váš výrobek Epoxyban. Chtěl jsem se zeptat, zda se tato barva používá i jako penetrace nebo prodáváte penetraci pod tuto barvu. Plocha 31 m2.",
-      "answer": "Jako penetraci doporučujeme přímo Epoxyban naředěný v poměru 2 : 1 s ředidlem S 6300. V případě větší savosti podkladu lze penetraci i zopakovat. Při Vaší ploše budete potřebovat cca 12 kg nátěrové hmoty.",
-      "answer_short_cs": "Jako penetraci použijte přímo Epoxyban naředěný 2 : 1 s ředidlem S 6300, při větší savosti ji lze zopakovat. Na 31 m² budete potřebovat cca 12 kg nátěrové hmoty.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "epoxyban"
-      ],
-      "surfaces": [
-        "garaz",
-        "beton"
-      ]
-    },
-    {
-      "question": "Tlumex Speciál má v predispozicích, že je dále přebarvitelný. Co byste mi doporučili za značku barvy, aby to drželo? Proč narozdíl od ostatních Tlumexů není vhodný ke stříkání?",
-      "answer": "Přetíratelnost je myšlena tak, že v případě potřeby oproti Tlumexu plast lze přes něj aplikovat jiné nátěry. Na druhou stranu nemá antikorozní pigment. Takže bych hlavně podklad opatřil základovou antikorozní barvou.\n\nJe otázkou, zda chcete stříbrný nátěr. Pokud tomu tak není, tak je zbytečné dávat přes základ ještě Tlumex speciál a další barvu v jiném odstínu.\n\nTlumex speciál nelze stříkat z důvodu recyklátu z polystyrenu, který je v něm obsažen. Barva při tlakovém stříkání dělá pavučiny a nelze prakticky stříkáním nanést.",
-      "answer_short_cs": "Přetíratelnost znamená, že přes Tlumex speciál lze (na rozdíl od Tlumexu plast) aplikovat jiné nátěry; nemá ale antikorozní pigment, takže podklad opatřete antikorozní základní barvou. Stříkat ho nelze kvůli recyklátu z polystyrenu – při tlakovém stříkání dělá pavučiny.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "tlumex-special",
-        "tlumex-plast"
-      ],
-      "surfaces": [
-        "kov"
-      ],
-      "not_sold_products": [
-        "tlumex-special"
-      ]
-    },
-    {
-      "question": "Chtěl bych se zeptat, zda-li mohu použít vás produkt Karbolineum extra na nátěr dřevěných štítů, na které byl minulosti aplikován Luxol Originál Palisandr? Mohu tento dříve použitý produkt přetírat rovnou Vaším výrobkem nebo je potřeba štíty nejprve nějak ošetřit?",
-      "answer": "Přes Luxol lze Karbolineum určitě použít. Pokud se předchozí nátěr přímo neolupuje a je pouze tzv. sprášený, pak by mělo stačit odstranit nečistoty a podklad by měl být před nátěrem suchý.",
-      "answer_short_cs": "Přes Luxol lze Karbolineum určitě použít. Pokud se starý nátěr neolupuje a je jen sprášený, stačí odstranit nečistoty; podklad musí být před nátěrem suchý.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "karbolineum-extra"
-      ],
-      "surfaces": [
-        "drevo"
-      ]
-    },
-    {
-      "question": "Dobrý den, zjišťuji si nátěrové barvy na pozinkovanou střechu na domě. Plech je asi 30 let, ještě nenatíraný, ale bez známek poškození. Zaujala mne vaše barva Superfest, jen mi ještě chybí poslední informace a to orientační délka trvanlivosti nátěru.",
-      "answer": "Superfest má orientačně životnost cca kolem 7 let. Velmi ale, stejně jako u jiných nátěrů záleží na stavu podkladu a přípravě před samotnou aplikací. Pokud není na střeše rez, tak můžete použít přímo naši barvu. Doporučuji 2 neředěné vrstvy. Před nátěrem očistit a odmastit např. vodou se saponátem a následně opláchnout čistou vodou. Pozor na teploty – ideální cca kolem 20 °C.",
-      "answer_short_cs": "Superfest má orientační životnost cca 7 let, záleží na stavu a přípravě podkladu. Bez rzi lze natírat přímo, doporučujeme 2 neředěné vrstvy; předtím očistit a odmastit vodou se saponátem a opláchnout čistou vodou. Ideální teplota cca 20 °C.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "superfest"
-      ],
-      "surfaces": [
-        "kov",
-        "strecha"
-      ]
-    },
-    {
-      "question": "Lze použít Karbolineum Extra 3v1 na zahradní nábytek (lavice a stůl)?",
-      "answer": "Karbolineum extra je ideální použít na ploty, dřevěné fasády, pergoly, chaty, apod. Ve Vašem případě bych upozornil na delší dosychání a možné dolepování nátěru i v řádu dnů. Platí to zejména u tvrdého broušeného dřeva a po druhé vrstvě. To často bývá použito právě u zahradního nábytku. Z tohoto důvodu bych asi raději volil jinou, rychleji dosychající lazuru.",
-      "answer_short_cs": "Karbolineum extra je ideální na ploty, dřevěné fasády, pergoly a chaty. Na zahradní nábytek z tvrdého broušeného dřeva pozor na delší dosychání a dolepování i v řádu dnů – raději zvolte rychleji dosychající lazuru.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "karbolineum-extra"
-      ],
-      "surfaces": [
-        "drevo"
-      ]
-    },
-    {
-      "question": "Chtěl bych si ve sklepě vylít podlahu Epoxybanem. Jsem si ale vědom, že některé podlahy tohoto typu silně páchnou, když se aplikují a schnou. Patří tento výrobek mezi ně? A pokud ano, jak moc intenzivní je ten zápach?",
-      "answer": "Epoxyban je syntetická dvousložka. Jedná se ovšem o téměř 100 % sušinu, tzn., že neobsahuje rozpouštědla. Takže v případě vrchního nátěru není zápach nijak zásadní. Více je barva cítit v první penetrační vrstvě, kdy se ředí ředidlem S 6300. Po odpaření rozpouštědel a vyvětrání se z nátěru dále nic neuvolňuje. Samozřejmě vjem zápachu může být u každého jedince individuální.",
-      "answer_short_cs": "Epoxyban je téměř 100% sušina bez rozpouštědel, takže vrchní nátěr výrazně nezapáchá. Více je cítit první penetrační vrstva ředěná ředidlem S 6300; po odpaření rozpouštědel a vyvětrání se z nátěru nic neuvolňuje.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "epoxyban"
-      ],
-      "surfaces": [
-        "sklep",
-        "beton"
-      ]
-    },
-    {
-      "question": "Potřebujeme v našem bytovém domě znovu natřít chodby ve sklepních prostorách. Jsou natřené Hydrobanem. Chci se zeptat, zda se může udělat nový nátěr Izobanem, nebo mi poraďte, čím by se mohl další nátěr udělat. Pokud ano, tak mám ještě dotaz, jak hodně Izoban zapáchá při nátěru. Četla jsem, že je ředitelný vodou, tak asi moc cítit není. Může se nátěr provádět válečkem?",
-      "answer": "Hydroban je na stejném principu jako Izoban, takže přetření OK po nějaké předpřípravě.\n\nNejde ovšem o vodou ředitelnou barvu, jak píšete.\n\nOtázkou je, zda budete muset ředit. Pokud by Hydroban držel, pak bez ředění, nebo jen mírně. Cítit to samozřejmě je, ale v případě bez ředění ne tolik.",
-      "answer_short_cs": "Hydroban je na stejném principu jako Izoban, takže přetření je po předpřípravě v pořádku. Izoban není vodou ředitelný; pokud Hydroban drží, natírejte bez ředění nebo jen mírně ředěným – pak zápach není tak silný.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "izoban"
-      ],
-      "surfaces": [
-        "sklep"
-      ]
-    },
-    {
-      "question": "Před lety jsem použil Váš výrobek Karbolineum® extra – Detecha na ošetření psí boudy a dřevěného mostku a jednalo se o nejlepší (nejkvalitnější) produkt, s jakým jsem dosud pracoval, co se týče ošetření venkovního dřeva. Nyní plánuji výrobu dětského hřiště a samozřejmě bych znovu velmi rád použil tento výrobek, protože s ním mám skvělé zkušenosti. Vzpomínám si ale, že když jsem před lety produkt používal, bylo na plechovce upozornění, že se nemá používat na plochy, které přijdou do kontaktu s dětmi či jídlem. Nyní jsem v dostupných materiálech na webu žádnou takovou informaci nenašel. Je možné, že jsem si tu informaci jen špatně zapamatoval (nicméně jsem si skoro jistý, že to tak bylo), proto bych se rád zeptal, zda je tento produkt v současnosti vhodný k ošetření dětského hřiště, dětského venkovního jídelního stolu apod.?",
-      "answer": "Děkujeme za milé reference. Karbolineum extra nemá atest na potraviny, dětské hračky a nábytek. Jedná se o syntetický nátěr obsahující biocidní látky jako prevence proti plísním a houbám. Její vlastností je i to, že trochu déle dosychá a může i nějaký delší čas dolepovat. To platí ovšem zejména u hladkého, více zbroušeného dřeva a silnější vrstvy. Po zaschnutí se ovšem z nátěru nic neuvolňuje.\n\nZ hlediska použití na dětské hřiště nevidím zásadní problém, u stolu bych možná z výše uvedených důvodů volil jinou alternativu.",
-      "answer_short_cs": "Karbolineum extra nemá atest na potraviny, dětské hračky a nábytek – je to syntetický nátěr s biocidními látkami, déle dosychá a může dolepovat; po zaschnutí se z něj nic neuvolňuje. Na dětské hřiště zásadní problém nevidíme, na dětský jídelní stůl raději jinou alternativu.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "karbolineum-extra"
-      ],
-      "surfaces": [
-        "drevo"
-      ]
-    },
-    {
-      "question": "Chcel by som sa spytat na Epoxyban. Može sa natriet aj viackrat na suchu vrstvu? Mam natretu podlahu prvykrat a chcem vediet či možem dat dalsiu vrstu.",
-      "lang": "sk",
-      "question_cs": "Můžu Epoxyban nanést v další vrstvě na už zaschlou předchozí vrstvu?",
-      "answer": "Určitě, to není problém. Ideální je natírat další vrstvu po vytvrzení předcházející cca do 24 hodin. Pokud to ovšem bude déle, tak se nic zásadního neděje.",
-      "answer_short_cs": "Ano. Ideálně natírejte další vrstvu po vytvrzení předchozí, cca do 24 hodin; i později se ale nic zásadního neděje.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "epoxyban"
-      ],
-      "surfaces": [
-        "beton"
-      ]
-    },
-    {
-      "question": "Mám patnáct let stará dřevěná plotová pole natřená Xyladecorem HP. Nátěr byl nepravidelně obnovován cca po 6 letech. Chtěl bych použít jako obnovovací nátěr váš produkt Karbolineum extra – je to vhodné? Je třeba odstranit starý nátěr?",
-      "answer": "Přes Xyladecor by neměl být problém Karbolineum přetřít. Obě lazury mají vlastnosti tenkovrstvé lazury, tudíž nebude potřeba předchozí nátěr ani moc brousit. Každopádně lehkým přebroušením nic nezkazíte. Záleží, zda se místy třeba neolupuje. Myslím spíše, že Xyladecor bude pouze tzv. sprášený a póry dřeva budou otevřené.\n\nNyní doporučuji 2 vrstvy Karbolineem extra.",
-      "answer_short_cs": "Přes Xyladecor lze Karbolineum přetřít – obě jsou tenkovrstvé lazury, takže není třeba moc brousit (lehké přebroušení nic nezkazí). Doporučujeme 2 vrstvy Karbolinea extra.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "karbolineum-extra"
-      ],
-      "surfaces": [
-        "drevo"
-      ]
-    },
-    {
-      "question": "Je tato lazura Karbolineum extra vhodná na natření dětského domečku na zahradu? Je po zaschnutí zdravotně nezávadná?",
-      "answer": "Karbolineum obsahuje biocidní látky, které preventivně působí proti plísním a houbám. Samozřejmě je to jistý druh chemie a jedná se o syntetický nátěr. Barvu nemáme atestovanou na dětské hračky a nábytek. Jednou z vlastností je trochu delší dosychání, takže může po 2. vrstvě trochu déle dolepovat. Na druhou stranu Vás mohu ujistit, že po zaschnutí se z barvy nic neuvolňuje a na dotek není určitě nijak závadná. Kromě jiného se používá i na nátěry dětských prolézaček, apod.\n\nTakže, pokud ji použijete pro soukromé účely a pokud děcko vyloženě natřený povrch neolizuje, pak by neměl být problém.",
-      "answer_short_cs": "Karbolineum obsahuje biocidní látky a nemá atest na dětské hračky a nábytek; po 2. vrstvě může déle dolepovat. Po zaschnutí se z něj nic neuvolňuje a používá se i na dětské prolézačky – pro soukromé účely by neměl být problém.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "karbolineum-extra"
-      ],
-      "surfaces": [
-        "drevo"
-      ]
-    },
-    {
-      "question": "Doporučili byste produkt Karbolineum extra na nátěr dřevěné terasy, myslím tím přímo terasových pochozích prken, nebo je lepší zvolit nějaký olej? Mám vaší barvou natřené podhledy u domu a další dřevěné prvky, ale nevím, jestli bude barva vhodná i pokud se po ní bude chodit.",
-      "answer": "Terasa bude z modřínu, takže bez problému. Doporučuji ji nejprve odmastit (např. terpentýnem). Podhledy jsou smrkové, s barevným rozdílem je tedy třeba počítat. Rovněž počítejte s častější obnovou na pochozích plochách, proti mechanicky nenamáhaným.",
-      "answer_short_cs": "Na modřínovou terasu bez problému, nejprve ji odmastěte (např. terpentýnem). Počítejte s barevným rozdílem oproti smrkovým podhledům a s častější obnovou na pochozích plochách.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "karbolineum-extra"
-      ],
-      "surfaces": [
-        "drevo"
-      ]
-    },
-    {
-      "question": "Rádi bychom se informovali, zda je možné použít lazuru Karbolineum extra na nátěr exteriéru finské sauny, která je z modřínu (střecha by měla být ze štípaných modřínových došků). S lazurou máme dobré zkušenosti na naší dřevěné chatě a plotu, ale nejsme si jisti, zdali je možné použít ji i na saunu.",
-      "answer": "Pokud se jedná o exteriér sauny, tak v tom žádný problém nevidím, včetně modřínových šindelů. Pokud by se jednalo o vnitřek sauny, tak tam určitě ne.",
-      "answer_short_cs": "Na exteriér sauny včetně modřínových šindelů ano, do vnitřku sauny určitě ne.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "karbolineum-extra"
-      ],
-      "surfaces": [
-        "drevo",
-        "strecha"
-      ]
-    },
-    {
-      "question": "Chystám se na nátěr betonové podlahy v garáži. Budu používat Izoban. Nicméně chci nejdříve vyspravit praskliny v betonu. U Epoxybanu zmiňujete polyesterový tmel. Nicméně ve vaší nabídce jsem žádný nenašel. Proto bych si od vás chtěl nechat nějaký poradit, aby pak barva následně držela i na vyspravených místech.",
-      "answer": "Doporučujeme tmel MASTER od firmy BKP group. Jedná se o dvosusložkový polyesterový tmel. Po vytvrdnutí tmelu jej před samotným nátěrem břebruste. Je třeba počítat ovšem s tím, že díky jiné pórovitosti vytmelených míst bude trochu jiný vizuální vzhled podkladu po nátěru než na zbytku podlahy. Je to způsobeno odlišnou savostí i samotným odleskem nátěrové hmoty.",
-      "answer_short_cs": "Doporučujeme dvousložkový polyesterový tmel MASTER od BKP group; po vytvrdnutí ho před nátěrem přebruste. Vytmelená místa budou po nátěru kvůli jiné savosti a odlesku vypadat mírně odlišně.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "izoban",
-        "epoxyban"
-      ],
-      "surfaces": [
-        "garaz",
-        "beton"
-      ]
-    },
-    {
-      "question": "Jakou barvu použít na dřevo, kde je provedena hloubková impregnace?",
-      "answer": "Hloubková impregnace samozřejmě do jisté míry zamezuje proniknutí následného nátěru do dřeva. Přesto byste z našeho portfolia mohl použít tenkovrstvou lazuru Karbolineum extra.\n\nI tak doporučuji odzkoušet nátěr na malé ploše. Tlaková impregnace určitě ovlivní konečný vzhled nátěru. Myšleno z hlediska odstínu oproti našim vzorkovníkům. Vyrábíme i malé 0,7 kg balení.",
-      "answer_short_cs": "Hloubková impregnace omezuje průnik nátěru, přesto lze použít tenkovrstvou lazuru Karbolineum extra. Nejprve ji vyzkoušejte na malé ploše – tlaková impregnace ovlivní výsledný odstín; vyrábíme i balení 0,7 kg.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "karbolineum-extra"
-      ],
-      "surfaces": [
-        "drevo"
-      ]
-    },
-    {
-      "question": "Můžu natřít zahradní nábytek z dubu Karbolineum extra? Nebude to špinit oděv?",
-      "answer": "Ve špiněním problém nebude. Pouze tím, že nátěr déle dosychá, tak může mírně dolepovat ještě po delším čase. Toto platí zejména v případě hladkého, zbroušeného podkladu a při vyšších teplotách.",
-      "answer_short_cs": "Špinit nebude, ale nátěr déle dosychá a může mírně dolepovat ještě po delší době – hlavně na hladkém zbroušeném podkladu a při vyšších teplotách.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "karbolineum-extra"
-      ],
-      "surfaces": [
-        "drevo"
-      ]
-    },
-    {
-      "question": "Na dřevěné schodišťové nášlapy doporučujete Karbolineum extra 3v1 nebo ne?",
-      "answer": "Lze ji použít i ve Vašem případě. Pouze bych možná doporučil pro zvýšení mechanické odolnosti nátěr přelakovat bezbarvým zátěžovým lakem. Nejlépe na syntetické bázi. Ten zajistí to, že se naše lazura nevyšlape a budete mít delší životnost celého nátěrového systému. Navrhuji např. Lazurol pochozí lak.",
-      "answer_short_cs": "Lze ji použít; pro vyšší mechanickou odolnost doporučujeme přelakovat bezbarvým zátěžovým lakem na syntetické bázi (např. Lazurol pochozí lak), aby se lazura nevyšlapala.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "karbolineum-extra"
-      ],
-      "surfaces": [
-        "drevo"
-      ]
-    },
-    {
-      "question": "Pokud bych chtěl natřít modřínové dřevo vašim výrobkem Karbolineum extra, který odstín byste mi doporučili, aby co nejvíc zůstal původní odstín modřínu, respektive se nám i líbí jeho přirozené šednutí?",
-      "answer": "V tomto případě bych použil odstín jantar. Ten je, pominu-li bezbarvou variantu nejsvětlejší.\n\nKarbolineum extra je tenkovrstvá lazura určená zejména do exteriéru. Lze použít i do vnitřních prostor, pouze počítejte s tím, že do doby než odtěkají rozpouštědla, tak je trochu cítit. Po zaschnutí a odvětrání prostor se již nic neuvolňuje. Používá se zejména na ploty, chaty, pergoly, šindelové střechy, apod.",
-      "answer_short_cs": "Doporučujeme odstín jantar – po bezbarvém je nejsvětlejší. Karbolineum extra je tenkovrstvá lazura hlavně do exteriéru; v interiéru je do odtěkání rozpouštědel trochu cítit, po zaschnutí se nic neuvolňuje.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "karbolineum-extra"
-      ],
-      "surfaces": [
-        "drevo"
-      ]
-    },
-    {
-      "question": "Dělám venkovní vrata na stodolu a jako výplň bude OSB4. Váš nátěr mám použitý na okolních prvcích z masivu (houpačka, dřevěné posezení, dubová socha). Nevím, zda lze použít i na OSB4 (zda to bude fungovat)?",
-      "answer": "Zřejmě máte na mysli Karbolineum extra /nepíšete název/. V jeho použití na tento podklad bych problém neviděl. Pouze je třeba si uvědomit, že se jedná o tenkovrstvou lazuru a ta Vám podklad pouze napustí a ne zcela zakryje jako např. krycí barva. Pokud Vám toto nevadí, pak můžete aplikovat.",
-      "answer_short_cs": "Karbolineum extra lze na OSB4 použít. Jde o tenkovrstvou lazuru – podklad napustí, ale nezakryje jako krycí barva.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "karbolineum-extra"
-      ],
-      "surfaces": [
-        "drevo"
-      ]
-    },
-    {
-      "question": "Sháním něco čím natřít dřevo na chalupě, které bylo natírané vyjetým olejem.",
-      "answer": "Určitě by chtěl olej alespoň trochu mechanicky očistit zbroušením. Rozumím tomu, že je určitě hluboko zapuštěn ve dřevu, takže ta příprava podkladu má své limity. Karbolineum extra použít můžete, ale nejdříve by bylo dobré odzkoušet to na malé ploše.",
-      "answer_short_cs": "Olej alespoň částečně mechanicky odstraňte zbroušením. Karbolineum extra použít lze, ale nejprve ho vyzkoušejte na malé ploše.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "karbolineum-extra"
-      ],
-      "surfaces": [
-        "drevo"
-      ]
-    },
-    {
-      "question": "Akym teplotam odolava Epoxyban – po natreti povrchu? Co sa stane, ak ho použijem v exteriéri?",
-      "lang": "sk",
-      "question_cs": "Jakým teplotám odolá Epoxyban a co se stane, když ho použiji venku?",
-      "answer": "Použít jej lze v interiéru i exteriéru. Takže teploty standardní odpovídající našim podmínkám. V exteriéru mají epoxidové nátěry tendenci vlivem UV záření křídovatět. Takže po čase vyblednou a zežloutnou. Jejich mechanická odolnost zůstává.",
-      "answer_short_cs": "Epoxyban lze použít v interiéru i exteriéru při běžných teplotách našich podmínek. V exteriéru epoxidové nátěry vlivem UV křídovatí – po čase vyblednou a zežloutnou, mechanická odolnost ale zůstává.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "epoxyban"
-      ],
-      "surfaces": [
-        "beton"
-      ]
-    },
-    {
-      "question": "Upravujeme pár drobných místností, kde máme podlahy již nějaký čas z vašeho Epoxybanu (spokojenost a doporučuji kde se dá), na drobnější komerční využití. Jenže, je tam pár „přechodů“, které musíme kvůli bezpečnosti zvýraznit žlutou a černou barvou. Co nám můžete doporučit za nátěr, aby to přilnulo k Epoxybanu a vydrželo to i nějakou zátěž?",
-      "answer": "Samozřejmě by bylo nejlepší použít opět Epoxyban, ale ten neděláme v černém odstínu. Jediné co mne napadá z našeho portfolia je Izoban. Ten děláme žlutý i černý.\n\nJedná se rovněž o syntetiku, ale jednosložkovou. Pokud tam nebude silnější mechanický pohyb, tak by to mělo nějaký čas „fungovat“. Výhodou je, že Izoban se velmi jednoduše dá po čase obnovit jednoduchým přetřením. Každopádně, pokud jej použijete, tak v tomto případě neředit a použít po rozmíchání přímo z plechovky.",
-      "answer_short_cs": "Epoxyban se nevyrábí v černé, proto doporučujeme Izoban, který je žlutý i černý. Při mírné zátěži vydrží a snadno se obnoví přetřením; v tomto případě neředit a použít po rozmíchání přímo z plechovky.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "epoxyban",
-        "izoban"
-      ],
-      "surfaces": [
-        "beton"
-      ]
-    },
-    {
-      "question": "Na dřevěnou podlahu mi byl doporučen Ekoban Forte Plus. Doporučíte mi k této barvě nějakou konkrétní penetraci?",
-      "answer": "Pokud nechcete podlahu ošetřit např. proti škůdcům, tak aplikujte v první vrstvě přímo barvu naředěnou s vodou cca 1 : 5 až 1 : 7. Následně přes to 1 až 2 vrstvy neředěné.",
-      "answer_short_cs": "Pokud nechcete podlahu ošetřit např. proti škůdcům, naneste jako první vrstvu přímo barvu naředěnou vodou cca 1 : 5 až 1 : 7 a pak 1 až 2 vrstvy neředěné.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "ekoban-forte-plus"
-      ],
-      "surfaces": [
-        "drevo"
-      ]
-    },
-    {
-      "question": "Mám čerstvě položenou střechu ze smrkových šindelů, které jsou napuštěné fungicidním přípravkem. Je toto ošetření dostatečné? Případně kdy mám provést nátěr?",
-      "answer": "Ošetření šindele fungicidním přípravkem je hlavně z důvodu toho, že se dřevo na šindele zpracovává v syrovém (mokrém) stavu a fungicid plní ochranou úlohu při skladování a schnutí před vlastní pokládkou na střechu.\n\nŠindele již položené na střeše je potřeba ošetřit např. přípravkem Karbolineum extra, který je osvědčenou a dlouhodobou ochranou.\n\nNátěr by se měl provést do jednoho roku (nejpozději do dvou let) od položení šindele. Ideální doba je na podzim toho roku, kdy proběhla pokládka. Dřevo je dokonale vyschlé a přijme dostatečné množství Karbolinea a je dostatečně ošetřené na dalších asi 3–5 let.",
-      "answer_short_cs": "Fungicid chrání šindel jen při skladování a schnutí před pokládkou. Položený šindel ošetřete Karbolineem extra do jednoho roku (nejpozději do dvou let), ideálně na podzim roku pokládky – pak je ošetřen na asi 3–5 let.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "karbolineum-extra"
-      ],
-      "surfaces": [
-        "drevo",
-        "strecha"
-      ]
-    },
-    {
-      "question": "Použil jsem epoxidový nátěr Epoxyban na podlahu garáže. Bohužel na kousku, cca 1 m² se záměr nezdařil. Přestože jsem si myslel, že jsem kvalitně rozmíchal, tak u dna se mi nepodařilo tužidlo zřejmě dobře vmíchat. Tento kousek, tedy nevytvrdl. Chci se zeptat, zda je možné tento kousek nějakým vhodným způsobem opravit?",
-      "answer": "Ano, možné to je, pokud uvedenou plochu přetřete natuženým a naředěným Epoxybanem ředidlem S 6300. Doporučuji provést štětcem a snažit se nátěr jakoby zapracovat do nevytvrdlého podkladu. Vlastní vytvrzení může trvat o něco déle než pokud je nátěr natužený správně.",
-      "answer_short_cs": "Ano – plochu přetřete natuženým Epoxybanem naředěným ředidlem S 6300, štětcem, a nátěr jakoby zapracujte do nevytvrdlého podkladu. Vytvrzení může trvat o něco déle.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "epoxyban"
-      ],
-      "surfaces": [
-        "garaz",
-        "beton"
-      ]
-    },
-    {
-      "question": "Potřebuji natřít větší plochu leštěného betonu. Je možné k tomuto účelu použít Epoxyban?",
-      "answer": "Ano, určitě to možné je, ale záleží na tom, jestli je beton jen hlazený (leštěný) mechanicky, nebo byla na povrchovou úpravu použita penetrace. To zásadně ovlivňuje savost a přilnavost podkladu.\n\nTehdy doporučuji provést zkušební nátěr. Pro ideální podmínky by bylo nutné povrchovou vrstvu napenetrovaného betonu odstranit, např. obroušením. Pokud se i přesto rozhodnete Epoxyban aplikovat, vynechte penetraci naředěným Epoxybanem a použijte rovnou na 1. nátěr Epoxyban neředěný.",
-      "answer_short_cs": "Ano, ale záleží, zda je beton jen mechanicky hlazený, nebo napenetrovaný – pak doporučujeme zkušební nátěr a ideálně napenetrovanou vrstvu odbrousit. Jinak vynechte penetraci naředěným Epoxybanem a 1. nátěr dejte rovnou neředěný.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "epoxyban"
-      ],
-      "surfaces": [
-        "beton"
-      ]
-    },
-    {
-      "question": "Chci natírat plechovou střechu a byla mi doporučena Vaše barva Superkov. Chci se zeptat, jak dlouho mi na střeše vydrží.",
-      "answer": "Osobně jsem viděl střechy, které byly natřené Superkovem již 14 let a nátěr byl naprosto bez poškození. Životnost nátěru nezáleží jen na nátěrové hmotě, ale v neposlední řadě také na kvalitní přípravě podkladu a samotném provedení nátěru.",
-      "answer_short_cs": "Specialista viděl střechy natřené Superkovem po 14 letech zcela bez poškození. Životnost závisí i na kvalitní přípravě podkladu a provedení nátěru.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "superkov"
-      ],
-      "surfaces": [
-        "kov",
-        "strecha"
-      ]
-    },
-    {
-      "question": "Je nátěr Ekoban vhodný na nátěr nádrže s vodou?",
-      "answer": "Nátěr Ekoban rozhodně není vhodný k tomuto účelu, ani do trvale vlhkých prostor nebo dokonce přímo na nádrž na vodu.\n\nK tomuto nátěru můžete použít Izoban, Epoxyban, nebo pokud jde jen o užitkovou vodu tak Tlumex plast plus.",
-      "answer_short_cs": "Ekoban není vhodný na nádrže na vodu ani do trvale vlhkých prostor. Použijte Izoban, Epoxyban, nebo u užitkové vody Tlumex plast plus.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "ekoban",
-        "izoban",
-        "epoxyban",
-        "tlumex-plast-plus"
-      ],
-      "surfaces": [
-        "beton"
-      ]
-    },
-    {
-      "question": "Co použít na obnovu nátěru staré plechové střechy. Původní nátěr je stříbrný – asi na bázi asfaltu (?), a tam kde drží, nelze jej dokonale odstranit ani mechanicky. Bude na dobře držících zbytcích původního nátěru držet Superkov anebo Aluna?",
-      "answer": "Na zbytcích asfaltového nátěru nebude dobře držet ani jeden z uvedených nátěrů, protože obsahují rozpouštědla, která mohou narušit původní asfaltový nátěr.\n\nPokud byste chtěl použít Superkov nebo Alunu, nesmí na plechu zůstat ani zbytky asfaltového nátěru. Jestli nejde starý asfaltový nátěr odstranit, doporučuji opět použít nátěr na bázi asfaltu.",
-      "answer_short_cs": "Na zbytcích asfaltového nátěru nebude držet Superkov ani Aluna – jejich rozpouštědla asfalt narušují. Buď asfalt odstraňte úplně, nebo opět použijte nátěr na bázi asfaltu.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "superkov",
-        "aluna"
-      ],
-      "surfaces": [
-        "kov",
-        "strecha"
-      ]
-    },
-    {
-      "question": "Chystáme se na renovaci stávající šedé syntetické betonové podlahy autodílny. Můžeme použít váš Izoban?",
-      "answer": "K tomuto účelu Izoban nedoporučuji, protože jak zmiňujete máte podlahu natřenou syntetickou barvou a Izoban by mohl původní syntetický nátěr narušit. Izoban také není příliš odolný vůči rozpouštědlům, která se i v autodílnách mohou používat (min. benzín, nafta, brzdová kapalina).\n\nDoporučit Vám mohu Epoxyban, který neobsahuje rozpouštědla (pokud se do něj nepřidá ředidlo) a proto nenaruší původní nátěr. Navíc je výrazně mechanicky odolnější proti otěru, oděru a odolává působení většiny běžných rozpouštědel.",
-      "answer_short_cs": "Izoban nedoporučujeme – mohl by narušit původní syntetický nátěr a není moc odolný vůči rozpouštědlům (benzín, nafta, brzdová kapalina). Doporučujeme Epoxyban: bez přidaného ředidla neobsahuje rozpouštědla, je výrazně odolnější proti otěru a většině běžných rozpouštědel.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "izoban",
-        "epoxyban"
-      ],
-      "surfaces": [
-        "garaz",
-        "beton"
-      ]
-    },
-    {
-      "question": "Je možné plechovou střechu (pozink, starou cca 35 let) opatřenou cca 3x nátěrem RENOLAST přetřít nátěrem Superfest?",
-      "answer": "Bohužel, toto možné není, protože Renolast je asfaltový nátěr a Superfest by na něm praskal (a při nátěru by ho mohl částečně rozpouštět).\nDoporučuji pokračovat i nadále nátěrem na bázi asfaltu.",
-      "answer_short_cs": "Ne – Renolast je asfaltový nátěr, Superfest by na něm praskal a mohl by ho částečně rozpouštět. Pokračujte nátěrem na bázi asfaltu.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "superfest"
-      ],
-      "surfaces": [
-        "kov",
-        "strecha"
-      ]
-    },
-    {
-      "question": "Je Izoban vhodný na beton na venkovní teras pod plotem? Teras je postaven ze šalovaček (ztraceného bednění), potaženého lepidlem s perlinkou. Chci, aby nátěr chránil teras proti povětrnostním vlivům, dešti a neloupal se.",
-      "answer": "Ano, Izoban je vhodný k Vámi popsanému účelu. Loupat se nebude, pokud bude kvalitní podklad (suchý, čistý, savý).",
-      "answer_short_cs": "Ano, Izoban je vhodný; loupat se nebude, pokud bude podklad kvalitní – suchý, čistý a savý.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "izoban"
-      ],
-      "surfaces": [
-        "beton"
-      ]
-    },
-    {
-      "question": "Stačí jeden nátěr, nebo jich musí být víc? Chceme natřít nové palubky pod střechou Karbolineem extra.",
-      "answer": "Nátěry by měly být dva, ale protože palubky tím, jak jsou obvykle vybroušené do hladka špatně sají, doporučuji udělat nátěr jeden a třeba za půl roku nátěr druhý. To už bude dřevo více otevřené a nátěr do nich bude lépe penetrovat.\n\nI při prvním nátěru dbejte na to, aby Vám nezůstávaly místa, kde se Karbolineum docela nevsákne do dřeva. Aplikovat slabší vrstvu a dobře roztírat, aby nevznikly mapy.\n\nPokud z nějakého důvodu např. přístupu apod. musíte udělat dva nátěry hned, doporučuji alespoň časový odstup několika dní a slabší vrstvy.",
-      "answer_short_cs": "Nátěry by měly být dva, ale hladké palubky špatně sají – doporučujeme jeden nátěr a druhý třeba za půl roku. Nanášejte slabší vrstvy a dobře roztírejte; pokud musíte dát dva hned, dodržte odstup několika dní.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "karbolineum-extra"
-      ],
-      "surfaces": [
-        "drevo"
-      ]
-    },
-    {
-      "question": "Lze Izoban použít na umělé jezírko? Jezírko je nyní vyspraveno těsnící maltou a hodlám ještě nanést jednu vrstvu tekuté lepenky a jako finální vrstvu užít šedý Izoban. Bude mít Izoban k lepence přilnavost nebo jej mám užít rovnou na těsnící maltu?",
-      "answer": "Izoban na lepenku není vhodný, protože tento nátěr není tak pružný jako tekutá lepenka. Můžete ho použít přímo na maltu a v několika vrstvách Vám zaručí nepropustnost.",
-      "answer_short_cs": "Na tekutou lepenku Izoban vhodný není, protože není tak pružný. Použijte ho přímo na těsnicí maltu – v několika vrstvách zaručí nepropustnost.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "izoban"
-      ],
-      "surfaces": [
-        "bazen"
-      ]
-    },
-    {
-      "question": "Lze Karbolilneem natřít palubky a obložení na balkónu? Je jen částečně chráněný, zato obrácený na jih (tedy voda, slunce, voda, slunce … ). Doporučujete takovéto použití a nestane se jantar světle hnědý po několika vrstvách mahagon?",
-      "answer": "Takové použití je samozřejmě možné.\nJantar se nestane po několika vrstvách mahagonem, protože při frekvenci obnovování nátěru cca 5 let, těch vrstev nebudete mít tolik. Je potřeba počítat s tím, že se natřený odstín na dřevě i dřevo samotné vlivem povětrnostních podmínek stále mění, což je ale běžné u všech nátěrových hmot.",
-      "answer_short_cs": "Ano, je to možné. Jantar se po několika vrstvách nezmění v mahagon – při obnově cca každých 5 let vrstev tolik nebude; odstín se ale vlivem počasí mění u všech nátěrů.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "karbolineum-extra"
-      ],
-      "surfaces": [
-        "drevo",
-        "balkon"
-      ]
-    },
-    {
-      "question": "Odráží stříbrná Aluna sluneční paprsky?",
-      "answer": "Ano, má takovou barvu díky obsahu hliníku, který zde slouží jako pigment, a odráží sluneční  paprsky.",
-      "answer_short_cs": "Ano, stříbrná Aluna díky hliníku, který slouží jako pigment, odráží sluneční paprsky.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "aluna"
-      ],
-      "surfaces": [
-        "strecha",
-        "kov"
-      ]
-    },
-    {
-      "question": "Čím mám natřít zámkovou betonovou dlažbu před domem, aby se mi nešpinila a dala se lépe spláchnout? Chtěl bych bezbarvý nátěr nejlépe.",
-      "answer": "Z našeho sortimentu se k tomuto účelu výborně hodí Estedien.  Splňuje Vaše požadavky, ale doporučuji aplikaci provést mírně naředěným Estedienem a max. ve dvou vrstvách, aby se barva kompletně vpenetrovala do podkladu a neudělala na povrchu vrstvu nátěrového filmu.\n\nPozor, Estedien neobsahuje UV filtr ani pigment, a tudíž by při vytvoření vrstvy nátěrového filmu došlo k jeho žloutnutí. Jinak velmi dobře odolává působení vody a zabrání vsakování  nečistot a špinění dlažby.",
-      "answer_short_cs": "Hodí se Estedien – naneste ho mírně naředěný, max. ve dvou vrstvách, aby se vpenetroval a nevytvořil na povrchu film. Neobsahuje UV filtr ani pigment, takže film by žloutl; dobře odolává vodě a brání špinění dlažby.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "estedien-ek-90"
-      ],
-      "surfaces": [
-        "beton"
-      ]
-    },
-    {
-      "question": "Jak mohu ošetřit spodek svého vozu? Mohu si koupit výrobek Tlumex plast plus a nanést jej s Tlumexem plast? Je to správná volba, nebo na zkorodovaný povrch pod Tlumex doporučujete něco jiného?",
-      "answer": "Kombinovat Tlumex plast a Tlumex plast plus vedle se samozřejmě můžete, ale smíchat dohromady nejdou. Doporučuji použít Tlumex plast plus, je to moderní materiál s vynikajícími vlastnostmi. Na zkorodovaný povrch použijte jako základ Fest primer a na ten pak nanášejte Tlumex plast plus.",
-      "answer_short_cs": "Tlumex plast a Tlumex plast plus lze použít vedle sebe, ale nesmíchávat. Doporučujeme Tlumex plast plus; na zkorodovaný povrch dejte jako základ Fest primer.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "tlumex-plast",
-        "tlumex-plast-plus",
-        "fest-primer"
-      ],
-      "surfaces": [
-        "auto",
-        "rez"
-      ]
-    },
-    {
-      "question": "Mohu použít Ekoban lak na venkovní nátěr dřeva, když jsou Ekobany nátěry na beton?",
-      "answer": "Ano, určitě můžete použít Ekoban lak jak na dřevo, tak na beton, kámen atd. Pouze u toho dřeva je třeba počítat s tím, že Ekoban lak nemá UV filtr a tudíž bude dřevo žloutnout. Takže je lepší pokud bude třeba namořené do nějakého odstínu, což ho ochrání před žloutnutím. Jinak lak sám o sobě nežloutne, takže na ostatních materiálech, které nepodléhají žloutnutí, zůstává trvale čirý.",
-      "answer_short_cs": "Ano, Ekoban lak lze použít na dřevo, beton i kámen. Nemá UV filtr, takže dřevo pod ním žloutne – je lepší ho předtím namořit do odstínu; samotný lak nežloutne a zůstává čirý.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "ekoban-lak"
-      ],
-      "surfaces": [
-        "drevo",
-        "beton"
-      ]
-    },
-    {
-      "question": "Roubenka je již jednou natřená olejem před 5 lety, mohu ji teď přetřít vaším Karbolineem?",
-      "answer": "Ano, můžete, protože z Vámi dříve použitého oleje tam sotva ještě něco zůstalo.",
-      "answer_short_cs": "Ano, z oleje po 5 letech sotva něco zůstalo.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "karbolineum-extra"
-      ],
-      "surfaces": [
-        "drevo"
-      ]
-    },
-    {
-      "question": "Který z Vašich nátěrů by měl být nejvhodnější na natření omítkové zdi v černé kuchyni (místnost na dělání zabíjaček)? Nátěr by měl odolávat stříkající vodě a měl by být omyvatelný.",
-      "answer": "Plně omyvatelný a vodě odolávající nátěr je např. Izoban nebo Ekoban Forte. Ovšem  použil bych ho jen za podmínky, že máte zdi místnosti dobře odizolované od zemní vlhkosti, protože Izoban není paropropustný vůbec a Ekoban forte jen v omezené míře. Nicméně ani v tomto případě bych nedoporučil nátěr udělat celoplošně, ale jen např. formou vysokého soklu.",
-      "answer_short_cs": "Omyvatelný a vodě odolný je Izoban nebo Ekoban forte, ale jen pokud jsou zdi dobře odizolované od zemní vlhkosti (Izoban není paropropustný vůbec, Ekoban forte jen omezeně). I tak doporučujeme jen vysoký sokl, ne celoplošný nátěr.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "izoban",
-        "ekoban-forte"
-      ],
-      "surfaces": []
-    },
-    {
-      "question": "Potřebuji přetřít obrubníky před domem, tak abych zakryl broušené části. Chtěl bych, aby byl nátěr šedý, matný nebo polomatný. Může to být Ekoban?",
-      "answer": "Ekoban je určen pouze do interiéru. Doporučuji použít o třídu kvalitnější  Ekoban Forte, který je vhodný jak do interiéru, tak i do exteriéru.",
-      "answer_short_cs": "Ekoban je určen pouze do interiéru. Na obrubníky použijte Ekoban forte, který je vhodný do interiéru i exteriéru.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "ekoban",
-        "ekoban-forte"
-      ],
-      "surfaces": [
-        "beton"
-      ]
-    },
-    {
-      "question": "Dříve jsme šindelovou střechu natírali Karbolineem ředěným vyjetým olejem. Je nutné stále Karbolineum extra ředit vyjetým olejem?",
-      "answer": "Karbolineum extra rozhodně není nutné (a ani to nedoporučuji) ředit ničím, natožpak vyjetým olejem! V minulých dobách se používali více či méně úspěšně různé kombinace a receptury pro nátěr dřevěných šindelů\n\nKarbolineum extra je nejpoužívanější nátěrovou hmotou k nátěrům šindele a plně odpovídá požadavkům na ni kladených přímo ve stavu v jakém ji dodáváme na trh.",
-      "answer_short_cs": "Karbolineum extra se neředí ničím, natož vyjetým olejem. Plně odpovídá požadavkům na nátěr šindelů přímo ve stavu, v jakém je dodáváno.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "karbolineum-extra"
-      ],
-      "surfaces": [
-        "drevo",
-        "strecha"
-      ]
-    },
-    {
-      "question": "Použili jsme barvu Izoban modrý na nátěr dělících čar na betonové podlaze. Nyní potřebujeme nátěr odstranit – existuje na to nějaký odstraňovač starých nátěrů?",
-      "answer": "Izoban lze odstranit běžnými odstraňovači nátěrů. Jedna z jeho vlastností je, že lze celkem snadno opakovaně rozpustit.",
-      "answer_short_cs": "Izoban lze odstranit běžnými odstraňovači nátěrů – dá se celkem snadno opakovaně rozpustit.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "izoban"
-      ],
-      "surfaces": [
-        "beton"
-      ]
-    },
-    {
-      "question": "Jakou barvu použít na dřevěný zahradní domek tak, aby to vydrželo?",
-      "answer": "Mohu doporučit Karbolineum Extra. Je to ideální a osvědčený nátěr na dřevo se snadnou aplikací. Velmi dobře penetruje do podkladu. Suché, čisté dřevo natřete dvěma nátěry a máte hotovo. Není potřeba žádné další fungicidní napouštědlo. Nehrozí loupání nátěru, ani nebudete muset při obnově nic složitě brousit a odstraňovat.",
-      "answer_short_cs": "Doporučujeme Karbolineum extra – suché čisté dřevo natřete dvakrát. Není potřeba další fungicidní napouštědlo, nátěr se neloupe a při obnově se nemusí složitě brousit.",
-      "author": "Stanislav, specialista na nátěrové hmoty a barvy",
-      "products": [
-        "karbolineum-extra"
-      ],
-      "surfaces": [
-        "drevo"
-      ]
-    }
-  ]
+  "not_sold_products": [
+   "tlumex-special"
+  ],
+  "notes": "Texty doslovně z webu (innerText, odstavce oddělené \\n\\n). answer_short_cs a question_cs jsou redakční shrnutí, ne citace."
+ },
+ "tips": [
+  {
+   "title": "Estedien EK 90 – správná penetrace",
+   "text": "Estedien EK 90 lze použít na různé druhy savých materiálů – jako beton, kámen, zámková dlažba – vždy penetrujte pouze naředěnou barvou v poměru 1 : 1 s ředidlem S 6005. Nepoužívejte penetrace od jiných výrobců!",
+   "products": [
+    "estedien-ek-90"
+   ],
+   "surfaces": [
+    "beton"
+   ]
+  },
+  {
+   "title": "Jak opravit praskliny v betonu",
+   "text": "Výtluky a praskliny v betonovém podkladu lze vyspravit přímo naším Epoxybanem, který můžete zahustit křemičitým pískem. Nejdříve ovšem penetrujte naředěnou a natuženou barvou.",
+   "products": [
+    "epoxyban"
+   ],
+   "surfaces": [
+    "balkon",
+    "beton",
+    "garaz",
+    "sklep"
+   ]
+  },
+  {
+   "title": "Natíráte žumpu, jímku, septik?",
+   "text": "Ideální odolnost a izolační vlastnosti má Tlumex plast plus.",
+   "products": [
+    "tlumex-plast-plus"
+   ],
+   "surfaces": []
+  },
+  {
+   "title": "Máte dřevo natřené tenkovrstvou lazurou a chcete nátěr obnovit?",
+   "text": "Po jemném zbroušení lze použít naše Karbolineum extra.",
+   "products": [
+    "karbolineum-extra"
+   ],
+   "surfaces": [
+    "drevo"
+   ]
+  },
+  {
+   "title": "Ekoban lak – pozor na vlhkost v podkladu",
+   "text": "Dávejte pozor na případnou vlhkost v podkladu, nátěr by mohl udělat mléčné mapy.",
+   "products": [
+    "ekoban-lak"
+   ],
+   "surfaces": [
+    "beton"
+   ]
+  },
+  {
+   "title": "Co dělat s málo savou stěrkou",
+   "text": "Zde nejlépe použít dvousložkový nátěr Epoxyban.",
+   "products": [
+    "epoxyban"
+   ],
+   "surfaces": [
+    "beton",
+    "garaz",
+    "sklep"
+   ]
+  },
+  {
+   "title": "Slabší vrstvy dříve uschnou",
+   "text": "Vždy je lepší dělat více slabších vrstev, než méně silnějších.",
+   "products": [
+    "izoban"
+   ],
+   "surfaces": [
+    "balkon",
+    "bazen",
+    "garaz"
+   ]
+  },
+  {
+   "title": "Beton je potřeba mít odizolovaný",
+   "text": "Jinak hrozí spodní vlhkost a po nátěru případné problémy s odlupováním barvy.",
+   "products": [
+    "ekoban",
+    "ekoban-forte",
+    "ekoban-forte-plus",
+    "ekoban-lak",
+    "epoxyban",
+    "estedien-ek-90",
+    "izoban"
+   ],
+   "surfaces": [
+    "beton",
+    "garaz"
+   ]
+  },
+  {
+   "title": "Zbavte se plísně na stěnách jednou provždy",
+   "text": "Detastop plíseň zlikviduje, malířský nátěr Detakryl má vysoké překrývací schopnosti a preventivní účinky.",
+   "products": [
+    "detakryl-protiplisnovy",
+    "detastop",
+    "detastop-koncentrat"
+   ],
+   "surfaces": [
+    "proti-plisni"
+   ]
+  },
+  {
+   "title": "Černý nátěr na lepenkovou střechu?",
+   "text": "Tlumex plast plus je ideální volbou.",
+   "products": [
+    "tlumex-plast-plus"
+   ],
+   "surfaces": [
+    "strecha"
+   ]
+  },
+  {
+   "title": "Komfortnější nátěr než Izoban?",
+   "text": "Přetřete ho Epoxybanem (bez ředění).",
+   "products": [
+    "epoxyban",
+    "izoban"
+   ],
+   "surfaces": [
+    "balkon",
+    "bazen",
+    "garaz"
+   ]
+  },
+  {
+   "title": "Chcete stříbrný nátěr na střechu?",
+   "text": "Použijte Alunu – neloupe se a má dlouhou životnost.",
+   "products": [
+    "aluna"
+   ],
+   "surfaces": [
+    "kov",
+    "strecha"
+   ]
+  },
+  {
+   "title": "Jak opravit nesoudržný podklad v bazénu a vylepšit jeho izolační vlastnosti?",
+   "text": "Doporučujeme pod Izoban použít hydroizolační hmotu od firmy WEBER – a to TERIZOL. Soudržnost těchto hmot je odzkoušena z praxe. Penetraci na stěrku provádějte přímo naředěným Izobanem.",
+   "products": [
+    "izoban"
+   ],
+   "surfaces": [
+    "bazen"
+   ]
+  },
+  {
+   "title": "Jak vyspravit mikrotrhliny na balkóně?",
+   "text": "Na balkóny s terasovou dlažbou můžete použít Estedien EK 90 – vyspraví trhliny a zlepší izolační vlastnosti. Podklad musí být ovšem savý!",
+   "products": [
+    "estedien-ek-90"
+   ],
+   "surfaces": [
+    "balkon"
+   ]
+  },
+  {
+   "title": "Jak opravit poškozenou lepenkovou střechu?",
+   "text": "Na opravu a nátěr poškozené lepenkové střechy lze použít Tlumex plast plus. Lokální prasklinky v lepence lze opravit samotnou barvou zahuštěnou dřevěnými pilinami, případně kaolínem apod. Následně přetřete celistvě samotnou barvou.",
+   "products": [
+    "tlumex-plast-plus"
+   ],
+   "surfaces": [
+    "strecha"
+   ]
+  },
+  {
+   "title": "S vodou ředitelnými barvami se v interiéru lépe pracuje",
+   "text": "Neobtěžuje vás zápach z rozpouštědel.",
+   "products": [
+    "ekoban",
+    "ekoban-forte",
+    "ekoban-forte-plus",
+    "ekoban-lak"
+   ],
+   "surfaces": []
+  },
+  {
+   "title": "Ani ta nejlepší barva nedokáže zpevnit nesoudržný beton",
+   "text": "Vždy je potřeba mechanicky nesoudržné části betonu odstranit. Následně lokálně opravit pevnou stěrkou, tmelem, nivelační hmotou, apod. Až poté provést samotný nátěr.",
+   "products": [
+    "ekoban",
+    "ekoban-forte",
+    "ekoban-forte-plus",
+    "ekoban-lak",
+    "epoxyban",
+    "estedien-ek-90",
+    "izoban"
+   ],
+   "surfaces": [
+    "beton",
+    "garaz",
+    "sklep"
+   ]
+  },
+  {
+   "title": "Pokud nespotřebujete celý obsah balení, pečlivě jej uzavřete",
+   "text": "Zabráníte tak jeho znehodnocení.",
+   "products": [
+    "aluna",
+    "detakryl-protiplisnovy",
+    "detastop",
+    "detastop-koncentrat",
+    "ekoban",
+    "ekoban-forte",
+    "ekoban-forte-plus",
+    "ekoban-lak",
+    "epoxyban",
+    "estedien-ek-90",
+    "fest-primer",
+    "izoban",
+    "karbolineum-extra",
+    "protiskluzova-prisada",
+    "superfest",
+    "superkov",
+    "superkov-satin",
+    "tlumex-plast",
+    "tlumex-plast-plus",
+    "tlumex-special"
+   ],
+   "surfaces": [
+    "auto",
+    "balkon",
+    "bazen",
+    "beton",
+    "drevo",
+    "garaz",
+    "kov",
+    "proti-plisni",
+    "rez",
+    "sklep",
+    "strecha"
+   ],
+   "generic": true,
+   "not_sold_products": [
+    "tlumex-special"
+   ]
+  },
+  {
+   "title": "Pozor na teplotu při natírání",
+   "text": "Zejména v letním období nenatírejte při vysokých letních teplotách, barva by vám zvrásněla.",
+   "products": [
+    "superfest",
+    "superkov",
+    "superkov-satin"
+   ],
+   "surfaces": [
+    "kov",
+    "strecha"
+   ]
+  },
+  {
+   "title": "Víte, že 90 % úspěchu je dáno správnou přípravou podkladu?",
+   "text": "Věnujte ji prosím velkou pozornost. Pečlivá příprava se vyplatí.",
+   "products": [
+    "aluna",
+    "detakryl-protiplisnovy",
+    "detastop",
+    "detastop-koncentrat",
+    "ekoban",
+    "ekoban-forte",
+    "ekoban-forte-plus",
+    "ekoban-lak",
+    "epoxyban",
+    "estedien-ek-90",
+    "fest-primer",
+    "izoban",
+    "karbolineum-extra",
+    "protiskluzova-prisada",
+    "superfest",
+    "superkov",
+    "superkov-satin",
+    "tlumex-plast",
+    "tlumex-plast-plus",
+    "tlumex-special"
+   ],
+   "surfaces": [
+    "auto",
+    "balkon",
+    "bazen",
+    "beton",
+    "drevo",
+    "garaz",
+    "kov",
+    "proti-plisni",
+    "rez",
+    "sklep",
+    "strecha"
+   ],
+   "generic": true,
+   "not_sold_products": [
+    "tlumex-special"
+   ]
+  },
+  {
+   "title": "Rosa ráno i večer nadělá při natírání střechy velkou neplechu",
+   "text": "Doporučujeme nenatírat brzy ráno nebo pozdě večer.",
+   "products": [
+    "superfest",
+    "superkov",
+    "superkov-satin"
+   ],
+   "surfaces": [
+    "kov",
+    "strecha"
+   ]
+  },
+  {
+   "title": "Zbavte se plísně na stěnách jednou provždy",
+   "text": "Detastop bude mít ještě spolehlivější účinek, pokud ho aplikujete na vlhký poklad nebo při vyšší vlhkosti vzduchu.",
+   "products": [
+    "detastop",
+    "detastop-koncentrat"
+   ],
+   "surfaces": [
+    "proti-plisni"
+   ]
+  }
+ ],
+ "qa": [
+  {
+   "question": "Pred pár mesiacmi som natrel betónovú podlahu v garáži náterom Izoban (penetrácia + tri vrstvy). Podlahu som nechal vyschnúť niekoľko dní, potom som tam bežne parkoval auto (vačšinou na noc). Po pár dňoch sa mi na miestach pod kolesami začali objavovať na farbe pľuzgiere a na jednom mieste sa farba na kúsku odlúpila. Chcel by som sa Vás spýtať, či by som mohol natrieť dva pásy pod kolesá náterom Epoxyban, ktorý by mohol zvládnuť zaťaženie kolies, priamo na už existujúci Izoban náter? Bude potrebné existujúci Izoban náter nejako zdrsniť napr. drôtenou kefou? Bude potrebný penetračný náter?",
+   "lang": "sk",
+   "question_cs": "Můžu na garážovou podlahu natřenou Izobanem přetřít pásy pod kola Epoxybanem a je potřeba starý nátěr zdrsnit nebo penetrovat?",
+   "q_short": "Můžu přetřít Izoban na garážové podlaze Epoxybanem a jak podklad připravit?",
+   "answer": "Epoxyban můžete přes Izoban použít, ovšem bez ředění. Dále je důležité, aby byl nátěr Izobanem dostatečně vyzrálý a neobsahoval žádná neodtěkaná rozpouštědla. To by po takové době nemělo hrozit.\n\nNesoudržná místa určitě mechanicky odstraňte. Lehké zdrsnění brusným papírem také můžete provést. Důsledně ovšem odsajte nečistoty, zbytky barev a rovněž co nejlépe odmastěte natíraný povrch.",
+   "answer_short_cs": "Epoxyban lze přes Izoban použít, ale bez ředění; nátěr Izobanem musí být dostatečně vyzrálý a bez neodtěkaných rozpouštědel. Nesoudržná místa mechanicky odstraňte, povrch můžete lehce zdrsnit brusným papírem, pak důkladně odsajte nečistoty a odmastěte.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "epoxyban",
+    "izoban"
+   ],
+   "surfaces": [
+    "garaz",
+    "beton"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Mám dotaz ohledně nátěru betonové podlahy v garáži, podlaha je kletovaná a tím pádem moc nesavá. Podle Vaší poradny jsem vyčetl, že bych měl podlahu natřít rovnou nátěrem a nedávat penetraci 1 : 1 Izoban s ředidlem. Pokud bych se rozhodl i tak pro penetraci a až potom na klasický nátěr neředěným Izobanem, jak dlouho musím čekat na vytvrdnutí mezi jednotlivými vrstvami? Pro představu, natřu podlahu penetrací = Izoban s ředidlem a počkám jak dlouho než provedu nátěr neředěným? A pokud se rozhodnu dát i druhou vrstvu jak dlouho musím počkat?",
+   "q_short": "Jak dlouho čekat mezi vrstvami Izobanu a kolik vrstev nanést?",
+   "answer": "Prvním penetračním, tedy naředěným Izobanem určitě nic nezkazíte.\n\nNásledné vrstvy by se měli aplikovat po odtěkání rozpouštědel. Toho známkou je, že nátěr je nelepivý. Zpravidla se k následné vrstvě přistupuje druhý den. Lépe je vždy nanášet slabší vrstvu. Silnou vrstvou může dojít k tomu, že barva déle dozrává a nátěr může být naměklý. Takže raději celkem 3 vrstvy (včetně penetrační), než pouze 2 silné.",
+   "answer_short_cs": "Penetrace naředěným Izobanem nic nezkazí. Další vrstvy nanášejte po odtěkání rozpouštědel (nátěr je nelepivý), zpravidla druhý den. Lepší jsou slabší vrstvy – raději celkem 3 vrstvy (včetně penetrační) než 2 silné.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "izoban"
+   ],
+   "surfaces": [
+    "garaz",
+    "beton"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Chystám se na nátěr nově stavěného dřevníku a vnějších přesahů krovů na domě (cca 15 let stará konstrukce). Dostal jsem tip na Karbolineum a jeho vlastnosti mne natolik zaujaly, že jsem se rozhodl ho použít. Preferuji bezbarvý nátěr pro zachování přirozeného vzhledu dřeva. V technickém listu jsem se dočetl, že bezbarvá varianta postrádá UV ochranu a měla by se použít v kombinaci s jinou pigmentovanou variantou. Prosím o vysvětlení… Znamená to, že pokud použiji v exteriéru pouze bezbarvý nátěr (dvě vrstvy), že bude ochrana nedostatečná, nebo bude potřeba obnovovat nátěr častěji? Prosím o vysvětlení v čem bude rozdíl.",
+   "q_short": "Jaký je rozdíl mezi bezbarvým a tónovaným Karbolineem extra?",
+   "answer": "Rozdíl je v tom, že pod bezbarvým provedením dřevo dříve zešedne. Někdo ovšem preferuje přirozené stárnutí dřeva a tento proces mu nevadí. UV ochranu v nátěru tvoří právě pigmenty. Preventivní ochrana proti plísním, mechům a houbám je stejná u tónovaných odstínů i u bezbarvé.",
+   "answer_short_cs": "Pod bezbarvým Karbolineem dřevo dříve zešedne, protože UV ochranu tvoří pigmenty. Preventivní ochrana proti plísním, mechům a houbám je u bezbarvého i tónovaných odstínů stejná.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "karbolineum-extra"
+   ],
+   "surfaces": [
+    "drevo"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Zakoupil jsem barvu na podlahu, při čištění betonu jsem zjistil, že bude potřebovat srovnat podlahu, místy mám rozdíl výšky až 1cm. Bude se jednat o podlahu v dílně (cca 20 m2), kde bude stát mimo jiné i motocykl. Dokážete mi doporučit nějakou vhodnou stěrku pod barvu a dobu jejího zrání?",
+   "q_short": "Jakou stěrku použít pod Epoxyban, jak dlouho má zrát a jak ji penetrovat?",
+   "answer": "Důležité je, aby stěrka byla savá a měla pevnostní parametry na uvedený typ zátěže. Dobré reference jsme měli na stěrku od firmy MAPEI s názvem NOVOPLAN maxi. Stěrku nechte vyzrát alespoň 10 dní po aplikaci.\n\nDoporučuji stěrku neuzavírat žádnou penetrací. Penetrujete přímo naředěným Epoxybanem v doporučeném poměru naředění 2 : 1 s ředidlem S 6300.",
+   "answer_short_cs": "Stěrka musí být savá a mít pevnost na danou zátěž – dobré zkušenosti jsou s MAPEI NOVOPLAN maxi; nechte ji vyzrát alespoň 10 dní. Stěrku neuzavírejte penetrací, penetrujte přímo Epoxybanem naředěným 2 : 1 s ředidlem S 6300.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "epoxyban"
+   ],
+   "surfaces": [
+    "beton",
+    "garaz"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Natírám palubky do podhledu střechy Karbolineem. První nátěr se dokonale vsákl do dřeva. Druhou vrstvu jsem natíral min. 2 dny po prvním, takže první vrstva měla dostatek času se vsáknout a uschnout. Zasychání druhé vrstvy trvá podstatně déle a i přesto, že jsem myslím, dodržel postup výrobce, zůstávají lesklá místa. Tak co jsem udělal špatně?",
+   "q_short": "Proč mi po druhé vrstvě Karbolinea extra zůstala na palubkách lesklá místa?",
+   "answer": "Důležité je před nátěrem palubky přebrousit. Sjednotíte tím více savost podkladu. Karbolineum má vlastnost delšího dosychání než jiné obdobné lazury. Je to úmyslně, aby se účinné látky vsákly co nejhlouběji do dřeva.\nProblém lesklých skvrn vznikl podle všeho z důvodu, že v těchto místech byla savost dřeva nižší a na povrchu zůstalo více nátěrové hmoty. I z tohoto důvodu to chtělo nanášet Karbolineum v druhé vrstvě pouze, dokud má podklad ještě tendenci vsakovat nátěr. Takže tam přišlo více barvy, než bylo žádoucí. Jediná možnost na nápravu je, pokud není ještě nátěr doschlý, zlehka setřít přebytečnou hmotu štětcem, nebo opatrně např. houbičkou či kusem látky, která nepouští vlákna.",
+   "answer_short_cs": "Palubky před nátěrem přebruste, sjednotíte savost. Karbolineum záměrně dosychá déle; druhou vrstvu nanášejte jen dokud ji podklad vsakuje. Přebytek na lesklých místech lze, dokud nátěr nezaschl, zlehka setřít štětcem, houbičkou nebo látkou, která nepouští vlákna.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "karbolineum-extra"
+   ],
+   "surfaces": [
+    "drevo"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Máme zakoupenou lazuru Karbolineum extra odstín Pinie. Máme dřevem obložen dům, barva se loupe a je vyšisovaná. Obrousíme a budeme natírat. Zajímá mě, do jak vysoké venkovní teploty se doporučuje barvu používat a po jaké době po prvním nátěru uskutečnit nátěr druhý.",
+   "q_short": "Při jaké teplotě natírat Karbolineem extra a kdy dát druhou vrstvu?",
+   "answer": "Postup obroušením je určitě správný. Co se týká teplot, tak nějaký určitý limit není určený. Je to spíše na pocitu, tak aby barva ještě při vyšších teplotách měla dobrý rozliv a dřevo nebylo příliš rozpálené.\n\nNa druhou stranu pozor na zbytkovou vlhkost ve dřevě. Zejména při současném počasí vlivem deště a vysoké vlhkosti dřeva se tak může stát. S tím souvisí i delší dosychání nátěrů obecně. První vrstva se zpravidla vsákne velmi rychle. Záleží samozřejmě na kondici dřeva. Takže ve chvíli, kdy nátěr nedolepuje a opravdu vidíte, že se vsáknul, tak můžete aplikovat druhou vrstvu. Zpravidla to bývá po 1 až 3 dnech.\n\nRovněž si pohlídejte, abyste při druhé vrstvě nenanesla moc lazury. Natírejte do chvíle, kdy ještě lazura vsakuje do podkladu. Nános by neměl tvořit lesklý film. Přebytečnou barvu setřete hadrem.",
+   "answer_short_cs": "Pevný teplotní limit není – barva musí mít dobrý rozliv a dřevo nemá být příliš rozpálené; pozor na zbytkovou vlhkost dřeva. Druhou vrstvu naneste, až se první vsákne a nedolepuje, zpravidla po 1 až 3 dnech. Nános nemá tvořit lesklý film, přebytek setřete hadrem.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "karbolineum-extra"
+   ],
+   "surfaces": [
+    "drevo"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Řeším čím utěsnit (přetřít) starou nezastřešenou balkonovou dlažbu. Nevím totiž, kde ve spárách zatéká a nechce se mi celou plochu demontovat a dělat novu izolaci. Dlažba je na jedné straně u domu a na druhé se svažuje k okapu. Jde mi o to, zdali nejdřív na přechodu domu (nad dlažbou u domu je do výšky 10 cm omítka a nad ní už nová fasáda) a dlažby nejprve použít např. nějaký těsnící pás a poté Izoban na podlahy, nebo mi doporučíte jiný výrobek typu Tekutá dlažba.",
+   "q_short": "Můžu Izobanem utěsnit omítku nebo dlažbu na balkoně?",
+   "answer": "Na omítku můžete Izoban bez problému použít. Pouze je třeba počítat s tím, že není paropropustný.\n\nS dlažbou je to složitější. Pokud je glazovaná, to znamená hladká, nesavá, tak bych to nedoporučoval. Pokud by se jednalo např. o teraso, které není glazované a má jakousi pórovitost, pak by to mohlo fungovat. Izoban má izolační vlastnosti, takže nějakým průsakům je schopen zamezit.",
+   "answer_short_cs": "Izoban lze použít na omítku, ale není paropropustný. Na glazovanou (hladkou, nesavou) dlažbu ho nedoporučujeme; na neglazovanou pórovitou dlažbu (např. teraso) může fungovat a díky izolačním vlastnostem zamezí průsakům.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "izoban"
+   ],
+   "surfaces": [
+    "balkon"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Jaký je prosím rozdíl mezi barvou SUPERKOV a SUPERKOV SATIN? Mám to na starší vodorovnou plechovou střechu.",
+   "q_short": "Jaký je rozdíl mezi Superkovem a Superkovem satin?",
+   "answer": "Superkov mat je matný a Superkov satin hedvábně lesklý. Oba jsou to alkydové syntetické nátěry. Superkov Satin je navíc uretizovaný. To znamená, že má o něco lepší rozliv a kryvost. Takže jako hlavní ukazatel bych pro Vás viděl, zda nátěr chcete v matu. Mat také rovněž o něco rychleji dosychá.",
+   "answer_short_cs": "Superkov (mat) je matný, Superkov satin hedvábně lesklý; oba jsou alkydové syntetické nátěry. Satin je navíc uretizovaný, takže má o něco lepší rozliv a kryvost; mat o něco rychleji dosychá.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "superkov",
+    "superkov-satin"
+   ],
+   "surfaces": [
+    "kov",
+    "strecha"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Je možné na betonový povrch natřený barvou Betex 2 v 1 provést nátěr dvousložkovou barvou Epoxyban? Tento nátěr málo odolává pneumatikám.",
+   "q_short": "Můžu dát Epoxyban na beton natřený barvou Betex 2 v 1?",
+   "answer": "Neměl by to být problém. Je ovšem nutné nanést Epoxyban na soudržnou vrstvu, která se neolupuje. Případně nátěr odstranit. Pokud budete dávat Epoxyban přímo přes Betex, tak určitě bez ředění!",
+   "answer_short_cs": "Ano, ale Epoxyban nanášejte jen na soudržnou vrstvu, která se neolupuje (jinak starý nátěr odstraňte). Přímo přes Betex vždy bez ředění.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "epoxyban"
+   ],
+   "surfaces": [
+    "beton",
+    "garaz"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Mám dotaz k výrobku Tlumex plast. Na etiketě je napsáno, že výrobek je určen k přímému použití a nemusí se ředit. Tekutý vypadá celkem dobře, ale stříkací pistole nemůže barvu nasát – vzduch jde zpět do barvy. Tlak vzduchu je dostatečný. Řidší barvu pistole natáhne bez problémů. Znamená to, že bych měl Tlumex plast také naředit? Chtěl bych nastříkat přeci jen silnější vrstvu a při naředění se bojím stékání.",
+   "q_short": "Který Tlumex je lepší na stříkání, Tlumex plast, nebo Tlumex plast plus?",
+   "answer": "Na stříkání je lepší Tlumex plast plus. Z tohoto důvodu bych doporučil použít ten. Navíc na Tlumex plast plus máme udělané atesty na stříkací techniku od firmy Wagner. Atest je uložen na našich stránkách přímo u výrobku.",
+   "answer_short_cs": "Na stříkání je lepší Tlumex plast plus, který má atesty na stříkací techniku Wagner (atest je na webu u výrobku).",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "tlumex-plast",
+    "tlumex-plast-plus"
+   ],
+   "surfaces": [
+    "auto"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Rád bych si podlahu v dílně natřel Izobanem. Mám dva dotazy. První je, že jsem podlahu v dílně vybetonoval a nakonec vylil nivelační stěrkou. Je potřeba před prvním nátěrem podlahu zdrsnit a pak penetrovat? Druhý dotaz je, zda mohu použít do Izobanu použít Detecha protiskluzová přísadu, podle návodu na vašich stránkách se zmiňujete pouze o Epoxybanu, ale je uvedeno, že lze použít i do jiných nátěrových hmot.",
+   "q_short": "Mám nivelační stěrku před Izobanem brousit a jde do Izobanu protiskluzová přísada?",
+   "answer": "U nivelační stěrky je podstatné, aby měla savé vlastnosti. Zbroušení před samotným nátěrem není od věci a můžete tím zlepšit pórovitost podkladu. Díky tomu se nátěr ještě lépe zapenetruje do podkladu. Před první naředěnou vrstvou ovšem důkladně odsajte prach. Protiskluzovou přísadu lze aplikovat i do Izobanu. Přidává se do poslední vrstvy.",
+   "answer_short_cs": "Nivelační stěrka musí být savá; zbroušení před nátěrem zlepší pórovitost a penetraci, před první naředěnou vrstvou důkladně odsajte prach. Protiskluzovou přísadu lze přidat i do Izobanu – přidává se do poslední vrstvy.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "izoban",
+    "protiskluzova-prisada"
+   ],
+   "surfaces": [
+    "beton"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Pokud použiju Tlumex plast plus na opravu staré střechy s lepenkou a betonem, je potom možné na Tlumex plast plus nanést adhezní můstek a na adhezní můstek betonový potěr na to flexi lepidlo a pak dlažbu?",
+   "q_short": "Můžu na Tlumex plast plus nanést adhezní můstek a pak potěr s dlažbou?",
+   "answer": "Záleží o jaký adhezní můstek by se jednalo. To byste musel konzultovat s výrobcem tohoto produktu. Je třeba si uvědomit, že Tlumex plast plus je asfaltový nátěr a ten se s mnoha materiály nesnáší.",
+   "answer_short_cs": "Záleží na konkrétním adhezním můstku – konzultujte to s jeho výrobcem. Tlumex plast plus je asfaltový nátěr a ten se s mnoha materiály nesnáší.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "tlumex-plast-plus"
+   ],
+   "surfaces": [
+    "strecha"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "V garáži mám novou betonovou podlahu od loňského podzimu a chtěl bych ji natřít epoxidovým nátěrem Detecha Epoxyban. Bohužel jsem si při stěhování nevšiml, že se mi tam rozlil motorový olej, který tam byl celou zimu až do minulého týdne. Mám v plánu povrchově obrousit beton, aby se očistil, ale bojím se že to bude nasáklé do hloubky. Máte s hloubkovým vyčištěním takovéhoto povrchu od oleje nějaké zkušenosti? Aby na to nátěr přilnul. Nerad bych odbrušoval několik cm v tom místě, nemám představu do jaké hloubky mohl olej nasáknout.",
+   "q_short": "Jak připravit beton nasáklý motorovým olejem před nátěrem Epoxybanem?",
+   "answer": "Bohužel mne nenapadá jiné řešení. Odmaštění saponátem má v případě olejů své limity a navíc je, jak píšete beton kontaminovaný olejem do hloubky. Povrchové zbroušení je určitě správná volba a následně bych znova beton odmastil. Zkuste perchloretylen, to je velmi dobré odmašťovadlo.\n\nNásledný postup standardní. Barvu 1. nátěrem naředěnou zapenetrovat a pak postupovat dle našeho návodu. Na našich stránkách najdete aplikační video.",
+   "answer_short_cs": "Beton povrchově zbruste a znovu odmastěte – velmi dobré odmašťovadlo je perchloretylen (saponát má u olejů limity). Pak standardně: 1. nátěr naředěný jako penetrace a dál podle návodu (aplikační video je na webu).",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "epoxyban"
+   ],
+   "surfaces": [
+    "garaz",
+    "beton"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Mám chalupu, kde jsou staré parkety. Zkoušel jsem vzorek natřít a super, ale nikde jsem se nedočetl, jestli se to může natírat v místnosti, kde mohu být celý den?",
+   "q_short": "Můžu natřít parkety Karbolineem extra v místnosti, kde pobývám?",
+   "answer": "Karbolineum je syntetický nátěr, takže než se odpaří rozpouštědla a barva doschne, tak je samozřejmě cítit. Zejména ve vnitřních prostorech, kde je omezeno větrání a cirkulace vzduchu, tak zápach může přetrvávat i několik dní. Karbolineum má ještě vlastnost v delším dosychání, zejména po 2. vrstvě. Takže je otázkou, zda by Vám to nevadilo z hlediska nutného pochozu po podlaze. Tam je s tím také potřeba počítat.",
+   "answer_short_cs": "Karbolineum je syntetický nátěr – v interiéru s omezeným větráním může zápach přetrvávat i několik dní. Navíc déle dosychá, zejména po 2. vrstvě, s čímž je třeba počítat u pochozí podlahy.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "karbolineum-extra"
+   ],
+   "surfaces": [
+    "drevo"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Vlastním dřevostavbu, která má dřevěnou fasádu z cedrového dřeva, viditelné jsou rovněž konstrukce ze smrkového dřeva. Po 13 letech bych rád obnovil nátěry, na fasádu jsem po doporučení použil olej OSMO pro exteriér, na konstrukce barvy od firmy Düfa. Uvažuji o Karbolineu extra. Je tato lazura pro zamýšlenou obnovu nátěru fasády a konstrukcí vhodná s ohledem na dříve použité nátěrové hmoty?",
+   "q_short": "Můžu Karbolineem extra přetřít dřevo dříve natřené olejem nebo lazurou?",
+   "answer": "Přes olej by Karbolineum neměl být problém použít. Pouze bych to nedoporučoval po kratší době, dejme tomu do 1 roku po natření olejem. Od Düffy nepíšete, co jste použil.\n\nPokud by se jednalo o tenkovrstvou lazuru, tak rovněž nevidím problém.\nKaždopádně bych doporučil odzkoušet Karbolineum nejdříve na malé ploše. Důvodem je posouzení výsledného odstínu přes starší nátěry a také délka dosychání.",
+   "answer_short_cs": "Přes olej lze Karbolineum použít, ne však dříve než cca 1 rok po natření olejem; přes tenkovrstvou lazuru také. Vždy ho nejdřív vyzkoušejte na malé ploše kvůli výslednému odstínu a délce dosychání.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "karbolineum-extra"
+   ],
+   "surfaces": [
+    "drevo"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Koupil jsem barvu IZOBAN 5kg. Garáž má necelých 22m2 a má jako koncový povrch betonovou stěrku. Podle návodu jsem pochopil, že je povrch v garáži neošetřený a je tedy třeba ho penetrovat. Podle spotřeby 1kg na 6-8m2 by mělo stačit na penetraci 1,5 kg barvy a 1,5 l ředidla. Zbylých 3,5 kg barvy by mělo vystačit na nátěr. Bere se penetrace jak jsem popsal jako jedna vrstva nátěru nebo mám dokoupit další barvu na druhou vrstvu nátěru?",
+   "q_short": "Kolik Izobanu potřebuju na garáž o ploše 22 m² včetně penetrace?",
+   "answer": "Při Vámi uvedené ploše budete potřebovat cca 7 až 10 kg barvy celkem. Myšleno tedy na penetraci a následně 2 neředěné vrstvy. Velmi záleží na pórovitosti a savosti podkladu.",
+   "answer_short_cs": "Na necelých 22 m² budete potřebovat celkem cca 7 až 10 kg barvy – na penetraci a následně 2 neředěné vrstvy. Hodně záleží na pórovitosti a savosti podkladu.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "izoban"
+   ],
+   "surfaces": [
+    "garaz",
+    "beton"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Máme v garáži starý beton, který pod koly auta je poškozený do výtluků. Jinak je dobrý a hladký. Chceme místa  poškození opravit maltou např. Spravbeton a pak celé natřít, hlavně barvou odolnou soli (z úkapů v zimě). Zvažuji barvu Izoban nebo Epoxyban. Která z nich bude proti soli odolnější? A bude stačit u nátěru Epoxyban penetrace a jeden nátěr?",
+   "q_short": "Co lépe odolá soli v garáži, Izoban, nebo Epoxyban, a kolik vrstev dát?",
+   "answer": "Při opravě betonu je důležité použít materiál, který bude pevný, soudržný a mechanicky odolný vůči uvažované zátěži. Pro nátěr naší barvou je rovněž potřeba, aby měl alespoň částečnou savost.\n\nDoporučil bych použít Epoxyban, který má větší odolnost proti solím a jiným látkám nejen v garážích. První nátěr proveďte ředěný a následně 1 až 2 vrstvy.\n\nUrčitě se koukněte na produktové stránce Epoxybanu na aplikační video.",
+   "answer_short_cs": "Opravný materiál musí být pevný, soudržný a alespoň částečně savý. Doporučujeme Epoxyban, který má větší odolnost proti solím; první nátěr ředěný a následně 1 až 2 vrstvy.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "epoxyban",
+    "izoban"
+   ],
+   "surfaces": [
+    "garaz",
+    "beton"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Mám dřevěnou chatu (palubky borovice) v lese. Použil jsem několikrát  bezbarvý IMPRANAL. Můžu po obroušení použít Karbolku? Opět bezbarvou?",
+   "q_short": "Můžu po obroušení přetřít bezbarvý Impranal bezbarvým Karbolineem extra?",
+   "answer": "Neměl by v tom být problém. Pouze upozorňuji, že bezbarvé provedení nemá v sobě UV filtr. To je ovšem stejné i u jiných výrobců.",
+   "answer_short_cs": "Ano, po obroušení lze přes Impranal použít Karbolineum extra. Bezbarvé provedení ale nemá UV filtr (stejně jako u jiných výrobců).",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "karbolineum-extra"
+   ],
+   "surfaces": [
+    "drevo"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Ráda bych se zeptala, zda je možné Detastop využít na odstranění mechu a „zelenání“ na dřevěném  zahradním nábytku případně lokálně na konstrukci dětského dřevěného hřiště? Spadá dřevo do kategorie jiných savých a nesavých podkladů?",
+   "q_short": "Můžu použít Detastop na mech a zelený povlak na dřevě?",
+   "answer": "Určitě tento přípravek na Vámi zmiňovaný problém můžete použít. Mechy a lišejníky dokáže likvidovat velmi účinně. Použití na dřevo v návodu nemůžeme zmiňovat z legislativních důvodů.",
+   "answer_short_cs": "Ano, Detastop mechy a lišejníky likviduje velmi účinně i na dřevě. Použití na dřevo nemůžeme v návodu uvádět z legislativních důvodů.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "detastop"
+   ],
+   "surfaces": [
+    "drevo",
+    "proti-plisni"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Po prozkoumání nabízené lazury Karbolineum extra mě napadl tento dotaz: Je vhodné použít lazuru Karbolineum extra v odstínu “třešeň” pro nátěry nových dřevěných oken (smrkové dřevo)? Kolik nátěrů a za jakých specifických podmínek doporučujete provést? Jinak plánuji nátěr palubek (dřevo modřín) v exteriéru dřevostavby touto lazurou v odstínu „jantar“. Je to vhodné?",
+   "q_short": "Hodí se Karbolineum extra na nová smrková okna a modřínové palubky?",
+   "answer": "Ani v jednom případě nevidím žádný zásadní problém. U nového, ničím neošetřeného dřeva doporučujeme 2 vrstvy. Relativní vlhkost dřeva max. 15 %.",
+   "answer_short_cs": "Obojí je vhodné. Na nové, ničím neošetřené dřevo doporučujeme 2 vrstvy, relativní vlhkost dřeva max. 15 %.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "karbolineum-extra"
+   ],
+   "surfaces": [
+    "drevo"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Čím nejlépe natřít betonové stěny žumpy? Na několika místech je beton vyspraven gumoasfaltem. Na vašich web stránkách doporučujete na žumpu Tlumex plast plus, soused dostal od prodejce doporučení na Estedien EK 90,  který též doporučujete na jímky a kterým si v několika vrstvách natřel svou novou žumpu. Lze Estedien použít na podlahovou sádrovou stěrku, na níž se místy pod novým PVC tvoří slabě růžové a šedé skvrny, které po ošetření savem proti plísním zmizí, ale po čase se zase objeví. Vyřešil by tento problém Detasop a na něj Estedien? Co byste mi poradili?",
+   "q_short": "Čím natřít žumpu opravenou gumoasfaltem a co s plísní na podlaze?",
+   "answer": "Pokud máte místy povrch již natřen Gumoasfaltem, pak bych doporučil použít spíše Tlumex plast plus. Důvod je ten, že Gumoasfalt je asfaltový nátěr a přes ten by přetření Estedienem mohl být problém.\nTlumex plast plus je rovněž asfaltový nátěr, takže se oba produkty bez problému snesou.\n\nDruhá záležitost se zřejmě podle Vašeho vyjádření týká podlahy. Popsaný problém zřejmě spočívá v tvorbě plísně. Zde by opravdu byl lepším řešením než Savo náš Detastop. Otázkou je spíše důvod tvoření plísní. Podle všeho se může jednat o vzlínání zemní vlhkosti a příčinou je tvoření plísní. To už je spíše stavební problém a ten Detastop zcela nevyřeší. Další problém může nastat v momentě, kdy podlahu uzavřete nátěrem a vlhkost se může začít vrážet do stěn. Další problém může nastat u samotné barvy, která se vlivem vlhkosti může začít olupovat. Ideální by bylo změřit procento vlhkosti vlhkoměrem.",
+   "answer_short_cs": "Na beton místy opravený gumoasfaltem použijte Tlumex plast plus – je také asfaltový, takže se snesou (Estedien by přes asfalt mohl dělat problém). Na plíseň je lepší Detastop než Savo, ale příčinou je zřejmě vzlínající zemní vlhkost, kterou nátěr nevyřeší – doporučujeme změřit vlhkost vlhkoměrem.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "tlumex-plast-plus",
+    "estedien-ek-90",
+    "detastop"
+   ],
+   "surfaces": [
+    "beton",
+    "proti-plisni"
+   ],
+   "faq_ok": false
+  },
+  {
+   "question": "Chcem použiť Epoxyban do garáže a otvoreného skladu. Podlahy mám vyrovnané a obrúsené ale vlhké? 1. Musím podlahu natrieť niečím proti vlhkosti? Môže to byť aj gumoasfalt? Ak hej môžem potom na gumoasfalt nanášať penetráciu? 2. Páčia sa mi dekoratívne čipsy, môžem ich presypať po natretí? 3. Môžem to aj nalakovať alebo netreba a ak použijem čipsy tak musím? 4. Ak použijem protišmyk a nalakujem to, stratí to vlastnosť protišmyku",
+   "lang": "sk",
+   "question_cs": "Můžu dát Epoxyban na vlhkou podlahu v garáži (případně na gumoasfalt) a jde do něj přidat dekorativní čipsy nebo ho přelakovat?",
+   "q_short": "Můžu dát Epoxyban na vlhký beton či gumoasfalt, přidat čipsy nebo ho přelakovat?",
+   "answer": "1/ S vlhkostí v podkladu je problém. Spodní vlhkost bude působit na nátěr negativně. V horším případě nemusí barva z důvodu vlhkého podkladu ani dozrát, případně se může po čase začít odlupovat. Zmíněný Gumoasfalt určitě pod Epoxyban nemůžete dát. To by nefungovalo. V případě garáže se Vám vlhkost po uzavření betonu nátěrem může začít tlačit do stěn.\n\n2+3+4/ Čipsy do nátěru můžete přidat, ale přímo při natírání. Pak již začne barva tvrdnout a čipsy by se tam nezakotvily. Přelakovat Epoxyban podle mého názoru nemá žádný význam. Navíc byste ztratil částečně mechanickou odolnost samotného systému",
+   "answer_short_cs": "Vlhkost v podkladu je problém – barva nemusí dozrát nebo se může odlupovat a gumoasfalt pod Epoxyban dát nelze. Dekorativní čipsy přidávejte přímo při natírání, pak už se nezakotví. Přelakování Epoxybanu nemá význam a částečně by snížilo mechanickou odolnost systému.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "epoxyban",
+    "protiskluzova-prisada"
+   ],
+   "surfaces": [
+    "garaz",
+    "beton"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Mám dotaz co se stane když jsem na nátěr Izoban na beton použil omylem k ředění ředidlo 6006 místo 6005?",
+   "q_short": "Co se stane, když Izoban naředím ředidlem S 6006 místo S 6005?",
+   "answer": "Záměna ředidla způsobí trochu delší dosychání, ale zejména může být problém ve výsledných mechanických vlastnostech. Nátěr může zůstat naměklý a ovlivní to jeho zátěžovost.",
+   "answer_short_cs": "Záměna ředidla (S 6006 místo S 6005) způsobí delší dosychání a hlavně horší mechanické vlastnosti – nátěr může zůstat naměklý a sníží se jeho zátěžovost.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "izoban"
+   ],
+   "surfaces": [
+    "beton"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Dobrý den, mám dotaz, zda můžu natřít osb desky barvou karbolineum 3 v 1, díky za odpověď.",
+   "q_short": "Můžu natřít OSB desky Karbolineem extra?",
+   "answer": "V tom bych problém neviděl. Spíše je otázkou kde OSB desky máte umístěné. Také počítejte s tím, že Karbolineum nemá krycí schopnosti. Jedná se o tenkovrstvou lazuru.",
+   "answer_short_cs": "OSB desky natřít lze, záleží spíš na tom, kde jsou umístěné. Karbolineum nemá krycí schopnosti – je to tenkovrstvá lazura.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "karbolineum-extra"
+   ],
+   "surfaces": [
+    "drevo"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Jakou krycí barvu byste mi poradili na natření staré kachlíkové podlahy na balkonu? Chci použít béžovou na tmavší podklad. Jde především o vzhledovou stránku, balkon se téměř nepoužívá tzn., že nemusí být moc otěruvzdorná.",
+   "q_short": "Čím natřít starou dlažbu na balkoně?",
+   "answer": "Na dlažbu, zejména glazovanou bych z důvodu přilnavosti od nás nic osobně nedoporučoval. Pokud by dlažba nebyla glazovaná a měla nějakou pórovitost, pak by šel použít Epoxyban. Zde ovšem počítejte, že vlivem UV záření nátěr křídovatí a tím pádem ztrácí lest a žloutne.",
+   "answer_short_cs": "Na glazovanou dlažbu kvůli přilnavosti nic nedoporučujeme. Na neglazovanou pórovitou dlažbu lze použít Epoxyban, který ale vlivem UV křídovatí, ztrácí lesk a žloutne.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "epoxyban"
+   ],
+   "surfaces": [
+    "balkon"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Chci obnovit nátěr na dřevěném obložení chaty. Předchozí nátěr byl proveden Luxolem. Chtěl jsem se zeptat, zda je lepší provést obnovu opět Luxolem nebo mohu použít Karbolineum extra? Jaký je rozdíl mezi těmi přípravky?",
+   "q_short": "Můžu Karbolineem extra přetřít Luxol a jaký je mezi nimi rozdíl?",
+   "answer": "Karbolineum extra lze přes Luxol bez problémů použít. Luxol má stejnou vlastnost jako Karbolineum, to znamená, že se nijak zásadně neolupuje. Degraduje vlivem času pouze sprašováním nátěru. To znamená, že není potřeba starou barvu před aplikací Karbolinea nijak brousit. Povrch zbavte pouze prachu, nečistot, případně mechů a lišejníků. Zlehka přebrousit rovněž můžete, ale není to zpravidla potřeba.\n\nRozdíl mezi těmito přípravky je v obsahu sušiny. Karbolineum má oproti Luxolu o dosti vyšší obsah sušiny. To jsou látky, které ve dřevě zůstávají po odpaření rozpouštědel. Dále náš přípravek obsahuje navíc látky, které preventivně chrání proti napadení plísněmi, mechy a řasami. Tím pádem zároveň plní i funkci napouštědla. Karbolineum je díky svému obsahu\ni mastnější, což vylepšuje vodoodpudivost.",
+   "answer_short_cs": "Karbolineum extra lze přes Luxol použít bez broušení – stačí odstranit prach, nečistoty, mechy a lišejníky. Oproti Luxolu má výrazně vyšší obsah sušiny, obsahuje látky preventivně chránící proti plísním, mechům a řasám (funguje i jako napouštědlo) a je mastnější, což zlepšuje vodoodpudivost.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "karbolineum-extra"
+   ],
+   "surfaces": [
+    "drevo"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Prosím o radu, jaký nátěr či penetrace byste doporučili na podlahu garáže, kde je vydrolená původní barva. Betonový podklad má mírnou tendenci k drolení, ale nechci jít cestou nové stěrky.",
+   "q_short": "Čím natřít drolící se betonovou podlahu v garáži?",
+   "answer": "Na nesoudžný povrch neexistuje ideální barva. Vždy může dojít k problému, že se barva olupuje i s betonem.\nVyspravit by to dokázal Epoxyban, ale nejdříve se musíte dostat na soudržný beton, případně vystěrkovat znova.",
+   "answer_short_cs": "Na nesoudržný povrch neexistuje ideální barva – může se olupovat i s betonem. Nejprve se dostaňte na soudržný beton (případně znovu vystěrkujte), pak lze vyspravit Epoxybanem.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "epoxyban"
+   ],
+   "surfaces": [
+    "garaz",
+    "beton"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Chci se dotázat, zda mohu použít Karbolineum na vyvýšené záhony ve kterých se bude pěstovat zelenina?",
+   "q_short": "Můžu Karbolineem extra natřít vyvýšené záhony na zeleninu?",
+   "answer": "Karbolineum mimo jiné obsahuje i biocidní látky z tohoto důvodu nemá přípravek atest na potraviny. Na druhou stranu by se z lazury v zaschlém stavu neměli žádné škodlivé látky uvolňovat. Karbolineum velmi dobře odolává vlhkosti. Samozřejmě jsou na trhu i šetrnější přípravky. Pokud nebude zelenina přímo v kontaktu s nátěrem, tak by problém být neměl.",
+   "answer_short_cs": "Karbolineum obsahuje biocidní látky, a proto nemá atest na potraviny; v zaschlém stavu by se z něj neměly uvolňovat škodlivé látky. Pokud zelenina nebude v přímém kontaktu s nátěrem, problém by být neměl.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "karbolineum-extra"
+   ],
+   "surfaces": [
+    "drevo"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Natřel jsem pergolu Karbolineem mahagon a ženě se to nelíbí. Dá se to přetřít zase Karbolineem palisandr?",
+   "q_short": "Můžu pergolu natřenou Karbolineem v odstínu mahagon přetřít palisandrem?",
+   "answer": "Přetřít to určitě můžete. Je třeba ovšem počítat s tím, že i přetření odstínem palisandr bude do jisté míry odstínově ovlivněno již natřeným odstínem mahagon. Ale myslím, že to nebude nic zásadního, jelikož palisandr je poměrně tmavý odstín. Každopádně bych si to odzkoušel nejdříve na malé ploše. Kupte si nejdříve malé balení 0,7 kg a uvidíte. Ještě pozor na velké vrstvení nátěrů. Pak by již mohla jít lazura až do lesku a navíc by do budoucna hrozilo možné olupování. To jinak Karbolineum nedělá, pokud máte natřené 2 až 3 vrstvy.",
+   "answer_short_cs": "Přetřít palisandrem lze, výsledek bude mírně ovlivněn mahagonem; nejdřív vyzkoušejte na malé ploše (balení 0,7 kg). Pozor na velké vrstvení – lazura by šla do lesku a hrozilo by olupování; při 2 až 3 vrstvách to Karbolineum nedělá.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "karbolineum-extra"
+   ],
+   "surfaces": [
+    "drevo"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Je možné použít Fest primer takovým způsobem, že ho aplikuji na materiál a poté aplikuji Superkov Satin až řekněme po 48h? V návodu Fest primer je napsáno, že vrchní vrstva barvy se má aplikovat v rozmezí 2–24h  když ještě lepí.",
+   "q_short": "Můžu Superkov satin nanést na Fest primer později než za 24 hodin?",
+   "answer": "Přetření Fest primeru v doporučeném intervalu je z důvodu lepší provázanosti s následnou barvou, ve Vašem případě Superkovem satin. Myslím, že určitě nebudete první ani poslední, kdo tento interval nedodrží.\nMůže to mít do budoucna vliv na kratší životnost celého nátěrového systému. Vždy je samozřejmě lepší dodržet doporučení výrobce, ale i delší prodleva by každopádně neměla způsobit nějaké brzké odlupování nátěru.",
+   "answer_short_cs": "Přetření Fest primeru v doporučeném intervalu (podle návodu 2–24 h) zajišťuje lepší provázanost s vrchní barvou, např. Superkovem satin. Delší prodleva (např. 48 h) může zkrátit životnost nátěrového systému, ale neměla by způsobit brzké odlupování.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "fest-primer",
+    "superkov-satin"
+   ],
+   "surfaces": [
+    "kov",
+    "rez"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Rád bych se zeptal k výrobku Ekoban forte. V popisu se píše „Doporučujeme penetraci + dvě vrstvy nátěru.“, ale zároveň „Penetrace a vrchní nátěr jednou barvou.“ Jak to tedy je s penetrací? Je třeba před samotnou barvou nějaká penetrace? Nebo se jako penetrace bere první nátěr barvou Ekoban forte?",
+   "q_short": "Potřebuje Ekoban forte zvláštní penetraci, nebo stačí naředěná barva?",
+   "answer": "Penetrace je myšlena tak, že 1. nátěr se ředí v poměru 1:5 až 1:10 s vodou. Myšleno, že vody je větší obsah. Ředění je odvislé od savosti a pórovitosti podkladu. Čím méně savý, tím větší obsah vody.\n\nV případě hodně savých podkladů se může penetrace i zopakovat. Následně pak alespoň 2 vrstvy neředěné samotné barvy.",
+   "answer_short_cs": "Penetrací je myšlen 1. nátěr samotným Ekobanem forte ředěným vodou v poměru 1:5 až 1:10 (vody je víc) – čím méně savý podklad, tím víc vody. U hodně savých podkladů lze penetraci zopakovat, pak alespoň 2 neředěné vrstvy.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "ekoban-forte"
+   ],
+   "surfaces": [
+    "beton"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Po třiceti letech znovu natírám pozinkovanou střechu, po ošetření míst s korozí – barvou na rez, jako 1. a 2. nátěr používám vaši barvu Superkov mat. Po prvém nátěru mám ale problém s opadavou částí stromů (listí, okvětí a pod.), které se na matném nátěru drží i při větru a dešti. Sklon střechy je 15 stupňů. Chystám se třetí nátěr provést lesklou barvou syntetickou Colorlak SU2013 LESK vrchní universální, na kov a dřevo. Očekávám odstranění usazenin. Můj dotaz – můžete toto řešení doporučit, nebo navrhujete jiný postup?",
+   "q_short": "Čím přetřít matný Superkov na střeše, aby na něm tolik nedržely nečistoty?",
+   "answer": "Pravdou je, že na matných nátěrech jsou obecně více vidět nečistoty a jejich udržovatelnost je trochu horší než je to u lesklých barev. Superkov by neměl být problém přetřít vrchní barvou uvedeného typu.\n\nZ našeho portfolia můžeme ovšem nabídnou barvu Superkov satin, která má velmi slušný stupeň lesku. Svým odleskem je tak trochu kompromis mezi uvedenými dvěma barvami. Navíc máte jistotu, že se barvy mezi sebou snesou.\n\nKaždopádně v případě použití dalšího nátěru by měl stačit Superkov mat natřít pouze v jedné vrstvě. Velké vrstvení barev také není úplně optimální. Celý nátěrový systém může částečně ztratit mezivrstvou pružnost.",
+   "answer_short_cs": "Na matných nátěrech ulpívají nečistoty víc; Superkov lze přetřít lesklou syntetickou vrchní barvou. Z naší nabídky doporučujeme Superkov satin – kompromis v lesku a jistota, že se barvy snesou. Superkov mat pak stačí v jedné vrstvě, velké vrstvení není optimální.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "superkov",
+    "superkov-satin"
+   ],
+   "surfaces": [
+    "kov",
+    "strecha"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Prosím o informaci, jak postupovat při nátěrů čerstvých smrkových trámů. Je možné provést nátěr ihned, nebo až po aspoň částečném vyschnutí?",
+   "q_short": "Můžu natřít čerstvé smrkové trámy Karbolineem extra hned?",
+   "answer": "Vlhkost ve dřevě není žádoucí při jakémkoliv nátěru. Takže určitě bych nějaký čas počkal. Pokud jsou trámy čerstvě nařezané, tak určitě při dobrém počasí čím déle, tím lepé. Vlhkost se dá změřit vlhkoměrem, ale chápu, že ne každý má tu možnost. Karbolineum je tenkovrstvá lazura a je schopna ještě část vlhkosti propustit ven a nechá dřevo tzv. dýchat. Ovšem i to má své limity. Ve chvíli, kdy se rozhodnete natírat, tak bych ve vašem případě dal pouze 1 vrstvu a třeba před zimou přidal druhý nátěr.",
+   "answer_short_cs": "Vlhkost dřeva není žádoucí – čerstvé trámy nechte za dobrého počasí co nejdéle vyschnout. Karbolineum jako tenkovrstvá lazura část vlhkosti propustí; zpočátku naneste jen 1 vrstvu a druhou třeba před zimou.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "karbolineum-extra"
+   ],
+   "surfaces": [
+    "drevo"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Potřebuji zakoupit na nátěr dřevěných plotovek vhodnou lazuru. Plot byl již 2x natírán tenkovrstvou lazurou Primalex-odstín dub světlý. Poprvé jako nový a stejně tak cca po 6 letech jsem lazurou Primalex nátěr plotu před 3 lety obnovoval. Nyní asi po  třech létech se mě na plotovkách ze severní strany objevil zelený potah a nevím, zda jde o plíseň, či počínající lišejník. Zatím jsem namíchal 5% roztok skalice modré a po dvojím natření plotu to zelené svinstvo většinou zmizelo. Plot máme 9 let, ale tohle se na něm objevilo poprvé.  A tak nátěr plotu budu muset obnovit. Ptám se, bude na to vhodná tenkovrstvá lazura Karbolineum extra ?",
+   "q_short": "Můžu Karbolineem extra přetřít plot se starou lazurou a zeleným povlakem?",
+   "answer": "Karbolineum extra lze použít i na starší nátěry. Důležité je, aby předchozí nátěr neměl tendenci se olupovat. To zpravidla dělají laky, nebo silnovrstvé lazury. Ve Vašem případě podle všeho tomu tak není.\n\nUrčitě není od věci stávající plochu připravit, jak sám píšete alespoň lehkým přebroušením. To i z důvodu problému s lišejníky. Mimo jiné velmi dobrý přípravek na takto napadené plochy je náš Detastop koncentrát.\n\nNásledně pak můžete Karbolineum extra použít. Záleží na míře savosti podkladu, ale předpokládám, že to bude chtít 2 vrstvy naší barvy. Je třeba ovšem počítat, že Karbolineum je tenkovrstvá lazura. To znamená, že podklad z hlediska odstínu a odlesku zcela nesjednotí. Důvodem je různá savost a stav plochy ovlivněný předchozími nátěry a zřejmě již i zešednutím dřeva vlivem času. Pravdou je, že lépe to dokáží tmavší odstíny.",
+   "answer_short_cs": "Karbolineum extra lze použít i přes starší tenkovrstvou lazuru, pokud se neolupuje; plochu lehce přebruste a na lišejníky použijte Detastop koncentrát. Počítejte nejspíš se 2 vrstvami; podklad zcela nesjednotí, lépe to zvládnou tmavší odstíny.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "karbolineum-extra",
+    "detastop-koncentrat"
+   ],
+   "surfaces": [
+    "drevo",
+    "proti-plisni"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Prosím o informaci, jestli lze barvu Karbolineum extra použít též v interiéru na dřevěné trámy. Jde o to, zda neobsahuje toxické látky, které by mohly mít negativní vliv na zdraví.",
+   "q_short": "Můžu použít Karbolineum extra v interiéru a je zdravotně nezávadné?",
+   "answer": "Karbolineum lze použít i do interiéru. Je třeba pouze počítat s tím, že se jedná o syntetický nátěr a při zasychání je nějaký čas cítit. Po dokonalém proschnutí se ovšem z lazury nic neuvolňuje a tudíž by neměla mít ani negativní vliv na zdraví. Na druhou stranu je díky této své vlastnosti s delším dosycháním používaná zejména v exteriéru. Otázkou je, zda prostory již používáte k bydlení, nebo jsou ve stadiu stavby. Pak bych v tom zase takový problém neviděl.",
+   "answer_short_cs": "Karbolineum extra lze použít i v interiéru; jako syntetický nátěr je při zasychání nějaký čas cítit. Po dokonalém proschnutí se z něj nic neuvolňuje, takže by nemělo mít negativní vliv na zdraví. Kvůli delšímu dosychání se používá hlavně v exteriéru.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "karbolineum-extra"
+   ],
+   "surfaces": [
+    "drevo"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Máme koupený Izoban na nátěr podezdívky pod budoucí plot. Jak dlouho po dešti můžeme beton natírat? A jak dlouho cca by neměl zmoknout? Je to skoro 50 metrů, takže zakrýt to nemůžeme.",
+   "q_short": "Jak dlouho po dešti můžu natírat beton Izobanem a kdy nesmí pršet?",
+   "answer": "Otázkou je nejenom jak dlouho po dešti natírat, ale také jaká je momentální vzdušná vlhkost, teplota, atd. My uvádíme maximální vlhkost podkladu cca 15 % relativní vlhkosti. Chápu ovšem, že málo kdo má možnost vlhkost změřit. Proto doporučuji počkat na lepší, slunečné počasí a třeba alespoň až po 3 dnech natírat. To souvisí i s doschnutím barvy – cca minimálně 24 hodin aby nepršelo.",
+   "answer_short_cs": "Maximální vlhkost podkladu je cca 15 %; bez vlhkoměru doporučujeme počkat na slunečné počasí a natírat alespoň po 3 dnech od deště. Po nátěru by mělo minimálně cca 24 hodin nepršet.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "izoban"
+   ],
+   "surfaces": [
+    "beton"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Mohu použít nátěr Detecha Izoban do garáže na Anhydrit?",
+   "q_short": "Můžu natřít anhydritovou podlahu v garáži Izobanem?",
+   "answer": "Z důvodů minimální pórovitosti je omezená savost podlahy a barva není schopna zakotvit v podkladu jako např. na betonu. Ve finále to může ovlivnit zátěžovost a životnost nátěru. Z tohoto důvodu by nebylo od věci před nátěrem podlahu přebrousit. Důvodem je i to, že se často tyto podlahy uzavírají jakousi penetrací a i ta ovlivňuje chování barvy.\n\nJeště lepší řešení by bylo použití našeho dvousložkového nátěru Epoxyban.",
+   "answer_short_cs": "Anhydrit má minimální pórovitost a savost, takže barva v něm hůř zakotví – podlahu před nátěrem přebruste (bývá uzavřená penetrací). Ještě lepší řešení je dvousložkový Epoxyban.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "izoban",
+    "epoxyban"
+   ],
+   "surfaces": [
+    "garaz"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Při rekonstrukci betonové podlahy v garáži bych rád využil váš výrobek Epoxyban. Chtěl jsem se zeptat, zda se tato barva používá i jako penetrace nebo prodáváte penetraci pod tuto barvu. Plocha 31 m2.",
+   "q_short": "Potřebuje Epoxyban zvláštní penetraci a kolik ho spotřebuju na 31 m²?",
+   "answer": "Jako penetraci doporučujeme přímo Epoxyban naředěný v poměru 2 : 1 s ředidlem S 6300. V případě větší savosti podkladu lze penetraci i zopakovat. Při Vaší ploše budete potřebovat cca 12 kg nátěrové hmoty.",
+   "answer_short_cs": "Jako penetraci použijte přímo Epoxyban naředěný 2 : 1 s ředidlem S 6300, při větší savosti ji lze zopakovat. Na 31 m² budete potřebovat cca 12 kg nátěrové hmoty.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "epoxyban"
+   ],
+   "surfaces": [
+    "garaz",
+    "beton"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Tlumex Speciál má v predispozicích, že je dále přebarvitelný. Co byste mi doporučili za značku barvy, aby to drželo? Proč narozdíl od ostatních Tlumexů není vhodný ke stříkání?",
+   "q_short": "Co znamená přetíratelnost Tlumexu speciál a proč ho nelze stříkat?",
+   "answer": "Přetíratelnost je myšlena tak, že v případě potřeby oproti Tlumexu plast lze přes něj aplikovat jiné nátěry. Na druhou stranu nemá antikorozní pigment. Takže bych hlavně podklad opatřil základovou antikorozní barvou.\n\nJe otázkou, zda chcete stříbrný nátěr. Pokud tomu tak není, tak je zbytečné dávat přes základ ještě Tlumex speciál a další barvu v jiném odstínu.\n\nTlumex speciál nelze stříkat z důvodu recyklátu z polystyrenu, který je v něm obsažen. Barva při tlakovém stříkání dělá pavučiny a nelze prakticky stříkáním nanést.",
+   "answer_short_cs": "Přetíratelnost znamená, že přes Tlumex speciál lze (na rozdíl od Tlumexu plast) aplikovat jiné nátěry; nemá ale antikorozní pigment, takže podklad opatřete antikorozní základní barvou. Stříkat ho nelze kvůli recyklátu z polystyrenu – při tlakovém stříkání dělá pavučiny.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "tlumex-special",
+    "tlumex-plast"
+   ],
+   "surfaces": [
+    "kov"
+   ],
+   "not_sold_products": [
+    "tlumex-special"
+   ],
+   "faq_ok": false
+  },
+  {
+   "question": "Chtěl bych se zeptat, zda-li mohu použít vás produkt Karbolineum extra na nátěr dřevěných štítů, na které byl minulosti aplikován Luxol Originál Palisandr? Mohu tento dříve použitý produkt přetírat rovnou Vaším výrobkem nebo je potřeba štíty nejprve nějak ošetřit?",
+   "q_short": "Můžu Karbolineem extra přetřít štíty natřené Luxolem?",
+   "answer": "Přes Luxol lze Karbolineum určitě použít. Pokud se předchozí nátěr přímo neolupuje a je pouze tzv. sprášený, pak by mělo stačit odstranit nečistoty a podklad by měl být před nátěrem suchý.",
+   "answer_short_cs": "Přes Luxol lze Karbolineum určitě použít. Pokud se starý nátěr neolupuje a je jen sprášený, stačí odstranit nečistoty; podklad musí být před nátěrem suchý.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "karbolineum-extra"
+   ],
+   "surfaces": [
+    "drevo"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Dobrý den, zjišťuji si nátěrové barvy na pozinkovanou střechu na domě. Plech je asi 30 let, ještě nenatíraný, ale bez známek poškození. Zaujala mne vaše barva Superfest, jen mi ještě chybí poslední informace a to orientační délka trvanlivosti nátěru.",
+   "q_short": "Jak dlouho vydrží Superfest na pozinkované střeše?",
+   "answer": "Superfest má orientačně životnost cca kolem 7 let. Velmi ale, stejně jako u jiných nátěrů záleží na stavu podkladu a přípravě před samotnou aplikací. Pokud není na střeše rez, tak můžete použít přímo naši barvu. Doporučuji 2 neředěné vrstvy. Před nátěrem očistit a odmastit např. vodou se saponátem a následně opláchnout čistou vodou. Pozor na teploty – ideální cca kolem 20 °C.",
+   "answer_short_cs": "Superfest má orientační životnost cca 7 let, záleží na stavu a přípravě podkladu. Bez rzi lze natírat přímo, doporučujeme 2 neředěné vrstvy; předtím očistit a odmastit vodou se saponátem a opláchnout čistou vodou. Ideální teplota cca 20 °C.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "superfest"
+   ],
+   "surfaces": [
+    "kov",
+    "strecha"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Lze použít Karbolineum Extra 3v1 na zahradní nábytek (lavice a stůl)?",
+   "q_short": "Hodí se Karbolineum extra na zahradní nábytek?",
+   "answer": "Karbolineum extra je ideální použít na ploty, dřevěné fasády, pergoly, chaty, apod. Ve Vašem případě bych upozornil na delší dosychání a možné dolepování nátěru i v řádu dnů. Platí to zejména u tvrdého broušeného dřeva a po druhé vrstvě. To často bývá použito právě u zahradního nábytku. Z tohoto důvodu bych asi raději volil jinou, rychleji dosychající lazuru.",
+   "answer_short_cs": "Karbolineum extra je ideální na ploty, dřevěné fasády, pergoly a chaty. Na zahradní nábytek z tvrdého broušeného dřeva pozor na delší dosychání a dolepování i v řádu dnů – raději zvolte rychleji dosychající lazuru.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "karbolineum-extra"
+   ],
+   "surfaces": [
+    "drevo"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Chtěl bych si ve sklepě vylít podlahu Epoxybanem. Jsem si ale vědom, že některé podlahy tohoto typu silně páchnou, když se aplikují a schnou. Patří tento výrobek mezi ně? A pokud ano, jak moc intenzivní je ten zápach?",
+   "q_short": "Zapáchá Epoxyban při aplikaci, třeba ve sklepě?",
+   "answer": "Epoxyban je syntetická dvousložka. Jedná se ovšem o téměř 100 % sušinu, tzn., že neobsahuje rozpouštědla. Takže v případě vrchního nátěru není zápach nijak zásadní. Více je barva cítit v první penetrační vrstvě, kdy se ředí ředidlem S 6300. Po odpaření rozpouštědel a vyvětrání se z nátěru dále nic neuvolňuje. Samozřejmě vjem zápachu může být u každého jedince individuální.",
+   "answer_short_cs": "Epoxyban je téměř 100% sušina bez rozpouštědel, takže vrchní nátěr výrazně nezapáchá. Více je cítit první penetrační vrstva ředěná ředidlem S 6300; po odpaření rozpouštědel a vyvětrání se z nátěru nic neuvolňuje.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "epoxyban"
+   ],
+   "surfaces": [
+    "sklep",
+    "beton"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Potřebujeme v našem bytovém domě znovu natřít chodby ve sklepních prostorách. Jsou natřené Hydrobanem. Chci se zeptat, zda se může udělat nový nátěr Izobanem, nebo mi poraďte, čím by se mohl další nátěr udělat. Pokud ano, tak mám ještě dotaz, jak hodně Izoban zapáchá při nátěru. Četla jsem, že je ředitelný vodou, tak asi moc cítit není. Může se nátěr provádět válečkem?",
+   "q_short": "Můžu přetřít starý nátěr Hydroban Izobanem a jak moc zapáchá?",
+   "answer": "Hydroban je na stejném principu jako Izoban, takže přetření OK po nějaké předpřípravě.\n\nNejde ovšem o vodou ředitelnou barvu, jak píšete.\n\nOtázkou je, zda budete muset ředit. Pokud by Hydroban držel, pak bez ředění, nebo jen mírně. Cítit to samozřejmě je, ale v případě bez ředění ne tolik.",
+   "answer_short_cs": "Hydroban je na stejném principu jako Izoban, takže přetření je po předpřípravě v pořádku. Izoban není vodou ředitelný; pokud Hydroban drží, natírejte neředěným nebo jen mírně ředěným – cítit je, ale bez ředění méně.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "izoban"
+   ],
+   "surfaces": [
+    "sklep"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Před lety jsem použil Váš výrobek Karbolineum® extra – Detecha na ošetření psí boudy a dřevěného mostku a jednalo se o nejlepší (nejkvalitnější) produkt, s jakým jsem dosud pracoval, co se týče ošetření venkovního dřeva. Nyní plánuji výrobu dětského hřiště a samozřejmě bych znovu velmi rád použil tento výrobek, protože s ním mám skvělé zkušenosti. Vzpomínám si ale, že když jsem před lety produkt používal, bylo na plechovce upozornění, že se nemá používat na plochy, které přijdou do kontaktu s dětmi či jídlem. Nyní jsem v dostupných materiálech na webu žádnou takovou informaci nenašel. Je možné, že jsem si tu informaci jen špatně zapamatoval (nicméně jsem si skoro jistý, že to tak bylo), proto bych se rád zeptal, zda je tento produkt v současnosti vhodný k ošetření dětského hřiště, dětského venkovního jídelního stolu apod.?",
+   "q_short": "Je Karbolineum extra vhodné na dětské hřiště nebo dětský stůl?",
+   "answer": "Děkujeme za milé reference. Karbolineum extra nemá atest na potraviny, dětské hračky a nábytek. Jedná se o syntetický nátěr obsahující biocidní látky jako prevence proti plísním a houbám. Její vlastností je i to, že trochu déle dosychá a může i nějaký delší čas dolepovat. To platí ovšem zejména u hladkého, více zbroušeného dřeva a silnější vrstvy. Po zaschnutí se ovšem z nátěru nic neuvolňuje.\n\nZ hlediska použití na dětské hřiště nevidím zásadní problém, u stolu bych možná z výše uvedených důvodů volil jinou alternativu.",
+   "answer_short_cs": "Karbolineum extra nemá atest na potraviny, dětské hračky a nábytek – je to syntetický nátěr s biocidními látkami, déle dosychá a může dolepovat; po zaschnutí se z něj nic neuvolňuje. Na dětské hřiště zásadní problém nevidíme, na dětský jídelní stůl raději jinou alternativu.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "karbolineum-extra"
+   ],
+   "surfaces": [
+    "drevo"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Chcel by som sa spytat na Epoxyban. Može sa natriet aj viackrat na suchu vrstvu? Mam natretu podlahu prvykrat a chcem vediet či možem dat dalsiu vrstu.",
+   "lang": "sk",
+   "question_cs": "Můžu Epoxyban nanést v další vrstvě na už zaschlou předchozí vrstvu?",
+   "q_short": "Můžu nanést další vrstvu Epoxybanu na už zaschlou vrstvu a kdy?",
+   "answer": "Určitě, to není problém. Ideální je natírat další vrstvu po vytvrzení předcházející cca do 24 hodin. Pokud to ovšem bude déle, tak se nic zásadního neděje.",
+   "answer_short_cs": "Ano. Ideálně natírejte další vrstvu po vytvrzení předchozí, cca do 24 hodin; i později se ale nic zásadního neděje.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "epoxyban"
+   ],
+   "surfaces": [
+    "beton"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Mám patnáct let stará dřevěná plotová pole natřená Xyladecorem HP. Nátěr byl nepravidelně obnovován cca po 6 letech. Chtěl bych použít jako obnovovací nátěr váš produkt Karbolineum extra – je to vhodné? Je třeba odstranit starý nátěr?",
+   "q_short": "Můžu Karbolineem extra přetřít plot natřený Xyladecorem?",
+   "answer": "Přes Xyladecor by neměl být problém Karbolineum přetřít. Obě lazury mají vlastnosti tenkovrstvé lazury, tudíž nebude potřeba předchozí nátěr ani moc brousit. Každopádně lehkým přebroušením nic nezkazíte. Záleží, zda se místy třeba neolupuje. Myslím spíše, že Xyladecor bude pouze tzv. sprášený a póry dřeva budou otevřené.\n\nNyní doporučuji 2 vrstvy Karbolineem extra.",
+   "answer_short_cs": "Přes Xyladecor lze Karbolineum přetřít – obě jsou tenkovrstvé lazury, takže není třeba moc brousit (lehké přebroušení nic nezkazí). Doporučujeme 2 vrstvy Karbolinea extra.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "karbolineum-extra"
+   ],
+   "surfaces": [
+    "drevo"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Je tato lazura Karbolineum extra vhodná na natření dětského domečku na zahradu? Je po zaschnutí zdravotně nezávadná?",
+   "q_short": "Je Karbolineum extra po zaschnutí bezpečné na dětský domeček?",
+   "answer": "Karbolineum obsahuje biocidní látky, které preventivně působí proti plísním a houbám. Samozřejmě je to jistý druh chemie a jedná se o syntetický nátěr. Barvu nemáme atestovanou na dětské hračky a nábytek. Jednou z vlastností je trochu delší dosychání, takže může po 2. vrstvě trochu déle dolepovat. Na druhou stranu Vás mohu ujistit, že po zaschnutí se z barvy nic neuvolňuje a na dotek není určitě nijak závadná. Kromě jiného se používá i na nátěry dětských prolézaček, apod.\n\nTakže, pokud ji použijete pro soukromé účely a pokud děcko vyloženě natřený povrch neolizuje, pak by neměl být problém.",
+   "answer_short_cs": "Karbolineum obsahuje biocidní látky a nemá atest na dětské hračky a nábytek; po 2. vrstvě může déle dolepovat. Po zaschnutí se z něj nic neuvolňuje a používá se i na dětské prolézačky – pro soukromé účely by neměl být problém.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "karbolineum-extra"
+   ],
+   "surfaces": [
+    "drevo"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Doporučili byste produkt Karbolineum extra na nátěr dřevěné terasy, myslím tím přímo terasových pochozích prken, nebo je lepší zvolit nějaký olej? Mám vaší barvou natřené podhledy u domu a další dřevěné prvky, ale nevím, jestli bude barva vhodná i pokud se po ní bude chodit.",
+   "q_short": "Hodí se Karbolineum extra na pochozí prkna modřínové terasy?",
+   "answer": "Terasa bude z modřínu, takže bez problému. Doporučuji ji nejprve odmastit (např. terpentýnem). Podhledy jsou smrkové, s barevným rozdílem je tedy třeba počítat. Rovněž počítejte s častější obnovou na pochozích plochách, proti mechanicky nenamáhaným.",
+   "answer_short_cs": "Karbolineum extra lze na modřínovou terasu použít bez problému, nejprve ji odmastěte (např. terpentýnem). Oproti jiným dřevinám (např. smrkovým podhledům) počítejte s barevným rozdílem a na pochozích plochách s častější obnovou.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "karbolineum-extra"
+   ],
+   "surfaces": [
+    "drevo"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Rádi bychom se informovali, zda je možné použít lazuru Karbolineum extra na nátěr exteriéru finské sauny, která je z modřínu (střecha by měla být ze štípaných modřínových došků). S lazurou máme dobré zkušenosti na naší dřevěné chatě a plotu, ale nejsme si jisti, zdali je možné použít ji i na saunu.",
+   "q_short": "Můžu natřít saunu Karbolineem extra?",
+   "answer": "Pokud se jedná o exteriér sauny, tak v tom žádný problém nevidím, včetně modřínových šindelů. Pokud by se jednalo o vnitřek sauny, tak tam určitě ne.",
+   "answer_short_cs": "Na exteriér sauny včetně modřínových šindelů ano, do vnitřku sauny určitě ne.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "karbolineum-extra"
+   ],
+   "surfaces": [
+    "drevo",
+    "strecha"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Chystám se na nátěr betonové podlahy v garáži. Budu používat Izoban. Nicméně chci nejdříve vyspravit praskliny v betonu. U Epoxybanu zmiňujete polyesterový tmel. Nicméně ve vaší nabídce jsem žádný nenašel. Proto bych si od vás chtěl nechat nějaký poradit, aby pak barva následně držela i na vyspravených místech.",
+   "q_short": "Jakým tmelem opravit praskliny v betonu před nátěrem Izobanem?",
+   "answer": "Doporučujeme tmel MASTER od firmy BKP group. Jedná se o dvosusložkový polyesterový tmel. Po vytvrdnutí tmelu jej před samotným nátěrem břebruste. Je třeba počítat ovšem s tím, že díky jiné pórovitosti vytmelených míst bude trochu jiný vizuální vzhled podkladu po nátěru než na zbytku podlahy. Je to způsobeno odlišnou savostí i samotným odleskem nátěrové hmoty.",
+   "answer_short_cs": "Doporučujeme dvousložkový polyesterový tmel MASTER od BKP group; po vytvrdnutí ho před nátěrem přebruste. Vytmelená místa budou po nátěru kvůli jiné savosti a odlesku vypadat mírně odlišně.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "izoban",
+    "epoxyban"
+   ],
+   "surfaces": [
+    "garaz",
+    "beton"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Jakou barvu použít na dřevo, kde je provedena hloubková impregnace?",
+   "q_short": "Můžu natřít tlakově impregnované dřevo Karbolineem extra?",
+   "answer": "Hloubková impregnace samozřejmě do jisté míry zamezuje proniknutí následného nátěru do dřeva. Přesto byste z našeho portfolia mohl použít tenkovrstvou lazuru Karbolineum extra.\n\nI tak doporučuji odzkoušet nátěr na malé ploše. Tlaková impregnace určitě ovlivní konečný vzhled nátěru. Myšleno z hlediska odstínu oproti našim vzorkovníkům. Vyrábíme i malé 0,7 kg balení.",
+   "answer_short_cs": "Hloubková impregnace omezuje průnik nátěru, přesto lze použít tenkovrstvou lazuru Karbolineum extra. Nejprve ji vyzkoušejte na malé ploše – tlaková impregnace ovlivní výsledný odstín; vyrábíme i balení 0,7 kg.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "karbolineum-extra"
+   ],
+   "surfaces": [
+    "drevo"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Můžu natřít zahradní nábytek z dubu Karbolineum extra? Nebude to špinit oděv?",
+   "q_short": "Nebude zahradní nábytek natřený Karbolineem extra špinit oblečení?",
+   "answer": "Ve špiněním problém nebude. Pouze tím, že nátěr déle dosychá, tak může mírně dolepovat ještě po delším čase. Toto platí zejména v případě hladkého, zbroušeného podkladu a při vyšších teplotách.",
+   "answer_short_cs": "Špinit nebude, ale nátěr déle dosychá a může mírně dolepovat ještě po delší době – hlavně na hladkém zbroušeném podkladu a při vyšších teplotách.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "karbolineum-extra"
+   ],
+   "surfaces": [
+    "drevo"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Na dřevěné schodišťové nášlapy doporučujete Karbolineum extra 3v1 nebo ne?",
+   "q_short": "Hodí se Karbolineum extra na dřevěné schodišťové nášlapy?",
+   "answer": "Lze ji použít i ve Vašem případě. Pouze bych možná doporučil pro zvýšení mechanické odolnosti nátěr přelakovat bezbarvým zátěžovým lakem. Nejlépe na syntetické bázi. Ten zajistí to, že se naše lazura nevyšlape a budete mít delší životnost celého nátěrového systému. Navrhuji např. Lazurol pochozí lak.",
+   "answer_short_cs": "Lze ji použít; pro vyšší mechanickou odolnost doporučujeme přelakovat bezbarvým zátěžovým lakem na syntetické bázi (např. Lazurol pochozí lak), aby se lazura nevyšlapala.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "karbolineum-extra"
+   ],
+   "surfaces": [
+    "drevo"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Pokud bych chtěl natřít modřínové dřevo vašim výrobkem Karbolineum extra, který odstín byste mi doporučili, aby co nejvíc zůstal původní odstín modřínu, respektive se nám i líbí jeho přirozené šednutí?",
+   "q_short": "Jaký odstín Karbolinea extra nejvíc zachová přirozený vzhled modřínu?",
+   "answer": "V tomto případě bych použil odstín jantar. Ten je, pominu-li bezbarvou variantu nejsvětlejší.\n\nKarbolineum extra je tenkovrstvá lazura určená zejména do exteriéru. Lze použít i do vnitřních prostor, pouze počítejte s tím, že do doby než odtěkají rozpouštědla, tak je trochu cítit. Po zaschnutí a odvětrání prostor se již nic neuvolňuje. Používá se zejména na ploty, chaty, pergoly, šindelové střechy, apod.",
+   "answer_short_cs": "Doporučujeme odstín jantar – po bezbarvém je nejsvětlejší. Karbolineum extra je tenkovrstvá lazura hlavně do exteriéru; v interiéru je do odtěkání rozpouštědel trochu cítit, po zaschnutí se nic neuvolňuje.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "karbolineum-extra"
+   ],
+   "surfaces": [
+    "drevo"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Dělám venkovní vrata na stodolu a jako výplň bude OSB4. Váš nátěr mám použitý na okolních prvcích z masivu (houpačka, dřevěné posezení, dubová socha). Nevím, zda lze použít i na OSB4 (zda to bude fungovat)?",
+   "q_short": "Můžu natřít desky OSB4 Karbolineem extra?",
+   "answer": "Zřejmě máte na mysli Karbolineum extra /nepíšete název/. V jeho použití na tento podklad bych problém neviděl. Pouze je třeba si uvědomit, že se jedná o tenkovrstvou lazuru a ta Vám podklad pouze napustí a ne zcela zakryje jako např. krycí barva. Pokud Vám toto nevadí, pak můžete aplikovat.",
+   "answer_short_cs": "Karbolineum extra lze na OSB4 použít. Jde o tenkovrstvou lazuru – podklad napustí, ale nezakryje jako krycí barva.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "karbolineum-extra"
+   ],
+   "surfaces": [
+    "drevo"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Sháním něco čím natřít dřevo na chalupě, které bylo natírané vyjetým olejem.",
+   "q_short": "Čím natřít dřevo, které bylo dříve natřené vyjetým olejem?",
+   "answer": "Určitě by chtěl olej alespoň trochu mechanicky očistit zbroušením. Rozumím tomu, že je určitě hluboko zapuštěn ve dřevu, takže ta příprava podkladu má své limity. Karbolineum extra použít můžete, ale nejdříve by bylo dobré odzkoušet to na malé ploše.",
+   "answer_short_cs": "Olej alespoň částečně mechanicky odstraňte zbroušením. Karbolineum extra použít lze, ale nejprve ho vyzkoušejte na malé ploše.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "karbolineum-extra"
+   ],
+   "surfaces": [
+    "drevo"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Akym teplotam odolava Epoxyban – po natreti povrchu? Co sa stane, ak ho použijem v exteriéri?",
+   "lang": "sk",
+   "question_cs": "Jakým teplotám odolá Epoxyban a co se stane, když ho použiji venku?",
+   "q_short": "Jakým teplotám odolá Epoxyban a můžu ho použít venku?",
+   "answer": "Použít jej lze v interiéru i exteriéru. Takže teploty standardní odpovídající našim podmínkám. V exteriéru mají epoxidové nátěry tendenci vlivem UV záření křídovatět. Takže po čase vyblednou a zežloutnou. Jejich mechanická odolnost zůstává.",
+   "answer_short_cs": "Epoxyban lze použít v interiéru i exteriéru při běžných teplotách našich podmínek. V exteriéru epoxidové nátěry vlivem UV křídovatí – po čase vyblednou a zežloutnou, mechanická odolnost ale zůstává.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "epoxyban"
+   ],
+   "surfaces": [
+    "beton"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Upravujeme pár drobných místností, kde máme podlahy již nějaký čas z vašeho Epoxybanu (spokojenost a doporučuji kde se dá), na drobnější komerční využití. Jenže, je tam pár „přechodů“, které musíme kvůli bezpečnosti zvýraznit žlutou a černou barvou. Co nám můžete doporučit za nátěr, aby to přilnulo k Epoxybanu a vydrželo to i nějakou zátěž?",
+   "q_short": "Čím vyznačit žluté a černé pruhy na podlaze natřené Epoxybanem?",
+   "answer": "Samozřejmě by bylo nejlepší použít opět Epoxyban, ale ten neděláme v černém odstínu. Jediné co mne napadá z našeho portfolia je Izoban. Ten děláme žlutý i černý.\n\nJedná se rovněž o syntetiku, ale jednosložkovou. Pokud tam nebude silnější mechanický pohyb, tak by to mělo nějaký čas „fungovat“. Výhodou je, že Izoban se velmi jednoduše dá po čase obnovit jednoduchým přetřením. Každopádně, pokud jej použijete, tak v tomto případě neředit a použít po rozmíchání přímo z plechovky.",
+   "answer_short_cs": "Epoxyban se nevyrábí v černé, proto doporučujeme Izoban, který je žlutý i černý. Při mírné zátěži vydrží a snadno se obnoví přetřením; v tomto případě neředit a použít po rozmíchání přímo z plechovky.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "epoxyban",
+    "izoban"
+   ],
+   "surfaces": [
+    "beton"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Na dřevěnou podlahu mi byl doporučen Ekoban Forte Plus. Doporučíte mi k této barvě nějakou konkrétní penetraci?",
+   "q_short": "Jakou penetraci použít pod Ekoban forte plus na dřevěnou podlahu?",
+   "answer": "Pokud nechcete podlahu ošetřit např. proti škůdcům, tak aplikujte v první vrstvě přímo barvu naředěnou s vodou cca 1 : 5 až 1 : 7. Následně přes to 1 až 2 vrstvy neředěné.",
+   "answer_short_cs": "Pokud nechcete podlahu ošetřit např. proti škůdcům, naneste jako první vrstvu přímo barvu naředěnou vodou cca 1 : 5 až 1 : 7 a pak 1 až 2 vrstvy neředěné.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "ekoban-forte-plus"
+   ],
+   "surfaces": [
+    "drevo"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Mám čerstvě položenou střechu ze smrkových šindelů, které jsou napuštěné fungicidním přípravkem. Je toto ošetření dostatečné? Případně kdy mám provést nátěr?",
+   "q_short": "Stačí fungicidní impregnace šindelů, nebo je natřít Karbolineem extra a kdy?",
+   "answer": "Ošetření šindele fungicidním přípravkem je hlavně z důvodu toho, že se dřevo na šindele zpracovává v syrovém (mokrém) stavu a fungicid plní ochranou úlohu při skladování a schnutí před vlastní pokládkou na střechu.\n\nŠindele již položené na střeše je potřeba ošetřit např. přípravkem Karbolineum extra, který je osvědčenou a dlouhodobou ochranou.\n\nNátěr by se měl provést do jednoho roku (nejpozději do dvou let) od položení šindele. Ideální doba je na podzim toho roku, kdy proběhla pokládka. Dřevo je dokonale vyschlé a přijme dostatečné množství Karbolinea a je dostatečně ošetřené na dalších asi 3–5 let.",
+   "answer_short_cs": "Fungicid chrání šindel jen při skladování a schnutí před pokládkou. Položený šindel ošetřete Karbolineem extra do jednoho roku (nejpozději do dvou let), ideálně na podzim roku pokládky – pak je ošetřen na asi 3–5 let.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "karbolineum-extra"
+   ],
+   "surfaces": [
+    "drevo",
+    "strecha"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Použil jsem epoxidový nátěr Epoxyban na podlahu garáže. Bohužel na kousku, cca 1 m² se záměr nezdařil. Přestože jsem si myslel, že jsem kvalitně rozmíchal, tak u dna se mi nepodařilo tužidlo zřejmě dobře vmíchat. Tento kousek, tedy nevytvrdl. Chci se zeptat, zda je možné tento kousek nějakým vhodným způsobem opravit?",
+   "q_short": "Jak opravit místo, kde Epoxyban nevytvrdl?",
+   "answer": "Ano, možné to je, pokud uvedenou plochu přetřete natuženým a naředěným Epoxybanem ředidlem S 6300. Doporučuji provést štětcem a snažit se nátěr jakoby zapracovat do nevytvrdlého podkladu. Vlastní vytvrzení může trvat o něco déle než pokud je nátěr natužený správně.",
+   "answer_short_cs": "Ano – plochu přetřete natuženým Epoxybanem naředěným ředidlem S 6300, štětcem, a nátěr jakoby zapracujte do nevytvrdlého podkladu. Vytvrzení může trvat o něco déle.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "epoxyban"
+   ],
+   "surfaces": [
+    "garaz",
+    "beton"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Potřebuji natřít větší plochu leštěného betonu. Je možné k tomuto účelu použít Epoxyban?",
+   "q_short": "Můžu natřít leštěný beton Epoxybanem?",
+   "answer": "Ano, určitě to možné je, ale záleží na tom, jestli je beton jen hlazený (leštěný) mechanicky, nebo byla na povrchovou úpravu použita penetrace. To zásadně ovlivňuje savost a přilnavost podkladu.\n\nTehdy doporučuji provést zkušební nátěr. Pro ideální podmínky by bylo nutné povrchovou vrstvu napenetrovaného betonu odstranit, např. obroušením. Pokud se i přesto rozhodnete Epoxyban aplikovat, vynechte penetraci naředěným Epoxybanem a použijte rovnou na 1. nátěr Epoxyban neředěný.",
+   "answer_short_cs": "Ano, ale záleží, zda je beton jen mechanicky hlazený, nebo napenetrovaný – pak doporučujeme zkušební nátěr a ideálně napenetrovanou vrstvu odbrousit. Jinak vynechte penetraci naředěným Epoxybanem a 1. nátěr dejte rovnou neředěný.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "epoxyban"
+   ],
+   "surfaces": [
+    "beton"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Chci natírat plechovou střechu a byla mi doporučena Vaše barva Superkov. Chci se zeptat, jak dlouho mi na střeše vydrží.",
+   "q_short": "Jak dlouho vydrží Superkov na plechové střeše?",
+   "answer": "Osobně jsem viděl střechy, které byly natřené Superkovem již 14 let a nátěr byl naprosto bez poškození. Životnost nátěru nezáleží jen na nátěrové hmotě, ale v neposlední řadě také na kvalitní přípravě podkladu a samotném provedení nátěru.",
+   "answer_short_cs": "Náš specialista viděl střechy natřené Superkovem i po 14 letech zcela bez poškození. Životnost ale závisí i na kvalitní přípravě podkladu a provedení nátěru.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "superkov"
+   ],
+   "surfaces": [
+    "kov",
+    "strecha"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Je nátěr Ekoban vhodný na nátěr nádrže s vodou?",
+   "q_short": "Můžu natřít nádrž na vodu Ekobanem?",
+   "answer": "Nátěr Ekoban rozhodně není vhodný k tomuto účelu, ani do trvale vlhkých prostor nebo dokonce přímo na nádrž na vodu.\n\nK tomuto nátěru můžete použít Izoban, Epoxyban, nebo pokud jde jen o užitkovou vodu tak Tlumex plast plus.",
+   "answer_short_cs": "Ekoban není vhodný na nádrže na vodu ani do trvale vlhkých prostor. Použijte Izoban, Epoxyban, nebo u užitkové vody Tlumex plast plus.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "ekoban",
+    "izoban",
+    "epoxyban",
+    "tlumex-plast-plus"
+   ],
+   "surfaces": [
+    "beton"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Co použít na obnovu nátěru staré plechové střechy. Původní nátěr je stříbrný – asi na bázi asfaltu (?), a tam kde drží, nelze jej dokonale odstranit ani mechanicky. Bude na dobře držících zbytcích původního nátěru držet Superkov anebo Aluna?",
+   "q_short": "Bude Superkov nebo Aluna držet na zbytcích asfaltového nátěru?",
+   "answer": "Na zbytcích asfaltového nátěru nebude dobře držet ani jeden z uvedených nátěrů, protože obsahují rozpouštědla, která mohou narušit původní asfaltový nátěr.\n\nPokud byste chtěl použít Superkov nebo Alunu, nesmí na plechu zůstat ani zbytky asfaltového nátěru. Jestli nejde starý asfaltový nátěr odstranit, doporučuji opět použít nátěr na bázi asfaltu.",
+   "answer_short_cs": "Na zbytcích asfaltového nátěru nebude držet Superkov ani Aluna – jejich rozpouštědla asfalt narušují. Buď asfalt odstraňte úplně, nebo opět použijte nátěr na bázi asfaltu.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "superkov",
+    "aluna"
+   ],
+   "surfaces": [
+    "kov",
+    "strecha"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Chystáme se na renovaci stávající šedé syntetické betonové podlahy autodílny. Můžeme použít váš Izoban?",
+   "q_short": "Můžu natřít starou syntetickou podlahu v autodílně Izobanem?",
+   "answer": "K tomuto účelu Izoban nedoporučuji, protože jak zmiňujete máte podlahu natřenou syntetickou barvou a Izoban by mohl původní syntetický nátěr narušit. Izoban také není příliš odolný vůči rozpouštědlům, která se i v autodílnách mohou používat (min. benzín, nafta, brzdová kapalina).\n\nDoporučit Vám mohu Epoxyban, který neobsahuje rozpouštědla (pokud se do něj nepřidá ředidlo) a proto nenaruší původní nátěr. Navíc je výrazně mechanicky odolnější proti otěru, oděru a odolává působení většiny běžných rozpouštědel.",
+   "answer_short_cs": "Izoban nedoporučujeme – mohl by narušit původní syntetický nátěr a není moc odolný vůči rozpouštědlům (benzín, nafta, brzdová kapalina). Doporučujeme Epoxyban: bez přidaného ředidla neobsahuje rozpouštědla, je výrazně odolnější proti otěru a většině běžných rozpouštědel.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "izoban",
+    "epoxyban"
+   ],
+   "surfaces": [
+    "garaz",
+    "beton"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Je možné plechovou střechu (pozink, starou cca 35 let) opatřenou cca 3x nátěrem RENOLAST přetřít nátěrem Superfest?",
+   "q_short": "Můžu přetřít Superfestem střechu natřenou asfaltovým Renolastem?",
+   "answer": "Bohužel, toto možné není, protože Renolast je asfaltový nátěr a Superfest by na něm praskal (a při nátěru by ho mohl částečně rozpouštět).\nDoporučuji pokračovat i nadále nátěrem na bázi asfaltu.",
+   "answer_short_cs": "Ne – Renolast je asfaltový nátěr, Superfest by na něm praskal a mohl by ho částečně rozpouštět. Pokračujte nátěrem na bázi asfaltu.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "superfest"
+   ],
+   "surfaces": [
+    "kov",
+    "strecha"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Je Izoban vhodný na beton na venkovní teras pod plotem? Teras je postaven ze šalovaček (ztraceného bednění), potaženého lepidlem s perlinkou. Chci, aby nátěr chránil teras proti povětrnostním vlivům, dešti a neloupal se.",
+   "q_short": "Hodí se Izoban na venkovní betonovou podezdívku plotu?",
+   "answer": "Ano, Izoban je vhodný k Vámi popsanému účelu. Loupat se nebude, pokud bude kvalitní podklad (suchý, čistý, savý).",
+   "answer_short_cs": "Ano, Izoban je vhodný; loupat se nebude, pokud bude podklad kvalitní – suchý, čistý a savý.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "izoban"
+   ],
+   "surfaces": [
+    "beton"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Stačí jeden nátěr, nebo jich musí být víc? Chceme natřít nové palubky pod střechou Karbolineem extra.",
+   "q_short": "Kolik vrstev Karbolinea extra dát na nové palubky?",
+   "answer": "Nátěry by měly být dva, ale protože palubky tím, jak jsou obvykle vybroušené do hladka špatně sají, doporučuji udělat nátěr jeden a třeba za půl roku nátěr druhý. To už bude dřevo více otevřené a nátěr do nich bude lépe penetrovat.\n\nI při prvním nátěru dbejte na to, aby Vám nezůstávaly místa, kde se Karbolineum docela nevsákne do dřeva. Aplikovat slabší vrstvu a dobře roztírat, aby nevznikly mapy.\n\nPokud z nějakého důvodu např. přístupu apod. musíte udělat dva nátěry hned, doporučuji alespoň časový odstup několika dní a slabší vrstvy.",
+   "answer_short_cs": "Nátěry by měly být dva, ale hladké palubky špatně sají – doporučujeme jeden nátěr a druhý třeba za půl roku. Nanášejte slabší vrstvy a dobře roztírejte; pokud musíte dát dva hned, dodržte odstup několika dní.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "karbolineum-extra"
+   ],
+   "surfaces": [
+    "drevo"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Lze Izoban použít na umělé jezírko? Jezírko je nyní vyspraveno těsnící maltou a hodlám ještě nanést jednu vrstvu tekuté lepenky a jako finální vrstvu užít šedý Izoban. Bude mít Izoban k lepence přilnavost nebo jej mám užít rovnou na těsnící maltu?",
+   "q_short": "Můžu použít Izoban na jezírko a jde nanést přes tekutou lepenku?",
+   "answer": "Izoban na lepenku není vhodný, protože tento nátěr není tak pružný jako tekutá lepenka. Můžete ho použít přímo na maltu a v několika vrstvách Vám zaručí nepropustnost.",
+   "answer_short_cs": "Na tekutou lepenku Izoban vhodný není, protože není tak pružný. Použijte ho přímo na těsnicí maltu – v několika vrstvách zaručí nepropustnost.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "izoban"
+   ],
+   "surfaces": [
+    "bazen"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Lze Karbolilneem natřít palubky a obložení na balkónu? Je jen částečně chráněný, zato obrácený na jih (tedy voda, slunce, voda, slunce … ). Doporučujete takovéto použití a nestane se jantar světle hnědý po několika vrstvách mahagon?",
+   "q_short": "Můžu natřít balkon Karbolineem extra a ztmavne jantar po více vrstvách?",
+   "answer": "Takové použití je samozřejmě možné.\nJantar se nestane po několika vrstvách mahagonem, protože při frekvenci obnovování nátěru cca 5 let, těch vrstev nebudete mít tolik. Je potřeba počítat s tím, že se natřený odstín na dřevě i dřevo samotné vlivem povětrnostních podmínek stále mění, což je ale běžné u všech nátěrových hmot.",
+   "answer_short_cs": "Ano, je to možné. Jantar se po několika vrstvách nezmění v mahagon – při obnově cca každých 5 let vrstev tolik nebude; odstín se ale vlivem počasí mění u všech nátěrů.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "karbolineum-extra"
+   ],
+   "surfaces": [
+    "drevo",
+    "balkon"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Odráží stříbrná Aluna sluneční paprsky?",
+   "q_short": "Odráží stříbrná Aluna sluneční paprsky?",
+   "answer": "Ano, má takovou barvu díky obsahu hliníku, který zde slouží jako pigment, a odráží sluneční  paprsky.",
+   "answer_short_cs": "Ano, stříbrná Aluna díky hliníku, který slouží jako pigment, odráží sluneční paprsky.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "aluna"
+   ],
+   "surfaces": [
+    "strecha",
+    "kov"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Čím mám natřít zámkovou betonovou dlažbu před domem, aby se mi nešpinila a dala se lépe spláchnout? Chtěl bych bezbarvý nátěr nejlépe.",
+   "q_short": "Čím bezbarvě natřít zámkovou dlažbu, aby se nešpinila?",
+   "answer": "Z našeho sortimentu se k tomuto účelu výborně hodí Estedien.  Splňuje Vaše požadavky, ale doporučuji aplikaci provést mírně naředěným Estedienem a max. ve dvou vrstvách, aby se barva kompletně vpenetrovala do podkladu a neudělala na povrchu vrstvu nátěrového filmu.\n\nPozor, Estedien neobsahuje UV filtr ani pigment, a tudíž by při vytvoření vrstvy nátěrového filmu došlo k jeho žloutnutí. Jinak velmi dobře odolává působení vody a zabrání vsakování  nečistot a špinění dlažby.",
+   "answer_short_cs": "Hodí se Estedien – naneste ho mírně naředěný, max. ve dvou vrstvách, aby se vpenetroval a nevytvořil na povrchu film. Neobsahuje UV filtr ani pigment, takže film by žloutl; dobře odolává vodě a brání špinění dlažby.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "estedien-ek-90"
+   ],
+   "surfaces": [
+    "beton"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Jak mohu ošetřit spodek svého vozu? Mohu si koupit výrobek Tlumex plast plus a nanést jej s Tlumexem plast? Je to správná volba, nebo na zkorodovaný povrch pod Tlumex doporučujete něco jiného?",
+   "q_short": "Čím ošetřit spodek auta a jde kombinovat Tlumex plast a Tlumex plast plus?",
+   "answer": "Kombinovat Tlumex plast a Tlumex plast plus vedle se samozřejmě můžete, ale smíchat dohromady nejdou. Doporučuji použít Tlumex plast plus, je to moderní materiál s vynikajícími vlastnostmi. Na zkorodovaný povrch použijte jako základ Fest primer a na ten pak nanášejte Tlumex plast plus.",
+   "answer_short_cs": "Tlumex plast a Tlumex plast plus lze použít vedle sebe, ale nesmíchávat. Doporučujeme Tlumex plast plus; na zkorodovaný povrch dejte jako základ Fest primer.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "tlumex-plast",
+    "tlumex-plast-plus",
+    "fest-primer"
+   ],
+   "surfaces": [
+    "auto",
+    "rez"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Mohu použít Ekoban lak na venkovní nátěr dřeva, když jsou Ekobany nátěry na beton?",
+   "q_short": "Můžu použít Ekoban lak na dřevo venku?",
+   "answer": "Ano, určitě můžete použít Ekoban lak jak na dřevo, tak na beton, kámen atd. Pouze u toho dřeva je třeba počítat s tím, že Ekoban lak nemá UV filtr a tudíž bude dřevo žloutnout. Takže je lepší pokud bude třeba namořené do nějakého odstínu, což ho ochrání před žloutnutím. Jinak lak sám o sobě nežloutne, takže na ostatních materiálech, které nepodléhají žloutnutí, zůstává trvale čirý.",
+   "answer_short_cs": "Ano, Ekoban lak lze použít na dřevo, beton i kámen. Nemá UV filtr, takže dřevo pod ním žloutne – je lepší ho předtím namořit do odstínu; samotný lak nežloutne a zůstává čirý.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "ekoban-lak"
+   ],
+   "surfaces": [
+    "drevo",
+    "beton"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Roubenka je již jednou natřená olejem před 5 lety, mohu ji teď přetřít vaším Karbolineem?",
+   "q_short": "Můžu Karbolineem extra přetřít roubenku natřenou před 5 lety olejem?",
+   "answer": "Ano, můžete, protože z Vámi dříve použitého oleje tam sotva ještě něco zůstalo.",
+   "answer_short_cs": "Ano, roubenku natřenou před 5 lety olejem můžete přetřít Karbolineem extra – z oleje už sotva něco zůstalo.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "karbolineum-extra"
+   ],
+   "surfaces": [
+    "drevo"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Který z Vašich nátěrů by měl být nejvhodnější na natření omítkové zdi v černé kuchyni (místnost na dělání zabíjaček)? Nátěr by měl odolávat stříkající vodě a měl by být omyvatelný.",
+   "q_short": "Jaký nátěr na omítku je omyvatelný a odolá stříkající vodě?",
+   "answer": "Plně omyvatelný a vodě odolávající nátěr je např. Izoban nebo Ekoban Forte. Ovšem  použil bych ho jen za podmínky, že máte zdi místnosti dobře odizolované od zemní vlhkosti, protože Izoban není paropropustný vůbec a Ekoban forte jen v omezené míře. Nicméně ani v tomto případě bych nedoporučil nátěr udělat celoplošně, ale jen např. formou vysokého soklu.",
+   "answer_short_cs": "Omyvatelný a vodě odolný je Izoban nebo Ekoban forte, ale jen pokud jsou zdi dobře odizolované od zemní vlhkosti (Izoban není paropropustný vůbec, Ekoban forte jen omezeně). I tak doporučujeme jen vysoký sokl, ne celoplošný nátěr.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "izoban",
+    "ekoban-forte"
+   ],
+   "surfaces": [],
+   "faq_ok": true
+  },
+  {
+   "question": "Potřebuji přetřít obrubníky před domem, tak abych zakryl broušené části. Chtěl bych, aby byl nátěr šedý, matný nebo polomatný. Může to být Ekoban?",
+   "q_short": "Můžu natřít venkovní obrubníky Ekobanem?",
+   "answer": "Ekoban je určen pouze do interiéru. Doporučuji použít o třídu kvalitnější  Ekoban Forte, který je vhodný jak do interiéru, tak i do exteriéru.",
+   "answer_short_cs": "Ekoban je určen pouze do interiéru. Na obrubníky použijte Ekoban forte, který je vhodný do interiéru i exteriéru.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "ekoban",
+    "ekoban-forte"
+   ],
+   "surfaces": [
+    "beton"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Dříve jsme šindelovou střechu natírali Karbolineem ředěným vyjetým olejem. Je nutné stále Karbolineum extra ředit vyjetým olejem?",
+   "q_short": "Musím Karbolineum extra na šindele ředit vyjetým olejem?",
+   "answer": "Karbolineum extra rozhodně není nutné (a ani to nedoporučuji) ředit ničím, natožpak vyjetým olejem! V minulých dobách se používali více či méně úspěšně různé kombinace a receptury pro nátěr dřevěných šindelů\n\nKarbolineum extra je nejpoužívanější nátěrovou hmotou k nátěrům šindele a plně odpovídá požadavkům na ni kladených přímo ve stavu v jakém ji dodáváme na trh.",
+   "answer_short_cs": "Karbolineum extra se neředí ničím, natož vyjetým olejem. Plně odpovídá požadavkům na nátěr šindelů přímo ve stavu, v jakém je dodáváno.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "karbolineum-extra"
+   ],
+   "surfaces": [
+    "drevo",
+    "strecha"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Použili jsme barvu Izoban modrý na nátěr dělících čar na betonové podlaze. Nyní potřebujeme nátěr odstranit – existuje na to nějaký odstraňovač starých nátěrů?",
+   "q_short": "Jak odstranit starý nátěr Izobanu z betonu?",
+   "answer": "Izoban lze odstranit běžnými odstraňovači nátěrů. Jedna z jeho vlastností je, že lze celkem snadno opakovaně rozpustit.",
+   "answer_short_cs": "Izoban lze odstranit běžnými odstraňovači nátěrů – dá se celkem snadno opakovaně rozpustit.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "izoban"
+   ],
+   "surfaces": [
+    "beton"
+   ],
+   "faq_ok": true
+  },
+  {
+   "question": "Jakou barvu použít na dřevěný zahradní domek tak, aby to vydrželo?",
+   "q_short": "Čím natřít dřevěný zahradní domek, aby nátěr vydržel?",
+   "answer": "Mohu doporučit Karbolineum Extra. Je to ideální a osvědčený nátěr na dřevo se snadnou aplikací. Velmi dobře penetruje do podkladu. Suché, čisté dřevo natřete dvěma nátěry a máte hotovo. Není potřeba žádné další fungicidní napouštědlo. Nehrozí loupání nátěru, ani nebudete muset při obnově nic složitě brousit a odstraňovat.",
+   "answer_short_cs": "Doporučujeme Karbolineum extra – suché čisté dřevo natřete dvakrát. Není potřeba další fungicidní napouštědlo, nátěr se neloupe a při obnově se nemusí složitě brousit.",
+   "author": "Stanislav, specialista na nátěrové hmoty a barvy",
+   "products": [
+    "karbolineum-extra"
+   ],
+   "surfaces": [
+    "drevo"
+   ],
+   "faq_ok": true
+  }
+ ]
 }
