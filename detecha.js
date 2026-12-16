@@ -45,7 +45,7 @@ ready(function(){
     var h=document.getElementById('ke-stazeni'); var n=files.querySelectorAll('li').length;
     var li=tabs.querySelector('li').cloneNode(true); li.classList.remove('active');
     var a=li.querySelector('a'); a.setAttribute('href','#dt-tab-files'); a.setAttribute('aria-controls','dt-tab-files'); a.removeAttribute('aria-selected'); a.textContent='Ke stažení ('+n+')';
-    tabs.appendChild(li);
+    var rli=tabs.querySelector('a[href="#ratingTab"]');rli=rli&&rli.closest('li');if(rli)tabs.insertBefore(li,rli);else tabs.appendChild(li);
     var pane=document.createElement('div'); pane.id='dt-tab-files'; pane.className='tab-pane fade'; pane.setAttribute('role','tabpanel');
     var inner=document.createElement('div'); inner.className='description-inner dt-desc'; inner.appendChild(files); pane.appendChild(inner); cont.appendChild(pane);
     if(h)h.remove();
@@ -461,4 +461,51 @@ ready(function(){
   ready(function(){run();var c=document.getElementById('content');if(c&&window.MutationObserver)new MutationObserver(later).observe(c,{childList:true,subtree:true});});
   ['ShoptetDOMPageContentLoaded','ShoptetDOMPageMoreProductsLoaded'].forEach(function(ev){document.addEventListener(ev,later);});
   window.addEventListener('resize',function(){if(window.innerWidth>=992&&B.classList.contains('dt-fopen'))fopen(false);});
+})();
+
+/* v16: detail produktu – stav kroků v nákupním boxu, validace, klíčové parametry z Parametrů, hodnocení */
+(function(){
+  var B=document.body;if(!B||!B.classList.contains('type-detail'))return;
+  function txt(e){return e?e.textContent.replace(/\s+/g,' ').trim():'';}
+  function step(f){try{f();}catch(e){if(window.console)console.warn('DT',e);}}
+  function ready(f){if(document.readyState!='loading')f();else document.addEventListener('DOMContentLoaded',f);}
+  var form,alertBox;
+  function stepVal(vl){var sh=vl.querySelector('.dt-shade.is-on .dt-shade-n');if(sh)return txt(sh);
+    var r=vl.querySelector('input[type=radio]:checked');if(r&&r.value){var lb=vl.querySelector('label[for="'+r.id+'"]');return lb?txt(lb):r.value;}
+    var sel=vl.querySelector('select');if(sel&&sel.value){var pk=vl.querySelector('.dt-pack.is-on');return pk?txt(pk):txt(sel.selectedOptions[0]);}
+    return '';}
+  function state(){if(!form)return [];var out=[];form.querySelectorAll('.variant-list').forEach(function(vl){var l=vl.querySelector('.dt-step');if(!l)return;var v=stepVal(vl);out.push({vl:vl,l:l,v:v});});return out;}
+  function paint(){var st=state();if(!st.length)return;var all=true;
+    st.forEach(function(s,i){var n=s.l.querySelector('.dt-num');var done=!!s.v;if(!done)all=false;s.l.classList.toggle('is-done',done);if(done)s.vl.classList.remove('is-err');if(n&&n.textContent!==(done?'✓':String(i+1)))n.textContent=done?'✓':String(i+1);
+      var sv=s.l.querySelector('.dt-stepv');if(!sv){sv=document.createElement('span');sv.className='dt-stepv';s.l.appendChild(sv);}var svt=done?'· '+s.v:'';if(sv.textContent!==svt)sv.textContent=svt;
+      var em=s.vl.querySelector('.dt-steperr');if(!em){em=document.createElement('p');em.className='dt-steperr';em.textContent=/odstín/i.test(txt(s.l))?'Klikněte na odstín, který chcete.':'Vyberte velikost balení, kterou chcete.';s.l.parentNode.insertBefore(em,s.l.nextSibling);}});
+    form.classList.toggle('is-ready',all);if(all){form.classList.remove('is-err');if(alertBox)alertBox.hidden=true;}
+    var al=form.querySelector('.availability-label');if(al&&/^Zvolte variantu$/.test(txt(al))){al.textContent=st.length>1?'Dostupnost uvidíte po výběru odstínu a balení':'Dostupnost uvidíte po výběru balení';al.classList.add('dt-av-wait');}else if(al)al.classList.remove('dt-av-wait');}
+  function guard(e){var b=e.target.closest('.add-to-cart-button');if(!b||!form||!form.contains(b))return;var st=state();var miss=st.filter(function(s){return !s.v;});if(!miss.length)return;
+    e.preventDefault();e.stopImmediatePropagation();miss.forEach(function(s){s.vl.classList.add('is-err');});form.classList.add('is-err');
+    if(!alertBox){alertBox=document.createElement('p');alertBox.className='dt-buyalert';alertBox.setAttribute('role','alert');var tc=form.querySelector('.p-to-cart-block');tc.parentNode.insertBefore(alertBox,tc.nextSibling);}
+    alertBox.hidden=false;alertBox.textContent=miss.length>1?'Nejdřív vyberte odstín a balení (krok 1 a 2 nahoře).':(/odstín/i.test(txt(miss[0].l))?'Ještě vyberte odstín (krok 1).':'Ještě vyberte balení (krok '+(st.indexOf(miss[0])+1)+').');
+    miss[0].vl.scrollIntoView({behavior:'smooth',block:'center'});}
+  function keys(){var t=document.querySelector('.dt-keytab tbody');var ext=document.querySelector('#extendedDescription table.detail-parameters');if(!t||!ext||t.dataset.dt)return;t.dataset.dt='1';
+    var P={};ext.querySelectorAll('tr').forEach(function(tr){var th=txt(tr.querySelector('th')).replace(/:$/,''),td=tr.querySelector('td');if(th&&td&&!P[th])P[th]=td.innerHTML.trim();});
+    var have={};t.querySelectorAll('th').forEach(function(th){have[txt(th)]=1;});var first=t.firstElementChild;
+    ['Spotřeba','Ředidlo'].forEach(function(k){if(P[k]&&!have[k]){var tr=document.createElement('tr');tr.innerHTML='<th>'+k+'</th><td>'+P[k]+'</td>';t.insertBefore(tr,first);}});
+    /* duplicitní řádky v Parametrech (stejný název) – nechá delší */
+    var seen={};ext.querySelectorAll('tr').forEach(function(tr){var th=txt(tr.querySelector('th'));if(!th)return;if(seen[th]){var a=seen[th],b=tr;var keep=txt(a.querySelector('td')).length>=txt(b.querySelector('td')).length?a:b;(keep===a?b:a).remove();seen[th]=keep;}else seen[th]=tr;});}
+  function rating(){var rt=document.getElementById('ratingTab');var a=document.querySelector('#p-detail-tabs a[href="#ratingTab"]');if(!rt||!a||rt.dataset.dt)return;rt.dataset.dt='1';
+    var n=rt.querySelectorAll('.vote-wrap, .comment-wrap, [data-testid=ratingItem]').length;a.textContent='Hodnocení ('+n+')';
+    var h1=document.querySelector('.p-detail-inner-header h1');var name=txt(h1).replace(/^Detecha\s+/,'');
+    var h=rt.querySelector(':scope > h2'),p=rt.querySelector(':scope > p[data-testid=textCommentNotice]'),trg=rt.querySelector('.rate-form-trigger');
+    var box=document.createElement('div');box.className='dt-ratebox';var l=document.createElement('div');
+    if(h){h.textContent='Hodnocení zákazníků';l.appendChild(h);}
+    if(p){if(!n)p.textContent='Zatím bez hodnocení. Natírali jste '+name+'? Podělte se o zkušenost.';l.appendChild(p);}
+    box.appendChild(l);var b=trg&&trg.querySelector('button');if(b){b.textContent='Napsat hodnocení';box.appendChild(trg);}
+    rt.insertBefore(box,rt.firstChild);
+    var hd=document.querySelector('.p-detail-inner-header');if(hd&&!hd.querySelector('.dt-rlink')){var r=document.createElement('a');r.className='dt-rlink';r.href='#ratingTab';r.textContent=n?('Hodnocení ('+n+') · Napsat hodnocení'):'Zatím bez hodnocení · Napsat hodnocení';
+      var sub=hd.querySelector('.dt-appendix, .p-appendix, h1 + *');hd.appendChild(r);
+      r.addEventListener('click',function(e){e.preventDefault();a.click();var tb=document.getElementById('p-detail-tabs');if(tb)tb.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){var bb=rt.querySelector('.rate-form-trigger button');if(bb&&bb.getAttribute('aria-expanded')!=='true')bb.click();},450);});}}
+  function run(){form=document.getElementById('product-detail-form');step(paint);step(keys);step(rating);}
+  ready(function(){run();document.addEventListener('click',guard,true);
+    if(form){form.addEventListener('click',function(){setTimeout(paint,60);setTimeout(paint,400);});form.addEventListener('change',function(){setTimeout(paint,60);});
+      if(window.MutationObserver){var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(paint,80);}).observe(form,{subtree:true,childList:true,characterData:true});}}});
 })();

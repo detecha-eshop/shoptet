@@ -873,7 +873,7 @@ ul.dt-mega-cat{max-width:1272px!important;padding-left:10px!important;padding-ri
 .dt-faq2 details p{padding:0 0 20px!important;max-width:680px;color:#454B43}
 @media (max-width:767px){.dt-faq.dt-faq2{margin:40px 0 48px;gap:16px}.dt-faq2 .dt-faq-l h2{font-size:24px!important}.dt-faq2 .dt-faq-r{flex-basis:100%}}
 /* v15.1 kategorie – zarovnání na mřížku 1232, šířka filtrů 250, checkboxy, FAQ přes celou šířku */
-@media (min-width:768px){body:not(.type-index) #content-wrapper.container{padding-left:20px!important;padding-right:20px!important}}
+@media (min-width:768px){.type-category #content-wrapper.container{padding-left:20px!important;padding-right:20px!important}}
 @media (min-width:992px){
 .type-category .content-wrapper-in{display:flex!important}
 .type-category .sidebar{flex:0 0 250px!important;width:250px!important;max-width:250px!important;padding:0!important}
@@ -914,3 +914,34 @@ ul.dt-mega-cat{max-width:1272px!important;padding-left:10px!important;padding-ri
 .dt-fopen.type-category .sidebar,.dt-fopen.type-category #content #filters-wrapper{left:auto!important;width:420px!important}
 .dt-fopen .dt-fdh,.dt-fopen .dt-fdf{left:auto!important;width:420px}
 }
+/* v16 detail produktu */
+.type-detail .breadcrumbs{margin:0 0 20px!important;padding:0!important;width:auto!important;max-width:none!important;float:none!important;font-size:14px}
+@media (min-width:768px){.type-detail .breadcrumbs{padding-left:20px!important;padding-right:20px!important}}
+.type-detail .breadcrumbs a{color:#2C5C1B!important;text-decoration:underline!important}
+.dt-pflags .flag{height:26px;padding:0 10px!important;border-radius:6px;font-size:13px!important;font-weight:700;letter-spacing:.02em;display:inline-flex;align-items:center}
+.dt-rlink{display:inline-flex;align-items:center;min-height:32px;margin-top:4px;font-size:14.5px;color:#5B6159!important;text-decoration:underline!important}
+.dt-rlink:hover{color:#2C5C1B!important}
+/* kroky nákupního boxu */
+form.dt-buy{border:2px solid #B9C2B1!important;transition:border-color .15s}
+form.dt-buy.is-ready{border-color:#3D7A26!important}
+form.dt-buy.is-err{border-color:#B42318!important}
+form.dt-buy .dt-step{display:flex!important;align-items:center;flex-wrap:wrap;gap:4px 10px}
+form.dt-buy .dt-step .dt-num{transition:background .15s}
+form.dt-buy .dt-step.is-done .dt-num{background:#3D7A26!important;color:#fff}
+form.dt-buy .variant-list.is-err .dt-num{background:#B42318!important}
+.dt-stepv{font-family:"Source Sans 3",sans-serif;font-size:15.5px;font-weight:600;color:#2C5C1B}
+.dt-steperr{display:none;margin:-4px 0 10px 38px!important;color:#B42318;font-size:14.5px;font-weight:600}
+.variant-list.is-err .dt-steperr{display:block}
+.variant-list.is-err .dt-pack{border-color:#B42318!important;border-width:2px!important}
+.dt-buyalert{grid-column:1/-1;margin:12px 0 0!important;padding:10px 14px;border-radius:10px;background:#FDECEA;color:#8A1C12;font-weight:600;font-size:15px}
+.dt-buyalert[hidden]{display:none}
+.dt-av-wait{color:#5B6159!important;font-weight:600}
+/* hodnocení */
+.dt-ratebox{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;padding:24px 28px;margin:24px 0 20px;border:1px solid var(--dt-line);border-radius:16px}
+.dt-ratebox h2{margin:0 0 6px!important;font-size:20px!important}
+.dt-ratebox p{margin:0!important;color:#5B6159}
+.dt-ratebox .rate-form-trigger{margin:0!important}
+.dt-ratebox .rate-form-trigger .btn{min-height:48px;padding:0 20px!important;border:1px solid #B9C2B1!important;border-radius:10px!important;background:#fff!important;color:var(--dt-ink)!important;font-size:15px!important;font-weight:600!important}
+.dt-ratebox .rate-form-trigger .btn:hover{border-color:var(--dt-green)!important;color:var(--dt-green)!important}
+#ratingTab .vote-form{max-width:640px}
+@media (max-width:767px){.dt-ratebox{padding:20px}.dt-ratebox .rate-form-trigger,.dt-ratebox .rate-form-trigger .btn{width:100%}}
