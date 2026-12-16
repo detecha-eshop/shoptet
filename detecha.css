@@ -490,7 +490,7 @@ body.ordering-process .dt-msearch,body.ordering-process .dt-chips{display:none!i
 /* kategorie: blok Nejprodávanější skrytý vždy (i po změně řazení) */
 .category-top .products-top-wrapper,#productsTopHeading{display:none!important}
 /* kategorie desktop: filtr jede se scrollem */
-@media (min-width:992px){.type-category .sidebar-inner{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;scrollbar-width:thin}}
+@media (min-width:992px){.type-category .sidebar-inner.dt-stick{position:sticky;top:16px}}
 /* --- detail produktu podle návrhu --- */
 .type-detail .breadcrumbs{margin-bottom:14px}
 .type-detail .benefitBanner{display:none!important}
@@ -622,3 +622,14 @@ form.dt-buy .price-final,form.dt-buy .price-final-holder{font-size:28px!importan
 .type-detail .p-image a,.type-detail .p-image #wrap,.type-detail .p-image .mousetrap,.type-detail .p-main-image{background:transparent!important}
 .type-detail .p-thumbnails img{mix-blend-mode:multiply}
 form.dt-buy table.detail-parameters td{color:var(--dt-muted);font-weight:600}
+/* galerie: blend s béžovým podkladem (zrušit stacking context) */
+.type-detail .p-image #wrap,.type-detail .p-image>div{z-index:auto!important}
+/* menu: podtržení jen pod textem (sousední položky nesplývají) */
+@media (min-width:768px){
+#navigation .menu-level-1>li>a{position:relative;border-bottom:0!important}
+#navigation .menu-level-1>li>a::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:3px;border-radius:2px;background:transparent}
+#navigation .menu-level-1>li.menu-item-707>a::after{left:0}
+#navigation .menu-level-1>li>a:hover::after,#navigation .menu-level-1>li.dt-on>a::after{background:var(--dt-green)}
+}
+/* karty ve výpisu: bez výběru množství (tlačítko Do košíku stačí) */
+.products-block .p-tools .quantity,.products-block .p-tools .amount{display:none!important}

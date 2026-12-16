@@ -324,7 +324,7 @@ ready(function(){
       if(tcb&&tab&&pw){pw.parentNode.insertBefore(tab,pw.nextSibling);}
       var btn=form.querySelector('.add-to-cart-button');if(btn&&/Do košíku/.test(txt(btn)))btn.textContent='Přidat do košíku';
       if(pw&&!pw.querySelector('.dt-vat')){var v=document.createElement('span');v.className='dt-vat';v.textContent='s DPH';pw.appendChild(v);}
-      function perKg(){var v=pw&&pw.querySelector('.dt-vat');if(!v)return;var on=form.querySelector('.dt-pack.is-on');var pr=pw.querySelector('.price-final-holder')||pw;var ptxt=txt(pr);var price=parseFloat(ptxt.replace(/[^\d,]/g,'').replace(',','.'));var m=on?txt(on).match(/([\d,]+)\s*(kg|g|l)\b/i):null;
+      function perKg(){var v=pw&&pw.querySelector('.dt-vat');if(!v)return;var on=form.querySelector('.dt-pack.is-on');var pr=pw.querySelector('.price-final')||pw.querySelector('.price-final-holder')||pw;var ptxt=txt(pr);var price=parseFloat(ptxt.replace(/[^\d,]/g,'').replace(',','.'));var m=on?txt(on).match(/([\d,]+)\s*(kg|g|l)\b/i):null;
         if(!m){var one=txt(document.querySelector('.p-detail-inner-header h1'));}
         if(m&&price&&!/^od/i.test(ptxt)){var q=parseFloat(m[1].replace(',','.'));var u=m[2].toLowerCase();if(u==='g'){q=q/1000;u='kg';}var per=Math.round(price/q);v.textContent='s DPH · '+per.toLocaleString('cs-CZ')+' Kč/'+u;}else v.textContent='s DPH';}
       perKg();if(window.MutationObserver&&pw)new MutationObserver(function(){setTimeout(perKg,30);}).observe(pw,{subtree:true,childList:true,characterData:true});
@@ -346,4 +346,12 @@ ready(function(){
   ['ShoptetDOMPageContentLoaded','ShoptetDOMPageMoreProductsLoaded','ShoptetDOMContentLoaded'].forEach(function(ev){document.addEventListener(ev,later);});
   function obs(){var c=document.getElementById('content');if(c&&window.MutationObserver)new MutationObserver(later).observe(c,{childList:true,subtree:true});cards();}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',obs);else obs();
+})();
+
+/* v11.3: filtr v kategorii jede se scrollem jen když se vejde na výšku okna (plynulé, bez vnitřního posuvníku) */
+(function(){
+  function fit(){var s=document.querySelector('.type-category .sidebar-inner');if(!s)return;var ok=window.innerWidth>=992&&s.scrollHeight+32<=window.innerHeight;s.classList.toggle('dt-stick',ok);}
+  var t;function later(){clearTimeout(t);t=setTimeout(fit,120);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fit);else fit();
+  window.addEventListener('load',fit);window.addEventListener('resize',later);document.addEventListener('ShoptetDOMPageContentLoaded',later);
 })();
