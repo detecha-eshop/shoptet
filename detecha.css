@@ -1494,3 +1494,15 @@ a[href^="tel:"],a[href^="mailto:"],a[href^="tel:"]:hover,a[href^="mailto:"]:hove
 .dt-kp-co p{margin:0!important;font-size:14.5px!important;line-height:1.6!important}
 .dt-kp-co p.dt-kp-co-n{margin-top:10px!important;color:var(--dt-muted)!important}
 @media (max-width:991px){.dt-kp-co{grid-template-rows:none;row-gap:24px!important}.dt-kp-co>div{display:block;grid-row:auto}}
+
+/* v35e Kontakty – formulář a časté dotazy: nadpis, úvod i obsah obou sloupců začínají na stejné výšce */
+@media (min-width:992px){
+.dt-kp-two{grid-template-rows:auto auto 1fr;row-gap:0!important}
+.dt-kp-two>div{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start}
+.dt-kp-two>div>h2{margin:0 0 8px!important}
+.dt-kp-two>div>p{margin:0 0 20px!important}
+}
+.dt-kp-faqlist{display:block}
+.dt-kp-faqlist details:first-of-type{margin-top:0!important}
+.dt-kp-f fieldset>:last-child,.dt-kp-f .submit-wrapper{margin-bottom:0!important;padding-bottom:0!important}
+.dt-kp-formbox{padding:24px!important}

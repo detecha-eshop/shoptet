@@ -736,9 +736,9 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
         '<a href="https://www.instagram.com/detecha.cz/" target="_blank" rel="noopener" aria-label="Detecha na Instagramu (otevře se v novém okně)">'+IG+'<span>Instagram</span></a></div>'+
     '</div><div class="dt-kp-hero-i"><img src="'+IMG+'" alt="Natírání dřevěného prvku štětcem" width="1100" height="733"></div></section>'+
     '<section class="dt-kp-two"><div class="dt-kp-form" id="napiste-nam"><h2>Napište nám zprávu</h2><p>Máte otázku k produktu nebo objednávce? Napište nám. Pokud řešíte konkrétní povrch, popište, co natíráte.</p><div class="dt-kp-formbox"><p class="dt-kp-load">Načítám formulář…</p></div></div>'+
-    '<div class="dt-kp-faq dt-faq"><h2>Nejčastěji se ptáte</h2><p>Odpovědi na nejčastější dotazy najdete rovnou tady.</p>'+
+    '<div class="dt-kp-faq dt-faq"><h2>Nejčastěji se ptáte</h2><p>Odpovědi na nejčastější dotazy najdete rovnou tady.</p><div class="dt-kp-faqlist">'+
       FAQ.map(function(q,i){return '<details'+(i===0?' open':'')+'><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>';}).join('')+
-      '<a class="dt-kp-more" href="/poradna/">Další odpovědi v Poradně '+ARR+'</a></div></section>'+
+      '<a class="dt-kp-more" href="/poradna/">Další odpovědi v Poradně '+ARR+'</a></div></div></section>'+
     '<section class="dt-kp-links"><h2>Důležité odkazy</h2><div class="dt-kp-lgrid">'+LINKS.map(function(l){return '<a href="'+l[0]+'"><strong>'+l[1]+'</strong><span>'+l[2]+'</span></a>';}).join('')+'</div></section>'+
     '<section class="dt-kp-co">'+
       '<div><h3>Prodávající a provozovatel e-shopu</h3><p>KVADRANT ČÁSLAV, s.r.o.<br>Husova 215/37<br>286 01 Čáslav<br>IČO 26482967, DIČ CZ26482967</p><p class="dt-kp-co-n">Vyřizuje objednávky, platby, dopravu, reklamace i vrácení zboží. Zapsaná u Městského soudu v Praze, oddíl C, vložka 85103.</p></div>'+
