@@ -325,9 +325,9 @@ ready(function(){
       if(tcb&&tab&&pw){pw.parentNode.insertBefore(tab,pw.nextSibling);}
       var btn=form.querySelector('.add-to-cart-button');if(btn&&/Do košíku/.test(txt(btn)))btn.textContent='Přidat do košíku';
       if(pw&&!pw.querySelector('.dt-vat')){var v=document.createElement('span');v.className='dt-vat';v.textContent='s DPH';pw.appendChild(v);}
-      function perKg(){var v=pw&&pw.querySelector('.dt-vat');if(!v)return;var on=form.querySelector('.dt-pack.is-on');var pr=pw.querySelector('.price-final')||pw.querySelector('.price-final-holder')||pw;var ptxt=txt(pr);var price=parseFloat(ptxt.replace(/[^\d,]/g,'').replace(',','.'));var m=on?txt(on).match(/([\d,]+)\s*(kg|g|l)\b/i):null;
+      function perKg(){var v=pw&&pw.querySelector('.dt-vat');if(!v)return;var on=form.querySelector('.dt-pack.is-on');var pr=pw.querySelector('.price-final')||pw.querySelector('.price-final-holder')||pw;var ptxt=txt(pr);var pm=ptxt.match(/^(?:od\s+)?([\d\s\u00a0]+(?:,\d+)?)\s*Kč/i);var price=pm?parseFloat(pm[1].replace(/[\s\u00a0]/g,'').replace(',','.')):0;var m=on?txt(on).match(/([\d,]+)\s*(kg|g|l)\b/i):null;
         if(!m){var one=txt(document.querySelector('.p-detail-inner-header h1'));}
-        if(m&&price&&!/^od/i.test(ptxt)){var q=parseFloat(m[1].replace(',','.'));var u=m[2].toLowerCase();if(u==='g'){q=q/1000;u='kg';}var per=Math.round(price/q);v.textContent='s DPH · '+per.toLocaleString('cs-CZ')+' Kč/'+u;}else v.textContent='s DPH';}
+        if(m&&price&&!/^od/i.test(ptxt)){var q=parseFloat(m[1].replace(',','.'));var u=m[2].toLowerCase();if(u==='g'){q=q/1000;u='kg';}var per=Math.round(price/q);var nt='s DPH · '+per.toLocaleString('cs-CZ')+' Kč/'+u;if(v.textContent!==nt)v.textContent=nt;}else if(v.textContent!=='s DPH')v.textContent='s DPH';}
       perKg();if(window.MutationObserver&&pw)new MutationObserver(function(){setTimeout(perKg,30);}).observe(pw,{subtree:true,childList:true,characterData:true});
       form.addEventListener('click',function(e){if(e.target.closest('.dt-pack,.dt-shade'))setTimeout(perKg,250);});
     }

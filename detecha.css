@@ -945,3 +945,8 @@ form.dt-buy .variant-list.is-err .dt-num{background:#B42318!important}
 .dt-ratebox .rate-form-trigger .btn:hover{border-color:var(--dt-green)!important;color:var(--dt-green)!important}
 #ratingTab .vote-form{max-width:640px}
 @media (max-width:767px){.dt-ratebox{padding:20px}.dt-ratebox .rate-form-trigger,.dt-ratebox .rate-form-trigger .btn{width:100%}}
+.dt-keytab th{width:132px!important}
+@media (max-width:767px){.dt-keytab th{width:112px!important}}
+form.dt-buy .availability-label{color:#2C6B2F;font-size:16px;font-weight:600}
+form.dt-buy .availability-label.dt-av-wait{color:#5B6159!important}
+form.dt-buy .dt-vat{font-size:14.5px;color:#5B6159}
