@@ -950,3 +950,29 @@ form.dt-buy .variant-list.is-err .dt-num{background:#B42318!important}
 form.dt-buy .availability-label{color:#2C6B2F;font-size:16px;font-weight:600}
 form.dt-buy .availability-label.dt-av-wait{color:#5B6159!important}
 form.dt-buy .dt-vat{font-size:14.5px;color:#5B6159}
+/* v16.2 související produkty jako mřížka (místo slideru), parametry, formulář hodnocení */
+.dt-relband{margin:48px 0 0!important;padding:48px 0 64px!important;background:#F5F4EF;box-shadow:0 0 0 100vmax #F5F4EF;clip-path:inset(0 -100vmax)}
+.dt-relband .products-related-header{font-size:26px!important;margin:0 0 22px!important;padding:0!important}
+.dt-relband .products-related-wrapper{overflow:visible!important;padding:0!important;margin:0!important}
+.dt-relband .products{width:auto!important;overflow:visible!important;margin:0!important}
+.dt-relband .products-block{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:16px;width:auto!important;transform:none!important;margin:0!important;padding:0!important}
+.dt-relband .products-block>.product{width:auto!important;max-width:none!important;margin:0!important;padding:0!important;float:none!important}
+.dt-relband .products-block .p{height:100%;border:1px solid var(--dt-line);border-radius:14px;overflow:hidden}
+.dt-relband .p .image{height:170px;display:flex;align-items:center;justify-content:center}
+.dt-relband .p .image img{max-height:130px!important;max-width:76%!important;width:auto!important;height:auto!important;object-fit:contain}
+.dt-relband .p-in{padding:14px 16px 16px!important}
+.dt-relband .p .name{font-size:17px!important;line-height:1.15}
+.dt-relband .p .price-final{font-size:18px!important}
+.dt-relband .product-slider-navigation,.dt-relband .slider-nav,.dt-relband [class*=slider-arrow],.dt-relband .slick-arrow{display:none!important}
+#extendedDescription table.detail-parameters{width:100%!important;max-width:none!important;border-collapse:collapse;margin:8px 0 0!important}
+#extendedDescription table.detail-parameters tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px;border-top:1px solid var(--dt-line);padding:12px 0}
+#extendedDescription table.detail-parameters tr:last-child{border-bottom:1px solid var(--dt-line)}
+#extendedDescription table.detail-parameters th,#extendedDescription table.detail-parameters td{padding:0!important;border:0!important;text-align:left!important;font-size:15.5px;vertical-align:top;background:none!important}
+#extendedDescription table.detail-parameters th{font-weight:600;color:var(--dt-ink)}
+#extendedDescription table.detail-parameters th *{background:none!important}
+#extendedDescription table.detail-parameters th span::after,#extendedDescription table.detail-parameters th::after,#extendedDescription .row-header-label::after{display:none!important;content:none!important}
+#extendedDescription table.detail-parameters td{color:#454B43}
+#extendedDescription table.detail-parameters td a{color:#2C5C1B!important;font-weight:400!important}
+#formRating .btn,#formRating button[type=submit]{min-height:48px;padding:0 22px!important;border:0!important;border-radius:10px!important;background:var(--dt-green)!important;color:#fff!important;font-weight:700!important;font-size:16px!important}
+#formRating .form-control{border-radius:10px}
+@media (max-width:767px){#extendedDescription table.detail-parameters tr{grid-template-columns:1fr;gap:2px}}
