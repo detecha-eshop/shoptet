@@ -766,3 +766,16 @@ ul.dt-mega-cat{max-width:1272px!important;padding-left:10px!important;padding-ri
 .dt-sec-head h2{font-size:26px!important}
 .dt-blog-grid{grid-template-columns:1fr!important}
 }
+@media (min-width:1200px){
+.position--benefitHomepage .benefitBanner__item{width:auto!important;max-width:none!important;flex:none!important;display:flex!important;flex-direction:row!important}
+.position--benefitHomepage .benefitBanner__content{flex:1 1 auto;width:auto!important;max-width:none!important}
+}
+.dt-pay span{height:32px;background:#fff!important;color:#1A1D19!important;font-size:13px;font-weight:700}
+.dt-foot{padding:56px 0 44px!important;gap:36px!important}
+.dt-foot h2{font-size:16px!important}
+.dt-foot a{color:#DDE6D6!important}
+.dt-foot a:hover{color:#fff!important}
+.dt-foot p,.dt-foot li{color:#C9D4C2}
+.dt-legal{color:#AEBBA7!important;border-top-color:#33432E!important}
+.dt-legal strong{color:#E4EBDF}
+#footer .footer-bottom{background:#18211A!important;color:#9AA893}
