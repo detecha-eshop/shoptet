@@ -855,7 +855,7 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
     ['ekoban-forte-plus','Ekoban forte plus','Vyšší – auta','Garáže, vjezdy','Voda','6–7,5 m²','Polomat','4'],
     ['izoban','Izoban','Vysoká + trvale mokro','Garáže, bazény, jímky (atest SZÚ)','S 6005','6–8 m²','Hedvábný lesk','9'],
     ['epoxyban','Epoxyban','Extrémní','Provozy, sklady, litá podlaha','S 6300','3,5 m²','Lesk','11'],
-    ['estedien-ek-90','Estedien EK 90','Impregnace, bez barvy','Beton, dlažba, zdivo (styk s potravinami)','S 6005','2–5 m²','–','bezbarvý']
+    ['estedien-ek-90','Estedien EK 90','Impregnace, bez barvy','Beton, dlažba, zdivo (styk s potravinami)','S 6005','2–5 m²','–','Bezbarvý']
   ];
   function build(){var cw=document.getElementById('content-wrapper');if(!cw||document.getElementById('dt-srovnani'))return;var ins=cw.querySelector(':scope > .content-wrapper-in');if(!ins)return;
     var h='<section class="dt-cmp" id="dt-srovnani" aria-labelledby="dt-cmp-h"><div class="dt-cmp-head"><h2 id="dt-cmp-h">Který nátěr na beton vybrat?</h2><p>Rozhoduje hlavně zátěž: co po podlaze bude chodit nebo jezdit a jestli na ni poteče voda.</p></div><div class="dt-cmp-scroll" tabindex="0" role="region" aria-label="Srovnání nátěrů na beton (posuňte do strany)"><table><thead><tr><th scope="col">Nátěr</th><th scope="col">Zátěž</th><th scope="col">Typicky na</th><th scope="col">Ředidlo</th><th scope="col">Vydatnost z 1 kg<br><small>(1 vrstva)</small></th><th scope="col">Lesk</th><th scope="col">Odstíny</th></tr></thead><tbody>';

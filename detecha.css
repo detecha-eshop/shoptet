@@ -1572,7 +1572,7 @@ ul.dt-mega-cat img{padding:3px!important}
 .dt-cmp thead th:first-child,.dt-cmp tbody th{position:sticky;left:0;z-index:1;box-shadow:1px 0 0 #E6E9E2}
 .dt-cmp-note{margin:12px 0 0;font-size:14px;color:#5B6159}
 @media (max-width:767px){.dt-cmp{margin:40px 0 0}.dt-cmp-head h2{font-size:24px!important}.dt-cmp th,.dt-cmp td{padding:10px 12px;font-size:14px}.dt-cmp table{min-width:760px}}
-@media (min-width:768px){.dt-cmp{padding:0 20px}}
+
 /* v44 upozornění k odstínům + lepivý pruh na mobilu */
 .dt-shnote{margin:2px 0 10px!important;font-size:13.5px!important;line-height:1.4;color:#5B6159!important}
 .dt-sbar{display:none}
