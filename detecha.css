@@ -1959,3 +1959,5 @@ html.dt-has-usetop .p-data-wrapper .p-short-description p{-webkit-line-clamp:2}
 .dt-usetop ul.dt-ut-ap li{display:inline-flex;align-items:center;gap:6px;padding:3px 12px 3px 4px!important;background:#fff!important;box-shadow:inset 0 0 0 1px #D3D8CF;color:var(--dt-ink);font-weight:600}
 .dt-usetop ul.dt-ut-ap li img{width:24px;height:24px}
 .dt-keytab tr.dt-moved-top,.dt-keys.dt-keys-empty{display:none!important}
+/* v79 odkaz pod FAQ na Kontaktech lícuje s texty otázek */
+.dt-kp-faq .dt-kp-more{margin-left:21px!important}
