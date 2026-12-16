@@ -479,3 +479,5 @@ body.ordering-process .dt-msearch,body.ordering-process .dt-chips{display:none!i
 .dt-trysearch{display:flex;gap:8px;max-width:420px;margin-top:8px}
 .dt-trysearch input{flex:1;min-width:0;height:46px;padding:0 14px;border:1.5px solid #858B80;border-radius:10px;font:inherit;font-size:16px}
 .dt-trysearch button{flex:none;height:46px;padding:0 18px;border:0;border-radius:10px;background:var(--dt-green);color:#fff;font-weight:700}
+/* demo fotka kontaktní osoby ze šablony (Jára Cimrman) – skrytá, dokud nebude skutečná */
+.contact-box img[src*="/user/merchant/"]{display:none!important}
