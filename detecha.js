@@ -1448,17 +1448,23 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
   var base=(typeof DT_BASE==='string'&&DT_BASE)?DT_BASE:'https://cdn.jsdelivr.net/gh/detecha-eshop/shoptet@main';
   function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function tabsHost(){var t=document.getElementById('p-detail-tabs');return t?(t.closest('.shp-tabs-wrapper,.p-detail-tabs-wrapper')||t.parentNode):null;}
-  function modal(r){var d=document.createElement('div');d.className='dt-refm';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
-    d.innerHTML='<div class="dt-refm-in"><button type="button" class="dt-refm-x" aria-label="Zavřít">×</button><h3>'+esc(r.t)+'</h3>'+(r.p?'<p class="dt-refm-p">'+esc(r.p)+'</p>':'')+'<p>'+esc(r.x)+'</p><div class="dt-refm-g">'+r.i.map(function(u){return '<img src="'+esc(u)+'" alt="'+esc(r.t)+'" loading="lazy">';}).join('')+'</div><p class="dt-refm-s">Foto: reference zákazníků Detecha</p></div>';
+  function modal(r,L,I){var d=document.createElement('div');d.className='dt-refm';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+    var AL='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',AR='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var multi=L&&L.length>1;
+    function body(r,i){return '<button type="button" class="dt-refm-x" aria-label="Zavřít">×</button><h3>'+esc(r.t)+'</h3>'+(r.p?'<p class="dt-refm-p">'+esc(r.p)+'</p>':'')+'<p>'+esc(r.x)+'</p><div class="dt-refm-g">'+r.i.map(function(u){return '<img src="'+esc(u)+'" alt="'+esc(r.t)+'" loading="eager">';}).join('')+'</div><p class="dt-refm-s">'+(multi?'<span class="dt-refm-n">'+(i+1)+' / '+L.length+'</span>':'')+'Foto: reference zákazníků Detecha</p>';}
+    d.innerHTML='<div class="dt-refm-in">'+body(r,I||0)+'</div>'+(multi?'<button type="button" class="dt-refm-nav dt-refm-pv" aria-label="Předchozí realizace">'+AL+'</button><button type="button" class="dt-refm-nav dt-refm-nx" aria-label="Další realizace">'+AR+'</button>':'');
+    var cur=I||0,inn=d.querySelector('.dt-refm-in');
+    function go(k){if(!multi)return;cur=(cur+k+L.length)%L.length;inn.innerHTML=body(L[cur],cur);inn.scrollTop=0;var g=inn.querySelector('.dt-refm-g');if(g&&window.DT_gal)window.DT_gal(g);}
     function close(){d.remove();document.documentElement.classList.remove('dt-noscroll');document.removeEventListener('keydown',k);}
-    function k(e){if(e.key==='Escape')close();}
-    d.addEventListener('click',function(e){if(e.target===d||e.target.closest('.dt-refm-x'))close();});document.addEventListener('keydown',k);
+    function k(e){if(e.key==='Escape')close();else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);}
+    d.addEventListener('click',function(e){if(e.target===d||e.target.closest('.dt-refm-x'))close();else if(e.target.closest('.dt-refm-nx'))go(1);else if(e.target.closest('.dt-refm-pv'))go(-1);});document.addEventListener('keydown',k);
+    var tx=null;inn.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});inn.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>60)go(dx<0?1:-1);tx=null;},{passive:true});
     document.body.appendChild(d);document.documentElement.classList.add('dt-noscroll');d.querySelector('.dt-refm-x').focus();}
   function refs(list){if(!list||!list.length||document.querySelector('.dt-prefs'))return;var pdi=document.querySelector('.p-detail-inner');var host=pdi?{parentNode:pdi.parentNode}:null;if(!host)return;
     var s=document.createElement('section');s.className='dt-prefs';s.id='reference';
     s.innerHTML='<div class="dt-prefs-h"><h2>Kde už naše barva slouží</h2><p>Skutečné realizace zákazníků a aplikačních firem.</p></div><div class="dt-prefs-row">'+list.map(function(r,i){return '<button type="button" class="dt-pref" data-i="'+i+'"><span class="dt-pref-img"><img src="'+esc(r.m)+'" alt="'+esc(r.t)+'" loading="lazy" width="610" height="488" onerror="this.onerror=null;this.src=\''+esc(r.i[0])+'\'">'+(r.ba?'<em>Před a po</em>':'')+(r.i.length>1?'<i>'+r.i.length+(r.i.length<5?' fotky':' fotek')+'</i>':'')+'</span><span class="dt-pref-t">'+esc(r.t)+'</span>'+(r.p&&r.t.indexOf(r.p)<0?'<span class="dt-pref-p">'+esc(r.p)+'</span>':'')+'</button>';}).join('')+'</div>';
     pdi.parentNode.insertBefore(s,pdi.nextSibling);document.querySelectorAll('#description ul.dt-refs').forEach(function(u){var h=u.previousElementSibling;u.style.display='none';if(h&&/^H[23]$/.test(h.tagName)&&/Reference/i.test(h.textContent))h.style.display='none';});
-    s.addEventListener('click',function(e){var b=e.target.closest('.dt-pref');if(b)modal(list[+b.dataset.i]);});setTimeout(function(){try{document.dispatchEvent(new Event('dt:prefs'));}catch(e){}},0);}
+    s.addEventListener('click',function(e){var b=e.target.closest('.dt-pref');if(b)modal(list[+b.dataset.i],list,+b.dataset.i);});setTimeout(function(){try{document.dispatchEvent(new Event('dt:prefs'));}catch(e){}},0);}
   function tips(list){if(!list||!list.length||document.querySelector('.dt-tips'))return;var dtip=(document.querySelector('.dt-tip')||{}).textContent||'';list=list.filter(function(t){return dtip.indexOf(t[0].slice(0,30))<0&&dtip.indexOf(t[1].slice(0,40))<0;});if(!list.length)return;var anchor=document.querySelector('.dt-pfaq')||document.querySelector('.dt-relband');var host=tabsHost();
     var s=document.createElement('section');s.className='dt-tips';s.innerHTML='<h2>Tipy od specialistů Detechy</h2><div class="dt-tips-g">'+list.map(function(t){return '<div class="dt-tipc"><strong>'+esc(t[0])+'</strong><p>'+esc(t[1])+'</p></div>';}).join('')+'</div>';
     if(anchor)anchor.parentNode.insertBefore(s,anchor);else if(host)host.parentNode.insertBefore(s,host.nextSibling);}
@@ -1558,6 +1564,7 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
       var rows=Math.ceil(ims.length/per);var box=g.closest('.dt-refm-in');if(box){var gTop=g.getBoundingClientRect().top-box.getBoundingClientRect().top+box.scrollTop;var avail=innerHeight*0.9-gTop-76-gap*(rows-1);H=Math.min(H,avail/rows);}
       H=Math.max(140,Math.floor(H));ims.forEach(function(i){i.style.setProperty('--h',H+'px');});}
     ims.forEach(function(i){if(!i.complete)i.addEventListener('load',lay);});lay();addEventListener('resize',lay);}
+  window.DT_gal=function(g){g.querySelectorAll('img').forEach(function(i){i.loading='eager';function st(){if(i.naturalWidth)i.style.setProperty('--ar',(i.naturalWidth/i.naturalHeight).toFixed(4));}st();i.addEventListener('load',st);});gal(g);};
   var mo=new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1&&n.classList.contains('dt-refm')){var g=n.querySelector('.dt-refm-g');if(g){g.querySelectorAll('img').forEach(function(i){i.loading='eager';});gal(g);}}});});});
   function run(){try{retail();cnt();deftab();sl();}catch(e){}}
   document.addEventListener('dt:prefs',function(){try{sl();}catch(e){}});
