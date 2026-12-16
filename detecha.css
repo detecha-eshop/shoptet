@@ -1169,3 +1169,20 @@ form.dt-buy .dt-vat{font-size:14.5px;color:#5B6159}
 }
 .breadcrumbs .appendix{display:none!important}
 .dt-art ol.dt-steps,.dt-art ul.dt-checks,.dt-art p{max-width:none!important}
+/* v21 mega menu – kompaktnější, hlavička s odkazem a křížkem */
+.dt-mega-top{display:flex;align-items:center!important;justify-content:space-between;gap:16px}
+.dt-mega-tr{display:inline-flex;align-items:center;gap:12px}
+.dt-mega-x{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:0;border-radius:10px;background:#F2F4EF;color:var(--dt-ink);cursor:pointer}
+.dt-mega-x:hover{background:#E2EDD8}
+@media (min-width:1100px){
+.dt-mega-in.dt-mega-all{padding:8px 20px 20px!important;gap:8px 24px!important;max-width:1272px}
+.dt-mega-all .dt-mega-h{font-size:15px!important;margin:0 0 4px!important}
+.dt-mega-all li a{padding:3px 0!important;font-size:14.5px!important;gap:8px!important}
+.dt-mega-all li img,.dt-mega-all .dt-mega-noimg{width:30px!important;height:30px!important;border-radius:6px}
+.dt-mega-top{max-width:1272px!important;padding:14px 20px 6px!important}
+ul.dt-mega-cat{padding:6px 20px 18px!important}
+ul.dt-mega-cat img,ul.dt-mega-cat .dt-mega-noimg{width:52px!important;height:52px!important}
+ul.dt-mega-cat li a{padding:6px 10px!important}
+}
+.dt-mega-foot{display:none!important}
+@media (max-width:1099px){.dt-mega-top{padding:12px 20px 4px!important}.dt-mega-top>.dt-mega-h{font-size:16px}.dt-mega-more{font-size:14px}}

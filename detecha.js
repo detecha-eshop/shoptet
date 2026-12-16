@@ -378,16 +378,17 @@ ready(function(){
       return out.sort(function(a,b){return a[1].localeCompare(b[1],'cs');});}).catch(function(){return [];});})).then(function(lists){data=CATS.map(function(c,i){return {u:c[0],n:c[1],p:lists[i]};});try{sessionStorage.setItem(KEY,JSON.stringify(data));}catch(e){}return data;});
     return loading;}
   function img(x,sz){return x[2]?'<img src="'+x[2]+'" alt="" width="'+sz+'" height="'+sz+'" loading="lazy">':'<span class="dt-mega-noimg"></span>';}
-  function htmlAll(d){return '<div class="dt-mega-in dt-mega-all">'+d.map(function(c){return '<div class="dt-mega-col"><a class="dt-mega-h" href="'+c.u+'">'+c.n+'</a><ul>'+c.p.map(function(x){return '<li><a href="'+x[0]+'">'+img(x,40)+'<span>'+x[1]+'</span></a></li>';}).join('')+'</ul></div>';}).join('')+'</div><div class="dt-mega-foot"><a href="/vsechny-produkty/">Zobrazit všechny produkty <span aria-hidden="true">→</span></a></div>';}
-  function htmlCat(c){return '<div class="dt-mega-top"><a class="dt-mega-h" href="'+c.u+'">'+c.n+'</a><a class="dt-mega-more" href="'+c.u+'">Zobrazit celou kategorii <span aria-hidden="true">→</span></a></div><ul class="dt-mega-in dt-mega-cat">'+c.p.map(function(x){return '<li><a href="'+x[0]+'">'+img(x,64)+'<span class="dt-mega-t"><b>'+x[1]+'</b>'+(x[3]?'<small>'+x[3]+'</small>':'')+'</span></a></li>';}).join('')+'</ul>';}
-  var panel=null,trig=[],cur=null,hb=null;
+  var XB='<button type="button" class="dt-mega-x" aria-label="Zavřít nabídku"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+  function htmlAll(d){return '<div class="dt-mega-top"><a class="dt-mega-h" href="/vsechny-produkty/">Všechny produkty</a><span class="dt-mega-tr"><a class="dt-mega-more" href="/vsechny-produkty/">Zobrazit všechny produkty <span aria-hidden="true">→</span></a>'+XB+'</span></div><div class="dt-mega-in dt-mega-all">'+d.map(function(c){return '<div class="dt-mega-col"><a class="dt-mega-h" href="'+c.u+'">'+c.n+'</a><ul>'+c.p.map(function(x){return '<li><a href="'+x[0]+'">'+img(x,32)+'<span>'+x[1]+'</span></a></li>';}).join('')+'</ul></div>';}).join('')+'</div>';}
+  function htmlCat(c){return '<div class="dt-mega-top"><a class="dt-mega-h" href="'+c.u+'">'+c.n+'</a><span class="dt-mega-tr"><a class="dt-mega-more" href="'+c.u+'">Zobrazit celou kategorii <span aria-hidden="true">→</span></a>'+XB+'</span></div><ul class="dt-mega-in dt-mega-cat">'+c.p.map(function(x){return '<li><a href="'+x[0]+'">'+img(x,64)+'<span class="dt-mega-t"><b>'+x[1]+'</b>'+(x[3]?'<small>'+x[3]+'</small>':'')+'</span></a></li>';}).join('')+'</ul>';}
+  var panel=null,trig=[],cur=null,hb=null,sy0=0;
   function ensure(anchor){if(!panel){panel=document.createElement('div');panel.className='dt-mega';panel.id='dt-mega';panel.setAttribute('role','region');}
     if(panel.previousSibling!==anchor)anchor.parentNode.insertBefore(panel,anchor.nextSibling);}
   function render(key){panel.setAttribute('aria-label',key==='all'?'Všechny produkty':'Produkty v kategorii');
     if(!data)panel.innerHTML='<div class="dt-mega-load">Načítám produkty…</div>';
     load().then(function(d){if(cur!==key)return;if(key==='all')panel.innerHTML=htmlAll(d);else{var c=d.filter(function(x){return x.u===key;})[0];panel.innerHTML=c?htmlCat(c):'';}});}
   function close(){cur=null;if(panel)panel.classList.remove('is-open');trig.forEach(function(t){t.a.setAttribute('aria-expanded','false');t.a.classList.remove('is-open');});}
-  function open(t,anchor){if(cur===t.key&&panel&&panel.classList.contains('is-open'))return;close();cur=t.key;ensure(anchor);render(t.key);panel.classList.add('is-open');t.a.classList.add('is-open');t.a.setAttribute('aria-expanded','true');}
+  function open(t,anchor){if(cur===t.key&&panel&&panel.classList.contains('is-open'))return;close();cur=t.key;ensure(anchor);render(t.key);panel.classList.add('is-open');t.a.classList.add('is-open');sy0=window.scrollY;t.a.setAttribute('aria-expanded','true');}
   function run(){
     hb=document.querySelector('.header-bottom');var hov=window.matchMedia&&window.matchMedia('(hover: hover)').matches,tIn,tOut;
     document.querySelectorAll('#navigation .menu-level-1>li>a').forEach(function(a){var h=a.getAttribute('href')||'';var key=/\/vsechny-produkty\/?$/.test(h)?'all':(CATS.some(function(c){return h.indexOf(c[0])>=0;})?CATS.filter(function(c){return h.indexOf(c[0])>=0;})[0][0]:null);if(!key||!hb)return;
@@ -400,6 +401,8 @@ ready(function(){
     var ch=document.querySelector('.dt-chips .dt-chip-all'),bar=document.querySelector('.dt-chips');
     if(ch&&bar){var tm={a:ch,key:'all'};trig.push(tm);ch.setAttribute('aria-expanded','false');ch.setAttribute('aria-controls','dt-mega');ch.addEventListener('click',function(e){if(window.innerWidth>=1100)return;e.preventDefault();if(cur==='all'){close();return;}open(tm,bar);});}
     document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+    document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.dt-mega-x')){e.preventDefault();close();}});
+    var sy=0;window.addEventListener('scroll',function(){if(!panel||!panel.classList.contains('is-open')){sy=window.scrollY;return;}if(Math.abs(window.scrollY-sy0)>60&&window.innerWidth>=1100)close();},{passive:true});
     document.addEventListener('click',function(e){if(panel&&panel.classList.contains('is-open')&&!panel.contains(e.target)&&!trig.some(function(t){return t.a.contains(e.target);}))close();});
     if(trig.length)setTimeout(load,1200);
   }
