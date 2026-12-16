@@ -266,3 +266,11 @@ ready(function(){
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
+/* v10.4: prázdný košík – místo tlačítka Hledat rovnou vyhledávací pole */
+(function(){
+  function run(){var b=document.querySelector('.js-try-search-button');if(!b||document.querySelector('.dt-trysearch'))return;
+    var f=document.createElement('form');f.className='dt-trysearch';f.action='/action/ProductSearch/prepareString/';f.method='post';f.setAttribute('role','search');
+    f.innerHTML='<input type="hidden" name="language" value="cs"><input type="search" name="string" placeholder="Hledejte produkt nebo povrch" aria-label="Hledat v obchodě" required><button type="submit">Hledat</button>';
+    b.parentNode.replaceChild(f,b);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
