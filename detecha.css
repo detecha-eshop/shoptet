@@ -1614,7 +1614,7 @@ ul.dt-mega-cat img{padding:3px!important}
 .dt-wz-r.is-main{border:2px solid var(--dt-green);background:#F7F9F5}
 .dt-wz-r:hover b{color:var(--dt-green)}
 .dt-wz-r img{flex:0 0 auto;object-fit:contain;background:#fff;border-radius:8px}
-.dt-wz-noimg{flex:0 0 64px;height:64px;border-radius:8px;background:#F3F6F1}
+.dt-wz-noimg{flex:0 0 80px;height:80px;border-radius:8px;background:#F3F6F1}
 .dt-wz-rt{display:flex;flex-direction:column;gap:4px;line-height:1.4}
 .dt-wz-rt b{font-size:17px}
 .dt-wz-rt span{font-size:15px;color:#454B43}
