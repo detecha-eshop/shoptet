@@ -2039,3 +2039,8 @@ input[aria-invalid=true]{border-color:#B3261E!important}
   #header .navigation-buttons a.dt-hcall{padding-right:0!important}
   #header .navigation-buttons a.dt-user{margin:0 18px!important}
 }
+@media (min-width:992px){
+  #navigation,.header-bottom-wrapper,.menu-helper{height:64px!important;min-height:64px!important}
+  #navigation .menu-level-1>li>a{min-height:64px!important}
+  #navigation .menu-level-1>li>a::after{left:18px!important;right:18px!important}
+}
