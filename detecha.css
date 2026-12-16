@@ -2453,6 +2453,5 @@ html.dt-noscroll,html.dt-noscroll body{overflow:hidden}
 /* v121 */
 .dt-mprice{margin:8px 0 0!important;font-size:16px;color:#454B43}
 .dt-mprice b{font:700 20px Ubuntu,sans-serif;color:var(--dt-ink)}
-@media (max-width:767px){form.dt-buy .dt-shade-n{font-size:14px!important}}
 /* pokladna: „ZDARMA“ normálně */
 .ordering-process .shipping-billing-table .payment-info,.ordering-process .price-free,.ordering-process [class*="free"]{text-transform:none!important}
