@@ -2399,3 +2399,16 @@ body.dt-fewp .sidebar,body.dt-fewp .dt-fbtn{display:none!important}
 @media (max-width:767px){.dt-relband .products-block{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}}
 body.dt-fewp #filters-wrapper,body.dt-fewp .filters-wrapper,body.dt-fewp #filters,body.dt-fewp .dt-fh{display:none!important}
 body.dt-fewp #content,body.dt-fewp .content,body.dt-fewp #content .content-inner{padding-left:0!important;padding-right:0!important;margin-left:0!important}
+/* v118 lišta s nákupem i na desktopu (objeví se, když nákupní box odjede nahoru) */
+.dt-sb-i,.dt-sb-n{display:none}
+@media (min-width:768px){
+  .dt-sbar{display:flex;align-items:center;gap:20px;position:fixed;left:0;right:0;bottom:0;z-index:1002;padding:12px max(24px,calc((100vw - 1190px) / 2));background:#fff;box-shadow:0 -4px 18px rgba(0,0,0,.10);transform:translateY(110%);transition:transform .2s ease}
+  .dt-sbar.is-on{transform:none}
+  .dt-sb-i{display:block;width:56px;height:42px;object-fit:contain;border-radius:8px;background:#F5F4EF}
+  .dt-sb-n{display:block;font:700 18px/1.2 Ubuntu,sans-serif;color:var(--dt-ink);white-space:nowrap}
+  .dt-sb-t{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-end;line-height:1.25;text-align:right}
+  .dt-sb-p{font-size:19px;font-weight:700;color:var(--dt-ink)}
+  .dt-sb-v{font-size:14.5px;color:#5B6159;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .dt-sb-b{flex:0 0 auto;min-height:50px;padding:0 30px;border:0;border-radius:10px;background:var(--dt-green);color:#fff;font:700 16px Ubuntu,sans-serif;cursor:pointer}
+  .dt-sb-b:hover{background:var(--dt-green-d,#155a2b)}
+}
