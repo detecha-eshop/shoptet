@@ -31,6 +31,16 @@ for x in t['qa']:
     if x.get('faq_ok') is False or not x.get('q_short'):continue
     for p in x.get('products',[]):
         if p in out:out[p]['faq'].append([x['q_short'].strip(),x.get('answer_short_cs','').strip()])
+def fx(v):
+    return v.replace('na vlhký poklad','na vlhký podklad').replace('Plechová střešní krytiny','Plechová střešní krytina').replace('chlór','chlor')
+for s_,v in out.items():
+    seen=set()
+    for t_ in v['tips']:
+        t_[0]=fx(t_[0]);t_[1]=fx(t_[1])
+        if t_[0] in seen and 'vlhký podklad' in t_[1]:t_[0]='Aplikujte na vlhký podklad'
+        seen.add(t_[0])
+    for r_ in v['refs']:r_['t']=fx(r_['t']);r_['x']=fx(r_['x'])
+    for q_ in v['faq']:q_[0]=fx(q_[0]);q_[1]=fx(q_[1])
 json.dump(out,open(B+'/../data/pdp.json','w'),ensure_ascii=False,separators=(',',':'))
 print({s:(len(v['tips']),len(v['refs']),len(v['faq'])) for s,v in out.items()})
 print(os.path.getsize(B+'/../data/pdp.json'))
