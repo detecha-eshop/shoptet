@@ -1913,3 +1913,5 @@ form.dt-buy .dt-calc-h::before{width:22px!important;height:22px!important;margin
 .dt-usetop li::before{content:none!important;display:none!important}
 html.dt-has-usetop .basic-description h2:has(+ .dt-uses),html.dt-has-usetop .basic-description .dt-uses{display:none!important}
 html.dt-has-usetop .p-data-wrapper .p-short-description{-webkit-line-clamp:2!important}
+html.dt-has-usetop .p-data-wrapper .p-short-description p{-webkit-line-clamp:2}
+.dt-usetop{margin:10px 0 12px!important}
