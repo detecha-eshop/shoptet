@@ -2539,3 +2539,5 @@ fieldset.co-registration:has(#wholesale){display:none!important}
 .dt-refm-g{display:flex!important;flex-wrap:wrap;justify-content:center;gap:12px!important}
 .dt-refm-g img{flex:none;width:auto;height:var(--h,300px);max-width:100%;object-fit:cover;background:#EEF0EA}
 @media (max-width:767px){.dt-refm-in{padding:22px 16px!important}.dt-refm-g img{width:100%;height:auto}}
+/* v125b tip: úvodní věta bez kurzívy, čitelná na tmavém podkladu */
+.dt-tip .dt-tip-lead{font-style:normal!important;font-weight:500;font-size:17px;line-height:1.55;color:#F3EFE6!important}
