@@ -209,3 +209,35 @@ ready(function(){
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ghs);else ghs();
 })();
+/* v9: hlavička podle návrhu (desktop i mobil) */
+(function(){
+  var SVG_TRUCK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h12v10H2z M14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>';
+  var SVG_USER='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
+  var SVG_SEARCH='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>';
+  var PH='Hledejte produkt nebo povrch – např. Karbolineum, garáž';
+  var SHIP='<span class="dt-ship">'+SVG_TRUCK+'Doprava zdarma od <strong>2 500 Kč</strong></span>';
+  function cartLabel(){document.querySelectorAll('#header .cart-price').forEach(function(s){if(/Prázdný/i.test(s.textContent))s.textContent='Košík';});}
+  function run(){
+    var tb=document.querySelector('.top-navigation-bar .container');
+    if(tb&&!tb.querySelector('.dt-ship'))tb.insertAdjacentHTML('beforeend',SHIP);
+    var inp=document.querySelector('#header .search-input');if(inp)inp.placeholder=PH;
+    var btn=document.querySelector('#header .search-button');if(btn&&!btn.querySelector('svg')){btn.innerHTML=SVG_SEARCH+'<span class="sr-only">Hledat</span>';}
+    var nb=document.querySelector('.navigation-buttons');
+    if(nb&&!nb.querySelector('.dt-user')){var u=document.createElement('a');u.className='dt-user';u.href='/login/';u.setAttribute('aria-label','Přihlásit');u.innerHTML=SVG_USER;var cart=nb.querySelector('.cart-count');nb.insertBefore(u,cart||null);}
+    cartLabel();
+    var hc=document.querySelector('#header .cart-count');if(hc&&window.MutationObserver){new MutationObserver(cartLabel).observe(hc,{childList:true,subtree:true,characterData:true});}
+    /* mobil: doprava + vyhledávání + kategorie pod hlavičkou */
+    var cw=document.getElementById('content-wrapper');
+    if(cw&&!document.querySelector('.dt-mbar')){
+      var links=[];document.querySelectorAll('#navigation .menu-level-1 > li').forEach(function(li){if(li.style.display==='none'||li.classList.contains('nav-manufacturers'))return;var a=li.querySelector(':scope > a');if(a)links.push([a.getAttribute('href'),a.textContent.trim()]);});
+      links.push(['/kontakty/','Kontakt']);
+      var path=location.pathname;
+      var chips=links.map(function(l,i){var on=(l[0]!=='/'&&path.indexOf(l[0])===0)?' is-on':'';return '<a class="dt-chip'+(i===0?' dt-chip-all':'')+on+'" href="'+l[0]+'">'+l[1]+'</a>';}).join('');
+      var m=document.createElement('div');m.className='dt-mbar';
+      m.innerHTML='<div class="dt-mship">'+SHIP+'</div><form class="dt-msearch" action="/action/ProductSearch/prepareString/" method="post" role="search"><input type="hidden" name="language" value="cs"><input type="search" name="string" placeholder="'+PH+'" aria-label="Hledat v obchodě" required><button type="submit" aria-label="Hledat">'+SVG_SEARCH+'</button></form><nav class="dt-chips" aria-label="Kategorie">'+chips+'</nav>';
+      cw.parentNode.insertBefore(m,cw);
+      var on=m.querySelector('.dt-chip.is-on');if(on)m.querySelector('.dt-chips').scrollLeft=Math.max(0,on.offsetLeft-16);
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
