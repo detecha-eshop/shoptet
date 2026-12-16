@@ -1603,3 +1603,13 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
     f.querySelectorAll('h2').forEach(function(h){if(/^(Odebírat newsletter|Potvrzení|Bezpečnostní kontrola)$/i.test(h.textContent.trim()))h.classList.add('dt-reg-hide');});}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('load',run);setTimeout(run,1200);
 })();
+
+/* v128b odkazy na podmínky ve formulářích a v pokladně vždy do nového okna (zákazník neztratí vyplněný formulář) */
+(function(){
+  var RE=/\/(obchodni-podminky|podminky-ochrany-osobnich-udaju|reklamace|odstoupeni-od-smlouvy|doprava-a-platba|reklamacni-rad)/;
+  function run(){var inCheckout=/^\/(kosik|objednavka)/.test(location.pathname)||document.body.classList.contains('ordering-process');
+    document.querySelectorAll('a[href]').forEach(function(a){if(a.dataset.dtNw)return;var h=a.getAttribute('href')||'';if(!RE.test(h))return;if(!(inCheckout||a.closest('form,.consents,.co-box,.dt-kp-form,.dt-kp-formbox,.newsletter,.dt-consent,.dt-alt,.login-widget')))return;
+      a.dataset.dtNw='1';a.target='_blank';a.rel='noopener';});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('load',run);setTimeout(run,1500);
+  if(window.MutationObserver){var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(run,150);}).observe(document.documentElement,{childList:true,subtree:true});}
+})();
