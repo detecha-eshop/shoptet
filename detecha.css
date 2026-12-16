@@ -1447,3 +1447,17 @@ a[href^="tel:"],a[href^="mailto:"],a[href^="tel:"]:hover,a[href^="mailto:"]:hove
 @media (max-width:991px){.dt-kp-hero,.dt-kp-two{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:767px){.dt-kp-lgrid,.dt-kp-co{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:767px){.dt-kp-lgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.dt-kp-lgrid a{padding:14px}}
+
+/* v33 menu Kontakt */
+#navigation .menu-level-1>li.dt-menu-kontakt{display:flex!important;align-items:center}
+#navigation .menu-level-1>li.dt-menu-kontakt>a{display:flex;align-items:center;min-height:52px;padding:0 14px!important;font-size:15.5px!important;font-weight:500;border-bottom:3px solid transparent;color:var(--dt-ink)}
+#navigation .menu-level-1>li.dt-menu-kontakt>a b{font-weight:500!important;font-size:15.5px!important}
+#navigation .menu-level-1>li.dt-menu-kontakt>a:hover,#navigation .menu-level-1>li.dt-menu-kontakt>a.active{border-bottom-color:var(--dt-green);color:var(--dt-green)}
+/* v33 formulář na Kontaktech – popisky nad poli, pole přes celou šířku boxu */
+.dt-kp-f .form-group,.dt-kp-f .smart-label-wrapper{position:static!important;display:block!important;width:100%!important;max-width:none!important;padding:0!important}
+.dt-kp-f .smart-label-wrapper label,.dt-kp-f .form-group>label{position:static!important;transform:none!important;display:block!important;margin:0 0 6px!important;padding:0!important;font-size:15px!important;line-height:1.3!important;font-weight:600;color:var(--dt-ink)!important;pointer-events:auto;background:none!important}
+.dt-kp-f .form-control-wrapper{display:block!important;width:100%!important;max-width:none!important}
+.dt-kp-f input.form-control,.dt-kp-f textarea.form-control{display:block;width:100%!important;max-width:none!important;height:auto;min-height:48px;padding:12px 14px!important;margin:0!important}
+.dt-kp-f textarea.form-control{min-height:132px}
+.dt-kp-f .consents{margin:4px 0 16px!important}
+.dt-kp-formbox{padding:24px 24px 26px}
