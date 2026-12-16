@@ -2700,3 +2700,5 @@ form.login-form .dt-alt{border:0}
 .dt-prefs-wrap::after{z-index:1}
 .dt-prefs-row{padding-bottom:4px!important}
 @media (max-width:767px){.dt-prefs-arr-l{left:4px}.dt-prefs-wrap::before{width:48px}}
+.dt-prefs-wrap.dt-end .dt-prefs-arr-l{opacity:1!important;pointer-events:auto!important}
+.dt-prefs-wrap.dt-start .dt-prefs-arr-l{opacity:0!important;pointer-events:none!important}
