@@ -978,3 +978,9 @@ form.dt-buy .dt-vat{font-size:14.5px;color:#5B6159}
 @media (max-width:767px){#extendedDescription table.detail-parameters tr{grid-template-columns:1fr;gap:2px}}
 #extendedDescription .extended-description,#extendedDescription>*{width:100%!important;max-width:none!important;float:none!important}
 .dt-relband .products-block .p{margin:0!important}
+/* v16.4 mobilní hlavička detailu */
+.p-detail-inner-header-mobile .dt-pflags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.p-detail-inner-header-mobile .h1{font-size:30px!important;line-height:1.12!important;margin:0!important}
+.p-detail-inner-header-mobile .product-appendix{display:block;margin-top:6px;font-family:Ubuntu,sans-serif;font-size:18px!important;font-weight:500;line-height:1.35;color:#2C5C1B!important}
+.p-detail-inner-header-mobile .dt-rlink{margin:6px 0 4px}
+.p-detail-inner-header-mobile{margin-bottom:16px!important}

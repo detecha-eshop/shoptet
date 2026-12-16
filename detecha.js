@@ -480,7 +480,7 @@ ready(function(){
       var sv=s.l.querySelector('.dt-stepv');if(!sv){sv=document.createElement('span');sv.className='dt-stepv';s.l.appendChild(sv);}var svt=done?'· '+s.v:'';if(sv.textContent!==svt)sv.textContent=svt;
       var em=s.vl.querySelector('.dt-steperr');if(!em){em=document.createElement('p');em.className='dt-steperr';em.textContent=/odstín/i.test(txt(s.l))?'Klikněte na odstín, který chcete.':'Vyberte velikost balení, kterou chcete.';s.l.parentNode.insertBefore(em,s.l.nextSibling);}});
     form.classList.toggle('is-ready',all);if(all){form.classList.remove('is-err');if(alertBox)alertBox.hidden=true;}
-    var al=form.querySelector('.availability-label');if(al&&/^Zvolte variantu$/.test(txt(al))){al.textContent=st.length>1?'Dostupnost uvidíte po výběru odstínu a balení':'Dostupnost uvidíte po výběru balení';al.classList.add('dt-av-wait');}else if(al)al.classList.remove('dt-av-wait');}
+    form.querySelectorAll('.availability-label').forEach(function(al){if(/^Zvolte variantu$/.test(txt(al))){al.textContent=st.length>1?'Dostupnost uvidíte po výběru odstínu a balení':'Dostupnost uvidíte po výběru balení';al.classList.add('dt-av-wait');}else if(!/^Dostupnost uvidíte/.test(txt(al)))al.classList.remove('dt-av-wait');});}
   function guard(e){var b=e.target.closest('.add-to-cart-button');if(!b||!form||!form.contains(b))return;var st=state();var miss=st.filter(function(s){return !s.v;});if(!miss.length)return;
     e.preventDefault();e.stopImmediatePropagation();miss.forEach(function(s){s.vl.classList.add('is-err');});form.classList.add('is-err');
     if(!alertBox){alertBox=document.createElement('p');alertBox.className='dt-buyalert';alertBox.setAttribute('role','alert');var tc=form.querySelector('.p-to-cart-block');tc.parentNode.insertBefore(alertBox,tc.nextSibling);}
@@ -492,7 +492,7 @@ ready(function(){
     ['Spotřeba','Ředidlo'].forEach(function(k){if(P[k]&&!have[k]){var tr=document.createElement('tr');tr.innerHTML='<th>'+k+'</th><td>'+P[k]+'</td>';t.insertBefore(tr,first);}});
     /* duplicitní řádky v Parametrech (stejný název) – nechá delší */
     var seen={};ext.querySelectorAll('tr').forEach(function(tr){var th=txt(tr.querySelector('th'));if(!th)return;if(seen[th]){var a=seen[th],b=tr;var keep=txt(a.querySelector('td')).length>=txt(b.querySelector('td')).length?a:b;(keep===a?b:a).remove();seen[th]=keep;}else seen[th]=tr;});}
-  function rating(){var rt=document.getElementById('ratingTab');var a=document.querySelector('#p-detail-tabs a[href="#ratingTab"]');if(!rt||!a||rt.dataset.dt)return;rt.dataset.dt='1';
+  function rating(){var rt=document.getElementById('ratingTab');var a=document.querySelector('#p-detail-tabs a[href="#ratingTab"]')||document.querySelector('a.shp-accordion-link[href="#ratingTab"]')||document.querySelector('a[href="#ratingTab"]');if(!rt||!a||rt.dataset.dt)return;rt.dataset.dt='1';
     var n=rt.querySelectorAll('.vote-wrap, .comment-wrap, [data-testid=ratingItem]').length;a.textContent='Hodnocení ('+n+')';
     var h1=document.querySelector('.p-detail-inner-header h1');var name=(h1&&h1.firstChild&&h1.firstChild.nodeType===3?h1.firstChild.textContent:txt(h1)).replace(/\s+/g,' ').trim().replace(/^Detecha\s+/,'');
     var h=rt.querySelector(':scope > h2'),p=rt.querySelector(':scope > p[data-testid=textCommentNotice]'),trg=rt.querySelector('.rate-form-trigger');
@@ -501,9 +501,11 @@ ready(function(){
     if(p){if(!n)p.textContent='Zatím bez hodnocení. Natírali jste '+name+'? Podělte se o zkušenost.';l.appendChild(p);}
     box.appendChild(l);var b=trg&&trg.querySelector('button');if(b){b.textContent='Napsat hodnocení';box.appendChild(trg);}
     rt.insertBefore(box,rt.firstChild);
-    var hd=document.querySelector('.p-detail-inner-header');if(hd&&!hd.querySelector('.dt-rlink')){var r=document.createElement('a');r.className='dt-rlink';r.href='#ratingTab';r.textContent=n?('Hodnocení ('+n+') · Napsat hodnocení'):'Zatím bez hodnocení · Napsat hodnocení';
+    var mh=document.querySelector('.p-detail-inner-header-mobile');var fl=document.querySelector('.p-detail-inner-header .dt-pflags');
+    if(mh&&!mh.querySelector('.dt-pflags')&&fl)mh.insertBefore(fl.cloneNode(true),mh.firstChild);
+    [document.querySelector('.p-detail-inner-header'),mh].forEach(function(hd){if(hd&&!hd.querySelector('.dt-rlink')){var r=document.createElement('a');r.className='dt-rlink';r.href='#ratingTab';r.textContent=n?('Hodnocení ('+n+') · Napsat hodnocení'):'Zatím bez hodnocení · Napsat hodnocení';
       var sub=hd.querySelector('.dt-appendix, .p-appendix, h1 + *');hd.appendChild(r);
-      r.addEventListener('click',function(e){e.preventDefault();a.click();var tb=document.getElementById('p-detail-tabs');if(tb)tb.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){var bb=rt.querySelector('.rate-form-trigger button');if(bb&&bb.getAttribute('aria-expanded')!=='true')bb.click();},450);});}}
+      r.addEventListener('click',function(e){e.preventDefault();var acc=a.closest('.shp-accordion');if(!acc||!acc.classList.contains('active'))a.click();var tb=document.getElementById('p-detail-tabs')||acc;if(tb)setTimeout(function(){tb.scrollIntoView({behavior:'smooth',block:'start'});},acc?350:0);setTimeout(function(){var bb=rt.querySelector('.rate-form-trigger button');if(bb&&bb.getAttribute('aria-expanded')!=='true')bb.click();},500);});}});}
   function rel(){document.querySelectorAll('.dt-relband .products-block').forEach(function(pb){var seen={};[].slice.call(pb.children).forEach(function(it){var a=it.querySelector('a[href]');var k=a?a.getAttribute('href'):'';if(!k)return;if(seen[k])it.remove();else seen[k]=1;});});}
   function run(){form=document.getElementById('product-detail-form');step(paint);step(keys);step(rating);step(rel);setTimeout(rel,800);setTimeout(rel,2500);}
   ready(function(){run();document.addEventListener('click',guard,true);
