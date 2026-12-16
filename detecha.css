@@ -789,3 +789,86 @@ ul.dt-mega-cat{max-width:1272px!important;padding-left:10px!important;padding-ri
 .dt-cats>.dt-cat:nth-child(n+4) .dt-cat-img{height:150px}
 }
 @media (min-width:1100px){.dt-cats{grid-template-columns:repeat(5,1fr)!important}}
+/* v15 kategorie a výpis podle návrhu */
+.dt-phead{display:flex;flex-direction:column;gap:10px;padding:28px 0;margin:0 0 28px;background:#F5F4EF;box-shadow:0 0 0 100vmax #F5F4EF;clip-path:inset(0 -100vmax)}
+.dt-phead.has-bc{padding-top:22px;gap:12px}
+.dt-phead .breadcrumbs{padding:0!important;margin:0!important;background:none!important;border:0!important;min-height:0!important}
+.dt-phead h1,.dt-phead .category-title{font-size:40px!important;line-height:1.15!important;margin:0!important;padding:0!important;text-align:left!important}
+.dt-phead .category-perex{margin:0!important;padding:0!important;max-width:760px;font-size:17.5px;line-height:1.5;color:#454B43}
+.dt-phead .category-perex p{margin:0!important;font-size:inherit!important;line-height:inherit!important;color:inherit}
+.dt-bc-hide{display:none!important}
+.type-category .category-top{margin:0!important;padding:0!important}
+.type-category .category-top:empty{display:none}
+#category-header{display:none!important}
+.dt-sortbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin:0 0 20px;border-bottom:1px solid var(--dt-line)}
+.dt-sorts{display:flex;flex-wrap:wrap;gap:4px}
+.dt-sort{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;margin:0 0 -1px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;font:inherit;font-size:15px;color:#454B43;cursor:pointer}
+.dt-sort:hover{color:var(--dt-ink)}
+.dt-sort.is-on{color:var(--dt-ink);font-weight:600;border-bottom-color:var(--dt-green)}
+.dt-sort:focus-visible,.dt-fbtn:focus-visible{outline:2px solid #A65300;outline-offset:2px}
+.dt-sort-r{display:flex;align-items:center;gap:12px;margin-left:auto}
+.dt-count{font-size:14.5px;color:#5B6159;white-space:nowrap}
+.dt-fbtn{display:none;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid #B9C2B1;border-radius:10px;background:#fff;font:inherit;font-size:15px;font-weight:600;color:var(--dt-ink);cursor:pointer}
+.dt-fbadge{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--dt-green);color:#fff;font-size:13px}
+/* panel filtrů – desktop */
+.type-category .box-filters{border:0!important;background:none!important;padding:0!important;box-shadow:none!important}
+.type-category .filters-unveil-button-wrapper{display:none!important}
+.type-category #filters{display:block!important}
+.dt-fh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 6px;border-bottom:1px solid var(--dt-line)}
+.dt-fh h2{margin:0!important;font-size:18px!important;line-height:44px}
+.dt-fclear{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:#2C5C1B!important;text-decoration:underline!important}
+.dt-fclear[hidden]{display:none}
+#filters .slider-wrapper,#filters .filter-section{padding:18px 0!important;margin:0!important;border:0!important;border-bottom:1px solid var(--dt-line)!important}
+#filters .filter-section-parametric:last-of-type{border-bottom:0!important}
+#filters .slider-wrapper h4,#filters .filter-section h4{margin:0 0 8px!important;font-size:15.5px!important;font-weight:600!important;line-height:1.3}
+#filters fieldset>div:not(.advanced-filters-wrapper){display:flex;align-items:center;min-height:44px;margin:0!important;padding:0!important;position:relative}
+#filters fieldset>div>input[type=checkbox]{position:absolute;left:0;top:50%;transform:translateY(-50%);width:18px;height:18px;margin:0;accent-color:var(--dt-green);cursor:pointer;z-index:1}
+#filters .filter-label{display:flex!important;align-items:center;gap:10px;width:100%;min-height:44px;margin:0!important;padding:0 0 0 28px!important;font-size:15px!important;color:var(--dt-ink);cursor:pointer}
+#filters .filter-label::before,#filters .filter-label::after{display:none!important}
+#filters .filter-label .filter-count{margin-left:auto!important;padding:0!important;background:none!important;border-radius:0!important;min-width:0!important;height:auto!important;color:#5B6159!important;font-size:13.5px!important;font-weight:400!important}
+#filters .filter-label.disabled,#filters input:disabled+label{opacity:.45;cursor:default}
+#filters .filter-section-count{display:none!important}
+#filters .slider-header{font-size:14.5px;color:#454B43}
+/* mobil + tablet: šuplík */
+.dt-fdh,.dt-fdf{display:none}
+@media (max-width:991px){
+.type-category .sidebar{display:none!important}
+.type-category #content{width:100%!important;max-width:100%!important;margin-left:0!important;padding-left:0!important;float:none!important;flex:1 1 100%!important}
+.dt-fbtn{display:inline-flex}
+.dt-sortbar{border-bottom:0;gap:10px}
+.dt-sorts{width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--dt-line);gap:0}
+.dt-sorts::-webkit-scrollbar{display:none}
+.dt-sort{flex:none;padding:0 11px;font-size:15px}
+.dt-sort-r{width:100%;justify-content:space-between;margin-left:0}
+.type-category #content #filters-wrapper{display:none!important}
+.dt-fopen{overflow:hidden!important}
+.dt-fopen.type-category .sidebar,.dt-fopen.type-category #content #filters-wrapper{display:block!important;position:fixed!important;top:60px;bottom:76px;left:0;right:0;z-index:10001;width:auto!important;max-width:none!important;margin:0!important;padding:0 20px 24px!important;background:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.dt-fopen.type-category .sidebar .sidebar-inner{position:static!important;padding:0!important;width:auto!important}
+.dt-fopen .dt-fh{display:none}
+.dt-fopen .dt-fdh,.dt-fopen .dt-fdf{display:flex;position:fixed;left:0;right:0;z-index:10002;align-items:center;justify-content:space-between;gap:12px;padding:0 12px 0 20px;background:#fff}
+.dt-fdh{top:0;height:60px;border-bottom:1px solid var(--dt-line);font-size:18px}
+.dt-fdh strong{font-family:Ubuntu,sans-serif;font-size:19px}
+.dt-fx{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:10px;background:#F2F4EF;color:var(--dt-ink);cursor:pointer}
+.dt-fdf{bottom:0;height:76px;padding:0 20px!important;border-top:1px solid var(--dt-line);box-shadow:0 -6px 18px rgba(26,29,25,.06)}
+.dt-fshow{flex:1 1 auto;max-width:260px;min-height:48px;border:0;border-radius:10px;background:var(--dt-green);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.dt-fopen #header,.dt-fopen .dt-mbar{z-index:1!important}
+}
+@media (max-width:767px){
+.dt-phead{padding:20px 0 22px;margin:0 0 16px;gap:8px}
+.dt-phead h1,.dt-phead .category-title{font-size:30px!important}
+.dt-phead .category-perex{font-size:16px}
+.dt-sortbar{margin-bottom:16px}
+}
+/* FAQ ve 2 sloupcích (kategorie) */
+.dt-faq.dt-faq2{display:flex;flex-wrap:wrap;align-items:flex-start;gap:24px 48px;max-width:none;margin:56px 0 64px}
+.dt-faq2 .dt-faq-l{flex:1 1 320px;display:flex;flex-direction:column;gap:10px}
+.dt-faq2 .dt-faq-l h2{margin:0!important;font-size:28px!important;line-height:1.15}
+.dt-faq2 .dt-faq-more{margin:0;font-size:16px;color:#5B6159}
+.dt-faq2 .dt-faq-more a{color:#2C5C1B;text-decoration:underline}
+.dt-faq2 .dt-faq-r{flex:2 1 560px;border-top:1px solid var(--dt-line)}
+.dt-faq2 details{border:0!important;border-bottom:1px solid var(--dt-line)!important;border-radius:0!important;margin:0!important;background:none!important}
+.dt-faq2 summary{display:flex;align-items:center;min-height:58px;padding:12px 40px 12px 0!important;font-family:Ubuntu,sans-serif;font-weight:500!important;font-size:17px}
+.dt-faq2 summary::after{content:"+"!important;right:4px!important;transition:transform .15s}
+.dt-faq2 details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.dt-faq2 details p{padding:0 0 20px!important;max-width:680px;color:#454B43}
+@media (max-width:767px){.dt-faq.dt-faq2{margin:40px 0 48px;gap:16px}.dt-faq2 .dt-faq-l h2{font-size:24px!important}.dt-faq2 .dt-faq-r{flex-basis:100%}}

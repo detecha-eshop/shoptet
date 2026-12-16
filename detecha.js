@@ -395,3 +395,68 @@ ready(function(){
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
+
+/* v15: kategorie a výpis – záhlaví v pásu, řazení jako záložky, filtry (desktop panel, mobil šuplík), FAQ ve 2 sloupcích */
+(function(){
+  if(!document.body||!document.body.classList.contains('type-category'))return;
+  var B=document.body;
+  function ready(f){if(document.readyState!='loading')f();else document.addEventListener('DOMContentLoaded',f);}
+  function step(f){try{f();}catch(e){if(window.console)console.warn('DT',e);}}
+  function txt(e){return e?e.textContent.replace(/\s+/g,' ').trim():'';}
+  function pl(n){return n==1?'produkt':(n>=2&&n<=4?'produkty':'produktů');}
+  function total(){var s=document.querySelectorAll('.category-header-pagination strong');if(s.length)return parseInt(txt(s[s.length-1]).replace(/\D/g,''),10)||0;var c=document.querySelector('.filter-total-count strong');return c?parseInt(txt(c),10)||0:document.querySelectorAll('#products .product').length;}
+  function active(){var f=document.getElementById('filters');if(!f)return 0;var n=f.querySelectorAll('input[type=checkbox]:checked').length;if(/[?&](priceMin|priceMax|pv\d|dd|stock)/.test(location.search))n=Math.max(n,1);return n;}
+  function head(){
+    var cw=document.getElementById('content-wrapper');if(!cw)return;
+    var top=document.querySelector('#content .category-top');var h1=top&&top.querySelector('.category-title');
+    var band=cw.querySelector('.dt-phead');
+    if(!h1){return;}
+    var all=/^\/vsechny-produkty\/?$/.test(location.pathname);
+    if(!band){band=document.createElement('div');band.className='dt-phead';var bc=cw.querySelector(':scope > .breadcrumbs');
+      if(bc&&all){band.appendChild(bc);band.classList.add('has-bc');cw.insertBefore(band,cw.firstChild);}
+      else{if(bc)bc.classList.add('dt-bc-hide');cw.insertBefore(band,bc?bc.nextSibling:cw.firstChild);}}
+    band.querySelectorAll('.category-title,.category-perex').forEach(function(e){e.remove();});
+    band.appendChild(h1);var per=top.querySelector('.category-perex');if(per)band.appendChild(per);
+  }
+  var LAB={bestseller:'Nejprodávanější',price:'Nejlevnější','-price':'Nejdražší',name:'Abecedně'},ORD=['bestseller','price','-price','name'];
+  var IC='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>';
+  function sortbar(){
+    var ch=document.getElementById('category-header');if(!ch||ch.dataset.dt)return;ch.dataset.dt='1';
+    document.querySelectorAll('.dt-sortbar').forEach(function(o){o.remove();});
+    var ctr={};ch.querySelectorAll('.listSorting__control').forEach(function(b){ctr[b.getAttribute('data-sort')]=b;});
+    var bar=document.createElement('div');bar.className='dt-sortbar';
+    var g=document.createElement('div');g.className='dt-sorts';g.setAttribute('role','group');g.setAttribute('aria-label','Řazení produktů');
+    ORD.forEach(function(k){var b=ctr[k];if(!b)return;var on=b.classList.contains('listSorting__control--current');var x=document.createElement('button');x.type='button';x.className='dt-sort'+(on?' is-on':'');x.textContent=LAB[k];x.setAttribute('aria-pressed',on?'true':'false');
+      x.addEventListener('click',function(){if(on)return;g.querySelectorAll('.dt-sort').forEach(function(y){y.classList.remove('is-on');y.setAttribute('aria-pressed','false');});x.classList.add('is-on');x.setAttribute('aria-pressed','true');if(b.dataset.url&&!window.shoptet){location.href=b.dataset.url;return;}b.click();});g.appendChild(x);});
+    var r=document.createElement('div');r.className='dt-sort-r';
+    var n=total();var a=active();
+    r.innerHTML='<button type="button" class="dt-fbtn" aria-controls="filters" aria-expanded="false">'+IC+'<span>Filtrovat</span>'+(a?'<b class="dt-fbadge">'+a+'</b>':'')+'</button><span class="dt-count">'+n+' '+pl(n)+'</span>';
+    bar.appendChild(g);bar.appendChild(r);ch.parentNode.insertBefore(bar,ch);
+    r.querySelector('.dt-fbtn').addEventListener('click',function(){fopen(true);});
+  }
+  /* filtry */
+  var dh,df;
+  function drawer(){if(dh)return;
+    dh=document.createElement('div');dh.className='dt-fdh';dh.innerHTML='<strong>Filtrovat</strong><button type="button" class="dt-fx" aria-label="Zavřít filtry">'+'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+    df=document.createElement('div');df.className='dt-fdf';df.innerHTML='<a class="dt-fclear" href="'+location.pathname+'">Zrušit vše</a><button type="button" class="dt-fshow"></button>';
+    B.appendChild(dh);B.appendChild(df);
+    dh.querySelector('.dt-fx').addEventListener('click',function(){fopen(false);});df.querySelector('.dt-fshow').addEventListener('click',function(){fopen(false);var s=document.querySelector('.dt-sortbar');if(s)window.scrollTo({top:s.getBoundingClientRect().top+scrollY-90});});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&B.classList.contains('dt-fopen'))fopen(false);});
+  }
+  function fopen(v){drawer();B.classList.toggle('dt-fopen',v);var b=document.querySelector('.dt-fbtn');if(b)b.setAttribute('aria-expanded',v?'true':'false');upd();if(v){var x=dh.querySelector('.dt-fx');if(x)x.focus();}}
+  function upd(){if(!df)return;var n=total();df.querySelector('.dt-fshow').textContent='Zobrazit '+n+' '+pl(n);df.querySelector('.dt-fclear').style.visibility=active()?'visible':'hidden';}
+  function fhead(){var f=document.getElementById('filters');if(!f)return;var w=f.parentNode;
+    var h=w.querySelector('.dt-fh');if(!h){h=document.createElement('div');h.className='dt-fh';h.innerHTML='<h2>Filtrovat</h2><a class="dt-fclear" href="'+location.pathname+'">Zrušit vše</a>';w.insertBefore(h,f);}
+    h.querySelector('.dt-fclear').hidden=!active();}
+  /* FAQ */
+  function faq(){document.querySelectorAll('#content .dt-faq').forEach(function(f){if(f.classList.contains('dt-faq2'))return;var h=f.querySelector('h2'),ds=f.querySelectorAll('details');if(!h||!ds.length)return;
+    var l=document.createElement('div');l.className='dt-faq-l';l.appendChild(h);var m=f.querySelector('.dt-faq-more');
+    if(m)l.appendChild(m);else{var p=document.createElement('p');p.className='dt-faq-more';p.innerHTML='Nenašli jste odpověď? <a href="/kontakty/">Napište nám</a>, rádi poradíme.';l.appendChild(p);}
+    var r=document.createElement('div');r.className='dt-faq-r';ds.forEach(function(d){r.appendChild(d);});ds[0].open=true;
+    while(f.firstChild)f.removeChild(f.firstChild);f.appendChild(l);f.appendChild(r);f.classList.add('dt-faq2');});}
+  function run(){step(head);step(sortbar);step(fhead);step(faq);step(upd);}
+  var t;function later(){clearTimeout(t);t=setTimeout(run,60);}
+  ready(function(){run();var c=document.getElementById('content');if(c&&window.MutationObserver)new MutationObserver(later).observe(c,{childList:true,subtree:true});});
+  ['ShoptetDOMPageContentLoaded','ShoptetDOMPageMoreProductsLoaded'].forEach(function(ev){document.addEventListener(ev,later);});
+  window.addEventListener('resize',function(){if(window.innerWidth>=992&&B.classList.contains('dt-fopen'))fopen(false);});
+})();
