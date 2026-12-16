@@ -2482,3 +2482,6 @@ p,li,dd{text-wrap:pretty}
   .dt-hp-head .dt-more,.dt-sec-head .dt-more{width:100%;justify-content:center}
   .type-blog .news-wrapper,#newsWrapper{margin-top:40px!important}
 }
+.p-detail-inner table.detail-parameters,.p-detail-inner table.detail-parameters tr,.p-detail-inner table.detail-parameters th,.p-detail-inner table.detail-parameters td,.p-detail-inner .availability-value{background:transparent!important;box-shadow:none!important;border:0!important}
+#content form.login-form{width:100%;max-width:min(440px,100%)!important}
+@media (max-width:767px){form.dt-buy .dt-packs{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
