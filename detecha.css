@@ -1824,3 +1824,5 @@ form.dt-buy.dt-onreq .add-to-cart-button,form.dt-buy.dt-onreq .quantity,form.dt-
 .dt-cshade{width:24px!important;height:24px!important}
 .dt-cshade-more{font-size:14px!important}
 @media (max-width:767px){.dt-cshades{gap:5px!important}.dt-cshade{width:22px!important;height:22px!important}}
+.products-page .p a.name,.products-block .p a.name,.products-page .p a.name *,.products-block .p a.name *,.products-page .p:hover a.name,.products-page .p:hover a.name *,.products-block .p:hover a.name,.products-block .p:hover a.name *{text-decoration:none!important}
+@media (hover:hover){.products-page .p:hover .dt-cname,.products-block .p:hover .dt-cname{color:var(--dt-green)}}
