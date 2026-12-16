@@ -983,7 +983,7 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
     if(document.querySelector('#products .product, .products-page .product'))return;var c=document.getElementById('content');if(!c)return;
     var hit=SYN.filter(function(s){return s[0].test(q);});var h='<section class="dt-nf"><h2>'+(hit.length?'Možná hledáte':'Nenašli jste, co hledáte?')+'</h2>';
     hit.slice(0,2).forEach(function(s){h+='<p class="dt-nf-k">'+s[1]+'</p><div class="dt-nf-list">'+s[2].map(function(x){return '<a href="'+x[0]+'"><b>Detecha '+x[1]+'</b><span>'+x[2]+'</span></a>';}).join('')+'</div>';});
-    h+='<p class="dt-nf-k">Projděte kategorie</p>'+tiles()+help()+'</section>';var w=document.createElement('div');w.innerHTML=h;var m=c.querySelector('.search-results-groups')||c.querySelector('h1');(m&&m.parentNode?m.parentNode:c).insertBefore(w.firstChild,m?m.nextSibling:c.firstChild);}
+    h+='<p class="dt-nf-k">Projděte kategorie</p>'+tiles()+help()+'</section>';var w=document.createElement('div');w.innerHTML=h;var m=[].filter.call(c.querySelectorAll('p,div,h2,h3,span,strong'),function(e){return /^Produkty nebyly nalezeny/.test(txt(e))&&!e.children.length;})[0];if(m)m.parentNode.insertBefore(w.firstChild,m.nextSibling);else c.appendChild(w.firstChild);}
   function nf(){var h1=document.querySelector('#content h1, .content-inner h1, main h1');if(!h1||!/A safra|Něco se pokazilo|nenalezena/i.test(txt(h1))||document.querySelector('.dt-404'))return;
     var box=h1.parentNode;var w=document.createElement('section');w.className='dt-404';
     w.innerHTML='<h1>Tuhle stránku jsme nenašli</h1><p>Možná se změnila adresa nebo je v odkazu překlep. Vyberte, co natíráte, nebo použijte vyhledávání nahoře.</p>'+tiles()+help();
