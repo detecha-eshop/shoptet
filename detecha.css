@@ -408,3 +408,32 @@ a{color:var(--dt-green)}
 body.type-index #content-wrapper,body.type-index #content{padding-top:0!important}
 @media (min-width:992px) and (max-width:1199px){.dt-hero h1{font-size:44px}.dt-hero-in{gap:32px}}
 @media (max-width:991px){.dt-hero-txt,.dt-hero-pic{flex:none!important}}
+/* min. 13 px */
+#footer small,.dt-foot small{font-size:13px!important}
+#filters .filter-count,.filter-count{font-size:13px!important}
+/* v9.3 výpis kategorie a karty (mobil + desktop) */
+.button-wrapper:has(.toggle-top-products){display:none!important}
+@media (max-width:767px){
+.products-page.products-block{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:auto!important;margin:0!important}
+.products-page.products-block>.product{width:auto!important;max-width:none!important;margin:0!important;padding:0!important;flex:none!important}
+.sortingToggle,.filters-unveil-button-wrapper .unveil-button{border:1px solid var(--dt-line)!important;border-radius:10px!important;min-height:48px;font-size:15.5px!important;background:#fff!important;color:var(--dt-ink)!important}
+.products-block .p .flags{flex-direction:row}
+}
+.products-block .p .name{padding:0!important}
+.products-block .p-bottom,.products-block .p-bottom>div{padding-left:0!important;padding-right:0!important}
+@media (max-width:767px){.products-block .p-tools{width:100%!important;padding:4px 0 0!important}.products-block .p-tools .btn{width:100%!important;justify-content:center}}
+.products-block .p-bottom>div{gap:0!important}
+.products-block .p-tools{margin-left:auto}
+@media (max-width:767px){.products-block .p-tools{margin-left:0;margin-top:10px}}
+@media (min-width:768px){.products-page.products-block{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:auto!important;margin:0!important}
+.products-page.products-block>.product{width:auto!important;max-width:none!important;margin:0!important;padding:0!important;flex:none!important}}
+@media (min-width:1200px){.products-page.products-block{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* v9.4 detail produktu (mobil + desktop) */
+.btn-conversion,.add-to-cart-button,.btn-conversion:hover,.add-to-cart-button:hover{color:#fff!important}
+.p-detail .ratings-and-brand .stars-wrapper{display:none!important}
+.dt-uses{margin-bottom:12px}
+@media (max-width:767px){
+.p-detail-inner-header h1{font-size:28px;line-height:1.15}
+.p-detail-inner-header .product-appendix{display:block;margin-top:6px;font-size:18px!important;line-height:1.3;font-weight:500}
+.dt-desc h2{font-size:20px;margin:26px 0 10px}
+}
