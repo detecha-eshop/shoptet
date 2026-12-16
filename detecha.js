@@ -515,7 +515,7 @@ ready(function(){
     var STAR='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>';
     function stars(v){var o='';for(var i=1;i<=5;i++)o+='<span class="dt-st'+(v>=i-0.25?' on':'')+'">'+STAR+'</span>';return o;}
     var side=document.createElement('aside');side.className='dt-rsum';
-    side.innerHTML='<div class="dt-rsum-top"><span class="dt-rsum-n">'+(avg?avg.toFixed(1).replace('.',','):'–')+'</span><span class="dt-rsum-r"><span class="dt-stars" aria-hidden="true">'+stars(avg)+'</span><span class="dt-rsum-c">'+(cnt?('Celkem '+cnt+' '+(cnt==1?'recenze':(cnt<5?'recenze':'recenzí'))):'Zatím bez recenzí')+'</span></span></div>'+
+    side.innerHTML='<div class="dt-rsum-top">'+(avg?'<span class="dt-rsum-n">'+avg.toFixed(1).replace('.',',')+'</span>':'')+'<span class="dt-rsum-r"><span class="dt-stars" aria-hidden="true">'+stars(avg)+'</span><span class="dt-rsum-c">'+(cnt?('Celkem '+cnt+' '+(cnt==1?'recenze':(cnt<5?'recenze':'recenzí'))):'Zatím bez recenzí')+'</span></span></div>'+
       '<button type="button" class="dt-btn dt-rsum-add">Přidat recenzi</button>'+
       '<ul class="dt-rsum-bars">'+[5,4,3,2,1].map(function(k){var c=dist[k-1],pc=cnt?Math.round(c/cnt*100):0;return '<li><span class="dt-stars dt-stars-s" aria-label="'+k+' z 5">'+stars(k)+'</span><span class="dt-bar"><span style="width:'+pc+'%"></span></span><span class="dt-bar-n">'+c+'×</span></li>';}).join('')+'</ul>';
     var main=document.createElement('div');main.className='dt-rmain';
