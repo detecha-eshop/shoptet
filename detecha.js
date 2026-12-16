@@ -740,9 +740,10 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
       FAQ.map(function(q,i){return '<details'+(i===0?' open':'')+'><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>';}).join('')+
       '<a class="dt-kp-more" href="/poradna/">Další odpovědi v Poradně '+ARR+'</a></div></section>'+
     '<section class="dt-kp-links"><h2>Důležité odkazy</h2><div class="dt-kp-lgrid">'+LINKS.map(function(l){return '<a href="'+l[0]+'"><strong>'+l[1]+'</strong><span>'+l[2]+'</span></a>';}).join('')+'</div></section>'+
-    '<section class="dt-kp-co"><div><h3>Prodávající a provozovatel e-shopu</h3><p>KVADRANT ČÁSLAV, s.r.o.<br>Husova 215/37, 286 01 Čáslav<br>IČO 26482967, DIČ CZ26482967<br>Městský soud v Praze, oddíl C, vložka 85103</p><p>Vyřizuje objednávky, platby, dopravu, reklamace a vrácení zboží.</p></div>'+
-      '<div><h3>Adresa pro vrácení zboží</h3><p>KVADRANT ČÁSLAV, s.r.o.<br>Husova 215/37<br>286 01 Čáslav</p><p>Zboží vracejte až po domluvě e-mailem nebo telefonem.</p></div>'+
-      '<div><h3>Výrobce a vlastník značky</h3><p>DETECHA, chemické výrobní družstvo<br>Husovo náměstí 1208<br>549 01 Nové Město nad Metují<br>IČO 00029785</p><p>Barvy a nátěry vyrábíme od roku 1954.</p></div></section>';
+    '<section class="dt-kp-co">'+
+      '<div><h3>Prodávající a provozovatel e-shopu</h3><p>KVADRANT ČÁSLAV, s.r.o.<br>Husova 215/37<br>286 01 Čáslav<br>IČO 26482967, DIČ CZ26482967</p><p class="dt-kp-co-n">Vyřizuje objednávky, platby, dopravu, reklamace i vrácení zboží. Zapsaná u Městského soudu v Praze, oddíl C, vložka 85103.</p></div>'+
+      '<div><h3>Adresa pro vrácení zboží</h3><p>KVADRANT ČÁSLAV, s.r.o.<br>Husova 215/37<br>286 01 Čáslav</p><p class="dt-kp-co-n">Zboží vracejte až po domluvě e-mailem nebo telefonem.</p></div>'+
+      '<div><h3>Výrobce a vlastník značky</h3><p>DETECHA, chemické výrobní družstvo<br>Husovo náměstí 1208<br>549 01 Nové Město nad Metují<br>IČO 00029785</p><p class="dt-kp-co-n">Barvy a nátěry vyrábíme od roku 1954.</p></div></section>';
     host.innerHTML='';host.appendChild(w);
     if(location.hash==='#napiste-nam'){var go=function(){var t=document.getElementById('napiste-nam');if(t)window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--dt-hoff'))||72)-16});};setTimeout(go,80);setTimeout(go,700);}if(h1&&!w.contains(h1))h1.style.display='none';
     document.body.classList.add('dt-kontakty');
