@@ -1418,3 +1418,16 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
   function run(){try{glue(document.body);misc();}catch(e){}}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('load',run);setTimeout(run,2000);
 })();
+
+/* v116 jednotná dostupnost („Skladem“ všude místo „Odesíláme do 3 pracovních dnů“ – termín řeší box s doručením) + osiřelé parametry do Technických údajů */
+(function(){
+  function av(){document.querySelectorAll('.availability-label,.cart-table .availability,.cart-table .availability *').forEach(function(e){if(e.children.length)return;if(/Odesíláme do\s*3\s*pracovních dnů/.test(e.textContent)){if(!e.dataset.dtOrig)e.dataset.dtOrig=e.textContent;e.textContent='Skladem';}});}
+  function params(){if(!document.body.classList.contains('type-detail'))return;var dp=document.querySelector('#description .dt-params tbody,.dt-params tbody');
+    document.querySelectorAll('table.detail-parameters tr').forEach(function(tr){var th=tr.querySelector('th');if(!th)return;var t=th.textContent.replace(/\s+/g,' ').trim();if(/^(Dostupnost|Kategorie|Značka|Kód|EAN|Hmotnost|Odstín|Balení|Velikost)/i.test(t))return;if(tr.dataset.dtMv)return;
+      if(dp){var td=tr.querySelector('td');var n=document.createElement('tr');n.innerHTML='<th>'+t+'</th><td>'+(td?td.textContent.replace(/\s+/g,' ').trim():'')+'</td>';dp.appendChild(n);}tr.dataset.dtMv='1';tr.style.display='none';});
+    document.querySelectorAll('table.detail-parameters').forEach(function(tb){var vis=[].some.call(tb.querySelectorAll('tr'),function(r){return r.style.display!=='none'&&r.offsetParent!==null;});if(!vis&&!tb.closest('form'))tb.style.display='none';});}
+  function run(){try{av();params();}catch(e){}}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('load',run);setTimeout(run,1500);
+  document.addEventListener('ShoptetVariantAvailable',function(){setTimeout(av,50);});
+  var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(av,200);}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+})();
