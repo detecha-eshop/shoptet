@@ -8,7 +8,7 @@ var DT={
  footer:function(logo){return '<div class="container"><div class="dt-foot">'+
   '<div><a class="dt-foot-logo" href="/">'+(logo?'<img src="'+logo+'" alt="Detecha">':'DETECHA')+'</a><p>Oficiální e-shop značky Detecha. Prodej a dopravu zajišťuje KVADRANT ČÁSLAV, s.r.o.</p><h2 class="dt-follow-h">Sledujte nás</h2><div class="dt-follow"><a href="https://www.facebook.com/detecha.cz" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/detecha.cz/" target="_blank" rel="noopener">Instagram</a></div></div>'+
   '<div><h2>Sortiment</h2><ul><li><a href="/vsechny-produkty/">Všechny produkty</a></li><li><a href="/barvy-na-drevo/">Barvy na dřevo</a></li><li><a href="/barvy-na-kov/">Barvy na kov</a></li><li><a href="/barvy-na-strechy/">Barvy na střechy</a></li><li><a href="/natery-na-beton-a-podlahy/">Nátěry na beton a podlahy</a></li><li><a href="/proti-plisnim/">Proti plísním</a></li><li><a href="/poradna/">Poradna</a></li></ul></div>'+
-  '<div><h2>Nákup a reklamace</h2><ul><li><a href="/obchodni-podminky/">Obchodní podmínky</a></li><li><a href="/doprava-a-platba/">Doprava a platba</a></li><li><a href="/reklamace/">Reklamace a záruka</a></li><li><a href="/odstoupeni-od-smlouvy/">Odstoupení od smlouvy do 14 dnů</a></li><li><a href="/odstoupeni-od-smlouvy/#formular">Formulář pro odstoupení</a></li><li><a href="/podminky-ochrany-osobnich-udaju/">Ochrana osobních údajů</a></li><li><a href="/podminky-ochrany-osobnich-udaju/#cookies">Zásady cookies</a></li><li><a href="#" class="js-cookies-settings">Nastavení cookies</a></li></ul></div>'+
+  '<div><h2>Nákup a reklamace</h2><ul><li><a href="/obchodni-podminky/">Obchodní podmínky</a></li><li><a href="/doprava-a-platba/">Doprava a platba</a></li><li><a href="/reklamace/">Reklamace a záruka</a></li><li><a href="/odstoupeni-od-smlouvy/">Odstoupení od smlouvy do 14 dnů</a></li><li><a href="/odstoupeni-od-smlouvy/#formular">Formulář pro odstoupení</a></li><li><a href="/podminky-ochrany-osobnich-udaju/">Ochrana osobních údajů</a></li><li><a href="/podminky-ochrany-osobnich-udaju/#cookies">Zásady cookies</a></li></ul></div>'+
   '<div><h2>Kontakt</h2><ul><li><a href="tel:+420601203005">+420 601 203 005</a> (Po–Pá 7–16)</li><li><a href="mailto:info@barvarna.cz">info@barvarna.cz</a><br><small>objednávky, reklamace i odborné dotazy</small></li><li>Vrácení zboží: Husova 215/37, 286 01 Čáslav</li></ul><div class="dt-pay" aria-label="Platby a doprava"><span>GoPay</span><span>Visa</span><span>Mastercard</span><span>PPL</span><span>Zásilkovna</span></div></div>'+
   '</div><div class="dt-legal"><p><strong>Prodávající a provozovatel obchodu:</strong> KVADRANT ČÁSLAV, s.r.o., se sídlem Husova 215/37, 286 01 Čáslav, IČO 26482967, DIČ CZ26482967, zapsaná v obchodním rejstříku vedeném Městským soudem v Praze, oddíl C, vložka 85103.</p><p><strong>Výrobce a vlastník značky Detecha:</strong> DETECHA, chemické výrobní družstvo, Husovo náměstí 1208, 549 01 Nové Město nad Metují, IČO 00029785.</p><p class="dt-gdpr">Osobní údaje z objednávek zpracovává prodávající. Měření návštěvnosti zpracovává Detecha. Podrobnosti v <a href="/podminky-ochrany-osobnich-udaju/">Ochraně osobních údajů</a>.</p></div></div>';}
 };
@@ -63,7 +63,7 @@ ready(function(){
       var cw=document.getElementById('content-wrapper'),sd=document.querySelector('.sectionDescription'),h1=sd&&sd.querySelector('h1');
       if(cw&&h1){var bc=cw.querySelector(':scope > .breadcrumbs');var band=document.createElement('div');band.className='dt-phead dt-por-head';
         var L=document.createElement('div');L.className='dt-por-l';if(bc)L.appendChild(bc);L.appendChild(h1);
-        var oou=document.querySelector('a[href*="ochrana-osobnich"]');var oh=oou?oou.getAttribute('href'):'/ochrana-osobnich-udaju/';
+        var oou=document.querySelector('#footer a[href*="osobnich-udaju"]');var oh=oou?oou.getAttribute('href'):'/podminky-ochrany-osobnich-udaju/';
         L.insertAdjacentHTML('beforeend','<p class="dt-por-intro">Návody krok za krokem, srovnání nátěrů a odpovědi na časté otázky k barvám a nátěrům Detecha.</p><div class="dt-por-faq"><strong>Nejčastější otázky</strong><div class="dt-por-links"><a href="/poradna/jak-natrit-betonovou-podlahu-v-garazi/">Čím natřít podlahu v garáži?</a><a href="/poradna/cim-natrit-plechovou-strechu--aby-vydrzela/">Jakou barvu na plechovou střechu?</a><a href="/barvy-na-kov/">Musím rez před natíráním obrousit?</a><a href="/barvy-na-drevo/">Lazura, nebo krycí barva na plot?</a></div></div>');
         band.appendChild(L);band.insertAdjacentHTML('beforeend','<aside class="dt-ask"><h2>Zeptejte se nás</h2><p>Popište, co natíráte, a pošlete fotku. Rádi poradíme.</p><a class="dt-btn" href="/kontakty/">Napsat dotaz</a><p class="dt-ask-s">Jak zpracováváme údaje, najdete v <a href="'+oh+'">Ochraně osobních údajů</a>.</p></aside>');
         cw.insertBefore(band,cw.firstChild);if(sd&&!sd.textContent.trim())sd.remove();}
@@ -171,7 +171,7 @@ ready(function(){
       '<div class="dt-hero-pic" aria-hidden="true"><span class="dt-hero-bg"></span>'+imgs.map(function(u){return '<img src="'+u+'" alt="">';}).join('')+'</div></div>';
     anc.parentNode.insertBefore(h,anc);
     /* puvodni uvitaci nadpis skryt (H1 je v heru) */
-    document.querySelectorAll('#content h1, .welcome h1, .welcome-wrapper h1').forEach(function(x){if(!x.closest('.dt-hero')){var w=x.closest('.welcome-wrapper,.welcome')||x;w.classList.add('dt-hide');}});
+    document.querySelectorAll('#content h1, .welcome h1, .welcome-wrapper h1').forEach(function(x){if(!x.closest('.dt-hero')){var w=x.closest('.welcome-wrapper,.welcome');if(w)w.classList.add('dt-hide');if(document.querySelector('.dt-hero h1')){var d=document.createElement('p');d.className=x.className;d.innerHTML=x.innerHTML;x.parentNode.replaceChild(d,x);}else if(!w)x.classList.add('dt-hide');}});
     var sec=document.querySelector('.dt-hp .dt-hp-sec');if(sec)sec.id='dt-povrch';
     document.querySelectorAll('.welcome-wrapper').forEach(function(w){w.classList.add('dt-hide');});
   });
@@ -320,7 +320,7 @@ ready(function(){
       if(uses.length)h+='<p class="dt-use"><strong>Použití:</strong> '+uses.join(', ').toLowerCase().replace(/^./,function(m){return m;})+'.</p>';
       var rows='';
       desc.querySelectorAll('.dt-params tr').forEach(function(tr){var th=txt(tr.querySelector('th'));if(/^(Spotřeba|Ředidlo)$/.test(th))rows+='<tr><th>'+th+'</th><td>'+tr.querySelector('td').innerHTML+'</td></tr>';});
-      desc.querySelectorAll('p').forEach(function(p){var st=p.querySelector('strong');if(st&&/^Obsah sušiny/.test(txt(st))){var t=txt(p).replace(/^Obsah sušiny:\s*/,'').split('. ')[0];rows+='<tr><th>Obsah sušiny</th><td>'+t+'</td></tr>';}});
+      desc.querySelectorAll('p').forEach(function(p){var st=p.querySelector('strong');if(st&&/^Obsah sušiny/.test(txt(st))){var t=txt(p).replace(/^Obsah sušiny:\s*/,'').split('. ')[0];rows+='<tr><th>Obsah sušiny</th><td>'+t+'</td></tr>';p.classList.add('dt-moved');}});
       var ap=desc.querySelector('.dt-apply');
       if(ap){var items=[].map.call(ap.querySelectorAll('.dt-apply-i'),function(i){return '<span class="dt-apply-i">'+i.innerHTML+'</span>';}).join('');rows+='<tr><th>Nanášení</th><td><div class="dt-apply dt-apply-top">'+items+'</div></td></tr>';ap.classList.add('dt-moved');}
       if(rows)h+='<table class="dt-keytab"><tbody>'+rows+'</tbody></table>';
@@ -536,15 +536,48 @@ ready(function(){
     d.querySelectorAll('.dt-faq').forEach(function(f){var x=f.querySelector('details');if(x)x.open=true;});
     [].forEach.call(document.querySelectorAll('#content h2, #content h3'),function(h){if(/^Diskuze\b/.test(h.textContent.trim())){var p=h.parentElement;if(!p||p.querySelector('.dt-art')||p.id==='content'){h.classList.add('dt-hide');return;}if(p.querySelector('.next-prev')){[].forEach.call(p.children,function(c){if(!c.querySelector('.next-prev')&&!c.classList.contains('next-prev'))c.classList.add('dt-hide');});}else p.classList.add('dt-hide');}});
     var np=document.querySelector('.next-prev');if(np)np.classList.add('dt-np');
-    if(!window.fetch||!window.DOMParser||document.querySelector('.dt-more'))return;
+    if(!window.fetch||!window.DOMParser||document.querySelector('.dt-artmore'))return;
     var here=location.pathname;
     fetch('/poradna/',{credentials:'same-origin'}).then(function(r){return r.text();}).then(function(html){
       var doc=new DOMParser().parseFromString(html,'text/html');
       var items=[].slice.call(doc.querySelectorAll('#newsWrapper .news-item')).map(function(it){var a=it.querySelector('h2 a, h3 a');if(!a)return null;var href=a.getAttribute('href');var ds=it.querySelector('.description');var tx=ds?ds.textContent.replace(/\s+/g,' ').trim():'';if(tx.length>110)tx=tx.slice(0,107).replace(/\s\S*$/,'').replace(/[.,;:–-]+$/,'')+'…';return {h:href,t:a.textContent.trim(),d:tx};}).filter(function(x){return x&&x.h.replace(/^https?:\/\/[^/]+/,'')!==here;}).slice(0,3);
       if(!items.length)return;
-      var s=document.createElement('section');s.className='dt-more';
-      s.innerHTML='<h2>Mohlo by vás zajímat</h2><div class="dt-more-g">'+items.map(function(x){return '<a class="dt-more-c" href="'+x.h+'"><span class="dt-more-i"><img src="'+pk(x.h)+'" alt="" loading="lazy"></span><span class="dt-more-b"><span class="dt-more-t">'+x.t+'</span>'+(x.d?'<span class="dt-more-p">'+x.d+'</span>':'')+'</span></a>';}).join('')+'</div>';
+      var s=document.createElement('section');s.className='dt-artmore';
+      s.innerHTML='<h2>Mohlo by vás zajímat</h2><div class="dt-artmore-g">'+items.map(function(x){return '<a class="dt-artmore-c" href="'+x.h+'"><span class="dt-artmore-i"><img src="'+pk(x.h)+'" alt="" loading="lazy"></span><span class="dt-artmore-b"><span class="dt-artmore-t">'+x.t+'</span>'+(x.d?'<span class="dt-artmore-p">'+x.d+'</span>':'')+'</span></a>';}).join('')+'</div>';
       var cw=document.getElementById('content-wrapper'),ins=cw&&cw.querySelector(':scope > .content-wrapper-in');if(ins)ins.parentNode.insertBefore(s,ins.nextSibling);else d.parentNode.appendChild(s);
     }).catch(function(){});
+  });
+})();
+
+/* v20: opravy po nezávislé kontrole – košík (potvrzení, prodávající v pokladně), EAN, Doporučujeme bez karuselu */
+(function(){
+  var B=document.body;if(!B)return;
+  function txt(e){return e?e.textContent.replace(/\s+/g,' ').trim():'';}
+  function ready(f){if(document.readyState!='loading')f();else document.addEventListener('DOMContentLoaded',f);}
+  ready(function(){
+    /* detail: prázdný EAN v Parametrech pryč, aria-label tlačítka, potvrzení přidání */
+    if(B.classList.contains('type-detail')){
+      document.querySelectorAll('#extendedDescription tr').forEach(function(tr){var th=txt(tr.querySelector('th'));if(/^EAN/.test(th)){var v=txt(tr.querySelector('td'));if(!v||/^[—–-]$|Zvolte/.test(v))tr.classList.add('dt-hide');}});
+      var form=document.getElementById('product-detail-form'),btn=form&&form.querySelector('.add-to-cart-button');
+      if(btn){var nm=txt(document.querySelector('.p-detail-inner-header h1'));btn.setAttribute('aria-label','Přidat do košíku: '+nm);}
+      var st=null,armed=false;
+      if(form)form.addEventListener('click',function(e){if(e.target.closest('.add-to-cart-button'))armed=true;});
+      function done(){if(!armed||!form)return;armed=false;
+        var vals=[].map.call(form.querySelectorAll('.dt-stepv'),function(x){return txt(x).replace(/^·\s*/,'');}).filter(Boolean);
+        var q=form.querySelector('input[name=amount]');var n=q?q.value:'1';
+        if(!st){st=document.createElement('p');st.className='dt-buystatus';st.setAttribute('role','status');var tc=form.querySelector('.p-to-cart-block');tc.parentNode.insertBefore(st,tc.nextSibling);}
+        st.innerHTML='✓ Přidáno do košíku: '+n+'× '+(vals.length?vals.slice().reverse().join(', odstín '):'produkt')+'. <a href="/kosik/">Přejít do košíku</a>';}
+      ['ShoptetCartUpdated','ShoptetCartAddCartItem'].forEach(function(ev){document.addEventListener(ev,function(){setTimeout(done,50);});});
+    }
+    /* pokladna: prodávající */
+    if(/^\/(kosik|objednavka)\//.test(location.pathname)&&!document.querySelector('.dt-seller')){
+      var anchor=document.querySelector('.cart-summary, #checkoutSidebar, .order-summary, .cart-content .summary, .price-wrapper')||document.querySelector('.next-step');
+      var d=document.createElement('p');d.className='dt-seller';d.innerHTML='Prodávající: <strong>KVADRANT ČÁSLAV, s.r.o.</strong>, Husova 215/37, 286 01 Čáslav, IČO 26482967. Výrobce a vlastník značky: DETECHA, chemické výrobní družstvo.';
+      var nx=document.querySelector('.next-step-forward, .next-step-button, .btn-conversion');
+      var host=nx?(nx.closest('.next-step')||nx.parentElement):anchor;if(host&&host.parentNode)host.parentNode.insertBefore(d,host.nextSibling);
+    }
+    /* titulka: Doporučujeme jako mřížka bez duplikátů */
+    function rec(){document.querySelectorAll('.dt-rec .products-block').forEach(function(pb){var seen={};[].slice.call(pb.children).forEach(function(it){var a=it.querySelector('a[href]');var k=a?a.getAttribute('href'):'';if(!k)return;if(seen[k]||it.classList.contains('slick-cloned'))it.remove();else seen[k]=1;});});}
+    if(document.querySelector('.dt-rec')){rec();if(window.MutationObserver){var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(rec,60);}).observe(document.querySelector('.dt-rec'),{childList:true,subtree:true});}}
   });
 })();
