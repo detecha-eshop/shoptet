@@ -1904,3 +1904,4 @@ form.dt-buy .dt-calc-h::before{width:22px!important;height:22px!important;margin
   ul.dt-mega-tiles .dt-mega-t b{white-space:nowrap;font-size:15.5px}
   ul.dt-mega-tiles .dt-mega-t{width:100%}
 }
+@media (min-width:1100px){.dt-mega .dt-mega-all .dt-mega-ci img{transform:scale(1.04);transform-origin:center}.dt-mega .dt-mega-all .dt-mega-ci{aspect-ratio:3/2!important}}
