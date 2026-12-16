@@ -1,3 +1,4 @@
+import re
 import json,re,os
 B=os.path.dirname(os.path.abspath(__file__))
 t=json.load(open(B+'/tipy-detecha.json'));r=json.load(open(B+'/reference-detecha.json'))
@@ -41,7 +42,13 @@ for s_,v in out.items():
         t_[0]=fx(t_[0]);t_[1]=fx(t_[1])
         if t_[0] in seen and 'vlhký podklad' in t_[1]:t_[0]='Aplikujte na vlhký podklad'
         seen.add(t_[0])
-    for r_ in v['refs']:r_['t']=fx(r_['t']);r_['x']=fx(r_['x'])
+    for r_ in v['refs']:
+        r_['t']=fx(r_['t']);x=fx(r_['x'])
+        x=x.replace('Nátěr: Karbolineum extra odstín palisandr Nátěr:','Karbolineum extra, odstín palisandr. Nátěr:').replace('SUPERKOV','Superkov')
+        x=re.sub(r'(?<=[0-9a-zá-ž]) (Nátěr|Foto|Aplikace|Podklad|Natíráno|Plocha)\b',r'. \1',x)
+        for a_,b_ in [('SUPERFEST','Superfest'),('ZELENÝ','zelený'),('HNĚDÝ','hnědý')]:x=x.replace(a_,b_)
+        if x and x[-1] not in '.!?':x+='.'
+        r_['x']=x
     for q_ in v['faq']:q_[0]=fx(q_[0]);q_[1]=fx(q_[1])
 json.dump(out,open(B+'/../data/pdp.json','w'),ensure_ascii=False,separators=(',',':'))
 print({s:(len(v['tips']),len(v['refs']),len(v['faq'])) for s,v in out.items()})

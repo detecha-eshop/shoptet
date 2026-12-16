@@ -1526,3 +1526,37 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
     document.querySelectorAll('.p-detail-inner table, .p-detail > table, .p-info-wrapper table, .p-detail-info table').forEach(function(t){if(t.closest('#description,.dt-prefs,form .dt-calc,.dt-keys,.shp-tabs-wrapper,.p-detail-tabs-wrapper,#ratingTab')||/(^| )dt-/.test(t.className))return;var rows=t.querySelectorAll('tr');if(!rows.length)return;var allOrph=[].every.call(rows,function(r){var th=r.querySelector('th');return th&&!/^(Dostupnost|Kód|EAN)/i.test(th.textContent.trim());});
       if(allOrph&&t.classList.contains('detail-parameters')===false){var dp=document.querySelector('.dt-params tbody');[].forEach.call(rows,function(r){if(dp&&!r.dataset.dtMv){var c=r.cloneNode(true);dp.appendChild(c);}r.dataset.dtMv='1';});t.style.display='none';}});}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();setTimeout(run,1500);setTimeout(run,4000);})();
+
+/* v125 registrace jen koncový zákazník; výchozí záložka Popis; počet hodnocení až od 10; reference – šipky, průběh, náznak posunu; galerie se stejně vysokými fotkami */
+(function(){
+  function retail(){var r=document.getElementById('retail');if(r&&document.getElementById('wholesale'))r.checked=true;}
+  function cnt(){document.querySelectorAll('#p-detail-tabs a[href="#ratingTab"], a.shp-accordion-link[href="#ratingTab"]').forEach(function(a){var m=a.textContent.match(/\((\d+)\)/);if(m&&+m[1]<10)a.textContent=a.textContent.replace(/\s*\(\d+\)/,'');});
+    document.querySelectorAll('.dt-rlink').forEach(function(a){var m=a.textContent.match(/^Hodnocení \((\d+)\) · /);if(m&&+m[1]<10)a.textContent='Napsat hodnocení';});}
+  var touched=false;document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#p-detail-tabs, .shp-accordion-link, .dt-rlink, .stars-link, a[href="#ratingTab"], .dt-tab-link'))touched=true;},true);
+  function deftab(){if(touched||/^#(ratingTab|rate|dt-tab)/.test(location.hash))return;var d=document.querySelector('#p-detail-tabs a[href="#description"]');if(!d)return;var li=d.closest('li');if(li&&!li.classList.contains('active'))d.click();}
+  function sl(){var s=document.querySelector('.dt-prefs');if(!s||s.dataset.nav)return;var row=s.querySelector('.dt-prefs-row');if(!row)return;s.dataset.nav='1';
+    var L='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',R='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var nav=document.createElement('div');nav.className='dt-prefs-nav';nav.innerHTML='<button type="button" class="dt-pv" aria-label="Předchozí realizace">'+L+'</button><button type="button" class="dt-nx" aria-label="Další realizace">'+R+'</button>';s.querySelector('.dt-prefs-h').appendChild(nav);
+    var w=document.createElement('div');w.className='dt-prefs-wrap';row.parentNode.insertBefore(w,row);w.appendChild(row);
+    var arr=document.createElement('button');arr.type='button';arr.className='dt-prefs-arr';arr.setAttribute('aria-label','Další realizace');arr.innerHTML=R;w.appendChild(arr);
+    var bar=document.createElement('div');bar.className='dt-prefs-bar';bar.innerHTML='<span></span>';w.parentNode.insertBefore(bar,w.nextSibling);
+    function step(){var c=row.querySelector('.dt-pref');return c?(c.getBoundingClientRect().width+parseFloat(getComputedStyle(row).columnGap||16)):row.clientWidth*.8;}
+    function go(d){row.scrollBy({left:d*step()*(innerWidth<768?1:2),behavior:'smooth'});}
+    function upd(){var max=row.scrollWidth-row.clientWidth;var x=row.scrollLeft;var end=x>=max-4;w.classList.toggle('dt-end',end||max<=4);nav.querySelector('.dt-pv').disabled=x<=4;nav.querySelector('.dt-nx').disabled=end;nav.style.display=max<=4?'none':'';bar.style.display=max<=4?'none':'';
+      var vis=row.clientWidth/row.scrollWidth;var sp=bar.firstChild;sp.style.width=(vis*100)+'%';sp.style.transform='translateX('+(max>0?(x/max)*(1/vis-1)*100:0)+'%)';
+      var im=row.querySelector('.dt-pref-img');if(im)arr.style.top=(im.offsetTop+im.offsetHeight/2-arr.offsetHeight/2)+'px';}
+    nav.querySelector('.dt-pv').addEventListener('click',function(){go(-1);});nav.querySelector('.dt-nx').addEventListener('click',function(){go(1);});arr.addEventListener('click',function(){go(1);});
+    row.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);row.querySelectorAll('img').forEach(function(i){i.addEventListener('load',upd);});upd();setTimeout(upd,600);
+    if('IntersectionObserver' in window&&!(matchMedia('(prefers-reduced-motion: reduce)').matches)){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>.6){io.disconnect();if(row.scrollLeft>4)return;setTimeout(function(){row.scrollTo({left:70,behavior:'smooth'});setTimeout(function(){row.scrollTo({left:0,behavior:'smooth'});},650);},300);}});},{threshold:[.6]});io.observe(row);}}
+  function gal(g){var ims=[].slice.call(g.querySelectorAll('img'));if(!ims.length)return;
+    function lay(){if(innerWidth<768){ims.forEach(function(i){i.style.removeProperty('--h');});return;}
+      var W=g.clientWidth,gap=12,MAX=Math.min(520,Math.round(innerHeight*.55));var ar=ims.map(function(i){return i.naturalWidth&&i.naturalHeight?i.naturalWidth/i.naturalHeight:1.33;});
+      var per=ims.length<=3?ims.length:(ims.length===4?2:3);var H=MAX;
+      for(var k=0;k<ims.length;k+=per){var a=ar.slice(k,k+per);if(a.length<per&&k>0)break;var s=a.reduce(function(x,y){return x+y;},0);H=Math.min(H,(W-gap*(a.length-1))/s);}
+      H=Math.floor(H);ims.forEach(function(i){i.style.setProperty('--h',H+'px');});}
+    ims.forEach(function(i){if(!i.complete)i.addEventListener('load',lay);});lay();addEventListener('resize',lay);}
+  var mo=new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1&&n.classList.contains('dt-refm')){var g=n.querySelector('.dt-refm-g');if(g){g.querySelectorAll('img').forEach(function(i){i.loading='eager';});gal(g);}}});});});
+  function run(){try{retail();cnt();deftab();sl();}catch(e){}}
+  if(document.body)mo.observe(document.body,{childList:true});
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('load',run);setTimeout(run,1200);setTimeout(run,2500);
+})();

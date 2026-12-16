@@ -2510,3 +2510,32 @@ html.dt-sb-on #footer{padding-bottom:84px!important}
 form.dt-buy.dt-onreq .dt-dlv{display:none!important}
 .dt-keys{display:none!important}
 @media (max-width:767px){html.dt-mh2 #header .dt-burger-l{font-size:14px!important}}
+/* v125 registrace bez velkoobchodu; drobečky rovnoměrně; zhutněná hlavička detailu; reference – šipky, průběh, větší okno se stejně vysokými fotkami */
+fieldset.co-registration:has(#wholesale){display:none!important}
+@media (min-width:768px){
+  .type-detail .breadcrumbs{margin:18px 0 18px!important}
+  .p-data-wrapper .p-detail-inner-header{margin-bottom:10px!important}
+  .p-data-wrapper .p-short-description{margin-top:0!important;margin-bottom:14px!important}
+  .dt-usetop{row-gap:13px!important;margin-top:14px!important}
+}
+.dt-prefs-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.dt-prefs-nav{display:flex;gap:10px;flex:none;margin-bottom:20px}
+.dt-prefs-nav button,.dt-prefs-arr{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;border:1.5px solid #2C5C1B;background:#fff;color:#2C5C1B;cursor:pointer;padding:0;transition:background .2s,color .2s,opacity .2s}
+.dt-prefs-nav button:hover{background:#2C5C1B;color:#fff}
+.dt-prefs-nav button:disabled{opacity:.3;cursor:default;background:#fff;color:#2C5C1B}
+.dt-prefs-nav svg,.dt-prefs-arr svg{width:22px;height:22px}
+.dt-prefs-wrap{position:relative}
+.dt-prefs-wrap::after{content:"";position:absolute;top:0;right:0;width:72px;height:calc(100% - 22px);background:linear-gradient(90deg,rgba(255,255,255,0),#fff 85%);pointer-events:none;transition:opacity .25s}
+.dt-prefs-wrap.dt-end::after{opacity:0}
+.dt-prefs-arr{position:absolute;right:6px;z-index:2;background:#2C5C1B;color:#fff;border:0;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+.dt-prefs-wrap.dt-end .dt-prefs-arr{opacity:0;pointer-events:none}
+.dt-prefs-row{scrollbar-width:none;padding-bottom:0!important}
+.dt-prefs-row::-webkit-scrollbar{display:none}
+.dt-prefs-bar{height:4px;border-radius:2px;background:#E4E7E0;margin-top:18px;overflow:hidden}
+.dt-prefs-bar span{display:block;height:100%;background:#2C5C1B;border-radius:2px;transition:transform .15s linear;transform-origin:left}
+@media (max-width:767px){.dt-prefs-nav{display:none}.dt-prefs-arr{width:44px;height:44px;right:4px}.dt-prefs-wrap::after{width:48px}}
+.dt-refm-in{max-width:1240px!important;padding:32px!important}
+.dt-refm-in h3{max-width:none!important;text-wrap:wrap!important}
+.dt-refm-g{display:flex!important;flex-wrap:wrap;justify-content:center;gap:12px!important}
+.dt-refm-g img{flex:none;width:auto;height:var(--h,300px);max-width:100%;object-fit:cover;background:#EEF0EA}
+@media (max-width:767px){.dt-refm-in{padding:22px 16px!important}.dt-refm-g img{width:100%;height:auto}}
