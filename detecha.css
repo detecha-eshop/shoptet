@@ -2754,3 +2754,7 @@ form.login-form .dt-alt{border:0}
 .dt-refm-n{display:inline-block;margin-right:14px;font-weight:700;color:#2B302A}
 @media (max-width:1400px) and (min-width:768px){.dt-refm{padding:20px 76px!important}.dt-refm-pv{left:12px}.dt-refm-nx{right:12px}}
 @media (max-width:767px){.dt-refm-nav{top:auto;bottom:16px;transform:none;width:48px;height:48px}.dt-refm-pv{left:16px}.dt-refm-nx{right:16px}.dt-refm-in{padding-bottom:84px!important}}
+/* v135b Nanášení: popisek na středu výšky štítků; Přednosti ve sloupcích bez děr mezi řádky */
+.dt-usetop .dt-usetop-l:has(+ ul.dt-ut-ap){align-self:center!important;line-height:1.2!important;padding:0!important}
+.dt-usetop ul.dt-ut-ap{align-self:center!important}
+@media (min-width:1100px){.dt-desc .dt-checks{display:block!important;columns:3!important;column-gap:36px!important}.dt-desc .dt-checks li{break-inside:avoid;margin:0 0 6px!important}}
