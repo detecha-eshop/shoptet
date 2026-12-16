@@ -602,3 +602,41 @@ ready(function(){
 /* v22: externí odkazy (Shoptet v patičce apod.) v novém okně */
 (function(){function run(){document.querySelectorAll('#footer a[href^="http"]').forEach(function(a){if(a.hostname&&a.hostname!==location.hostname){a.target='_blank';var r=(a.rel||'').split(' ');if(r.indexOf('noopener')<0)r.push('noopener');a.rel=r.join(' ').trim();}});}
 if(document.readyState!='loading')run();else document.addEventListener('DOMContentLoaded',run);})();
+/* v28 karty produktů: řádek s povrchem a počtem odstínů, v kategorii Beton navíc štítky použití a zátěž (podle návrhu) */
+(function(){
+  var I={
+    'karbolineum-extra':['Dřevo · střechy · 11 odstínů'],
+    'karbolineum-olej':['Dřevo · 4 odstíny'],
+    'fest-primer':['Kov · základ na rez'],
+    'superkov':['Kov · střechy · 5 odstínů'],
+    'superkov-satin':['Kov · střechy · 8 odstínů'],
+    'superfest':['Kov · střechy · 4 odstíny'],
+    'aluna':['Kov · střechy · stříbrná'],
+    'tlumex-plast':['Kov · podvozky · černý'],
+    'tlumex-plast-plus':['Kov · podvozky · černý'],
+    'detakryl-protiplisnovy':['Plísně · sněhobílý'],
+    'detastop':['Plísně · koupelny, sklepy'],
+    'detastop-koncentrat':['Plísně · interiér i exteriér'],
+    'ekoban':['Beton · 1 odstín','Zátěž: mírná · 1 odstín',['Svislé stěny','Spíže','Technické místnosti']],
+    'ekoban-forte':['Beton · 1 odstín','Zátěž: střední · 1 odstín',['Kočárkárny','Kolárny','Schody','Sklepy']],
+    'ekoban-forte-plus':['Beton · 4 odstíny','Zátěž: vyšší · 4 odstíny',['Balkóny','Dílny','Garáže','Lodžie']],
+    'izoban':['Beton · 9 odstínů','Zátěž: vysoká · 9 odstínů',['Bazén','Balkón','Garáž']],
+    'epoxyban':['Beton · 11 odstínů','Zátěž: extrémní · 11 odstínů',['Garáž','Dílna','Komerční prostory','Fitness','Sklep']],
+    'estedien-ek-90':['Beton · bezbarvý','Bezbarvý',['Sklep','Zámková dlažba','Jímky','Zdivo','Umělý pískovec']],
+    'ekoban-lak':['Beton · bezbarvý','Bezbarvý',['Korkové podlahy','Sokly']],
+    'protiskluzova-prisada':['Beton · přísada do nátěrů','Přidává se do nátěrů podlah',['Garáže','Sklady','Schodiště','Dílny']]
+  };
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function run(){
+    var beton=/^\/natery-na-beton-a-podlahy\//.test(location.pathname);
+    document.querySelectorAll('.product .p a.name').forEach(function(a){
+      var box=a.parentNode;if(!box||box.querySelector('.dt-cinfo'))return;
+      var m=(a.getAttribute('href')||'').match(/\/detecha-([a-z0-9-]+)\/?$/);if(!m||!I[m[1]])return;var d=I[m[1]],h='';
+      if(beton&&d[2])h+='<div class="dt-utags" aria-label="Vhodné na">'+d[2].map(function(t){return '<span class="dt-utag">'+esc(t)+'</span>';}).join('')+'</div>';
+      h+='<p class="dt-cinfo">'+esc(beton&&d[1]?d[1]:d[0])+'</p>';
+      a.insertAdjacentHTML('afterend',h);
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+  var t;if(window.MutationObserver)new MutationObserver(function(){clearTimeout(t);t=setTimeout(run,120);}).observe(document.body,{childList:true,subtree:true});
+})();

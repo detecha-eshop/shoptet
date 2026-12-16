@@ -1288,3 +1288,7 @@ form.dt-buy .dt-calc-below{grid-column:1/-1;margin:16px 0 0!important}
 .dt-post h3{min-height:2.3em}
 .news-wrapper .news-item h2{min-height:2.3em}
 }
+/* v28 karty: štítky použití a info řádek */
+.dt-utags{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 2px}
+.dt-utag{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:12px;background:#F2F4EF;color:#41473F;font-size:13px;line-height:1;white-space:nowrap}
+.dt-cinfo{margin:6px 0 0!important;font-size:13.5px!important;line-height:1.35;color:var(--dt-muted)!important;font-weight:600}
