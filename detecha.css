@@ -673,3 +673,21 @@ ul.dt-mega-cat img,ul.dt-mega-cat .dt-mega-noimg{width:64px;height:64px}
 .dt-mega-t small{font-size:13.5px;line-height:1.35;color:var(--dt-muted)}
 .dt-mega li a:hover b{color:var(--dt-green)}
 ul.dt-mega-cat{margin:0 auto!important;max-width:1178px;padding:10px 10px 22px!important}
+/* v11.4 reference a příběh, popis přes celou šířku */
+.type-detail .description-inner,.type-detail .basic-description{max-width:none!important;width:100%}
+.dt-refs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:16px;list-style:none;margin:8px 0 24px;padding:0}
+.dt-refs li{margin:0;padding:0 0 14px;border:1px solid var(--dt-line);border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column;gap:2px}
+.dt-refs li::before{content:none!important}
+.dt-refs img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;margin:0 0 10px}
+.dt-refs strong{padding:0 14px;font-size:15px}
+.dt-refs span{padding:0 14px;font-size:13.5px;color:var(--dt-muted)}
+.dt-story{border:1px solid var(--dt-line);border-radius:14px;margin:0 0 28px;background:#fff}
+.dt-story summary{list-style:none;cursor:pointer;padding:18px 52px 18px 20px;font-family:Ubuntu,sans-serif;font-weight:600;font-size:17px;position:relative}
+.dt-story summary::-webkit-details-marker{display:none}
+.dt-story summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:26px;color:var(--dt-green);font-weight:400}
+.dt-story[open] summary::after{content:"−"}
+.dt-timeline{list-style:none;margin:0;padding:0 20px 18px}
+.dt-timeline li{position:relative;padding:6px 0 6px 96px;margin:0}
+.dt-timeline li::before{content:none!important}
+.dt-timeline b{position:absolute;left:0;top:6px;color:var(--dt-green)}
+@media (max-width:767px){.dt-timeline li{padding-left:0;padding-top:26px}.dt-timeline b{top:4px}}
