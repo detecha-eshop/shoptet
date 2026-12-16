@@ -1450,11 +1450,11 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
     function k(e){if(e.key==='Escape')close();}
     d.addEventListener('click',function(e){if(e.target===d||e.target.closest('.dt-refm-x'))close();});document.addEventListener('keydown',k);
     document.body.appendChild(d);document.documentElement.classList.add('dt-noscroll');d.querySelector('.dt-refm-x').focus();}
-  function refs(list){if(!list||!list.length||document.querySelector('.dt-refs'))return;var pdi=document.querySelector('.p-detail-inner');var host=pdi?{parentNode:pdi.parentNode}:null;if(!host)return;
-    var s=document.createElement('section');s.className='dt-refs';s.id='reference';
-    s.innerHTML='<div class="dt-refs-h"><h2>Kde už naše barva slouží</h2><p>Skutečné realizace zákazníků a aplikačních firem.</p></div><div class="dt-refs-row">'+list.map(function(r,i){return '<button type="button" class="dt-ref" data-i="'+i+'"><span class="dt-ref-img"><img src="'+esc(r.m)+'" alt="'+esc(r.t)+'" loading="lazy" width="610" height="488" onerror="this.onerror=null;this.src=\''+esc(r.i[0])+'\'">'+(r.ba?'<em>Před a po</em>':'')+(r.i.length>1?'<i>'+r.i.length+' fotek</i>':'')+'</span><span class="dt-ref-t">'+esc(r.t)+'</span>'+(r.p&&r.t.indexOf(r.p)<0?'<span class="dt-ref-p">'+esc(r.p)+'</span>':'')+'</button>';}).join('')+'</div>';
+  function refs(list){if(!list||!list.length||document.querySelector('.dt-prefs'))return;var pdi=document.querySelector('.p-detail-inner');var host=pdi?{parentNode:pdi.parentNode}:null;if(!host)return;
+    var s=document.createElement('section');s.className='dt-prefs';s.id='reference';
+    s.innerHTML='<div class="dt-prefs-h"><h2>Kde už naše barva slouží</h2><p>Skutečné realizace zákazníků a aplikačních firem.</p></div><div class="dt-prefs-row">'+list.map(function(r,i){return '<button type="button" class="dt-pref" data-i="'+i+'"><span class="dt-pref-img"><img src="'+esc(r.m)+'" alt="'+esc(r.t)+'" loading="lazy" width="610" height="488" onerror="this.onerror=null;this.src=\''+esc(r.i[0])+'\'">'+(r.ba?'<em>Před a po</em>':'')+(r.i.length>1?'<i>'+r.i.length+' fotek</i>':'')+'</span><span class="dt-pref-t">'+esc(r.t)+'</span>'+(r.p&&r.t.indexOf(r.p)<0?'<span class="dt-pref-p">'+esc(r.p)+'</span>':'')+'</button>';}).join('')+'</div>';
     pdi.parentNode.insertBefore(s,pdi.nextSibling);
-    s.addEventListener('click',function(e){var b=e.target.closest('.dt-ref');if(b)modal(list[+b.dataset.i]);});}
+    s.addEventListener('click',function(e){var b=e.target.closest('.dt-pref');if(b)modal(list[+b.dataset.i]);});}
   function tips(list){if(!list||!list.length||document.querySelector('.dt-tips'))return;var anchor=document.querySelector('.dt-pfaq')||document.querySelector('.dt-relband');var host=tabsHost();
     var s=document.createElement('section');s.className='dt-tips';s.innerHTML='<h2>Tipy od specialistů Detechy</h2><div class="dt-tips-g">'+list.map(function(t){return '<div class="dt-tipc"><strong>'+esc(t[0])+'</strong><p>'+esc(t[1])+'</p></div>';}).join('')+'</div>';
     if(anchor)anchor.parentNode.insertBefore(s,anchor);else if(host)host.parentNode.insertBefore(s,host.nextSibling);}
