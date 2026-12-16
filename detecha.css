@@ -2860,3 +2860,8 @@ body:has(.dt-porfaq) .listingControls:not(:has(a)){display:none!important}
 .dt-faq2 .dt-faq-l h2{margin:0!important;line-height:1.15!important}
 .dt-porfaq.dt-faq2{margin-top:40px!important}
 .dt-faq2 .dt-faq-l p,.dt-faq2 .dt-faq-more{margin:0!important}
+/* v141 Kontakty: ikona na středu mezi telefonem a e-mailem pod sebou (jako Denatura/patička) */
+.dt-kp-row{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;column-gap:22px!important;row-gap:14px!important;align-items:center!important;justify-items:start}
+.dt-kp-row .dt-kp-pic{grid-column:1;grid-row:1 / span 2;align-self:center!important;margin:0!important}
+.dt-kp-row .dt-kp-c{grid-column:2;margin:0!important;align-items:flex-start!important;text-align:left!important}
+.dt-ask .dt-ask-photo{margin:12px 0 0!important;font-size:15px;color:#4A5046}
