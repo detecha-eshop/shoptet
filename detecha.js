@@ -1668,7 +1668,8 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
     h1.textContent=isL?'Přihlášení do účtu':'Nový zákaznický účet';
     var lead=document.createElement('p');lead.className='dt-acc-lead';lead.textContent=isL?'Máte u nás účet? Přihlaste se e-mailem a heslem.':'Založení zabere minutu a příští nákup zvládnete na pár kliknutí.';h1.parentNode.insertBefore(lead,h1.nextSibling);
     if(isR){var f=document.getElementById('register-form');if(f&&!f.querySelector('.dt-acc-alt')){var p=document.createElement('p');p.className='dt-acc-alt';p.innerHTML='Už máte účet? <a href="/login/">Přihlaste se</a>';f.appendChild(p);}}
-    if(isL){var fm=c.querySelector('form.login-form');var alt=fm&&fm.querySelector('.dt-alt-reg');if(alt&&!fm.querySelector('.dt-acc-new')){var box=document.createElement('div');box.className='dt-acc-new';box.innerHTML='<h2>Nemáte u nás účet? Zaregistrujte se</h2><ul class="dt-acc-ben"><li>Příští nákup zvládnete na pár kliknutí</li><li>Všechny objednávky a faktury na jednom místě</li><li>Snadno zjistíte, jakou barvu jste minule kupovali</li></ul><a class="dt-btn dt-btn-o" href="/registrace/">Zaregistrovat se</a>';alt.style.display='none';fm.parentNode.insertBefore(box,fm.nextSibling);}}}
+    if(isL){var fm=c.querySelector('form.login-form');var alt=fm&&fm.querySelector('.dt-alt-reg');if(alt&&!fm.querySelector('.dt-acc-new')){var box=document.createElement('div');box.className='dt-acc-new';box.innerHTML='<h2>Nemáte u nás účet? Zaregistrujte se</h2><ul class="dt-acc-ben"><li>Příští nákup zvládnete na pár kliknutí</li><li>Všechny objednávky a faktury na jednom místě</li><li>Snadno zjistíte, jakou barvu jste minule kupovali</li></ul><a class="dt-btn dt-btn-o" href="/registrace/">Zaregistrovat se</a>';alt.style.display='none';var gr=document.createElement('div');gr.className='dt-acc-grid';fm.parentNode.insertBefore(gr,fm);var lc=document.createElement('div');lc.className='dt-acc-col';gr.appendChild(lc);lc.appendChild(fm);gr.appendChild(box);}}
+    if(isR){var rf=document.getElementById('register-form');var row=rf&&rf.querySelector('.dt-pw-row');if(row&&!rf.querySelector('.dt-pw-hint')){var h=document.createElement('p');h.className='dt-pw-hint';h.textContent='Heslo musí mít alespoň 4 znaky.';row.parentNode.insertBefore(h,row.nextSibling);}}}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('load',run);setTimeout(run,1600);
 })();
 
@@ -1698,3 +1699,26 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
 /* v135c výška štítku Nanášení pro zarovnání popisku na mobilu */
 (function(){function run(){var li=document.querySelector('.dt-usetop ul.dt-ut-ap li');if(!li)return;var h=Math.round(li.getBoundingClientRect().height);if(h)document.documentElement.style.setProperty('--dt-chip-h',h+'px');}
   window.addEventListener('load',function(){run();setTimeout(run,1500);});window.addEventListener('resize',run);})();
+
+/* v136 Poradna: Časté dotazy napříč sortimentem pod výpisem návodů (odpovědi Detechy, odkaz na produkt) */
+(function(){
+  if(!/^\/poradna\/?$/.test(location.pathname))return;
+  var Q=[
+   ['Můžu natřít dřevo přes starý nátěr nebo lazuru?','Ano, pokud se původní nátěr neloupe – potíže dělají hlavně laky a silnovrstvé lazury, které tvoří odlupující se film. Přes tenkovrstvou lazuru stačí odstranit prach, nečistoty, mech a lišejníky a povrch lehce přebrousit. Počítejte se 2 vrstvami.','/detecha-karbolineum-extra/','Karbolineum extra'],
+   ['Kolik vrstev dát na nové dřevo?','Na nové, neošetřené dřevo dejte 2 vrstvy. Vlhkost dřeva by neměla přesáhnout 15 % – čerstvé trámy proto nechte nejdřív co nejdéle vyschnout.','/detecha-karbolineum-extra/','Karbolineum extra'],
+   ['Za jakého počasí natírat dřevo?','Pevný teplotní limit není – barva musí mít dobrý rozliv a dřevo nemá být rozpálené ani vlhké. Nenatírejte před deštěm ani ve velkém chladu. Září a začátek podzimu bývají ideální.','/detecha-karbolineum-extra/','Karbolineum extra'],
+   ['Čím natřít podlahu v garáži nebo dílně?','Doporučujeme Epoxyban. Je odolnější vůči posypovým solím, otěru i běžným rozpouštědlům, jako je benzín, nafta nebo brzdová kapalina.','/detecha-epoxyban/','Epoxyban'],
+   ['Kolik barvy budu potřebovat na podlahu?','Orientačně: na garáž o ploše necelých 22 m² cca 7–10 kg Izobanu (penetrace a 2 vrstvy), na podlahu o ploše 31 m² zhruba 12 kg Epoxybanu. Hodně záleží na savosti podkladu. Přesněji spočítáte v kalkulačce u každého produktu.','/natery-na-beton-a-podlahy/','Nátěry na beton a podlahy'],
+   ['Jak dlouho po dešti můžu natírat beton?','Maximální vlhkost podkladu je cca 15 %. Bez vlhkoměru počkejte na slunečné počasí a natírejte alespoň 3 dny po dešti. Po natření by mělo minimálně 24 hodin nepršet.','/detecha-izoban/','Izoban'],
+   ['Jak natřít pozinkovanou plechovou střechu?','Plech bez rzi můžete natírat přímo – nejdřív ho očistěte a odmastěte vodou se saponátem a opláchněte čistou vodou. Doporučujeme 2 neředěné vrstvy, ideální teplota je cca 20 °C.','/detecha-superfest/','Superfest'],
+   ['Jak dlouho vydrží nátěr plechové střechy?','Náš specialista viděl střechy natřené Superkovem i po 14 letech zcela bez poškození. Životnost ale vždy závisí na přípravě podkladu a provedení nátěru.','/detecha-superkov/','Superkov'],
+   ['Můžu natírat přes zbytky asfaltového nátěru?','Ne. Rozpouštědla v Superkovu, Aluně i Superfestu asfalt narušují. Asfalt buď úplně odstraňte, nebo pokračujte nátěrem na bázi asfaltu.','/barvy-na-strechy/','Barvy na střechy'],
+   ['Proč se plíseň kolem oken pořád vrací?','Nejčastěji za tím je vlhkost – v zimě se teplý vzduch setkává s chladným povrchem a voda kondenzuje. Větrejte krátce a intenzivně několikrát denně, udržujte vlhkost zhruba 40–60 % a napadená místa ošetřete.','/detecha-detastop/','Detastop']];
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function run(){if(document.querySelector('.dt-porfaq'))return;var nw=document.getElementById('newsWrapper');var host=nw?(nw.closest('.content-inner')||nw.parentNode):document.querySelector('#content .content-inner');if(!host)return;
+    var s=document.createElement('section');s.className='dt-faq dt-faq2 dt-porfaq';s.id='caste-dotazy';
+    s.innerHTML='<div class="dt-faq-l"><h2>Časté dotazy</h2><p class="dt-faq-more">Odpovídají specialisté Detechy. Nenašli jste odpověď? <a href="/kontakty/#napiste-nam">Napište nám</a>.</p></div><div class="dt-faq-r">'+Q.map(function(q,i){return '<details'+(i===0?' open':'')+'><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+' <a class="dt-porfaq-a" href="'+q[2]+'">'+esc(q[3])+' →</a></p></details>';}).join('')+'</div>';
+    host.appendChild(s);
+    try{var ld={"@context":"https://schema.org","@type":"FAQPage","mainEntity":Q.map(function(q){return {"@type":"Question","name":q[0],"acceptedAnswer":{"@type":"Answer","text":q[1]}};})};var sc=document.createElement('script');sc.type='application/ld+json';sc.textContent=JSON.stringify(ld);document.head.appendChild(sc);}catch(e){}}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('load',run);
+})();

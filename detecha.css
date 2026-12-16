@@ -2759,3 +2759,19 @@ form.login-form .dt-alt{border:0}
 .dt-usetop ul.dt-ut-ap{align-self:center!important}
 @media (min-width:1100px){.dt-desc .dt-checks{display:block!important;columns:3!important;column-gap:36px!important}.dt-desc .dt-checks li{break-inside:avoid;margin:0 0 6px!important}}
 @media (max-width:767px){.dt-usetop .dt-usetop-l:has(+ ul.dt-ut-ap){align-self:start!important;line-height:var(--dt-chip-h,32px)!important}.dt-usetop ul.dt-ut-ap{align-self:start!important}}
+/* v136 */
+.dt-porfaq.dt-faq2{margin:56px 0 0!important}
+.dt-porfaq .dt-faq-r p{font-size:16px!important;line-height:1.6!important;padding-bottom:12px!important}
+.dt-porfaq-a{font-weight:700;color:#2C5C1B!important;white-space:nowrap}
+/* registrace: souhlas na jeden řádek */
+#register-form{max-width:680px!important}
+@media (min-width:768px){#register-form .consents p.label,#register-form p.label{white-space:nowrap}}
+#register-form .dt-pw-hint{margin:-4px 0 14px!important;font-size:14px;color:#5B6157}
+@media (max-width:767px){#register-form .dt-pw-hint{font-size:15px}}
+/* přihlášení: dvě možnosti vedle sebe */
+@media (min-width:900px){
+  .dt-acc-grid{display:grid;grid-template-columns:minmax(0,440px) minmax(0,460px);gap:48px;align-items:start}
+  .dt-acc-grid .dt-acc-new{margin:0!important;padding:28px 30px!important;border:0!important;border-radius:16px;background:#F5F4EF}
+}
+.dt-acc-grid form.login-form{max-width:440px}
+@media (max-width:899px){.dt-acc-grid .dt-acc-new{margin-top:28px}}
