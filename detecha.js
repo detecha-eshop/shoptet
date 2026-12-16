@@ -1727,13 +1727,13 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
 
 /* v139 typografie: začátek věty nevisí na konci řádku a poslední slovo odstavce nezůstane samo (nezlomitelné mezery) */
 (function(){
-  var SEL='#content p,#content li,#content td,#content figcaption,#content summary,#content small,#content h2,#content h3,#content strong,.dt-hp p,.dt-hp h2,.dt-hp h3,.dt-tipc,.dt-tip p,.dt-cinfo,.dt-pref-t,.dt-pref-p,.dt-cat-s,.dt-post p,.dt-post h3,.dt-acc-new li,.dt-kp p';
-  var SENT=/([.!?]) ([A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][a-záčďéěíňóřšťúůýž]{0,8}) /g;
+  var SEL='#content p,#content li,#content td,#content figcaption,#content summary,#content small,#content h2,#content h3,#content strong,.dt-hp p,.dt-hp h2,.dt-hp h3,.dt-tipc,.dt-tip p,.dt-cinfo,.dt-pref-t,.dt-pref-p,.dt-cat-s,.dt-post p,.dt-post h3,.dt-acc-new li,.dt-kp p,#footer p,.dt-clpsec p';
+  var SENT=/([.!?]) ([A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][a-záčďéěíňóřšťúůýž]{0,10}|[A-Z]{1,3}\d[\dA-Z+]*) /g;
   function fixEl(el){if(el.dataset.dtTy||el.closest('#navigation,.dt-mega,#footer .dt-legal,script,style,textarea'))return;el.dataset.dtTy='1';
     var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n,arr=[];while((n=w.nextNode()))arr.push(n);
     arr.forEach(function(t){var v=t.nodeValue,o=v.replace(SENT,'$1 $2 ');if(o!==v)t.nodeValue=o;});
     var full=el.textContent.replace(/\s+/g,' ').trim();if(full.length<28)return;
-    for(var i=arr.length-1;i>=0;i--){var t=arr[i],v=t.nodeValue;if(!v.trim())continue;var m=v.match(/^([\s\S]*\S) (\S{1,12})\s*$/);if(m){t.nodeValue=m[1]+' '+m[2]+v.slice(m[0].length);}break;}}
+    for(var i=arr.length-1;i>=0;i--){var t=arr[i],v=t.nodeValue;if(!v.trim())continue;var m=v.match(/^([\s\S]*\S) (\S{1,12})\s*$/);if(m){t.nodeValue=m[1]+' '+m[2]+v.slice(m[0].length);}else if(/^ \S{1,12}\s*$/.test(v)){t.nodeValue=' '+v.slice(1);}break;}}
   function run(){document.querySelectorAll(SEL).forEach(function(e){if(e.children.length&&[].some.call(e.children,function(k){return /^(P|DIV|UL|OL|LI|TABLE|SECTION|DETAILS)$/.test(k.tagName);}))return;try{fixEl(e);}catch(x){}});}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('load',run);setTimeout(run,2000);setTimeout(run,5000);
   if(window.MutationObserver){var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,300);}).observe(document.body,{childList:true,subtree:true});}
