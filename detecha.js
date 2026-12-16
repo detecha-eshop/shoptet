@@ -382,12 +382,15 @@ window.DT=DT;
 /* v12: rozbalovací nabídky v menu – Všechny produkty (všechny kategorie) a každá kategorie (její produkty s krátkým popisem) */
 (function(){
   var CATS=[['/barvy-na-drevo/','Na dřevo'],['/barvy-na-kov/','Na kov'],['/barvy-na-strechy/','Na střechy'],['/natery-na-beton-a-podlahy/','Na beton a podlahy'],['/proti-plisnim/','Proti plísním']];
-  var KEY='dtMega5',data=null,loading=null;
+  var KEY='dtMega6',data=null,loading=null;
+  /* v83 pořadí v menu: nejdřív hlavní produkty kategorie, pak abecedně */
+  var TOP={'/barvy-na-drevo/':['karbolineum-extra'],'/barvy-na-kov/':['superkov','aluna'],'/barvy-na-strechy/':['karbolineum-extra','aluna'],'/proti-plisnim/':['detakryl-protiplisnovy','karbolineum-extra']};
+  function pri(u,h){var t=TOP[u]||[];for(var i=0;i<t.length;i++){if(h.replace(/\/$/,'')==='/detecha-'+t[i])return i;}return 99;}
   function load(){if(data)return Promise.resolve(data);if(loading)return loading;
     try{var c=sessionStorage.getItem(KEY);if(c){data=JSON.parse(c);return Promise.resolve(data);}}catch(e){}
     loading=Promise.all(CATS.map(function(c){return fetch(c[0],{credentials:'same-origin'}).then(function(r){return r.text();}).then(function(t){var d=new DOMParser().parseFromString(t,'text/html');var seen={},out=[];
       d.querySelectorAll('.products-page .product a.name').forEach(function(a){var h=a.getAttribute('href');if(!h||seen[h])return;seen[h]=1;var sp=a.querySelector('[data-testid="productCardName"]')||a;var n=(sp.firstChild&&sp.firstChild.nodeType===3?sp.firstChild.nodeValue:sp.textContent).replace(/\s+/g,' ').trim();var ap=a.querySelector('.product-appendix');var card=a.closest('.p');var im=card&&card.querySelector('.image img');var src=im?(im.getAttribute('data-src')||im.getAttribute('src')||''):'';out.push([h,n.replace(/^Detecha\s+/,''),src,ap?ap.textContent.replace(/\s+/g,' ').trim():'']);});
-      return out.sort(function(a,b){return a[1].localeCompare(b[1],'cs');});}).catch(function(){return [];});})).then(function(lists){data=CATS.map(function(c,i){return {u:c[0],n:c[1],p:lists[i]};});try{sessionStorage.setItem(KEY,JSON.stringify(data));}catch(e){}return data;});
+      return out.sort(function(a,b){return (pri(c[0],a[0])-pri(c[0],b[0]))||a[1].localeCompare(b[1],'cs');});}).catch(function(){return [];});})).then(function(lists){data=CATS.map(function(c,i){return {u:c[0],n:c[1],p:lists[i]};});try{sessionStorage.setItem(KEY,JSON.stringify(data));}catch(e){}return data;});
     return loading;}
   window.DT=window.DT||{};window.DT.megaLoad=load;
   var REP={'/barvy-na-drevo/':'karbolineum-extra','/barvy-na-kov/':'superkov','/barvy-na-strechy/':'estedien','/natery-na-beton-a-podlahy/':'izoban','/proti-plisnim/':'detakryl'};
