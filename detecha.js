@@ -1232,7 +1232,8 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
       if(/prednosti-a-spotreba\.png|pred-a-po-nateru\.png/.test(h)){pair(a).forEach(function(e){e.remove();});return;}
       if(/prednosti--spotreba-a-pouziti\.jpg/.test(h))info=a;else if(/pred-a-po-natreni\.jpg/.test(h))pp=a;});
     var first=inner.querySelector('a.p-thumbnail');if(!first)return;var after=pair(first);after=after[after.length-1];
-    [info,pp].forEach(function(a){if(!a)return;var pr=pair(a);pr.forEach(function(e){after.parentNode.insertBefore(e,after.nextSibling);after=e;});});
+    var rz=th.filter(function(a){return /---realizace-/.test(a.getAttribute('href')||'')&&a.isConnected;});
+    [info,pp].concat(rz).forEach(function(a){if(!a)return;var pr=pair(a);pr.forEach(function(e){after.parentNode.insertBefore(e,after.nextSibling);after=e;});});
     inner.querySelectorAll('a.p-thumbnail').forEach(function(a){var im=a.querySelector('img');if(!im)return;var u=(a.getAttribute('href')||'').replace('/big/','/detail/').split('?')[0];if(!/\/detail\//.test(u))return;im.setAttribute('src',u);im.setAttribute('data-src',u);im.removeAttribute('width');im.removeAttribute('height');});
     document.documentElement.classList.add('dt-gal43');}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();setTimeout(run,600);
