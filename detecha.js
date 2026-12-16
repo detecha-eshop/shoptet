@@ -320,7 +320,7 @@ window.DT=DT;
   }
   function videos(){
     document.querySelectorAll('.dt-videos').forEach(function(box){if(box.getAttribute('data-done'))return;box.setAttribute('data-done','1');
-      box.querySelectorAll('a[data-yt]').forEach(function(a){var id=a.getAttribute('data-yt'),cap=txt(a);
+      box.querySelectorAll('a[data-yt]').forEach(function(a){var id=a.getAttribute('data-yt'),cap=txt(a).replace(/\s*\((DETECHA|Detecha)\)\s*$/,'');
         var f=document.createElement('figure');f.className='dt-vid';
         f.innerHTML='<button type="button" class="dt-vid-play" aria-label="Přehrát video: '+cap.replace(/"/g,'')+'"><img src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="dt-vid-ico" aria-hidden="true"></span></button><figcaption>'+cap+'</figcaption>';
         f.querySelector('button').addEventListener('click',function(){var w=document.createElement('div');w.className='dt-vid-frame';w.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" title="'+cap.replace(/"/g,'')+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';this.parentNode.replaceChild(w,this);});

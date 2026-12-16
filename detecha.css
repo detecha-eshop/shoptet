@@ -2775,3 +2775,21 @@ form.login-form .dt-alt{border:0}
 }
 .dt-acc-grid form.login-form{max-width:440px}
 @media (max-width:899px){.dt-acc-grid .dt-acc-new{margin-top:28px}}
+/* v137 typografie: krátké víceřádkové texty vyvážené (žádné osamocené slovo na konci/začátku řádku) */
+.dt-tip h2+p,.dt-tip-lead,.dt-tipc,.dt-tipc *,.dt-tips li,.dt-tips p,.dt-tips strong,.dt-vid figcaption,.dt-steps li,.dt-steps li *,.dt-faq2 summary,.dt-faq-more,.dt-pref-t,.dt-pref-p,.dt-cat-s,.dt-post h3,.dt-post p,.dt-acc-lead,.dt-timeline li,.dt-checks li,.dt-usetop .dt-ut-v,.dt-mega small,.dt-f-brand p,small{text-wrap:balance}
+/* Jak natírat: číslo vedle nadpisu kroku */
+.dt-desc .dt-steps li{position:relative!important;padding:20px 22px 20px 70px!important}
+.dt-desc .dt-steps li::before{position:absolute!important;left:20px!important;top:16px!important;margin:0!important}
+.dt-desc .dt-steps li strong{display:block;margin:4px 0 6px!important;line-height:1.3}
+/* Časté dotazy na produktu i v Poradně: jasný blok – nadpis nahoře, otázky jako karty */
+.dt-pfaq.dt-faq2,.dt-porfaq.dt-faq2{display:block!important}
+.dt-pfaq .dt-faq-l,.dt-porfaq .dt-faq-l{display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:baseline;gap:6px 18px!important;margin:0 0 18px}
+.dt-pfaq .dt-faq-l h2,.dt-porfaq .dt-faq-l h2{font-size:28px!important}
+.dt-pfaq .dt-faq-r,.dt-porfaq .dt-faq-r{border-top:0!important;display:flex;flex-direction:column;gap:10px}
+.dt-pfaq details,.dt-porfaq details{border:1px solid #E3E6DE!important;border-radius:14px!important;background:#F7F7F3!important;padding:0 22px!important;transition:background .15s,border-color .15s}
+.dt-pfaq details[open],.dt-porfaq details[open]{background:#fff!important;border-color:#9DB98C!important;box-shadow:0 4px 18px rgba(29,29,27,.06)}
+.dt-pfaq summary,.dt-porfaq summary{min-height:60px!important;padding:14px 48px 14px 0!important;font-weight:600!important}
+.dt-pfaq summary::after,.dt-porfaq summary::after{display:inline-flex!important;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#E5EFDD;color:#2C5C1B;font-size:20px!important;line-height:1!important;right:0!important}
+.dt-pfaq details p,.dt-porfaq details p{max-width:900px!important;padding:0 0 18px!important;margin:0!important}
+.dt-pfaq .dt-faq-all,.dt-porfaq .dt-faq-all{align-self:flex-start;margin-top:6px}
+@media (max-width:767px){.dt-pfaq .dt-faq-l h2,.dt-porfaq .dt-faq-l h2{font-size:24px!important}.dt-pfaq details,.dt-porfaq details{padding:0 16px!important}}
