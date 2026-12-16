@@ -1115,3 +1115,5 @@ form.dt-buy .dt-vat{font-size:14.5px;color:#5B6159}
 .ordering-process .btn,.ordering-process .next-step-button,.ordering-process a.btn-conversion,.ordering-process .btn-conversion{border-radius:10px!important;text-transform:none!important;letter-spacing:0!important;font-weight:700!important}
 .ordering-process .quantity,.ordering-process .cart-table .quantity{border-radius:10px!important;overflow:hidden}
 .ordering-process .form-control,.ordering-process input[type=text],.ordering-process input[type=email],.ordering-process input[type=tel]{border-radius:10px!important}
+.cart-header .step.completed>a::before,.cart-header .step.completed>strong::before,.cart-header .step.completed::before{color:#fff!important}
+.ordering-process .shipping-billing-table a,.ordering-process #order-shipping-methods a,.ordering-process .radio-wrapper a,.ordering-process a[class*=pickup],.ordering-process .zasilkovna-choose,.ordering-process [class*=choose-branch]{font-size:13.5px!important}
