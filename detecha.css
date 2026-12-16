@@ -592,3 +592,33 @@ form.dt-buy .price-final,form.dt-buy .price-final-holder{font-size:28px!importan
 .dt-relband{padding:32px calc(50vw - 50%) 36px}
 .dt-relband .products-related-header{font-size:24px}
 }
+/* v11.2 kalkulačka – srozumitelné otevření/zavření a výsledek jako karta */
+.dt-calc-box summary{gap:12px;padding:14px 16px}
+.dt-calc-h{display:inline-flex;align-items:center;gap:10px}
+.dt-calc-h::before{content:"";width:22px;height:22px;flex:none;background:var(--dt-green);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Crect x='5' y='3' width='14' height='18' rx='2'/%3E%3Cpath d='M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M16 11v4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Crect x='5' y='3' width='14' height='18' rx='2'/%3E%3Cpath d='M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M16 11v4'/%3E%3C/svg%3E") center/contain no-repeat}
+.dt-calc-t{display:inline-flex;align-items:center;gap:6px;flex:none;min-height:34px;padding:0 12px;border-radius:17px;background:#E8F1E1;color:var(--dt-green);font-size:14px;font-weight:700}
+.dt-calc-t::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:-4px 2px 0 2px;transition:transform .15s}
+.dt-calc-box[open] .dt-calc-t::after{transform:rotate(-135deg);margin-top:4px}
+.dt-calc-t .dt-c,.dt-calc-box[open] .dt-calc-t .dt-o{display:none}
+.dt-calc-box[open] .dt-calc-t .dt-c{display:inline}
+.dt-calc-box summary span{color:inherit}
+.dt-calc-in label{flex:1 1 140px}
+.dt-calc-in input,.dt-calc-in select{width:100%}
+.dt-calc-out{flex-basis:100%;display:grid;grid-template-columns:auto 1fr;gap:12px 20px;align-items:start;margin:4px 0 0;padding:14px 16px;border-radius:12px;background:#fff;border:1px solid var(--dt-line)}
+.dt-calc-out:empty{display:none}
+.dt-calc-need,.dt-calc-rec{display:flex;flex-direction:column;gap:4px}
+.dt-calc-need span,.dt-calc-rec>span:first-child{font-size:13px;color:var(--dt-muted);font-weight:600}
+.dt-calc-need strong{font-family:Ubuntu,sans-serif;font-size:26px;line-height:1.1;color:var(--dt-ink)}
+.dt-calc-rec ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:2px 0 0;padding:0}
+.dt-calc-rec li{margin:0;padding:5px 10px;border-radius:8px;background:#F2F4EF;font-size:15px}
+.dt-calc-rec li::before{content:none!important}
+.dt-calc-tot{font-size:13.5px;color:var(--dt-muted)}
+.dt-calc-pick{grid-column:1/-1;min-height:44px;border:1.5px solid var(--dt-green);border-radius:10px;background:#fff;color:var(--dt-green);font-weight:700;font-size:15px;cursor:pointer}
+.dt-calc-pick:hover{background:#E8F1E1}
+@media (max-width:480px){.dt-calc-out{grid-template-columns:1fr}}
+/* fajfky – jednotný tvar všude */
+.dt-checks li::before{width:14px!important;height:8px!important;border:0!important;border-left:3px solid var(--dt-green)!important;border-bottom:3px solid var(--dt-green)!important;background:none!important;transform:rotate(-45deg)!important;content:""!important}
+/* galerie – bílý podklad obrázku pryč */
+.type-detail .p-image a,.type-detail .p-image #wrap,.type-detail .p-image .mousetrap,.type-detail .p-main-image{background:transparent!important}
+.type-detail .p-thumbnails img{mix-blend-mode:multiply}
+form.dt-buy table.detail-parameters td{color:var(--dt-muted);font-weight:600}

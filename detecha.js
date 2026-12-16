@@ -103,10 +103,10 @@ ready(function(){
     if(!packs.length)packs=(c.dataset.packs||'').split(/[;,]\s*/).map(function(v){return parseFloat(v);}).filter(Boolean);
     packs=packs.filter(function(v){return v<=30;}).sort(function(a,b){return a-b;});
     var L=parseInt(c.dataset.layers||'2',10);
-    c.innerHTML='<details class="dt-calc-box"><summary>Kolik barvy potřebuji? <span>Spočítat</span></summary><div class="dt-calc-in">'+
+    c.innerHTML='<details class="dt-calc-box"><summary><span class="dt-calc-h">Kolik barvy potřebuji?</span><span class="dt-calc-t"><span class="dt-o">Spočítat</span><span class="dt-c">Zavřít</span></span></summary><div class="dt-calc-in">'+
       '<label>Plocha (m²)<input type="number" min="1" step="1" value="20" class="dt-calc-a"></label>'+
       '<label>Počet vrstev<select class="dt-calc-l"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>'+
-      '<p class="dt-calc-out"></p><p class="dt-calc-note">Vydatnost '+String(cov).replace('.',',')+' m² z 1 kg na jednu vrstvu. Skutečná spotřeba závisí na savosti podkladu.</p></div></details>';
+      '<div class="dt-calc-out"></div><p class="dt-calc-note">Vydatnost '+String(cov).replace('.',',')+' m² z 1 kg na jednu vrstvu. Skutečná spotřeba závisí na savosti podkladu.</p></div></details>';
     var aI=c.querySelector('.dt-calc-a'),lI=c.querySelector('.dt-calc-l'),out=c.querySelector('.dt-calc-out');lI.value=String(L);
     function best(need){var bestC=null,mx=packs[packs.length-1],N=packs.map(function(p){return Math.ceil(need/p)+1;});
       (function rec(i,cnt,kg){if(i===packs.length){if(kg>=need-1e-9){var n=cnt.reduce(function(s,v){return s+v;},0),sc=kg+0.5*n;if(!bestC||sc<bestC.sc-1e-9)bestC={kg:kg,n:n,sc:sc,cnt:cnt.slice()};}return;}
@@ -115,9 +115,14 @@ ready(function(){
     function fmt(v){return String(Math.round(v*10)/10).replace('.',',');}
     function calc(){var a=parseFloat(aI.value),l=parseInt(lI.value,10);if(!(a>0)){out.textContent='';return;}
       var need=a*l/cov;var r=packs.length?best(need):null;
-      var txt='Potřebujete přibližně <strong>'+fmt(need)+' kg</strong>.';
-      if(r){var parts=[];for(var i=packs.length-1;i>=0;i--){if(r.cnt[i])parts.push(r.cnt[i]+'× '+fmt(packs[i])+' kg');}txt+=' Doporučujeme: <strong>'+parts.join(' + ')+'</strong> (celkem '+fmt(r.kg)+' kg).';}
-      out.innerHTML=txt;}
+      var txt='<div class="dt-calc-need"><span>Potřebujete přibližně</span><strong>'+fmt(need)+' kg</strong></div>';
+      var big=null;
+      if(r){var li='';for(var i=packs.length-1;i>=0;i--){if(r.cnt[i]){li+='<li><b>'+r.cnt[i]+'×</b> '+fmt(packs[i])+' kg</li>';if(!big)big={p:packs[i],n:r.cnt[i]};}}
+        txt+='<div class="dt-calc-rec"><span>Doporučená balení</span><ul>'+li+'</ul><span class="dt-calc-tot">celkem '+fmt(r.kg)+' kg</span></div>';
+        if(big)txt+='<button type="button" class="dt-calc-pick">Vybrat '+big.n+'× '+fmt(big.p)+' kg</button>';}
+      out.innerHTML=txt;
+      var pk=out.querySelector('.dt-calc-pick');
+      if(pk&&big)pk.addEventListener('click',function(){var t=fmt(big.p)+' kg';var b=[].filter.call(document.querySelectorAll('.dt-pack'),function(x){return x.textContent.replace(/\s+/g,' ').trim().indexOf(t)===0;})[0];if(b)b.click();var q=document.querySelector('#product-detail-form .quantity input, #product-detail-form input[name=amount]');if(q){q.value=big.n;q.dispatchEvent(new Event('change',{bubbles:true}));}var d=c.querySelector('details');if(d)d.open=false;var cb=document.querySelector('#product-detail-form .p-to-cart-block');if(cb)cb.scrollIntoView({behavior:'smooth',block:'center'});});}
     aI.addEventListener('input',calc);lI.addEventListener('change',calc);calc();
     var anchorEl=document.querySelector('.dt-packs');if(anchorEl&&anchorEl.parentNode)anchorEl.parentNode.insertBefore(c,anchorEl.nextSibling);
   })();
