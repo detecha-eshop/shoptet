@@ -156,7 +156,7 @@ ready(function(){
     var sp=document.createElement('span');sp.className='dt-ico';sp.innerHTML='<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">'+ICO[k]+'</svg>';
     pic.parentNode.replaceChild(sp,pic);});});
   /* karty produktu: dostupnost pod cenu (jako v navrhu) */
-  function cards(){document.querySelectorAll('.products-block .p').forEach(function(p){var av=p.querySelector('.p-in-in .availability'),pr=p.querySelector('.prices');if(av&&pr)pr.appendChild(av);});}
+  function cards(){document.querySelectorAll('.products-block .p').forEach(function(p){var fl=p.querySelector('.image .flags');var nm=p.querySelector('.p-in-in, .p-in');if(fl&&nm&&!p.querySelector('.dt-flags-m')&&fl.children.length){var c=fl.cloneNode(true);c.className='flags dt-flags-m';nm.insertBefore(c,nm.firstChild);}var av=p.querySelector('.p-in-in .availability'),pr=p.querySelector('.prices');if(av&&pr)pr.appendChild(av);});}
   step(cards);window.addEventListener('load',function(){step(cards);});setTimeout(function(){step(cards);},1500);
   if(!b.classList.contains('type-index'))return;
   /* hero (zastupna podoba, nahradi ho banner od grafika) */
@@ -251,7 +251,7 @@ ready(function(){
       var m=document.createElement('div');m.className='dt-mbar';
       m.innerHTML='<div class="dt-mship">'+SHIP+'</div><form class="dt-msearch" action="/action/ProductSearch/prepareString/" method="post" role="search"><input type="hidden" name="language" value="cs"><input type="search" name="string" placeholder="Hledejte produkt nebo povrch" aria-label="Hledat v obchodě" required><button type="submit" aria-label="Hledat">'+SVG_SEARCH+'</button></form><nav class="dt-chips" aria-label="Kategorie">'+chips+'</nav>';
       cw.parentNode.insertBefore(m,cw);
-      var on=m.querySelector('.dt-chip.is-on');if(on){var cb=m.querySelector('.dt-chips');var fix=function(){cb.scrollLeft=Math.max(0,cb.scrollLeft+on.getBoundingClientRect().left-cb.getBoundingClientRect().left-20);};fix();setTimeout(fix,300);}
+      var on=m.querySelector('.dt-chip.is-on');if(on){var cb=m.querySelector('.dt-chips');var fix=function(){var cr=cb.getBoundingClientRect(),r=on.getBoundingClientRect();if(r.right>cr.right-8)cb.scrollLeft+=r.right-cr.right+28;else if(r.left<cr.left)cb.scrollLeft-=cr.left-r.left+20;};fix();setTimeout(fix,300);}
     }
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
@@ -352,7 +352,7 @@ ready(function(){
 })();
 /* v11.1: po AJAXu (řazení, filtry, stránkování) znovu upravit karty produktů */
 (function(){
-  function cards(){document.querySelectorAll('.products-block .p').forEach(function(p){var av=p.querySelector('.p-in-in .availability'),pr=p.querySelector('.prices');if(av&&pr&&!pr.contains(av))pr.appendChild(av);});}
+  function cards(){document.querySelectorAll('.products-block .p').forEach(function(p){var fl=p.querySelector('.image .flags');var nm=p.querySelector('.p-in-in, .p-in');if(fl&&nm&&!p.querySelector('.dt-flags-m')&&fl.children.length){var c=fl.cloneNode(true);c.className='flags dt-flags-m';nm.insertBefore(c,nm.firstChild);}var av=p.querySelector('.p-in-in .availability'),pr=p.querySelector('.prices');if(av&&pr&&!pr.contains(av))pr.appendChild(av);});}
   var t;function later(){clearTimeout(t);t=setTimeout(cards,60);}
   ['ShoptetDOMPageContentLoaded','ShoptetDOMPageMoreProductsLoaded','ShoptetDOMContentLoaded'].forEach(function(ev){document.addEventListener(ev,later);});
   function obs(){var c=document.getElementById('content');if(c&&window.MutationObserver)new MutationObserver(later).observe(c,{childList:true,subtree:true});cards();}
@@ -399,7 +399,7 @@ ready(function(){
     if(hov)document.addEventListener('mouseover',function(e){if(panel&&panel.contains(e.target))clearTimeout(tOut);});
     if(hov)document.addEventListener('mouseout',function(e){if(panel&&panel.contains(e.target)&&!panel.contains(e.relatedTarget)&&!trig.some(function(t){return t.a.parentNode.contains(e.relatedTarget);}))tOut=setTimeout(close,240);});
     var ch=document.querySelector('.dt-chips .dt-chip-all'),bar=document.querySelector('.dt-chips');
-    if(ch&&bar){var tm={a:ch,key:'all'};trig.push(tm);ch.setAttribute('aria-expanded','false');ch.setAttribute('aria-controls','dt-mega');ch.addEventListener('click',function(e){if(window.innerWidth>=1100)return;e.preventDefault();if(cur==='all'){close();return;}open(tm,bar);});}
+    if(ch&&bar){var tm={a:ch,key:'all'};trig.push(tm);ch.setAttribute('aria-expanded','false');ch.setAttribute('aria-controls','dt-mega');}
     document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
     document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.dt-mega-x')){e.preventDefault();close();}});
     var sy=0;window.addEventListener('scroll',function(){if(!panel||!panel.classList.contains('is-open')){sy=window.scrollY;return;}if(Math.abs(window.scrollY-sy0)>60&&window.innerWidth>=1100)close();},{passive:true});

@@ -1210,3 +1210,16 @@ ul.dt-mega-cat img,ul.dt-mega-cat .dt-mega-noimg{flex:none;width:64px!important;
 .dt-follow a{display:inline-flex!important;align-items:center;justify-content:center;width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;border:1px solid #4A6043!important;border-radius:10px!important;color:#E4EBDF!important;background:transparent!important;text-decoration:none!important}
 .dt-follow a:hover{background:#33432E!important;border-color:#6C8463!important;color:#fff!important}
 .dt-follow a:focus-visible{outline:3px solid #A65300;outline-offset:2px}
+/* v23 mobilní opravy: pruh dopravy, řazení bez posouvání, štítky nad názvem místo přes fotku */
+.dt-mship{height:36px;min-height:36px;padding:0!important;line-height:1}
+.dt-mship .dt-ship{margin:0!important;line-height:1!important;display:inline-flex!important;align-items:center}
+.dt-ship svg{display:block;flex:none}
+.dt-ship strong{line-height:1}
+.dt-flags-m{display:none!important}
+@media (max-width:767px){
+.dt-sorts{overflow:visible!important;flex-wrap:wrap!important;justify-content:space-between;touch-action:manipulation}
+.dt-sort{padding:0 4px!important;font-size:14.5px!important}
+.products-block .p .image .flags{display:none!important}
+.products-block .p .dt-flags-m{display:flex!important;position:static!important;flex-wrap:wrap;gap:4px;margin:0 0 8px!important;padding:0!important}
+.products-block .p .dt-flags-m .flag{position:static!important;margin:0!important;height:24px;padding:0 8px!important;font-size:13px!important}
+}
