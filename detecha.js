@@ -420,8 +420,8 @@ window.DT=DT;
   function step(f){try{f();}catch(e){if(window.console)console.warn('DT',e);}}
   function txt(e){return e?e.textContent.replace(/\s+/g,' ').trim():'';}
   function pl(n){return n==1?'produkt':(n>=2&&n<=4?'produkty':'produktů');}
-  function total(){var s=document.querySelectorAll('.category-header-pagination strong');if(s.length)return parseInt(txt(s[s.length-1]).replace(/\D/g,''),10)||0;var c=document.querySelector('.filter-total-count strong');return c?parseInt(txt(c),10)||0:document.querySelectorAll('#products .product').length;}
-  function active(){var f=document.getElementById('filters');if(!f)return 0;var n=f.querySelectorAll('input[type=checkbox]:checked').length;if(/[?&](priceMin|priceMax|pv\d|dd|stock)/.test(location.search))n=Math.max(n,1);return n;}
+  function total(){if(document.documentElement.getAttribute('data-dtbarva'))return document.querySelectorAll('#products .product:not(.dt-chide)').length;var s=document.querySelectorAll('.category-header-pagination strong');if(s.length)return parseInt(txt(s[s.length-1]).replace(/\D/g,''),10)||0;var c=document.querySelector('.filter-total-count strong');return c?parseInt(txt(c),10)||0:document.querySelectorAll('#products .product').length;}
+  function active(){var f=document.getElementById('filters');if(!f)return 0;var n=f.querySelectorAll('input[type=checkbox]:checked').length;var cb=document.documentElement.getAttribute('data-dtbarva');if(cb)n+=cb.split(',').length;if(/[?&](priceMin|priceMax|pv\d|dd|stock)/.test(location.search))n=Math.max(n,1);return n;}
   function head(){
     var cw=document.getElementById('content-wrapper');if(!cw)return;
     var top=document.querySelector('#content .category-top');var h1=top&&top.querySelector('.category-title');
@@ -783,6 +783,7 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
 /* v38 karty produktů: barevné vzorky odstínů (jako v návrhu) – zákazník hned vidí, jaké barvy produkt má */
 (function(){
   var D={"karbolineum-extra": [["jantar", "#D9822B", "jantar"], ["pinie", "#E0A042", "pinie"], ["dub", "#C88A2E", "dub"], ["ořech", "#8E6420", "orech"], ["mahagon", "#B8461E", "mahagon"], ["palisandr", "#2E1A10", "palisandr"], ["jedle", "#3D4A1C", "jedle"], ["třešeň", "#6E2A14", "tresen"], ["kaštan", "#7A3518", "kastan"], ["teak", "#3A2012", "teak"], ["bezbarvý", "#E8CFA0", "bezbarvy"]], "karbolineum-olej": [["bezbarvý", "#E8CFA0", "bezbarvy"], ["cedr", "#B5642E", "cedr"], ["javor", "#E2C28A", "javor"], ["zlatý dub", "#C99A4A", "zlaty-dub"]], "superkov": [["šedý", "#8A8D8F", "sedy"], ["černý", "#1E1E1E", "cerny"], ["hnědý", "#5B3A29", "hnedy"], ["červenohnědý", "#7A2E1F", "cervenohnedy"], ["zelený", "#2F5D3A", "zeleny"]], "superkov-satin": [["hnědý (čokoládový) RAL 8017", "#45322E", "hnedy-cokoladovy-ral-8017"], ["hnědý (ořechový) RAL 8011", "#5B3A29", "hnedy-orechovy-ral-8011"], ["šedý (antracitový) RAL 7016", "#383E42", "sedy-antracitovy-ral-7016"], ["zelený (mechový) RAL 6005", "#114232", "zeleny-mechovy-ral-6005"], ["červenohnědý", "#7A2E1F", "cervenohnedy"], ["bílý RAL 9003", "#F4F4F4", "bily-ral-9003"], ["šedý (oblázkový) RAL 7032", "#B8B799", "sedy-oblazkovy-ral-7032"], ["šedý (pastelový) RAL 7040", "#9DA1AA", "sedy-pastelovy-ral-7040"]], "superfest": [["červenohnědý", "#7A2E1F", "cervenohnedy"], ["hnědý", "#5B3A29", "hnedy"], ["světle šedý", "#B5B8B1", "svetle-sedy"], ["zelený", "#2F5D3A", "zeleny"]], "ekoban-forte-plus": [["světle šedý RAL 7035", "#CBD0CC", "svetle-sedy-ral-7035"], ["tmavě šedý RAL 7045", "#91969A", "tmave-sedy-ral-7045"], ["béžový RAL 1001", "#D0B084", "bezovy-ral-1001"], ["světle zelený RAL 6021", "#89AC76", "svetle-zeleny-ral-6021"]], "izoban": [["červenohnědý", "#7A2E1F", "cervenohnedy"], ["zelený", "#2F5D3A", "zeleny"], ["šedý", "#8A8D8F", "sedy"], ["modrý", "#2B5C8A", "modry"], ["béžový RAL 1001", "#D0B084", "bezovy-ral-1001"], ["světle zelený RAL 6021", "#89AC76", "svetle-zeleny-ral-6021"], ["bílý RAL 9003", "#F4F4F4", "bily-ral-9003"], ["žlutý RAL 1023", "#F7B500", "zluty-ral-1023"], ["černý RAL 9004", "#2A2A2C", "cerny-ral-9004"]], "epoxyban": [["šedý RAL 7045", "#91969A", "sedy-ral-7045"], ["žlutý RAL 1023", "#F7B500", "zluty-ral-1023"], ["červený RAL 3000", "#AF2B1E", "cerveny-ral-3000"], ["tyrkysový RAL 6034", "#7FB5B5", "tyrkysovy-ral-6034"], ["modrý RAL 5012", "#3B83BD", "modry-ral-5012"], ["tmavě šedý RAL 7011", "#434B4D", "tmave-sedy-ral-7011"], ["světle šedý RAL 7035", "#CBD0CC", "svetle-sedy-ral-7035"], ["bílý RAL 9003", "#F4F4F4", "bily-ral-9003"], ["slonová kost RAL 1015", "#E6D2B5", "slonova-kost-ral-1015"], ["červenohnědý", "#7A2E1F", "cervenohnedy"], ["oblázkový šedý RAL 7032", "#B8B799", "oblazkovy-sedy-ral-7032"]], "aluna": [["stříbrná", "#C0C0C0", "stribrny"]], "tlumex-plast": [["černý", "#1E1E1E", "cerny"]], "tlumex-plast-plus": [["černý", "#1E1E1E", "cerny"]], "detakryl-protiplisnovy": [["sněhobílý", "#FFFFFF", "snehobily"]]};
+  window.DT=window.DT||{};window.DT.shades=D;
   function run(){
     document.querySelectorAll('.product .p a.name').forEach(function(a){
       var box=a.parentNode;if(!box||box.querySelector('.dt-cshades'))return;
@@ -795,4 +796,50 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
   var t;if(window.MutationObserver)new MutationObserver(function(){clearTimeout(t);t=setTimeout(run,150);}).observe(document.body,{childList:true,subtree:true});
+})();
+
+/* v40 filtr podle barvy (odstíny z karet seskupené do barevných rodin) + kompaktní dlouhé filtry */
+(function(){
+  var FAM=[['bila','Bílá','#F4F4F4',/bíl|sněhobíl|slonov/],['seda','Šedá a stříbrná','#8A8D8F',/šed|stříbr|antracit/],['cerna','Černá','#1E1E1E',/čern/],
+    ['hneda','Hnědá a dřevo','#8E6420',/hněd|ořech|palisandr|teak|kaštan|cedr|dub|jantar|pinie|javor/],['cervena','Červená','#9B3220',/červen|mahagon|třešeň/],
+    ['zelena','Zelená','#2F5D3A',/zelen|jedle/],['modra','Modrá a tyrkysová','#2B5C8A',/modr|tyrkys/],['zluta','Žlutá a béžová','#E3B04B',/žlut|béž/],['bezbarva','Bezbarvá','',/bezbarv/]];
+  var sel=[],H=document.documentElement;
+  (location.hash.match(/barva=([a-z,]+)/)||[,''])[1].split(',').forEach(function(k){if(k&&FAM.some(function(f){return f[0]===k;}))sel.push(k);});
+  function famOf(name){name=name.toLowerCase();if(/bezbarv/.test(name))return 'bezbarva';if(/červenohněd/.test(name))return 'cervena';for(var i=0;i<FAM.length;i++)if(FAM[i][3].test(name))return FAM[i][0];return null;}
+  function slug(card){var a=card.querySelector('a.name')||card.querySelector('a[href*="/detecha-"]');var m=a&&(a.getAttribute('href')||'').match(/\/detecha-([a-z0-9-]+)\/?$/);return m?m[1]:null;}
+  function fams(card){if(card.dtF)return card.dtF;var D=(window.DT&&window.DT.shades)||{},s=slug(card),o={};(D[s]||[]).forEach(function(x){var f=famOf(x[0]);if(f)o[f]=1;});card.dtF=o;return o;}
+  function pl(n){return n==1?'produkt':(n>=2&&n<=4?'produkty':'produktů');}
+  function apply(){var cards=[].slice.call(document.querySelectorAll('#products .product')),vis=0;
+    cards.forEach(function(c){var f=fams(c),ok=!sel.length||sel.some(function(k){return f[k];});c.classList.toggle('dt-chide',!ok);if(ok)vis++;});
+    if(sel.length)H.setAttribute('data-dtbarva',sel.join(','));else H.removeAttribute('data-dtbarva');
+    var n=sel.length?vis:null;document.querySelectorAll('.dt-count').forEach(function(e){if(n!==null){if(!e.dataset.dtOrig)e.dataset.dtOrig=e.textContent;e.textContent=n+' '+pl(n);}else if(e.dataset.dtOrig){e.textContent=e.dataset.dtOrig;delete e.dataset.dtOrig;}});
+    var sh=document.querySelector('.dt-fdf .dt-fshow');if(sh&&n!==null)sh.textContent='Zobrazit '+n+' '+pl(n);
+    var pr=document.getElementById('products'),em=document.querySelector('.dt-cempty');
+    if(pr&&sel.length&&!vis){if(!em){em=document.createElement('div');em.className='dt-cempty';em.innerHTML='<p>V této kombinaci filtrů nemáme žádný nátěr.</p><button type="button">Zrušit výběr barvy</button>';em.querySelector('button').addEventListener('click',function(){sel=[];sync();});pr.parentNode.insertBefore(em,pr);}}else if(em)em.remove();
+    var url=location.pathname+location.search+(sel.length?'#barva='+sel.join(','):'');if(location.hash!==(sel.length?'#barva='+sel.join(','):'')&&history.replaceState)history.replaceState(history.state,'',url);}
+  function sync(){document.querySelectorAll('.dt-sw').forEach(function(b){var on=sel.indexOf(b.dataset.f)>-1;b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',on?'true':'false');});apply();}
+  function build(){var f=document.getElementById('filters'),pr=document.getElementById('products');if(!f||!pr)return;
+    var cards=document.querySelectorAll('#products .product');if(!cards.length)return;
+    var cnt={};[].forEach.call(cards,function(c){var o=fams(c);for(var k in o)cnt[k]=(cnt[k]||0)+1;});
+    var key=FAM.map(function(x){return cnt[x[0]]||0;}).join('.');var old=f.querySelector('.dt-fbarva');
+    if(old&&old.dataset.k===key){apply();return;}if(old)old.remove();
+    var fs=FAM.filter(function(x){return cnt[x[0]];});if(fs.length<2){sel=[];apply();return;}
+    sel=sel.filter(function(k){return cnt[k];});
+    var h='<h4>Barva</h4><div class="dt-sws" role="group" aria-label="Filtrovat podle barvy">';
+    fs.forEach(function(x){h+='<button type="button" class="dt-sw" data-f="'+x[0]+'" aria-pressed="false"><i class="dt-swd'+(x[0]==='bezbarva'?' dt-swd-0':'')+'"'+(x[2]?' style="background:'+x[2]+'"':'')+'></i><span>'+x[1]+'</span><em>'+cnt[x[0]]+'</em></button>';});
+    h+='</div>';var el=document.createElement('div');el.className='filter-section dt-fbarva';el.dataset.k=key;el.innerHTML=h;
+    el.addEventListener('click',function(e){var b=e.target.closest('.dt-sw');if(!b)return;var k=b.dataset.f,i=sel.indexOf(k);if(i>-1)sel.splice(i,1);else sel.push(k);sync();});
+    var sl=f.querySelector('.slider-wrapper');if(sl&&sl.parentNode)sl.parentNode.insertBefore(el,sl.nextSibling);else f.insertBefore(el,f.firstChild);
+    sync();}
+  /* dlouhé seznamy filtrů: prvních 6, zbytek pod „Zobrazit další“ */
+  function more(){document.querySelectorAll('#filters fieldset').forEach(function(fs){if(fs.querySelector('.dt-fmore'))return;
+    var rows=[].filter.call(fs.children,function(d){return d.tagName==='DIV'&&d.querySelector('input[type=checkbox]');});if(rows.length<=7)return;
+    var hid=0;rows.forEach(function(r,i){if(i>=6&&!r.querySelector('input:checked')){r.classList.add('dt-fextra');hid++;}});if(!hid)return;
+    var b=document.createElement('button');b.type='button';b.className='dt-fmore';b.setAttribute('aria-expanded','false');b.textContent='Zobrazit další ('+hid+')';
+    b.addEventListener('click',function(){var o=fs.classList.toggle('dt-fopen-all');b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'Zobrazit méně':'Zobrazit další ('+hid+')';});fs.appendChild(b);});}
+  function run(){try{build();}catch(e){}try{more();}catch(e){}}
+  var t;function later(){clearTimeout(t);t=setTimeout(run,120);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+  if(window.MutationObserver)new MutationObserver(function(m){for(var i=0;i<m.length;i++){var n=m[i].target;if(n.closest&&n.closest('.dt-fbarva,.dt-count,.dt-fdf,.dt-cempty'))continue;later();return;}}).observe(document.body,{childList:true,subtree:true});
+  ['ShoptetDOMPageContentLoaded','ShoptetDOMPageMoreProductsLoaded'].forEach(function(ev){document.addEventListener(ev,later);});
 })();
