@@ -2073,7 +2073,7 @@ input[aria-invalid=true]{border-color:#B3261E!important}
   html.dt-mh #header .site-name{padding:0 0 0 12px!important;margin:0!important;flex:0 1 auto;min-width:0}
   html.dt-mh #header .site-name img{height:26px!important;width:auto!important;max-width:120px}
   html.dt-mh #header .navigation-buttons{margin-left:auto!important;position:static!important;display:flex!important;align-items:center;flex:none}
-  html.dt-mh #header .navigation-buttons>a.dt-hcall,html.dt-mh #header .navigation-buttons>a.dt-msico,html.dt-mh #header .navigation-buttons>a.dt-user,html.dt-mh #header .navigation-buttons>a.cart-count{width:44px!important;min-width:44px!important;height:48px;padding:0!important;display:flex!important;align-items:center;justify-content:center}
+  html.dt-mh #header .navigation-buttons>a.dt-hcall,html.dt-mh #header .navigation-buttons>a.dt-msico,html.dt-mh #header .navigation-buttons>a.dt-user{width:44px!important;min-width:44px!important;height:48px;padding:0!important;display:flex!important;align-items:center;justify-content:center}
   .dt-msico{color:var(--dt-ink)!important}
   html.dt-mh form.dt-msearch{display:none!important}
   html.dt-mh.dt-sopen form.dt-msearch{display:flex!important;position:fixed!important;top:56px;left:0;right:0;z-index:1003;margin:0!important;padding:10px 16px 12px!important;background:#fff;box-shadow:0 10px 24px rgba(31,42,28,.12);border-radius:0!important;border:0!important}
