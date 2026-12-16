@@ -1787,3 +1787,4 @@ form.dt-buy.dt-onreq .dt-onreq-cta{display:flex;flex-direction:column;gap:12px;p
 .dt-onreq-cta .dt-btn{justify-content:center}
 .dt-pay .dt-pay-logo{padding:0 10px!important}
 .dt-pay .dt-pay-logo svg{display:block}
+form.dt-buy.dt-onreq .add-to-cart-button,form.dt-buy.dt-onreq .quantity,form.dt-buy.dt-onreq .add-to-cart{display:none!important}
