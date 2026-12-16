@@ -1490,3 +1490,16 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
   function run(){try{var c=document.getElementById('content')||document.body;txt(c);mails();honey();tips();}catch(e){}}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('load',run);setTimeout(run,2500);setTimeout(run,5000);
 })();
+
+
+/* v121 názvy odstínů: složená slova se dělí jen v místě spojení (červeno-hnědý); stříkání do Nanášení, když ho uvádí ředidlo; cena pod názvem na mobilu */
+(function(){
+  function shades(){document.querySelectorAll('.dt-shade-n').forEach(function(e){if(e.dataset.dtSh)return;e.dataset.dtSh='1';var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT,null),n;while((n=w.nextNode())){n.nodeValue=n.nodeValue.replace(/(červeno|šedo|zeleno|modro|žluto|hnědo|černo|tmavo|světlo)(?=[a-zá-ž]{4,})/gi,'$1­');}});}
+  function spray(){var ap=document.querySelector('ul.dt-ut-ap');if(!ap||ap.dataset.dtSp)return;ap.dataset.dtSp='1';if(/stříkán/i.test(ap.textContent))return;
+    var red=[].filter.call(document.querySelectorAll('.dt-usetop .dt-ut-v, .dt-params td'),function(t){return /pro stříkání/i.test(t.textContent);})[0];if(!red)return;
+    var li=document.createElement('li');li.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 21h8V11H7z"/><path d="M9 11V8h4v3"/><path d="M13 8h3l2-2"/><path d="M19 3v.01M21 5v.01M21 1v.01"/></svg>Stříkání';ap.appendChild(li);}
+  function mprice(){if(!window.matchMedia||!matchMedia('(max-width:767px)').matches)return;if(document.querySelector('.dt-mprice'))return;var h=document.querySelector('.p-detail-inner-header');var p=document.querySelector('.dt-sbar .dt-sb-p');if(!h||!p||!p.textContent.trim())return;
+    var d=document.createElement('p');d.className='dt-mprice';d.innerHTML='<b>'+p.textContent.trim()+'</b> s DPH';h.appendChild(d);}
+  function run(){try{shades();spray();mprice();}catch(e){}}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();setTimeout(run,1200);setTimeout(run,3000);
+})();

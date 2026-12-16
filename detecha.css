@@ -2362,7 +2362,7 @@ footer .copyright,#footer .copyright,#footer .copyright *{color:#C9D3C3!importan
 .dt-swd-0{background:linear-gradient(135deg,#FAFAF7 0 42%,#DCE1D6 42% 58%,#FAFAF7 58%)!important}
 .dt-cshade{box-shadow:inset 0 0 0 1px rgba(0,0,0,.22)!important}
 /* názvy odstínů bez dělení slov */
-.dt-shade-n{hyphens:none!important;-webkit-hyphens:none!important;word-break:normal!important;overflow-wrap:normal!important}
+.dt-shade-n{hyphens:manual!important;-webkit-hyphens:manual!important;word-break:normal!important;overflow-wrap:normal!important}
 /* nadpisy a krátké texty: vyvážené zalomení, bez osamocených slov */
 h1,h2,h3,.dt-cat-t,.dt-cat-s,.p-short-description,.dt-hp p{text-wrap:pretty}
 h1,h2,h3{text-wrap:balance}
@@ -2450,3 +2450,9 @@ html.dt-noscroll,html.dt-noscroll body{overflow:hidden}
   .dt-refm{padding:0;align-items:flex-end}.dt-refm-in{border-radius:18px 18px 0 0;max-height:92vh;padding:22px 16px}
   .dt-tips{margin:40px 0 0}
 }
+/* v121 */
+.dt-mprice{margin:8px 0 0!important;font-size:16px;color:#454B43}
+.dt-mprice b{font:700 20px Ubuntu,sans-serif;color:var(--dt-ink)}
+@media (max-width:767px){form.dt-buy .dt-shade-n{font-size:14px!important}}
+/* pokladna: „ZDARMA“ normálně */
+.ordering-process .shipping-billing-table .payment-info,.ordering-process .price-free,.ordering-process [class*="free"]{text-transform:none!important}
