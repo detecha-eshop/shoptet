@@ -2000,3 +2000,9 @@ form.search-form .searchWhisperer:not(:empty){position:absolute!important;left:0
 #header .search>.searchWhisperer{position:absolute!important;left:0!important;right:0!important;top:calc(100% + 6px)!important;width:auto!important;max-width:none!important;transform:none!important;margin:0!important;padding:20px!important;border:1px solid #D3D8CF!important;border-radius:14px!important;box-shadow:0 12px 32px rgba(29,29,27,.12)!important;background:#fff!important;z-index:1000;text-align:left}
 #header .search>.searchWhisperer:empty{display:none!important}
 #header .search>.searchWhisperer{z-index:100000!important}
+.dt-emsg{margin:6px 0 0!important;font-size:14px!important;color:#B3261E}
+.dt-esug{border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--dt-green);text-decoration:underline;cursor:pointer}
+input[aria-invalid=true]{border-color:#B3261E!important}
+.dt-consent{font-size:14px!important;line-height:1.5;color:#5B6159}
+.dt-kp-band{margin-bottom:-62px;padding-bottom:118px}
+@media (max-width:767px){.dt-kp-band{padding-bottom:40px;margin-bottom:0}}

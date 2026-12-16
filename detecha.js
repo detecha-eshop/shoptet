@@ -1234,3 +1234,14 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
     document.documentElement.classList.add('dt-gal43');}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();setTimeout(run,600);
 })();
+
+/* v84 formuláře: kontrola e-mailu (musí mít doménu s koncovkou, upozorní na častý překlep) + srozumitelná věta o osobních údajích */
+(function(){
+  var RE=/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i,TYPO={'gmial.com':'gmail.com','gmai.com':'gmail.com','gmail.cz':'gmail.com','gmail.con':'gmail.com','gnail.com':'gmail.com','seznam.com':'seznam.cz','seznam.cy':'seznam.cz','sezanm.cz':'seznam.cz','email.com':'email.cz','centrum.com':'centrum.cz','post.com':'post.cz'};
+  function msg(i,t){var m=i.parentNode.querySelector('.dt-emsg');if(!t){if(m)m.remove();i.removeAttribute('aria-invalid');return;}if(!m){m=document.createElement('p');m.className='dt-emsg';m.setAttribute('role','alert');i.parentNode.appendChild(m);}m.innerHTML=t;i.setAttribute('aria-invalid','true');}
+  function check(i){var v=(i.value||'').trim();if(!v){msg(i,'');return true;}if(!RE.test(v)){msg(i,'Zkontrolujte prosím e-mail – chybí v něm zavináč nebo doména (např. jan@seznam.cz).');return false;}var d=v.split('@')[1].toLowerCase();if(TYPO[d]){var s=v.split('@')[0]+'@'+TYPO[d];msg(i,'Nemysleli jste <button type="button" class="dt-esug">'+s+'</button>?');var b=i.parentNode.querySelector('.dt-esug');if(b)b.onclick=function(){i.value=s;msg(i,'');};return true;}msg(i,'');return true;}
+  function run(){document.querySelectorAll('form input[type=email], form input[name=email]').forEach(function(i){if(i.dataset.dtE)return;i.dataset.dtE='1';i.addEventListener('blur',function(){check(i);});
+      var f=i.form;if(f)f.addEventListener('submit',function(e){if(!check(i)){e.preventDefault();e.stopImmediatePropagation();i.focus();}},true);});
+    document.querySelectorAll('form p, form .consents, form label, form div').forEach(function(p){if(p.children.length>2)return;var t=p.textContent.replace(/\s+/g,' ').trim();if(/^Vložením zprávy souhlasíte s/.test(t)){var a=p.querySelector('a');var href=a?a.getAttribute('href'):'/podminky-ochrany-osobnich-udaju/';p.innerHTML='Vaše údaje použijeme jen k vyřízení dotazu. Více v <a href="'+href+'">zásadách ochrany osobních údajů</a>.';p.classList.add('dt-consent');}});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();setTimeout(run,1200);
+})();
