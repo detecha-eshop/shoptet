@@ -1205,3 +1205,8 @@ ul.dt-mega-cat img,ul.dt-mega-cat .dt-mega-noimg{flex:none;width:64px!important;
 .dt-mega-top>.dt-mega-h{font-size:19px!important}
 .dt-mega-more{font-size:15.5px!important}
 }
+/* v22 patička – sociální sítě jako čtvercové ikony */
+.dt-follow{display:flex!important;gap:10px!important;flex-wrap:wrap}
+.dt-follow a{display:inline-flex!important;align-items:center;justify-content:center;width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;border:1px solid #4A6043!important;border-radius:10px!important;color:#E4EBDF!important;background:transparent!important;text-decoration:none!important}
+.dt-follow a:hover{background:#33432E!important;border-color:#6C8463!important;color:#fff!important}
+.dt-follow a:focus-visible{outline:3px solid #A65300;outline-offset:2px}
