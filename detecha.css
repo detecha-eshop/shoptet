@@ -1978,3 +1978,7 @@ html.dt-has-usetop .p-data-wrapper .p-short-description p{-webkit-line-clamp:2}
 .p a.image .dt-img2{object-fit:cover!important}}
 /* v81 našeptávač hledání: stejně široký jako pole hledání, zaoblený */
 #header .search-whisperer,.search-whisperer{left:0!important;right:0!important;width:100%!important;max-width:none!important;margin-top:6px!important;border:1px solid #D3D8CF!important;border-radius:14px!important;box-shadow:0 12px 32px rgba(29,29,27,.12)!important;overflow:hidden;background:#fff!important}
+/* v81 hlavní fotka na detailu vyplní celý rámeček (obrázky jsou 4:3) */
+.type-detail .p-image{padding:0!important;overflow:hidden}
+.type-detail .p-image #wrap,.type-detail .p-image a.p-main-image{width:100%}
+.type-detail .p-image a.p-main-image img{width:100%!important;height:auto!important;max-width:none!important;display:block}
