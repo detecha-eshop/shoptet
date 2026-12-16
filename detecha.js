@@ -59,13 +59,21 @@ ready(function(){
   /* Poradna: uvod, caste otazky, kontakt + perex clanku */
   if(b.classList.contains('type-posts-listing')){
     document.querySelectorAll('#newsWrapper .news-item').forEach(function(it){var d=it.querySelector('.description');if(!d)return;var a=d.querySelector('.dt-answer p');var t=(a?a.textContent:d.textContent).trim().replace(/\s+/g,' ');if(t.length>220)t=t.slice(0,217).replace(/\s\S*$/,'')+'…';d.innerHTML='<p>'+t+'</p>';});
-    if(/^\/poradna\/?$/.test(location.pathname)&&!document.querySelector('.dt-por')){
-      var nw=document.getElementById('newsWrapper');
-      if(nw){var x=document.createElement('div');x.className='dt-por';x.innerHTML='<p class="dt-por-intro">Návody krok za krokem, srovnání nátěrů a odpovědi na časté otázky k barvám a nátěrům Detecha.</p>'+
-        '<div class="dt-por-grid"><div><h2>Nejčastější otázky</h2><div class="dt-tasks"><a href="/poradna/jak-natrit-betonovou-podlahu-v-garazi/">Čím natřít podlahu v garáži?</a><a href="/barvy-na-strechy/">Jakou barvu na plechovou střechu?</a><a href="/barvy-na-kov/">Musím rez před natíráním obrousit?</a><a href="/barvy-na-drevo/">Lazura, nebo krycí barva na plot?</a></div></div>'+
-        '<div class="dt-cta"><div><h2>Zeptejte se nás</h2><p>Popište, co natíráte, a pošlete fotku. Rádi poradíme.</p></div><a class="dt-btn" href="/kontakty/">Napsat dotaz</a></div></div><h2 class="dt-por-h">Články</h2>';
-        nw.parentNode.insertBefore(x,nw);}
+    if(/^\/poradna\/?$/.test(location.pathname)&&!document.querySelector('.dt-por-head')){
+      var cw=document.getElementById('content-wrapper'),sd=document.querySelector('.sectionDescription'),h1=sd&&sd.querySelector('h1');
+      if(cw&&h1){var bc=cw.querySelector(':scope > .breadcrumbs');var band=document.createElement('div');band.className='dt-phead dt-por-head';
+        var L=document.createElement('div');L.className='dt-por-l';if(bc)L.appendChild(bc);L.appendChild(h1);
+        var oou=document.querySelector('a[href*="ochrana-osobnich"]');var oh=oou?oou.getAttribute('href'):'/ochrana-osobnich-udaju/';
+        L.insertAdjacentHTML('beforeend','<p class="dt-por-intro">Návody krok za krokem, srovnání nátěrů a odpovědi na časté otázky k barvám a nátěrům Detecha.</p><div class="dt-por-faq"><strong>Nejčastější otázky</strong><div class="dt-por-links"><a href="/poradna/jak-natrit-betonovou-podlahu-v-garazi/">Čím natřít podlahu v garáži?</a><a href="/poradna/cim-natrit-plechovou-strechu--aby-vydrzela/">Jakou barvu na plechovou střechu?</a><a href="/barvy-na-kov/">Musím rez před natíráním obrousit?</a><a href="/barvy-na-drevo/">Lazura, nebo krycí barva na plot?</a></div></div>');
+        band.appendChild(L);band.insertAdjacentHTML('beforeend','<aside class="dt-ask"><h2>Zeptejte se nás</h2><p>Popište, co natíráte, a pošlete fotku. Rádi poradíme.</p><a class="dt-btn" href="/kontakty/">Napsat dotaz</a><p class="dt-ask-s">Jak zpracováváme údaje, najdete v <a href="'+oh+'">Ochraně osobních údajů</a>.</p></aside>');
+        cw.insertBefore(band,cw.firstChild);if(sd&&!sd.textContent.trim())sd.remove();}
     }
+    document.querySelectorAll('#newsWrapper .news-item').forEach(function(it){if(it.querySelector('.dt-ni-img'))return;var a=it.querySelector('h2 a, h3 a');if(!a)return;var href=a.getAttribute('href');
+      var im=it.querySelector('img');var src=im?(im.getAttribute('data-src')||im.getAttribute('src')):DT.artImg(href);
+      var fig=document.createElement('a');fig.className='dt-ni-img'+(im?'':' is-pk');fig.href=href;fig.setAttribute('tabindex','-1');fig.setAttribute('aria-hidden','true');fig.innerHTML='<img src="'+src+'" alt="" loading="lazy">';
+      if(im)(im.closest('a')||im).remove();it.insertBefore(fig,it.firstChild);
+      var t=it.querySelector('time'),h=a.closest('h2,h3');if(t&&h)it.insertBefore(t,h);
+      var more=document.createElement('a');more.className='dt-ni-more';more.href=href;more.innerHTML='Číst dál<span class="sr-only">: '+a.textContent.trim()+'</span>';it.appendChild(more);});
   }
   var fm=document.getElementById('product-detail-form'); if(!fm) return;
   /* Odstiny jako dlazdice */
