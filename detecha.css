@@ -1788,3 +1788,8 @@ form.dt-buy.dt-onreq .dt-onreq-cta{display:flex;flex-direction:column;gap:12px;p
 .dt-pay .dt-pay-logo{padding:0 10px!important}
 .dt-pay .dt-pay-logo svg{display:block}
 form.dt-buy.dt-onreq .add-to-cart-button,form.dt-buy.dt-onreq .quantity,form.dt-buy.dt-onreq .add-to-cart{display:none!important}
+/* v64 loga plateb a dopravců v patičce */
+.dt-pay .dt-pay-l{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 9px!important;background:#fff!important;border-radius:6px}
+.dt-pay .dt-pay-l img{display:block;width:auto;max-width:none}
+.dt-pay .dt-pay-z{font-size:13px;font-weight:700;color:#BA1B02!important}
+.dt-pay .dt-pay-z img{border-radius:3px}
