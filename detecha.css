@@ -2306,3 +2306,11 @@ img.dt-fit{transition:none}
   html.dt-mh2.dt-navready #navigation{transition:transform .28s ease,visibility 0s linear .28s!important}
   html.dt-mh2.dt-navready body.navigation-window-visible #navigation{transition:transform .28s ease!important}
 }
+/* v111 formulář na Kontaktech: texty a popisky vlevo (blok formuláře zůstává na střed), souhlas pod tlačítkem */
+.dt-consent-below{margin:14px 0 0!important}
+@media (max-width:767px){
+  body.dt-kontakty .dt-kp-form>h2,body.dt-kontakty .dt-kp-form .dt-kp-intro{text-align:left!important}
+  body.dt-kontakty .dt-kp-form .dt-kp-intro{font-size:17px!important;line-height:1.55!important;margin:0 0 20px!important}
+  body.dt-kontakty .dt-kp-form label,body.dt-kontakty .dt-kp-form .form-group,body.dt-kontakty .dt-kp-form .dt-consent{text-align:left!important;justify-content:flex-start!important}
+  body.dt-kontakty .dt-kp-form label{display:block;padding-left:4px}
+}
