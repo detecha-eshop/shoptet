@@ -1146,7 +1146,8 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
   var ID={"karbolineum-extra":44,"fest-primer":47,"karbolineum-olej":50,"superkov":53,"superkov-satin":56,"superfest":59,"aluna":62,"ekoban-lak":65,"ekoban":68,"ekoban-forte":71,"ekoban-forte-plus":74,"izoban":77,"epoxyban":80,"estedien-ek-90":83,"protiskluzova-prisada":86,"tlumex-plast":89,"tlumex-plast-plus":92,"detastop":95,"detastop-koncentrat":98,"detakryl-protiplisnovy":101};
   var PP={"superkov":1,"superfest":1,"epoxyban":1};
   var M={};Object.keys(ID).forEach(function(k){M[k]=1;});
-  function cands(k){var suf=PP[k]?'---pred-a-po-natreni.jpg':'---prednosti--spotreba-a-pouziti.jpg';return [3,2,4,1,5].map(function(n){return ID[k]+'-'+n+'_detecha-'+k+suf;});}
+  var NUM={44:3,47:2,50:2,53:3,56:3,59:4,62:2,65:2,68:1,71:1,74:1,77:3,80:2,83:2,86:1,89:2,92:4,95:2,98:1,101:3};
+  function cands(k){var suf=PP[k]?'---pred-a-po-natreni.jpg':'---prednosti--spotreba-a-pouziti.jpg';return [ID[k]+'-'+NUM[ID[k]]+'_detecha-'+k+suf];}
   var BASE='https://cdn.myshoptet.com/usr/833470.myshoptet.com/user/shop/detail/';
   function run(){document.querySelectorAll('.products-block .p a.image, .products-page .p a.image').forEach(function(a){if(a.dataset.dtAlt)return;var m=(a.getAttribute('href')||'').match(/\/detecha-([a-z0-9-]+)\/?$/);if(!m||!M[m[1]])return;var img=a.querySelector('img');if(!img)return;a.dataset.dtAlt='1';
     var b=document.createElement('img');b.className='dt-img2';b.alt='';b.loading='lazy';b.setAttribute('aria-hidden','true');b.dataset.k=m[1];a.classList.add('dt-has2');a.appendChild(b);
