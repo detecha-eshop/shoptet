@@ -2691,3 +2691,12 @@ form.login-form .dt-alt{border:0}
 @media (max-width:767px){.dt-acc-tabs{width:100%}.dt-acc-tabs a{flex:1;justify-content:center}.dt-acc-new .dt-btn{width:100%;justify-content:center}}
 .dt-f-av{overflow:visible!important;width:72px!important;height:72px!important}
 .dt-f-dot{right:2px!important;bottom:2px!important;width:14px!important;height:14px!important;box-shadow:0 0 0 3px #1F2A1C!important}
+/* v133 reference – šipky jen po stranách */
+.dt-prefs-nav,.dt-prefs-bar{display:none!important}
+.dt-prefs-arr-l{right:auto!important;left:6px}
+.dt-prefs-wrap.dt-start .dt-prefs-arr-l{opacity:0;pointer-events:none}
+.dt-prefs-wrap::before{content:"";position:absolute;top:0;left:0;width:72px;height:calc(100% - 22px);background:linear-gradient(270deg,rgba(255,255,255,0),#fff 85%);pointer-events:none;z-index:1;transition:opacity .25s}
+.dt-prefs-wrap.dt-start::before{opacity:0}
+.dt-prefs-wrap::after{z-index:1}
+.dt-prefs-row{padding-bottom:4px!important}
+@media (max-width:767px){.dt-prefs-arr-l{left:4px}.dt-prefs-wrap::before{width:48px}}

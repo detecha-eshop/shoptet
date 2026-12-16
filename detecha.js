@@ -1662,3 +1662,14 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
     if(isL){var fm=c.querySelector('form.login-form');var alt=fm&&fm.querySelector('.dt-alt-reg');if(alt&&!fm.querySelector('.dt-acc-new')){var box=document.createElement('div');box.className='dt-acc-new';box.innerHTML='<h2>Nemáte u nás účet?</h2><p>V účtu uvidíte své objednávky a adresu nebudete muset vyplňovat znovu.</p><a class="dt-btn dt-btn-o" href="/registrace/">Zaregistrovat se</a>';alt.style.display='none';fm.parentNode.insertBefore(box,fm.nextSibling);}}}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('load',run);setTimeout(run,1600);
 })();
+
+/* v133 reference: jen šipky po stranách fotek (vlevo/vpravo), bez šipek v nadpisu a bez ukazatele */
+(function(){
+  function run(){var w=document.querySelector('.dt-prefs-wrap');if(!w||w.dataset.lr)return;var row=w.querySelector('.dt-prefs-row'),ar=w.querySelector('.dt-prefs-arr');if(!row||!ar)return;w.dataset.lr='1';
+    var l=document.createElement('button');l.type='button';l.className='dt-prefs-arr dt-prefs-arr-l';l.setAttribute('aria-label','Předchozí realizace');l.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';w.appendChild(l);
+    function step(){var c=row.querySelector('.dt-pref');return c?(c.getBoundingClientRect().width+parseFloat(getComputedStyle(row).columnGap||16)):row.clientWidth*.8;}
+    l.addEventListener('click',function(){row.scrollBy({left:-step()*(innerWidth<768?1:2),behavior:'smooth'});});
+    function upd(){var x=row.scrollLeft;w.classList.toggle('dt-start',x<=4);l.style.top=ar.style.top;}
+    row.addEventListener('scroll',upd,{passive:true});addEventListener('resize',function(){setTimeout(upd,50);});setTimeout(upd,700);upd();}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(run,1500);});else setTimeout(run,1500);window.addEventListener('load',function(){setTimeout(run,800);setTimeout(run,3000);});
+})();
