@@ -2045,3 +2045,7 @@ input[aria-invalid=true]{border-color:#B3261E!important}
   #navigation .menu-level-1>li>a::after{left:18px!important;right:18px!important}
 }
 @media (min-width:992px) and (max-width:1099px){#navigation .menu-level-1>li>a{padding:0 11px!important;font-size:15px!important}#navigation .menu-level-1>li>a::after{left:11px!important;right:11px!important}}
+/* v88 oprava vodorovného posunu na mobilu: řada koleček nesmí roztáhnout kartu (min-content) */
+.products-block>.product,.products-page>.product,.products-block .product,.products-page .product,.product .p,.product .p-in,.product .p-in-in{min-width:0!important}
+.dt-cshades{min-width:0!important;max-width:100%!important;width:100%}
+.products-block .p .availability.dt-av-dlv,.products-page .p .availability.dt-av-dlv{text-align:left!important;justify-content:flex-start!important;width:100%;margin-left:0!important}
