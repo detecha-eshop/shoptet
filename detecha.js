@@ -355,3 +355,30 @@ ready(function(){
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fit);else fit();
   window.addEventListener('load',fit);window.addEventListener('resize',later);document.addEventListener('ShoptetDOMPageContentLoaded',later);
 })();
+
+/* v12: Všechny produkty – rozbalovací nabídka s produkty podle kategorií (desktop i mobil) */
+(function(){
+  var CATS=[['/barvy-na-drevo/','Na dřevo'],['/barvy-na-kov/','Na kov'],['/barvy-na-strechy/','Na střechy'],['/natery-na-beton-a-podlahy/','Na beton a podlahy'],['/proti-plisnim/','Proti plísním']];
+  var KEY='dtMega1',data=null,loading=null;
+  function load(){if(data)return Promise.resolve(data);if(loading)return loading;
+    try{var c=sessionStorage.getItem(KEY);if(c){data=JSON.parse(c);return Promise.resolve(data);}}catch(e){}
+    loading=Promise.all(CATS.map(function(c){return fetch(c[0],{credentials:'same-origin'}).then(function(r){return r.text();}).then(function(t){var d=new DOMParser().parseFromString(t,'text/html');var seen={},out=[];d.querySelectorAll('.products-page .product .p a.name, .products-page .product a.name').forEach(function(a){var h=a.getAttribute('href');var n=(a.querySelector('[data-testid="productCardName"]')||a.querySelector('span')||a).textContent.replace(/\s+/g,' ').trim();if(h&&!seen[h]){seen[h]=1;out.push([h,n.replace(/^Detecha\s+/,'')]);}});return out;}).catch(function(){return [];});})).then(function(lists){data=CATS.map(function(c,i){return {u:c[0],n:c[1],p:lists[i]};});try{sessionStorage.setItem(KEY,JSON.stringify(data));}catch(e){}return data;});
+    return loading;}
+  function html(d){return '<div class="dt-mega-in">'+d.map(function(c){return '<div class="dt-mega-col"><a class="dt-mega-h" href="'+c.u+'">'+c.n+'</a><ul>'+c.p.map(function(x){return '<li><a href="'+x[0]+'">'+x[1]+'</a></li>';}).join('')+'</ul></div>';}).join('')+'</div><div class="dt-mega-foot"><a href="/vsechny-produkty/">Zobrazit všechny produkty <span aria-hidden="true">→</span></a></div>';}
+  var panel=null,trig=[];
+  function ensure(anchor){if(!panel){panel=document.createElement('div');panel.className='dt-mega';panel.id='dt-mega';panel.setAttribute('role','region');panel.setAttribute('aria-label','Všechny produkty');panel.innerHTML='<div class="dt-mega-load">Načítám produkty…</div>';}
+    if(panel.parentNode!==anchor.parentNode||panel.previousSibling!==anchor)anchor.parentNode.insertBefore(panel,anchor.nextSibling);
+    load().then(function(d){panel.innerHTML=html(d);});}
+  function close(){if(panel)panel.classList.remove('is-open');trig.forEach(function(t){t.setAttribute('aria-expanded','false');t.classList.remove('is-open');});}
+  function toggle(e,t,anchor){e.preventDefault();var open=panel&&panel.classList.contains('is-open')&&t.classList.contains('is-open');close();if(open)return;ensure(anchor);panel.classList.add('is-open');t.classList.add('is-open');t.setAttribute('aria-expanded','true');}
+  function run(){
+    var dl=document.querySelector('#navigation .menu-level-1>li.menu-item-707>a');var hb=document.querySelector('.header-bottom');
+    if(dl&&hb){dl.setAttribute('aria-expanded','false');dl.setAttribute('aria-controls','dt-mega');trig.push(dl);dl.addEventListener('click',function(e){if(window.innerWidth<1100)return;toggle(e,dl,hb);});}
+    var ch=document.querySelector('.dt-chips .dt-chip-all');var bar=document.querySelector('.dt-chips');
+    if(ch&&bar){ch.setAttribute('aria-expanded','false');ch.setAttribute('aria-controls','dt-mega');trig.push(ch);ch.addEventListener('click',function(e){if(window.innerWidth>=1100)return;toggle(e,ch,bar);});}
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+    document.addEventListener('click',function(e){if(panel&&panel.classList.contains('is-open')&&!panel.contains(e.target)&&!trig.some(function(t){return t.contains(e.target);}))close();});
+    if(trig.length)setTimeout(load,1500);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
