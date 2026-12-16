@@ -1281,3 +1281,24 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
     document.documentElement.classList.add('dt-mh');}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();setTimeout(run,800);
 })();
+
+/* v91 mobilní hlavička a menu přesně podle Denatury: nahoře pruh Doprava zdarma, pod ním Menu | logo | ikony; menu = levý panel 270 px se ztmavením, zavírá se křížkem nebo klepnutím mimo */
+(function(){
+  if(!window.matchMedia||!matchMedia('(max-width:767px)').matches)return;
+  var de=document.documentElement;
+  function hdr(){var H=document.getElementById('header');if(!H)return;var mb=document.querySelector('.dt-mbar');var h=H.offsetHeight;de.style.setProperty('--dt-mh',h+'px');
+    if(mb){mb.style.height='0px';var top=mb.getBoundingClientRect().top+window.scrollY;mb.style.height=Math.max(0,h-top)+'px';}}
+  function run(){var H=document.getElementById('header'),ms=document.querySelector('.dt-mship');if(H&&ms&&ms.parentNode!==H){H.insertBefore(ms,H.firstChild);de.classList.add('dt-mh2');}
+    var px=document.querySelector('#header .dt-burger');if(px&&!px.querySelector('.dt-burger-x')){var x=document.createElement('span');x.className='dt-burger-x';x.innerHTML='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';px.insertBefore(x,px.firstChild);}
+    if(!document.querySelector('.dt-nav-ov')){var ov=document.createElement('div');ov.className='dt-nav-ov';ov.addEventListener('click',function(){var b=document.querySelector('#header .dt-burger-orig');if(b)b.click();});document.body.appendChild(ov);}
+    var all=document.querySelector('#navigation .menu-level-1>li.menu-item-707>a');if(all&&!all.querySelector('.dt-mchev')){var c=document.createElement('span');c.className='dt-mchev';c.setAttribute('aria-hidden','true');c.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';all.appendChild(c);}
+    hdr();}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();setTimeout(run,900);window.addEventListener('load',hdr);window.addEventListener('resize',hdr);
+  /* stránka Všechny produkty: nahoře dlaždice kategorií jako Denatura (obrázek + název) */
+  function tiles(){if(!document.body.classList.contains('type-category')||!/\/vsechny-produkty\/?$/.test(location.pathname)||document.querySelector('.dt-ctiles')||!window.DT||!window.DT.megaLoad)return;
+    window.DT.megaLoad().then(function(d){if(document.querySelector('.dt-ctiles'))return;var ref=document.querySelector('.dt-sortbar, .category-header, #products, .products-page');if(!ref)return;
+      var g=document.createElement('nav');g.className='dt-ctiles';g.setAttribute('aria-label','Kategorie');
+      g.innerHTML=d.map(function(c){var im=(c.p[0]&&c.p[0][2])||'';im=im.replace(/\/(category|related|thumb|big)\//,'/detail/');return '<a href="'+c.u+'"><span class="dt-ct-i">'+(im?'<img src="'+im+'" alt="" loading="lazy">':'')+'</span><span class="dt-ct-n">'+c.n+'</span></a>';}).join('');
+      ref.parentNode.insertBefore(g,ref);});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tiles);else tiles();setTimeout(tiles,1200);
+})();
