@@ -1,5 +1,0 @@
-Fotky pozadí: Unsplash (Unsplash License, volné komerční užití)
-bg-drevo.jpg  https://unsplash.com/ (photo-1762782778316-80b05d151915)
-bg-kov.jpg    https://unsplash.com/photos/low-angle-photography-of-gray-building-rxT2WDm-peU
-bg-beton.jpg  https://unsplash.com/photos/empty-industrial-warehouse-with-polished-concrete-floor-NADTQRbS0s4
-bgr-*.jpg, pp-*.jpg: reference zákazníků z detecha.cz/reference a produktových stránek detecha.cz (vlastník Detecha, klient)
