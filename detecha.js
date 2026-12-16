@@ -1799,3 +1799,26 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
     var h=pers.querySelector('h2');if(h&&/Osobní údaje/.test(h.textContent))h.classList.add('dt-reg-hide');}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(run,50);});else setTimeout(run,50);window.addEventListener('load',run);setTimeout(run,1500);
 })();
+
+/* v147 akční ceny u variant: Shoptet u varianty ukáže jen novou cenu. Když má varianta vyplněnou Standardní cenu vyšší než prodejní,
+   doplníme přeškrtnutou cenu a štítek −X % k ceně, k tlačítkům balení, do spodní lišty a k mobilní ceně. */
+(function(){
+  function num(s){var m=String(s||'').replace(/\s| /g,'').match(/\d+(?:[.,]\d+)?/);return m?parseFloat(m[0].replace(',','.')):0;}
+  function fmt(n){return Math.round(n).toLocaleString('cs-CZ').replace(/\s/g,' ')+' Kč';}
+  function data(){var d=window.shoptet&&shoptet.variantsSplit&&shoptet.variantsSplit.necessaryVariantData;if(!d)return null;var o={},any=0;
+    Object.keys(d).forEach(function(k){var v=d[k];var p=+v.priceUnformatted||num(v.price),s=num(v.standardPrice);if(p&&s>p){o[k]={p:p,s:s,off:Math.round((1-p/s)*100)};any=1;}});return any?o:null;}
+  function run(){var D=data();if(!D)return;var f=document.getElementById('product-detail-form')||document;
+    Object.keys(D).forEach(function(k){var x=D[k];f.querySelectorAll('.price-final-holder.parameter-dependent').forEach(function(h){if(!h.classList.contains(k)||h.querySelector('.dt-was'))return;
+      h.insertAdjacentHTML('beforeend','<span class="dt-was">'+fmt(x.s)+'</span><span class="dt-off">−'+x.off+' %</span>');});});
+    var offs=Object.keys(D).map(function(k){return D[k].off;}),max=Math.max.apply(null,offs),lab='Akce '+(Math.min.apply(null,offs)<max?'až ':'')+'−'+max+'\u00a0%';
+    f.querySelectorAll('.price-final-holder.default-variant').forEach(function(h){if(h.querySelector('.dt-off'))return;h.insertAdjacentHTML('beforeend','<span class="dt-off">'+lab+'</span>');});
+    f.querySelectorAll('.dt-pack').forEach(function(b){if(!b.dataset.v||b.classList.contains('dt-pack-sale'))return;var re=new RegExp('(^|-)'+b.dataset.v.replace(/[^\w-]/g,'')+'$');var ks=Object.keys(D).filter(function(k){return re.test(k);});if(!ks.length)return;
+      b.classList.add('dt-pack-sale');var sp=b.querySelector('.dt-pack-p');if(sp&&!b.querySelector('.dt-pack-was')){var mx=Math.max.apply(null,ks.map(function(k){return D[k].off;}));sp.insertAdjacentHTML('afterend','<span class="dt-pack-was">−'+mx+' %</span>');}});
+    var mp=document.querySelector('.dt-mprice');if(mp&&!mp.querySelector('.dt-off'))mp.insertAdjacentHTML('beforeend','<span class="dt-off">'+lab+'</span>');
+    var sb=document.querySelector('.dt-sbar');if(sb)sb.classList.add('dt-sb-sale');
+    document.documentElement.classList.add('dt-has-sale');}
+  var t;function later(){clearTimeout(t);t=setTimeout(run,80);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(run,300);});else setTimeout(run,300);
+  window.addEventListener('load',function(){run();setTimeout(run,1200);});document.addEventListener('ShoptetVariantChanged',later);
+  if(window.MutationObserver)document.addEventListener('DOMContentLoaded',function(){var f=document.getElementById('product-detail-form');if(f)new MutationObserver(later).observe(f,{childList:true,subtree:true});});
+})();

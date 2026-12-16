@@ -2952,3 +2952,30 @@ body:has(.dt-porfaq) .listingControls:not(:has(a)){display:none!important}
 @media (max-width:767px){#register-form .dt-reg-grid .dt-cap{display:grid!important;grid-template-columns:auto 1fr;gap:0 12px}#register-form .dt-reg-grid .dt-cap .captcha-image img{max-width:120px;height:auto}}
 body:has(#register-form) .dt-acc-tabs{margin-bottom:16px!important}
 body:has(#register-form) .dt-acc-lead{margin-bottom:18px!important}
+/* v146 mega menu: dvě packshoty mají produkt malý a dole – zvětšit a vycentrovat, ať jsou stejně velké jako ostatní */
+.dt-mega .dt-mega-ci img[src*="detecha-karbolineum-olej"],.dt-mega-all2 .dt-mega-ti img[src*="detecha-karbolineum-olej"]{transform:scale(1.55) translateY(-16%)}
+.dt-mega .dt-mega-ci img[src*="detecha-protiskluzova-prisada"],.dt-mega-all2 .dt-mega-ti img[src*="detecha-protiskluzova-prisada"]{transform:scale(1.45) translateY(-13%)}
+/* v146 registrace: celý formulář vidět bez scrollování i na notebooku (cca 1280×720) */
+body:has(#register-form) .breadcrumbs,body:has(#register-form) .breadcrumbs-wrapper{display:none!important}
+body:has(#register-form) .dt-acc-tabs{margin:0 0 12px!important;padding:3px!important}
+body:has(#register-form) .dt-acc-tabs a{min-height:38px!important}
+body:has(#register-form) #content h1{font-size:30px!important;line-height:1.15!important;margin:0 0 6px!important}
+body:has(#register-form) .dt-acc-lead{margin:0 0 14px!important}
+#register-form .dt-reg-grid input.form-control{height:50px!important;min-height:50px!important;padding-top:20px!important;padding-bottom:4px!important}
+#register-form .dt-reg-grid .form-group{margin:0 0 10px!important}
+#register-form .dt-reg-grid .dt-pw-hint{margin:-2px 0 10px!important}
+#register-form .dt-reg-grid .dt-cap{margin:0 0 12px!important}
+#register-form .dt-reg-grid fieldset.stay-in-touch .form-group{margin:0 0 14px!important}
+#register-form .dt-reg-grid .submit-wrapper{margin:0 0 10px!important}
+#register-form .dt-reg-grid .submit-wrapper .btn{min-height:46px!important;height:46px!important;padding-top:0!important;padding-bottom:0!important}
+#register-form .dt-reg-grid .consents{margin:0 0 8px!important}
+@media (max-width:767px){body:has(#register-form) #content h1{font-size:28px!important}}
+#register-form .dt-reg-grid .smart-label-wrapper:not(.populated):not(.focused)>label{top:25px!important}
+/* v147 akční cena u varianty: přeškrtnutá standardní cena + červený štítek (stejně jako .price-standard / .price-save) */
+.p-final-price-wrapper .dt-was{margin-left:10px;color:#B3261E;text-decoration:line-through;text-decoration-thickness:1.5px;font-size:17px;font-weight:500;white-space:nowrap}
+.dt-off{display:inline-flex;align-items:center;height:26px;padding:0 10px;margin-left:8px;border-radius:13px;background:#C62828;color:#fff!important;font:700 15px/1 Ubuntu,sans-serif;vertical-align:middle;white-space:nowrap;text-decoration:none}
+.dt-pack.dt-pack-sale .dt-pack-p{color:#B3261E!important}
+.dt-pack.dt-pack-sale{position:relative;overflow:visible}
+.dt-pack .dt-pack-was{position:absolute;top:-10px;right:-6px;display:inline-flex;align-items:center;height:20px;padding:0 7px;box-shadow:0 0 0 2px #fff;border-radius:10px;background:#C62828;color:#fff;font:700 13px/1 Ubuntu,sans-serif}
+.dt-sbar.dt-sb-sale .dt-sb-p{color:#B3261E!important}
+.dt-mprice .dt-off{height:24px;font-size:14px;margin-left:8px}
