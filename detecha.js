@@ -70,7 +70,7 @@ ready(function(){
         var L=document.createElement('div');L.className='dt-por-l';if(bc)L.appendChild(bc);L.appendChild(h1);
         var oou=document.querySelector('#footer a[href*="osobnich-udaju"]');var oh=oou?oou.getAttribute('href'):'/podminky-ochrany-osobnich-udaju/';
         L.insertAdjacentHTML('beforeend','<p class="dt-por-intro">Návody krok za krokem a odpovědi na časté otázky k nátěrům Detecha.</p><div class="dt-por-faq"><strong>Nejčastější otázky</strong><div class="dt-por-links"><a href="/poradna/jak-natrit-betonovou-podlahu-v-garazi/">Čím natřít podlahu v garáži?</a><a href="/poradna/cim-natrit-plechovou-strechu--aby-vydrzela/">Jakou barvu na plechovou střechu?</a><a href="/poradna/nater-strechy-na-horach--co-vydrzi-mraz-a-vitr/">Co vydrží na střeše na horách?</a><a href="#pruvodce">Nevíte, který nátěr vybrat?</a></div></div>');
-        band.appendChild(L);band.insertAdjacentHTML('beforeend','<aside class="dt-ask"><h2>Zeptejte se nás</h2><p>Popište, co natíráte. Fotku povrchu pošlete na <a href="mailto:eshop@detecha.cz">eshop@detecha.cz</a>.</p><a class="dt-btn" href="/kontakty/#napiste-nam">Napsat dotaz</a><p class="dt-ask-s">Jak zpracováváme údaje, najdete v <a href="'+oh+'">Ochraně osobních údajů</a>.</p></aside>');
+        band.appendChild(L);band.insertAdjacentHTML('beforeend','<aside class="dt-ask"><h2>Zeptejte se nás</h2><p>Popište, co natíráte. Fotku povrchu pošlete na <a href="mailto:poradna@detecha.cz">poradna@detecha.cz</a>.</p><a class="dt-btn" href="/kontakty/#napiste-nam">Napsat dotaz</a><p class="dt-ask-s">Jak zpracováváme údaje, najdete v <a href="'+oh+'">Ochraně osobních údajů</a>.</p></aside>');
         cw.insertBefore(band,cw.firstChild);if(sd&&!sd.textContent.trim())sd.remove();}
     }
     document.querySelectorAll('#newsWrapper .news-item').forEach(function(it){if(it.querySelector('.dt-ni-img'))return;var a=it.querySelector('h2 a, h3 a');if(!a)return;var href=a.getAttribute('href');
@@ -735,7 +735,7 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
   var FAQ=[
     ['Jak rychle zboží odešlete?','Objednávky odesíláme do 3 pracovních dnů. Při nákupu od 2 500 Kč máte dopravu zdarma. Možnosti dopravy a ceny najdete na stránce <a href="/doprava-a-platba/">Doprava a platba</a>.'],
     ['Kolik barvy potřebuji?','Na stránce každého produktu je kalkulačka spotřeby. Zadáte plochu a počet vrstev a ukáže vám, jaké balení koupit. Na savém nebo starém podkladu počítejte s větší spotřebou.'],
-    ['Jakou barvu zvolit na můj povrch?','Napište nám, co natíráte. Fotku povrchu můžete poslat na eshop@detecha.cz. Poradíme vám konkrétní nátěr i postup. Návody krok za krokem najdete také v <a href="/poradna/">Poradně</a>.'],
+    ['Jakou barvu zvolit na můj povrch?','Napište nám, co natíráte. Fotku povrchu můžete poslat na poradna@detecha.cz. Poradíme vám konkrétní nátěr i postup. Návody krok za krokem najdete také v <a href="/poradna/">Poradně</a>.'],
     ['Kde najdu technický a bezpečnostní list?','U každého produktu v záložce <strong>Ke stažení</strong>. Najdete tam technický list, bezpečnostní list a další dokumenty ke stažení v PDF.'],
     ['Jak můžu vrátit zboží?','Nepoužité zboží můžete vrátit do 14 dnů od převzetí bez udání důvodu. Postup a formulář najdete na stránce <a href="/odstoupeni-od-smlouvy/">Odstoupení od smlouvy</a>.']
   ];
@@ -1074,7 +1074,7 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();setTimeout(run,800);})();
 
 /* v50 články: výzva k fotce podle reality formuláře */
-(function(){function run(){document.querySelectorAll('.dt-art .dt-cta p').forEach(function(p){if(/^Pošlete nám fotku/.test(p.textContent.trim()))p.textContent='Napište nám, co natíráte. Fotku můžete poslat na eshop@detecha.cz.';});document.querySelectorAll('.dt-art .dt-cta a[href="/kontakty/"]').forEach(function(a){a.setAttribute('href','/kontakty/#napiste-nam');});}
+(function(){function run(){document.querySelectorAll('.dt-art .dt-cta p').forEach(function(p){if(/^Pošlete nám fotku/.test(p.textContent.trim()))p.textContent='Napište nám, co natíráte. Fotku můžete poslat na poradna@detecha.cz.';});document.querySelectorAll('.dt-art .dt-cta a[href="/kontakty/"]').forEach(function(a){a.setAttribute('href','/kontakty/#napiste-nam');});}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();
 
 /* v50b karty: název produktu do vlastního prvku, aby šel zarovnat (2 řádky) */
@@ -1375,7 +1375,7 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
    ['Můžu Karbolineum extra natřít na starý nátěr?','Ano, pokud se původní nátěr neloupe. Problém dělají laky a silnovrstvé lazury, které tvoří odlupující se film. Povrch lehce přebruste. Karbolineum extra je tenkovrstvá lazura, takže podklad úplně nepřekryje – výsledný vzhled ovlivní předchozí nátěr, savost i zešednutí dřeva. Lépe sjednocují tmavší odstíny.'],
    ['Musím ho ředit, třeba na šindelovou střechu?','Ne. Karbolineum extra je připravené k použití a neředí se – vyjetým olejem už vůbec ne. Plně odpovídá požadavkům na nátěr dřevěných šindelů.'],
    ['Proč zůstala po druhé vrstvě lesklá místa?','Kde je dřevo méně savé, zůstane na povrchu víc nátěru. Dřevo před natíráním přebruste (sjednotíte savost) a druhou vrstvu nanášejte jen tam, kde dřevo nátěr ještě přijímá. Dokud nátěr nezaschne, přebytek zlehka setřete štětcem nebo látkou, která nepouští vlákna.'],
-   ['Proč Karbolineum extra tak výrazně voní?','Vůni dávají organická rozpouštědla, která dopraví ochranné látky hluboko do dřeva. Při natírání dobře větrejte. Jakmile nátěr zcela zaschne, vůně odezní.'],
+   ['Proč je Karbolineum extra tak výrazně cítit?','Vůni dávají organická rozpouštědla, která dopraví ochranné látky hluboko do dřeva. Při natírání dobře větrejte. Jakmile nátěr zcela zaschne, vůně odezní.'],
    ['Můžu s ním natírat uvnitř, například parkety?','Můžete, ale počítejte s tím, že jde o syntetický nátěr. Dokud se neodpaří rozpouštědla, je cítit – uvnitř i několik dní. Po druhé vrstvě déle dosychá, takže se po podlaze nějakou dobu nebude chodit.'],
    ['Hodí se na nová dřevěná okna?','Ano. Na nové, neošetřené dřevo naneste 2 vrstvy. Vlhkost dřeva by neměla přesáhnout 15 %.'],
    ['Můžu ho použít na OSB desky?','Ano. Počítejte ale s tím, že jde o tenkovrstvou lazuru, ne o krycí barvu.'],
@@ -1471,4 +1471,22 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
     try{var ld={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[].map.call(r.querySelectorAll('details'),function(d){return {"@type":"Question","name":d.querySelector('summary').textContent,"acceptedAnswer":{"@type":"Answer","text":d.querySelector('p').textContent}};})};document.querySelectorAll('script[data-dt-faq]').forEach(function(x){x.remove();});var sc=document.createElement('script');sc.type='application/ld+json';sc.setAttribute('data-dt-faq','1');sc.textContent=JSON.stringify(ld);document.head.appendChild(sc);}catch(e){}}
   function go(){fetch(base.replace(/\/$/,'')+'/data/pdp.json').then(function(r){return r.json();}).then(function(d){var p=d[slug];if(!p)return;try{refs(p.refs);}catch(e){}try{faq(p.faq);}catch(e){}try{tips(p.tips);}catch(e){}}).catch(function(){});}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(go,900);});else setTimeout(go,900);
+})();
+
+
+/* v120 textové opravy na webu (do doby, než se opraví ve zdrojových textech v administraci) + poradna@ pro odborné dotazy */
+(function(){
+  var FIX=[[/kotvící/g,'kotvicí'],[/tlumícími/g,'tlumicími'],[/\bchlór/g,'chlor'],[/na vlhký poklad/g,'na vlhký podklad'],
+    [/Non-Slip efekt eliminuje hluk z pneumatik[^.]*\./g,'Zdrsněný povrch snižuje hluk pneumatik při parkování.'],
+    [/Vsyp je možné použít do epoxidových, syntetických polyuretanových/g,'Přísadu lze použít do epoxidových, syntetických, polyuretanových'],
+    [/Plechová střešní krytiny/g,'Plechová střešní krytina'],
+    [/Kam auto zanáší vodu a sníh, je vhodnější Izoban/g,'Kam auto zanáší vodu, sníh a posypovou sůl, je vhodnější Epoxyban'],
+    [/předáme Detechu\b/g,'předáme výrobci Detecha'],[/(\d{1,2})\.(\d{1,2})\.(\d{4})/g,'$1. $2. $3']];
+  function txt(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,a=[];while((n=w.nextNode()))a.push(n);a.forEach(function(n){var v=n.nodeValue,o=v;FIX.forEach(function(f){v=v.replace(f[0],f[1]);});if(v!==o)n.nodeValue=v;});}
+  function mails(){var b=document.body;var art=b.classList.contains('type-post')||b.classList.contains('type-blog')||/\/poradna\//.test(location.pathname);
+    document.querySelectorAll('a[href^="mailto:eshop@detecha.cz"]').forEach(function(a){var ctx=(a.closest('p,li,div')||a).textContent;if(art||/fotk|odborn|poradí|natíráte|dotaz k nátěr/i.test(ctx)){a.href='mailto:poradna@detecha.cz';if(/eshop@detecha\.cz/.test(a.textContent))a.textContent='poradna@detecha.cz';}});}
+  function honey(){document.querySelectorAll('form .sr-only').forEach(function(s){s.setAttribute('aria-hidden','true');});}
+  function tips(){var seen={};document.querySelectorAll('.dt-tipc strong').forEach(function(s){var t=s.textContent.trim();if(seen[t]&&/vlhký podklad|vlhký poklad/.test(s.parentNode.textContent))s.textContent='Aplikujte na vlhký podklad';seen[t]=1;});}
+  function run(){try{var c=document.getElementById('content')||document.body;txt(c);mails();honey();tips();}catch(e){}}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('load',run);setTimeout(run,2500);setTimeout(run,5000);
 })();
