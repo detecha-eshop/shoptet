@@ -287,6 +287,8 @@ ready(function(){
     f.innerHTML='<input type="hidden" name="language" value="cs"><input type="search" name="string" placeholder="Hledejte produkt nebo povrch" aria-label="Hledat v obchodě" required><button type="submit">Hledat</button>';
     b.parentNode.replaceChild(f,b);}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+  ['ShoptetDOMPageContentLoaded','ShoptetDOMCartContentLoaded','ShoptetCartUpdated'].forEach(function(ev){document.addEventListener(ev,function(){setTimeout(run,50);});});
+  if(window.MutationObserver&&document.body&&/\/kosik\//.test(location.pathname)){var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(run,80);}).observe(document.getElementById('content')||document.body,{childList:true,subtree:true});}
 })();
 
 /* v11: detail produktu podle návrhu (mobil i desktop) + aktivní položka menu + videa */
