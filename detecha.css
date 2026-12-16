@@ -2829,3 +2829,4 @@ form.login-form .dt-alt{border:0}
 /* Poradna: menší mezera mezi návody a dotazy */
 body:has(.dt-porfaq) .listingControls:not(:has(a)){display:none!important}
 .dt-porfaq.dt-faq2{margin-top:56px!important}
+.dt-kp-band{margin-top:12px!important}
