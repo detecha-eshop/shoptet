@@ -542,7 +542,7 @@ window.DT=DT;
     side.querySelector('.dt-rsum-add').addEventListener('click',function(){var f=rt.querySelector('#rate-form');if(f){f.classList.remove('js-hidden');f.style.display='block';var i=f.querySelector('input:not([type=hidden])');f.scrollIntoView({behavior:'smooth',block:'start'});if(i)setTimeout(function(){i.focus({preventScroll:true});},400);}});
     var mh=document.querySelector('.p-detail-inner-header-mobile');var fl=document.querySelector('.p-detail-inner-header .dt-pflags');
     if(mh&&!mh.querySelector('.dt-pflags')&&fl)mh.insertBefore(fl.cloneNode(true),mh.firstChild);
-    [document.querySelector('.p-detail-inner-header'),mh].forEach(function(hd){if(hd&&!hd.querySelector('.dt-rlink')){var r=document.createElement('a');r.className='dt-rlink';r.href='#ratingTab';r.textContent=n?('Hodnocení ('+n+') · Napsat hodnocení'):'Zatím bez hodnocení · Napsat hodnocení';
+    [document.querySelector('.p-detail-inner-header'),mh].forEach(function(hd){if(hd&&!hd.querySelector('.dt-rlink')){var r=document.createElement('a');r.className='dt-rlink';r.href='#ratingTab';r.textContent=n?('Hodnocení ('+n+') · Napsat hodnocení'):'Napsat hodnocení';if(!n)r.classList.add('dt-rlink-0');
       var sub=hd.querySelector('.dt-appendix, .p-appendix, h1 + *');hd.appendChild(r);
       r.addEventListener('click',function(e){e.preventDefault();var acc=a.closest('.shp-accordion');if(!acc||!acc.classList.contains('active'))a.click();var tb=document.getElementById('p-detail-tabs')||acc;if(tb)setTimeout(function(){window.scrollTo({top:tb.getBoundingClientRect().top+scrollY-12,behavior:'smooth'});},acc?700:0);setTimeout(function(){var bb=rt.querySelector('.dt-rsum-add');if(bb)bb.click();},acc?900:500);});}});}
   function rel(){document.querySelectorAll('.dt-relband .products-block').forEach(function(pb){var seen={};[].slice.call(pb.children).forEach(function(it){var a=it.querySelector('a[href]');var k=a?a.getAttribute('href'):'';if(!k)return;if(seen[k])it.remove();else seen[k]=1;});});}
@@ -1195,7 +1195,12 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
       if(/^(Spotřeba|Ředidlo)$/.test(th)){h+='<span class="dt-usetop-l">'+th+'</span><div class="dt-ut-v">'+td.innerHTML+'</div>';tr.classList.add('dt-moved-top');}
       else if(th==='Nanášení'){var it=[].map.call(td.querySelectorAll('.dt-apply-i'),function(i){return '<li>'+i.innerHTML+'</li>';}).join('');if(it){h+='<span class="dt-usetop-l">Nanášení</span><ul class="dt-ut-ap">'+it+'</ul>';tr.classList.add('dt-moved-top');}}});
     if(h){d.insertAdjacentHTML('beforeend',h);var k=tab.closest('.dt-keys');if(k&&!tab.querySelector('tr:not(.dt-moved-top)'))k.classList.add('dt-keys-empty');}}
-  function go(){run();rows();}
+  /* v82 pořadí: název → krátký popis (+ Více o produktu · Napsat hodnocení) → Použití/Spotřeba/Ředidlo/Nanášení */
+  function order(){var w=document.querySelector('.p-data-wrapper');if(!w)return;var d=w.querySelector('.dt-usetop'),sd=w.querySelector('.p-short-description');
+    if(d&&sd&&sd.nextElementSibling!==d)sd.parentNode.insertBefore(d,sd.nextSibling);
+    var more=sd&&sd.querySelector('.dt-more-desc'),r0=document.querySelector('.p-detail-inner-header .dt-rlink-0');
+    if(more&&r0&&!more.parentNode.querySelector(':scope > .dt-rlink-0')){var row=more.parentNode.querySelector('.dt-more-row');if(!row){row=document.createElement('div');row.className='dt-more-row';more.parentNode.insertBefore(row,more);row.appendChild(more);}var sep=document.createElement('span');sep.className='dt-more-sep';sep.textContent='·';row.appendChild(sep);row.appendChild(r0);}}
+  function go(){run();rows();order();}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();setTimeout(go,800);setTimeout(go,1800);
 })();
 

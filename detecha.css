@@ -1986,3 +1986,13 @@ html.dt-has-usetop .p-data-wrapper .p-short-description p{-webkit-line-clamp:2}
 /* v81e našeptávač (Shoptet .searchWhisperer) přesně pod polem hledání */
 form.search-form{position:relative}
 form.search-form .searchWhisperer:not(:empty){position:absolute!important;left:0!important;right:0!important;top:calc(100% + 6px)!important;width:auto!important;max-width:none!important;transform:none!important;margin:0!important;padding:20px!important;border:1px solid #D3D8CF!important;border-radius:14px!important;box-shadow:0 12px 32px rgba(29,29,27,.12)!important;background:#fff!important;z-index:1000;text-align:left}
+/* v82 horní část detailu: těsnější název + podnázev, popis nad parametry, vzdušnější parametry */
+.p-detail-inner-header h1{margin-bottom:0!important}
+.p-detail-inner-header .product-appendix{margin-top:6px!important}
+.p-detail-inner-header-mobile .dt-rlink-0{display:none!important}
+.p-data-wrapper .p-short-description{margin-top:18px!important}
+.dt-more-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:6px}
+.dt-more-row .dt-more-desc{margin:0!important}
+.dt-more-row .dt-rlink{margin:0!important;min-height:0;font-size:15px}
+.dt-more-sep{color:#A3A99E}
+.dt-usetop{margin:20px 0 22px!important;row-gap:14px!important}
