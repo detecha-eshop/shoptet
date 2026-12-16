@@ -767,3 +767,11 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
+/* v34 e-mail: když počítač nemá nastavený poštovní program, kliknutí na e-mail nic neudělá – proto adresu zároveň zkopírujeme a dáme vědět */
+(function(){
+  var t;function toast(msg){var el=document.querySelector('.dt-toast');if(!el){el=document.createElement('div');el.className='dt-toast';el.setAttribute('role','status');el.setAttribute('aria-live','polite');document.body.appendChild(el);}
+    el.textContent=msg;el.classList.add('is-on');clearTimeout(t);t=setTimeout(function(){el.classList.remove('is-on');},4500);}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="mailto:"]');if(!a)return;var mail=a.getAttribute('href').replace(/^mailto:/,'').split('?')[0];
+    try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(mail).then(function(){toast('E-mail '+mail+' jsme zkopírovali. Pokud se neotevřela vaše pošta, stačí ho vložit do nové zprávy.');},function(){});}}catch(err){}
+  });
+})();

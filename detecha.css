@@ -1461,3 +1461,6 @@ a[href^="tel:"],a[href^="mailto:"],a[href^="tel:"]:hover,a[href^="mailto:"]:hove
 .dt-kp-f textarea.form-control{min-height:132px}
 .dt-kp-f .consents{margin:4px 0 16px!important}
 .dt-kp-formbox{padding:24px 24px 26px}
+/* v34 oznámení o zkopírování e-mailu */
+.dt-toast{position:fixed;left:50%;bottom:24px;z-index:10050;max-width:min(520px,calc(100vw - 32px));padding:14px 18px;border-radius:12px;background:#1F2A1C;color:#fff;font-size:15px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.2);transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.dt-toast.is-on{opacity:1;transform:translate(-50%,0)}
