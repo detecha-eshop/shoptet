@@ -1721,3 +1721,9 @@ form.dt-buy.dt-novar .p-to-cart-block{border-top:0!important;padding-top:0!impor
   .cart-table td.p-total .remove-item{margin-left:8px}
   .cart-table .show-related{font-size:14px!important}
 }
+@media (max-width:767px){
+  .cart-table tr.removeable>td.p-price.p-cell{display:none!important}
+  .cart-table tr.removeable>td.p-total{min-width:max-content!important;white-space:nowrap}
+  .cart-table tr.removeable>td.p-availability.p-cell{display:block!important}
+  .ordering-process #content-wrapper,.ordering-process .content-wrapper-in{padding-left:0!important;padding-right:0!important}
+}
