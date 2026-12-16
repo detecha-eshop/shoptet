@@ -801,12 +801,21 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
       var m=(a.getAttribute('href')||'').match(/\/detecha-([a-z0-9-]+)\/?$/);if(!m||!D[m[1]])return;var L=D[m[1]],mob=window.innerWidth<768,st=mob?27:30,cw=box.clientWidth,cs=getComputedStyle(box);cw-=(parseFloat(cs.paddingLeft)||0)+(parseFloat(cs.paddingRight)||0);var max=cw>80?Math.max(3,Math.floor((cw+(mob?5:6))/st)):(mob?6:9),h='';
       L.slice(0,L.length>max?max-1:max).forEach(function(s){var img=m[1]==='karbolineum-extra'?'url(/user/documents/upload/odstiny/detecha-'+m[1]+'/'+s[2]+'.jpg) center/cover,':'';var bg=(!img&&/bezbarv|transparent/.test(s[0]))?'repeating-conic-gradient(#DCDCD4 0 25%,#fff 0 50%) 0 0/8px 8px':img+s[1];h+='<span class="dt-cshade" title="'+s[0]+'" style="background:'+bg+'"></span>';});
       if(L.length>max)h+='<span class="dt-cshade-more">+'+(L.length-max+1)+'</span>';
-      var d=document.createElement('div');d.className='dt-cshades';d.setAttribute('aria-label','Odstíny: '+L.map(function(s){return s[0];}).join(', '));d.innerHTML=h;
+      var d=document.createElement('div');d.className='dt-cshades';d.setAttribute('aria-label','Odstíny: '+L.map(function(s){return s[0];}).join(', '));d.innerHTML=h;d.setAttribute('data-n',L.length);
       var info=box.querySelector('.dt-cinfo');(info||a).insertAdjacentElement('afterend',d);
     });
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
-  var t;if(window.MutationObserver)new MutationObserver(function(){clearTimeout(t);t=setTimeout(run,150);}).observe(document.body,{childList:true,subtree:true});
+  function fit(d){if(!d.clientWidth)return;var dots=[].slice.call(d.querySelectorAll('.dt-cshade')),n=+d.getAttribute('data-n')||dots.length,more=d.querySelector('.dt-cshade-more');
+    dots.forEach(function(x){x.style.display='';});if(more)more.parentNode.removeChild(more);
+    if(dots.length===n&&d.scrollWidth<=d.clientWidth+1)return;
+    more=document.createElement('span');more.className='dt-cshade-more';d.appendChild(more);
+    var shown=dots.length;if(shown===n){shown--;dots[shown].style.display='none';}
+    while(shown>1){more.textContent='+'+(n-shown);if(d.scrollWidth<=d.clientWidth+1)break;shown--;dots[shown].style.display='none';}}
+  function fitAll(){document.querySelectorAll('.dt-cshades').forEach(fit);}
+  function go(){run();fitAll();}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+  window.addEventListener('load',fitAll);var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(fitAll,150);});
+  var t;if(window.MutationObserver)new MutationObserver(function(ms){for(var k=0;k<ms.length;k++){var g=ms[k].target;if(!(g.closest&&g.closest('.dt-cshades'))){clearTimeout(t);t=setTimeout(go,150);return;}}}).observe(document.body,{childList:true,subtree:true});
 })();
 
 /* v40 filtr podle barvy (odstíny z karet seskupené do barevných rodin) + kompaktní dlouhé filtry */

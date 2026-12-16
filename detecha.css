@@ -1931,3 +1931,5 @@ html.dt-has-usetop .p-data-wrapper .p-short-description p{-webkit-line-clamp:2}
 /* v72 hover: infografika / před-po přes celou plochu obrázku */
 .p a.image .dt-img2{background:#F5F4EF!important;object-fit:contain}
 .p a.image .dt-img2{left:0!important;top:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;transform:none!important}
+/* v73 zarovnání: benefity na titulce lícují s textem nad nimi */
+@media (min-width:768px){.position--benefitHomepage .benefitBanner__item{padding-left:0!important;padding-right:16px!important}}
