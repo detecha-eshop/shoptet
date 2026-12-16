@@ -2172,3 +2172,6 @@ input[aria-invalid=true]{border-color:#B3261E!important}
   html.dt-mh2 body.navigation-window-visible .dt-nav-ov{opacity:1;visibility:visible;transition:opacity .25s ease}
   html body #navigation a.dt-mcall,html body #navigation a.dt-mcall b,html body #navigation a.dt-mcall small{text-decoration:none!important;border:0!important;box-shadow:none!important}
 }
+/* v97 mobil: stránka se nenechá „přetáhnout“ dolů ani do stran (pružení a pull-to-refresh) */
+html,body{overscroll-behavior:none}
+@media (max-width:767px){html,body{overflow-x:hidden}}
