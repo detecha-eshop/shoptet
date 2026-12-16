@@ -1433,3 +1433,8 @@ a[href^="tel:"],a[href^="mailto:"],a[href^="tel:"]:hover,a[href^="mailto:"]:hove
 .dt-kp-co{padding:20px}
 .dt-kp h2{font-size:23px!important}
 }
+.dt-kp .dt-kp-lab2{margin-top:28px!important}
+.dt-kp .dt-kp-lab{margin-bottom:12px!important}
+.dt-kp .dt-kp-lead{margin-bottom:28px!important}
+.dt-kp-faq.dt-faq{margin:0!important;padding:0!important;border:0!important;background:none!important;max-width:none!important}
+.dt-kp-faq.dt-faq h2{margin:0 0 8px!important;padding:0!important}
