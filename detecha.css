@@ -1590,7 +1590,7 @@ ul.dt-mega-cat img{padding:3px!important}
 .extra.delivery .price-range>div{background:var(--dt-green)!important;border-radius:99px!important;height:100%!important;min-width:8px}
 /* v46 průvodce výběrem */
 .dt-cta-btns{display:flex;flex-wrap:wrap;gap:10px}
-.dt-ghost{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:1px solid var(--dt-line,#E3E6E1);border-radius:8px;background:#fff;color:var(--dt-ink)!important;font-weight:600;text-decoration:none!important}
+.dt-cta-btns .dt-ghost{justify-content:center}
 .dt-wz{position:fixed;inset:0;z-index:10050;display:flex;align-items:center;justify-content:center;padding:24px}
 .dt-wz[hidden]{display:none}
 .dt-wz-bg{position:absolute;inset:0;background:rgba(29,29,27,.55)}
