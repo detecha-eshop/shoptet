@@ -1015,3 +1015,7 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
 /* v50 články: výzva k fotce podle reality formuláře */
 (function(){function run(){document.querySelectorAll('.dt-art .dt-cta p').forEach(function(p){if(/^Pošlete nám fotku/.test(p.textContent.trim()))p.textContent='Napište nám, co natíráte. Fotku můžete poslat na eshop@detecha.cz.';});document.querySelectorAll('.dt-art .dt-cta a[href="/kontakty/"]').forEach(function(a){a.setAttribute('href','/kontakty/#napiste-nam');});}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();
+
+/* v50b karty: název produktu do vlastního prvku, aby šel zarovnat (2 řádky) */
+(function(){function run(){document.querySelectorAll('.products-page .p a.name > span, #products .p a.name > span').forEach(function(sp){if(sp.querySelector('.dt-cname'))return;var t=sp.firstChild;if(!t||t.nodeType!==3||!t.nodeValue.trim())return;var b=document.createElement('span');b.className='dt-cname';b.textContent=t.nodeValue.trim();sp.replaceChild(b,t);});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();var t;if(window.MutationObserver)new MutationObserver(function(){clearTimeout(t);t=setTimeout(run,120);}).observe(document.body,{childList:true,subtree:true});})();

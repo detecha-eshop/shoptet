@@ -1693,10 +1693,10 @@ form.dt-buy.dt-novar .p-to-cart-block{border-top:0!important;padding-top:0!impor
 .dt-prodcard-e{font-size:13px!important}
 @media (max-width:767px){.dt-art table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}.dt-art table th,.dt-art table td{min-width:120px}}
 .products-page .p .name,.products-block .p .name{display:block}
-.products-page .p [data-testid="productCardName"]{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}
 .products-page .p .product-appendix{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
 .dt-utags{max-height:28px;overflow:hidden}
 #filters .noUi-handle,#filters .ui-slider-handle,#filters [class*="slider"] [class*="handle"]{width:20px!important;height:20px!important;border-radius:50%!important;background:#fff!important;border:2px solid var(--dt-green)!important;box-shadow:0 1px 4px rgba(0,0,0,.2)!important}
 .dt-sw:focus-visible{outline-offset:-2px!important}
 .type-category #content-wrapper,.type-category .content-wrapper-in{padding-bottom:64px}
 @media (max-width:767px){.type-category #content-wrapper,.type-category .content-wrapper-in{padding-bottom:40px}}
+.p a.name .dt-cname{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
