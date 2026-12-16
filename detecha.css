@@ -280,3 +280,9 @@ a{color:var(--dt-green)}
 .type-page [itemprop="about"] ul li{list-style:disc}
 .type-page [itemprop="about"] ul li::before{content:none!important;display:none!important}
 .type-page [itemprop="about"] ol.dt-steps{margin:8px 0 20px}
+/* v7 filtry v kategorii vzdy rozbalene (navrh), bez filtru Znacky */
+#category-filter-hover{display:block!important;position:static!important;opacity:1!important;visibility:visible!important;height:auto!important}
+#filters .filter-section-button{display:none!important}
+#filters #manufacturer-filter{display:none!important}
+#filters .filter-section h4{font-size:16px;font-weight:700;margin:18px 0 8px}
+#filters .filter-section label{font-size:15px}
