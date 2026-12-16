@@ -1871,3 +1871,12 @@ form.dt-buy.dt-onreq .add-to-cart-button,form.dt-buy.dt-onreq .quantity,form.dt-
   #navigation .menu-level-1>li.menu-item-707>a.is-open b::after{transform:rotate(180deg)}
   #navigation .menu-level-1>li.menu-item-707::after{display:none!important}
 }
+/* v70 NÁVRH slib doručení */
+.dt-dlv{display:flex;align-items:flex-start;gap:12px;margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#EEF3EA;color:var(--dt-ink)}
+.dt-dlv-i{flex:none;display:flex;width:36px;height:36px;align-items:center;justify-content:center;border-radius:50%;background:#fff;color:var(--dt-green)}
+.dt-dlv-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.dt-dlv-t b{font-size:16px;font-weight:700;line-height:1.3}
+.dt-dlv-t b em{font-style:normal;color:var(--dt-green)}
+.dt-dlv-t>span{font-size:14px;line-height:1.4;color:#454B43}
+.dt-dlv+.dt-trust,.dt-dlv~.dt-trust{border-top:0!important;padding-top:4px!important}
+.product .p .availability.dt-av-dlv,.product .p .availability.dt-av-dlv span{color:#2C6B2F!important;font-weight:600}

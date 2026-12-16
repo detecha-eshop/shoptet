@@ -1134,3 +1134,33 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
   var t;if(window.MutationObserver)new MutationObserver(function(){clearTimeout(t);t=setTimeout(run,200);}).observe(document.body,{childList:true,subtree:true});
 })();
+/* v70 NÁVRH: slib doručení (Objednejte do 12:00 – odešleme dnes; doručení u vás v …). Hodnoty potvrdí Kvadrant. Vypnout: DLV.on=false */
+(function(){
+  var DLV={on:true,cut:12,transit:1};
+  if(!DLV.on)return;
+  var HOL=['1-1','5-1','5-8','7-5','7-6','9-28','10-28','11-17','12-24','12-25','12-26','2026-4-3','2026-4-6','2027-3-26','2027-3-29','2028-4-14','2028-4-17'];
+  function hol(d){var k=(d.getMonth()+1)+'-'+d.getDate();return HOL.indexOf(k)>=0||HOL.indexOf(d.getFullYear()+'-'+k)>=0;}
+  function work(d){var w=d.getDay();return w>0&&w<6&&!hol(d);}
+  function next(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);while(!work(x))x.setDate(x.getDate()+1);return x;}
+  var DN=['neděle','pondělí','úterý','středa','čtvrtek','pátek','sobota'],DV=['v neděli','v pondělí','v úterý','ve středu','ve čtvrtek','v pátek','v sobotu'],DS=['ne','po','út','st','čt','pá','so'];
+  function same(a,b){return a.toDateString()===b.toDateString();}
+  function calc(){var n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate());var today=work(t)&&n.getHours()<DLV.cut;var ship=today?t:next(t);var del=ship;for(var i=0;i<DLV.transit;i++)del=next(del);
+    var left=today?(DLV.cut*60-(n.getHours()*60+n.getMinutes())):0;return {n:n,t:t,today:today,ship:ship,del:del,left:left};}
+  function dstr(d,t){var tm=new Date(t.getFullYear(),t.getMonth(),t.getDate()+1);if(same(d,tm))return 'zítra';return DV[d.getDay()]+' '+d.getDate()+'. '+(d.getMonth()+1)+'.';}
+  function sstr(d,t){if(same(d,t))return 'ještě dnes';var tm=new Date(t.getFullYear(),t.getMonth(),t.getDate()+1);if(same(d,tm))return 'zítra';return DV[d.getDay()]+' '+d.getDate()+'. '+(d.getMonth()+1)+'.';}
+  function lft(m){var h=Math.floor(m/60),mm=m%60;return (h?h+' h ':'')+mm+' min';}
+  var TR='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7"/><circle cx="7" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></svg>';
+  function pdp(){var f=document.getElementById('product-detail-form');if(!f||f.classList.contains('dt-onreq'))return;var c=calc();
+    var box=f.querySelector('.dt-dlv');if(!box){var b=f.querySelector('.p-to-cart-block');if(!b)return;box=document.createElement('div');box.className='dt-dlv';box.setAttribute('aria-live','polite');b.parentNode.insertBefore(box,b.nextSibling);}
+    var tr=f.querySelector('.dt-trust');if(tr&&box.nextElementSibling!==tr)tr.parentNode.insertBefore(box,tr);
+    var top='Doručení u vás <em>'+dstr(c.del,c.t)+'</em>';
+    var sub=c.today?'Objednejte do '+DLV.cut+':00 (zbývá '+lft(c.left)+') a odešleme ještě dnes.':'Objednáte-li teď, odešleme '+sstr(c.ship,c.t)+'.';
+    box.innerHTML='<span class="dt-dlv-i">'+TR+'</span><span class="dt-dlv-t"><b>'+top+'</b><span>'+sub+' Doručuje PPL, Zásilkovna obvykle o den později.</span></span>';
+    var al=f.querySelector('.availability-label');if(al&&!al.dataset.dtOrig){al.dataset.dtOrig=al.textContent;}if(al&&/Odesíláme/.test(al.textContent))al.textContent='Skladem';}
+  function cards(){var c=calc();var s='Skladem · u vás '+(dstr(c.del,c.t)==='zítra'?'zítra':DS[c.del.getDay()]+' '+c.del.getDate()+'. '+(c.del.getMonth()+1)+'.');
+    document.querySelectorAll('.product .p .availability').forEach(function(a){if(!/Odesíláme|Skladem/.test(a.textContent))return;var sp=a.querySelector('span')||a;if(sp.textContent!==s){sp.textContent=s;a.classList.add('dt-av-dlv');}});}
+  function run(){try{pdp();cards();}catch(e){}}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+  setTimeout(run,1200);setTimeout(run,3000);setInterval(run,60000);
+  window.DT=window.DT||{};window.DT.dlv=calc;
+})();
