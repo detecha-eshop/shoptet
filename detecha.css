@@ -2326,3 +2326,7 @@ img.dt-fit{transition:none}
 }
 @media (max-width:767px){.dt-cat-ph .dt-cat-img img{height:64%!important;max-width:60%!important;margin-bottom:8%!important}}
 @media (min-width:768px){.dt-cat-ph .dt-cat-img img{height:66%!important}}
+/* v113 Časté dotazy na detailu */
+.dt-pfaq.dt-faq2{margin:56px 0 8px!important;padding-top:48px;border-top:1px solid var(--dt-line)}
+.dt-pfaq .dt-faq-r p{font-size:16px!important;line-height:1.6!important}
+@media (max-width:767px){.dt-pfaq.dt-faq2{margin:40px 0 0!important;padding-top:32px}.dt-pfaq summary{font-size:16.5px!important}}

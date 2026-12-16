@@ -1366,3 +1366,43 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
   window.addEventListener('load',run);setTimeout(run,1500);setTimeout(run,3500);
   var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(run,400);}).observe(document.documentElement,{childList:true,subtree:true});
 })();
+
+/* v113 detail: Časté dotazy k produktu (odpovědi Detechy z FB „Vy se ptáte, my odpovídáme“) */
+(function(){
+  if(!document.body||!document.body.classList.contains('type-detail'))return;
+  var Q={
+  'karbolineum-extra':[
+   ['Můžu Karbolineum extra natřít na starý nátěr?','Ano, pokud se původní nátěr neloupe. Problém dělají laky a silnovrstvé lazury, které tvoří odlupující se film. Povrch lehce přebruste. Karbolineum extra je tenkovrstvá lazura, takže podklad úplně nepřekryje – výsledný vzhled ovlivní předchozí nátěr, savost i zešednutí dřeva. Lépe sjednocují tmavší odstíny.'],
+   ['Musím ho ředit, třeba na šindelovou střechu?','Ne. Karbolineum extra je připravené k použití a neředí se – vyjetým olejem už vůbec ne. Plně odpovídá požadavkům na nátěr dřevěných šindelů.'],
+   ['Proč zůstala po druhé vrstvě lesklá místa?','Kde je dřevo méně savé, zůstane na povrchu víc nátěru. Dřevo před natíráním přebruste (sjednotíte savost) a druhou vrstvu nanášejte jen tam, kde dřevo nátěr ještě přijímá. Dokud nátěr nezaschne, přebytek zlehka setřete štětcem nebo látkou, která nepouští vlákna.'],
+   ['Proč Karbolineum extra tak výrazně voní?','Vůni dávají organická rozpouštědla, která dopraví ochranné látky hluboko do dřeva. Při natírání dobře větrejte. Jakmile nátěr zcela zaschne, vůně odezní.'],
+   ['Můžu s ním natírat uvnitř, například parkety?','Můžete, ale počítejte s tím, že jde o syntetický nátěr. Dokud se neodpaří rozpouštědla, je cítit – uvnitř i několik dní. Po druhé vrstvě déle dosychá, takže se po podlaze nějakou dobu nebude chodit.'],
+   ['Hodí se na nová dřevěná okna?','Ano. Na nové, neošetřené dřevo naneste 2 vrstvy. Vlhkost dřeva by neměla přesáhnout 15 %.'],
+   ['Můžu ho použít na OSB desky?','Ano. Počítejte ale s tím, že jde o tenkovrstvou lazuru, ne o krycí barvu.'],
+   ['Můžu natřít dětský domeček na zahradě?','Venkovní domeček nebo prolézačku ano. Nátěr ale není atestovaný na hračky a nábytek – vynechte místa, která děti dávají do pusy, nanášejte spíš tenčí vrstvy a nechte nátěr pořádně proschnout.'],
+   ['Můžu přetřít mahagon palisandrem?','Ano, palisandr je tmavý, takže změna nebude výrazná. Nový odstín ale částečně ovlivní původní mahagon – vyzkoušejte ho nejdřív na malé ploše. Nedávejte příliš mnoho vrstev, nátěr by šel do lesku.'],
+   ['Ztmavne odstín po několika obnovách?','Ne výrazně. Nátěr se obnovuje zhruba po 5 letech, takže vrstev nebude mnoho. Odstín i samotné dřevo se ale vlivem počasí postupně mění – to platí u všech nátěrů.'],
+   ['Stihnu natírat ještě na podzim?','Ano, září a začátek podzimu bývají pro nátěr dřeva ideální. Důležité je suché a čisté dřevo a počasí, které nátěr nechá zaschnout – nenatírejte před deštěm, na vlhké dřevo ani ve velkém chladu. Karbolineum extra schne déle, proto natírání neodkládejte na poslední chvíli.'],
+   ['Jak skladovat zbytek barvy?','Obal pečlivě uzavřete a skladujte v suchu při 5–25 °C, chraňte před mrazem a přímým sluncem. Skladovatelnost je až 48 měsíců od data výroby.']],
+  'izoban':[
+   ['Můžu do Izobanu přidat protiskluzovou přísadu?','Ano. Protiskluzová přísada se přidává do poslední vrstvy nátěru a zvýší protiskluznost povrchu.'],
+   ['Hodí se Izoban do garáže, kam se dostane posypová sůl?','Na podlahu vystavenou posypovým solím doporučujeme spíš Epoxyban – je vůči solím odolnější. Před natíráním opravte výtluky a zkontrolujte stav podkladu.'],
+   ['Izoban se pod koly auta loupe. Musím natírat celou garáž znovu?','Nemusíte. Na dostatečně vyzrálý a soudržný Izoban můžete nanést Epoxyban. Poškozená místa odstraňte, povrch lehce zdrsněte, důkladně očistěte a odmastěte. Epoxyban v tomto případě nanášejte neředěný.']],
+  'epoxyban':[
+   ['Izoban, nebo Epoxyban do garáže s posypovou solí?','Epoxyban. Má vyšší odolnost vůči solím i dalším látkám, se kterými se podlaha v garáži běžně setká. Před natíráním opravte výtluky a zkontrolujte stav podkladu.'],
+   ['Můžu Epoxyban natřít na starý Izoban?','Ano, pokud je Izoban dostatečně vyzrálý a soudržný. Poškozená místa odstraňte, povrch lehce zdrsněte, důkladně očistěte a odmastěte. Epoxyban nanášejte neředěný.']],
+  'protiskluzova-prisada':[
+   ['Můžu přísadu použít i do Izobanu?','Ano. Přidává se do poslední vrstvy nátěru a zvýší protiskluznost povrchu – hodí se při renovaci podlahy v dílně nebo garáži.']],
+  'detastop':[
+   ['Proč se plíseň kolem oken pořád vrací?','Nejčastěji za tím je vlhkost. V zimě se teplý vzduch setkává s chladným povrchem kolem oken a voda kondenzuje. Větrejte krátce a intenzivně několikrát denně, udržujte relativní vlhkost zhruba 40–60 %, z oken odstraňujte zkondenzovanou vodu a napadená místa ošetřete Detastopem. Biocidy používejte bezpečně. Před použitím si vždy přečtěte označení a informace o přípravku.']]
+  };
+  function run(){var m=location.pathname.match(/\/detecha-([a-z0-9-]+)\/?$/);if(!m||!Q[m[1]]||document.querySelector('.dt-pfaq'))return;
+    var anchor=document.querySelector('.dt-relband')||null;var tabs=document.getElementById('p-detail-tabs');var host=tabs&&tabs.closest('.shp-tabs-wrapper,.p-detail-tabs-wrapper')||null;
+    var s=document.createElement('section');s.className='dt-faq dt-faq2 dt-pfaq';s.id='caste-dotazy';
+    var l='<div class="dt-faq-l"><h2>Časté dotazy</h2><p class="dt-faq-more">Odpovídají odborníci Detechy. Nenašli jste odpověď? <a href="mailto:poradna@detecha.cz">Napište do poradny</a>.</p></div>';
+    var r='<div class="dt-faq-r">'+Q[m[1]].map(function(q){return '<details><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>';}).join('')+'</div>';
+    s.innerHTML=l+r;
+    if(anchor)anchor.parentNode.insertBefore(s,anchor);else if(host&&host.parentNode)host.parentNode.insertBefore(s,host.nextSibling);else{var c=document.getElementById('content');if(c)c.appendChild(s);else return;}
+    try{var ld={"@context":"https://schema.org","@type":"FAQPage","mainEntity":Q[m[1]].map(function(q){return {"@type":"Question","name":q[0],"acceptedAnswer":{"@type":"Answer","text":q[1]}};})};var sc=document.createElement('script');sc.type='application/ld+json';sc.textContent=JSON.stringify(ld);document.head.appendChild(sc);}catch(e){}}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(run,300);});else setTimeout(run,300);setTimeout(run,1500);
+})();
