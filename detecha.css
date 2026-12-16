@@ -2324,3 +2324,5 @@ img.dt-fit{transition:none}
   .dt-cats>.dt-cat.dt-cat-ph:last-child:nth-child(odd) .dt-cat-img{aspect-ratio:auto;min-height:150px}
   .dt-cat-ph .dt-cat-img img{height:76%!important}
 }
+@media (max-width:767px){.dt-cat-ph .dt-cat-img img{height:64%!important;max-width:60%!important;margin-bottom:8%!important}}
+@media (min-width:768px){.dt-cat-ph .dt-cat-img img{height:66%!important}}
