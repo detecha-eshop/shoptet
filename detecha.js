@@ -1304,3 +1304,19 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
       ref.parentNode.insertBefore(g,ref);});}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tiles);else tiles();setTimeout(tiles,1200);
 })();
+
+/* v99 packshoty: produkt podle naměřeného ohraničení zvětšen a vycentrován, aby vyplnil asi 84 procent výšky rámečku (detail, náhledy, karty) */
+(function(){
+  var BB={"44":[2048,1640,0.243,0.125,0.833,0.971],"47":[2048,1640,0.26,0.113,0.883,0.95],"50":[2048,1640,0.26,0.446,0.743,0.946],"53":[2048,1640,0.237,0.121,0.767,0.946],"56":[2048,1640,0.237,0.121,0.767,0.946],"59":[2048,1640,0.237,0.121,0.767,0.946],"62":[2048,1640,0.233,0.117,0.763,0.942],"65":[2048,1640,0.123,0.188,0.87,0.938],"68":[2048,1640,0.12,0.188,0.87,0.938],"71":[2048,1640,0.12,0.188,0.87,0.938],"74":[2048,1640,0.12,0.188,0.87,0.938],"77":[2048,1640,0.233,0.058,0.937,0.946],"80":[2048,1640,0.147,0.129,0.813,0.963],"83":[2048,1640,0.243,0.058,0.937,0.946],"86":[2048,1640,0.283,0.404,0.717,0.942],"89":[2048,1640,0.24,0.146,0.753,0.942],"92":[2048,1640,0.237,0.058,0.937,0.946],"95":[2048,1640,0.367,0.192,0.61,0.942],"98":[2048,1640,0.287,0.171,0.707,0.946],"101":[2048,1640,0.143,0.188,0.847,0.938],"44-1":[2048,1640,0.227,0.412,0.88,0.967],"44-2":[2048,1640,0.34,0.371,0.663,0.946],"47-1":[2048,1640,0.3,0.254,0.693,0.946],"50-1":[2048,1640,0.31,0.433,0.69,0.946],"53-1":[2048,1640,0.253,0.362,0.747,0.946],"56-1":[2048,1640,0.25,0.358,0.747,0.938],"56-2":[2048,1640,0.27,0.321,0.73,0.946],"59-1":[2048,1640,0.253,0.358,0.747,0.942],"59-2":[2048,1640,0.27,0.325,0.73,0.946],"62-1":[2048,1640,0.253,0.362,0.75,0.946],"65-1":[2048,1640,0.293,0.396,0.703,0.946],"77-1":[2048,1640,0.253,0.058,0.937,0.946],"77-2":[2048,1640,0.27,0.058,0.937,0.946],"83-1":[2048,1640,0.263,0.058,0.937,0.942],"89-1":[2048,1640,0.253,0.362,0.747,0.946],"92-1":[2048,1640,0.253,0.058,0.937,0.946],"92-2":[2048,1640,0.393,0.058,0.937,0.942],"92-3":[2048,1640,0.313,0.058,0.937,0.946],"95-1":[2048,1640,0.287,0.167,0.707,0.946],"101-1":[2048,1640,0.147,0.321,0.84,0.938],"101-2":[2048,1640,0.283,0.404,0.717,0.942]};
+  function fit(im){if(!im||!im.naturalWidth)return;var m=(im.currentSrc||im.src||'').match(/\/(\d+(?:-\d+)?)_[^\/?]+\.(?:jpe?g|png)/);var b=m&&BB[m[1]];if(!b){im.style.transform='';return;}
+    var nw=im.naturalWidth,nh=im.naturalHeight,oW=b[0],oH=b[1],f=Math.min(nw/oW,nh/oH),cw=oW*f,ch=oH*f,ox=(nw-cw)/2,oy=(nh-ch)/2;
+    var ew=im.clientWidth,eh=im.clientHeight;if(!ew||!eh)return;var r=Math.min(ew/nw,eh/nh),dx=(ew-nw*r)/2,dy=(eh-nh*r)/2;
+    var X0=dx+(ox+b[2]*cw)*r,X1=dx+(ox+b[4]*cw)*r,Y0=dy+(oy+b[3]*ch)*r,Y1=dy+(oy+b[5]*ch)*r;
+    var s=Math.min(.84*eh/(Y1-Y0),.9*ew/(X1-X0),2.6);if(s<1.04){im.style.transform='';return;}
+    var tx=-((X0+X1)/2-ew/2)*s,ty=-((Y0+Y1)/2-eh/2)*s;im.style.transformOrigin='50% 50%';im.style.transform='translate('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px) scale('+s.toFixed(3)+')';im.classList.add('dt-fit');}
+  var SEL='.type-detail .p-image img, .type-detail .p-thumbnail img, .products-block .p a.image>img:not(.dt-img2), .products-page .p a.image>img:not(.dt-img2)';
+  function all(){document.querySelectorAll(SEL).forEach(function(im){if(!im.dataset.dtFit){im.dataset.dtFit='1';im.addEventListener('load',function(){fit(im);});}if(im.complete)fit(im);});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);else all();window.addEventListener('load',all);setTimeout(all,1500);
+  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){document.querySelectorAll(SEL).forEach(fit);},150);});
+  var t;if(window.MutationObserver)new MutationObserver(function(){clearTimeout(t);t=setTimeout(all,250);}).observe(document.body,{childList:true,subtree:true});
+})();
