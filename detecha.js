@@ -396,7 +396,7 @@ window.DT=DT;
       return out.sort(function(a,b){return (pri(c[0],a[0])-pri(c[0],b[0]))||a[1].localeCompare(b[1],'cs');});}).catch(function(){return [];});})).then(function(lists){data=CATS.map(function(c,i){return {u:c[0],n:c[1],p:lists[i]};});try{sessionStorage.setItem(KEY,JSON.stringify(data));}catch(e){}return data;});
     return loading;}
   window.DT=window.DT||{};window.DT.megaLoad=load;
-  var REP={'/barvy-na-drevo/':'karbolineum-extra','/barvy-na-kov/':'superkov','/barvy-na-strechy/':'estedien','/natery-na-beton-a-podlahy/':'izoban','/proti-plisnim/':'detakryl'};
+  var REP={'/barvy-na-drevo/':'karbolineum-extra','/barvy-na-kov/':'superkov','/barvy-na-strechy/':'aluna','/natery-na-beton-a-podlahy/':'ekoban-forte-plus','/proti-plisnim/':'detakryl'};
   function rep(c){var k=REP[c.u],r=null;c.p.forEach(function(x){if(!r&&k&&x[0].indexOf('/detecha-'+k)===0&&x[2])r=x;});return r||c.p[0]||[];}
   function img(x,sz){var u=x[2]&&sz>=120?x[2].replace(/\/(category|related|thumb|big)\//,'/detail/'):x[2];return x[2]?'<img src="'+u+'" alt="" width="'+sz+'" height="'+sz+'" loading="lazy">':'<span class="dt-mega-noimg"></span>';}
   var XB='<button type="button" class="dt-mega-x" aria-label="Zavřít nabídku"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
@@ -1253,8 +1253,8 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
 })();
 
 /* ladění: ?dtfont=1 vypíše viditelné texty menší než 13 px */
-(function(){if(!/[?&]dtfont=1/.test(location.search))return;setTimeout(function(){var out={},w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
-  while((n=w.nextNode())){var t=n.nodeValue.trim();if(t.length<2)continue;var e=n.parentNode;if(!e||!e.getClientRects||!e.getClientRects().length)continue;var cs=getComputedStyle(e);if(cs.visibility==='hidden'||+cs.opacity===0)continue;var f=parseFloat(cs.fontSize);if(f<13){var k=e.tagName.toLowerCase()+'.'+(typeof e.className==='string'?e.className.trim().split(/\s+/).slice(0,2).join('.'):'')+' '+f+'px';(out[k]=out[k]||[]).push(t.slice(0,40));}}
+(function(){var M=location.search.match(/[?&]dtfont=(\d+)/);if(!M)return;var TH=+M[1]>1?+M[1]:13;setTimeout(function(){var out={},w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+  while((n=w.nextNode())){var t=n.nodeValue.trim();if(t.length<2)continue;var e=n.parentNode;if(!e||!e.getClientRects||!e.getClientRects().length)continue;var cs=getComputedStyle(e);if(cs.visibility==='hidden'||+cs.opacity===0)continue;var f=parseFloat(cs.fontSize);if(f<TH){var k=e.tagName.toLowerCase()+'.'+(typeof e.className==='string'?e.className.trim().split(/\s+/).slice(0,2).join('.'):'')+' '+f+'px';(out[k]=out[k]||[]).push(t.slice(0,40));}}
   var pre=document.createElement('pre');pre.id='dt-debug';pre.style.cssText='white-space:pre-wrap;font-size:13px;padding:10px;background:#fff;border:2px solid red';pre.textContent='[dtfont] '+Object.keys(out).length+'\n'+Object.keys(out).map(function(k){return k+' :: '+out[k].slice(0,3).join(' | ');}).join('\n');document.body.insertBefore(pre,document.body.firstChild);},3000);})();
 
 /* v86 poděkování po odeslání formuláře: místo „zpráva byla odeslána“ jasný další krok */
