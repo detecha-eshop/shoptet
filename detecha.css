@@ -2953,8 +2953,8 @@ body:has(.dt-porfaq) .listingControls:not(:has(a)){display:none!important}
 body:has(#register-form) .dt-acc-tabs{margin-bottom:16px!important}
 body:has(#register-form) .dt-acc-lead{margin-bottom:18px!important}
 /* v146 mega menu: dvě packshoty mají produkt malý a dole – zvětšit a vycentrovat, ať jsou stejně velké jako ostatní */
-.dt-mega .dt-mega-ci img[src*="detecha-karbolineum-olej"],.dt-mega-all2 .dt-mega-ti img[src*="detecha-karbolineum-olej"]{transform:scale(1.75) translateY(-16%)}
-.dt-mega .dt-mega-ci img[src*="detecha-protiskluzova-prisada"],.dt-mega-all2 .dt-mega-ti img[src*="detecha-protiskluzova-prisada"]{transform:scale(1.55) translateY(-13%)}
+.dt-mega .dt-mega-ci img[src*="detecha-karbolineum-olej"],.dt-mega-all2 .dt-mega-ti img[src*="detecha-karbolineum-olej"]{transform:scale(1.75) translateY(-12%)}
+.dt-mega .dt-mega-ci img[src*="detecha-protiskluzova-prisada"],.dt-mega-all2 .dt-mega-ti img[src*="detecha-protiskluzova-prisada"]{transform:scale(1.55) translateY(-10%)}
 /* v146 registrace: celý formulář vidět bez scrollování i na notebooku (cca 1280×720) */
 body:has(#register-form) .breadcrumbs,body:has(#register-form) .breadcrumbs-wrapper{display:none!important}
 body:has(#register-form) .dt-acc-tabs{margin:0 0 12px!important;padding:3px!important}
@@ -2979,3 +2979,21 @@ body:has(#register-form) .dt-acc-lead{margin:0 0 14px!important}
 .dt-pack .dt-pack-was{position:absolute;top:-10px;right:-6px;display:inline-flex;align-items:center;height:20px;padding:0 7px;box-shadow:0 0 0 2px #fff;border-radius:10px;background:#C62828;color:#fff;font:700 13px/1 Ubuntu,sans-serif}
 .dt-sbar.dt-sb-sale .dt-sb-p{color:#B3261E!important}
 .dt-mprice .dt-off{height:24px;font-size:14px;margin-left:8px}
+/* v148 mega „Všechny produkty“: každý produkt jednou, 5 sloupců, plněno po sloupcích */
+ul.dt-mega-all3{list-style:none;margin:0 auto!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:repeat(var(--r,4),auto);grid-auto-flow:column;gap:6px 24px!important;padding:14px 20px 22px!important;max-width:1272px}
+ul.dt-mega-all3>li{margin:0!important;padding:0!important;background:none!important;list-style:none}
+ul.dt-mega-all3>li::before{content:none!important}
+ul.dt-mega-all3>li>a{display:flex!important;align-items:center;gap:12px!important;min-height:64px;padding:4px 6px 4px 0!important;border-radius:10px;color:var(--dt-ink)!important;text-decoration:none!important}
+ul.dt-mega-all3 .dt-mega-ti{width:56px;height:56px}
+ul.dt-mega-all3 .dt-mega-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+ul.dt-mega-all3 .dt-mega-tn{font:700 15px/1.25 Ubuntu,sans-serif;color:var(--dt-ink)}
+ul.dt-mega-all3 .dt-mega-ts{font-size:14px!important;line-height:1.3;color:#5B6157;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ul.dt-mega-all3>li>a:hover .dt-mega-tn{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;color:#1F4A13}
+ul.dt-mega-all3>li>a:hover .dt-mega-ti{box-shadow:inset 0 0 0 1.5px rgba(44,92,27,.45)}
+/* v148 minimální velikost písma: desktop 14 px, mobil 15 px (výjimky: štítky na fotkách, čísla v kolečkách, „Menu“, velká písmena 14 px) */
+@media (min-width:768px){
+  .dt-hcall-txt small,.dt-shade-n,.dt-shade-n small,.dt-calc-note,.dt-calc-need>span,.dt-calc-rec>span,.dt-calc-tot,.dt-pay-l,.dt-prodcard-e,.dt-usetop-l,.dt-utag,.dt-cmp th small,table th small,.dt-post-d,.news-item time,.dt-av-dlv,.dt-av-dlv span,.dt-sws .dt-sw em,.dt-shnote,.filter-count{font-size:14px!important}
+}
+@media (max-width:767px){
+  .dt-calc-alt,.dt-calc-tip,.dt-pref-p,#register-form fieldset.stay-in-touch label{font-size:15px!important}
+}
