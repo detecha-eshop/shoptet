@@ -1553,3 +1553,5 @@ ul.dt-mega-cat img{padding:3px!important}
 
 /* v41 Poradna: úvod na jeden řádek, otázky v mřížce 2×2 */
 @media (min-width:768px){.dt-por-intro{max-width:none!important}.dt-por-links{display:grid;grid-template-columns:repeat(2,max-content);gap:2px 32px}}
+/* v41b Poradna: záhlaví zarovnané na hranu obsahu (bylo o 20 px vedle) */
+@media (min-width:768px){.dt-por-head{padding-left:40px!important;padding-right:40px!important}}
