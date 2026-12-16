@@ -1826,3 +1826,9 @@ form.dt-buy.dt-onreq .add-to-cart-button,form.dt-buy.dt-onreq .quantity,form.dt-
 @media (max-width:767px){.dt-cshades{gap:5px!important}.dt-cshade{width:22px!important;height:22px!important}}
 .products-page .p a.name,.products-block .p a.name,.products-page .p a.name *,.products-block .p a.name *,.products-page .p:hover a.name,.products-page .p:hover a.name *,.products-block .p:hover a.name,.products-block .p:hover a.name *{text-decoration:none!important}
 @media (hover:hover){.products-page .p:hover .dt-cname,.products-block .p:hover .dt-cname{color:var(--dt-green)}}
+/* v68 vyhledávání: čistý focus, světlejší placeholder */
+#header .search-form .search-input::placeholder,.dt-msearch input::placeholder,input[name="string"]::placeholder{color:#8A8F87!important;opacity:1!important;font-weight:400!important}
+#header .search-form .search-input,#header .search-form .search-input:focus,#header .search-form .search-input:focus-visible,.dt-msearch input,.dt-msearch input:focus,.dt-msearch input:focus-visible{outline:0!important;box-shadow:none!important;background:transparent!important;color:var(--dt-ink)!important}
+#header .search-form fieldset,.dt-msearch{transition:border-color .15s,box-shadow .15s}
+#header .search-form fieldset:focus-within,.dt-msearch:focus-within{border-color:var(--dt-green)!important;box-shadow:0 0 0 3px rgba(0,107,45,.14)!important;outline:0!important}
+#header .search-form,#header .search-form:focus-within,#header .search,#header .search:focus-within{outline:0!important;box-shadow:none!important;background:transparent!important}
