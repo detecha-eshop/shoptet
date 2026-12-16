@@ -2997,3 +2997,7 @@ ul.dt-mega-all3>li>a:hover .dt-mega-ti{box-shadow:inset 0 0 0 1.5px rgba(44,92,2
 @media (max-width:767px){
   .dt-calc-alt,.dt-calc-tip,.dt-pref-p,#register-form fieldset.stay-in-touch label{font-size:15px!important}
 }
+@media (min-width:768px){form.dt-buy .dt-shade-n,form.dt-buy .dt-shade-n small,#filters .filter-label .filter-count{font-size:14px!important}}
+ul.dt-mega-all3{grid-template-columns:repeat(5,max-content)!important;justify-content:space-between}
+ul.dt-mega-all3 .dt-mega-tn{white-space:nowrap}
+@media (max-width:1249px){ul.dt-mega-all3{column-gap:10px!important}ul.dt-mega-all3 .dt-mega-ti{width:48px;height:48px}ul.dt-mega-all3>li>a{gap:10px!important;min-height:56px}}
