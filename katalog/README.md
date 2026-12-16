@@ -7,3 +7,10 @@
 - `generuj.py` – vygeneruje popisy a filtry znovu (`python3 generuj.py`).
 
 Dokumenty se nahrávají do Správce souborů do složky `dokumenty/detecha-<produkt>/`, packshoty přímo k produktu.
+
+## Produkty v Shoptetu (16. 12. 2026)
+- Všech 20 produktů je založeno a viditelných. GUIDy: `guids.txt` (Karbolineum extra = 0215f2b1-f8be-11f1-b842-bc241150510f).
+- Ceny jsou PROVIZORNÍ (`ceny.json`, zdroj Barvárna, chybějící balení dopočítaná z Heureky / odhad). Kódy `TEST-…` se před napojením POHODY přepíšou na finální kódy a EANy přes API (product_update newCode + ean), URL zůstávají.
+- Odhadnuté ceny: Aluna 2 kg, Ekoban 2,5 a 15 kg, Ekoban forte 15 kg, Ekoban forte plus 2,5 kg, Epoxyban 2,5 a 5 kg.
+- Chybí: Karbolineum extra 50 a 160 kg sud (bez zdroje ceny; přes MCP nejde přidat variantu s cenou).
+- `shoptet-payloady.json` = přesně to, co šlo do product_create (popisy, SEO, filtry, štítky, varianty).
