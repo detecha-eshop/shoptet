@@ -1856,3 +1856,8 @@ form.dt-buy.dt-onreq .add-to-cart-button,form.dt-buy.dt-onreq .quantity,form.dt-
 .products-page .p .availability,.products-page .p .p-bottom .availability,.products-block .p .availability{margin-top:12px!important;display:block}
 .dt-cshades{flex-wrap:nowrap!important;overflow:hidden}
 .dt-cshade-more{flex:none;white-space:nowrap}
+@media (min-width:1100px){
+  ul.dt-mega-cat.dt-mega-tiles{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))!important}
+  ul.dt-mega-cat.dt-mega-tiles .dt-mega-ci{aspect-ratio:1/1}
+  ul.dt-mega-cat.dt-mega-tiles .dt-mega-ci img,.dt-mega-all .dt-mega-ci img{width:80%!important;height:80%!important;max-width:none;border-radius:0!important;background:none!important}
+}
