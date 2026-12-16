@@ -977,11 +977,11 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
     var h='<h2 id="dt-wz-h">Doporučujeme</h2>'+card(r[0],r[1],true);if(r[2])h+='<p class="dt-wz-plus">Hodí se k tomu</p>'+card(r[2][0],r[2][1],false);
     h+='<div class="dt-wz-acts"><button type="button" class="dt-wz-again">Začít znovu</button><a href="/kontakty/#napiste-nam">Chci poradit od člověka</a></div>';box.innerHTML=h;var m=box.querySelector('.dt-wz-r');if(m)m.focus();}
   var pushed=false;function open(){build();loadInfo();try{var nc=document.querySelector('.navigation-close');var nv=document.getElementById('navigation');if(nc&&nv&&nv.getBoundingClientRect().width>100)nc.click();}catch(e){}if(!pushed&&history.pushState){history.pushState({dtwz:1},'');pushed=true;}ret=document.activeElement;hist=[];node('start');dlg.hidden=false;requestAnimationFrame(function(){dlg.classList.add('is-on');});document.documentElement.classList.add('dt-wz-open');var f=box.querySelector('.dt-wz-o');if(f)f.focus();}
-  function close(fromPop){if(!dlg)return;if(pushed&&!fromPop){pushed=false;history.back();}pushed=false;dlg.classList.remove('is-on');dlg.hidden=true;document.documentElement.classList.remove('dt-wz-open');if(location.hash==='#pruvodce'&&history.replaceState)history.replaceState(history.state,'',location.pathname+location.search);if(ret&&ret.focus)ret.focus();}
+  var lastClose=0;function close(fromPop){if(!dlg)return;lastClose=Date.now();if(pushed&&!fromPop){pushed=false;history.back();}pushed=false;dlg.classList.remove('is-on');dlg.hidden=true;document.documentElement.classList.remove('dt-wz-open');if(location.hash==='#pruvodce'&&history.replaceState)history.replaceState(history.state,'',location.pathname+location.search);if(ret&&ret.focus)ret.focus();}
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$="#pruvodce"]');if(!a)return;var u=a.getAttribute('href');if(u!=='#pruvodce'&&u.replace(/#pruvodce$/,'')!==location.pathname)return;e.preventDefault();open();});
   function boot(){if(location.hash==='#pruvodce')open();}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
-  window.addEventListener('hashchange',function(){if(location.hash==='#pruvodce')open();});
+  window.addEventListener('hashchange',function(){if(location.hash==='#pruvodce'&&Date.now()-lastClose>1500)open();});
   window.addEventListener('popstate',function(){if(dlg&&dlg.classList.contains('is-on')){pushed=false;close(true);}});
   window.DT=window.DT||{};window.DT.wizard=open;
 })();
