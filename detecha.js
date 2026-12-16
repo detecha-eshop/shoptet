@@ -242,3 +242,10 @@ ready(function(){
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
+/* v9.5: Doporučujeme na mobilu – slider duplikuje produkty, necháme každý jen jednou */
+(function(){
+  function dedupe(){document.querySelectorAll('.dt-rec .products-block').forEach(function(pb){var seen={};[].slice.call(pb.children).forEach(function(it){var a=it.querySelector('a[href]');var k=a?a.getAttribute('href'):it.textContent.trim().slice(0,40);if(seen[k])it.remove();else seen[k]=1;});});}
+  function run(){dedupe();setTimeout(dedupe,800);setTimeout(dedupe,2500);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+  window.addEventListener('resize',function(){setTimeout(dedupe,300);});
+})();

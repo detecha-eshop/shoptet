@@ -437,3 +437,4 @@ body.type-index #content-wrapper,body.type-index #content{padding-top:0!importan
 .p-detail-inner-header .product-appendix{display:block;margin-top:6px;font-size:18px!important;line-height:1.3;font-weight:500}
 .dt-desc h2{font-size:20px;margin:26px 0 10px}
 }
+@media (max-width:767px){.dt-hp-head .dt-more,.dt-sec-head .dt-more{min-height:44px;padding:0 16px}}
