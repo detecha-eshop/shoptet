@@ -893,3 +893,4 @@ ul.dt-mega-cat{max-width:1272px!important;padding-left:10px!important;padding-ri
 .products-block .p-bottom .p-tools .btn{min-height:44px;padding:0 18px!important;width:auto!important;min-width:0!important}
 }
 .dt-faq.dt-faq2{margin:56px 0 64px!important}
+@media (min-width:768px){.products-block .p-bottom .p-tools{padding:0!important}.products-block .p-bottom{padding-top:12px!important}}
