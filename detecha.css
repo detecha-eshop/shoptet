@@ -286,3 +286,6 @@ a{color:var(--dt-green)}
 #filters #manufacturer-filter{display:none!important}
 #filters .filter-section h4{font-size:16px;font-weight:700;margin:18px 0 8px}
 #filters .filter-section label{font-size:15px}
+/* v8: GHS piktogramy */
+.dt-ghs{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 14px}
+.dt-ghs img{width:64px;height:64px;display:block}

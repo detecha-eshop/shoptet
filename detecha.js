@@ -195,3 +195,17 @@ ready(function(){
   });
 });
 })();
+/* v8: výstražné symboly GHS v bloku Bezpečnostní informace (obrázky ze Správce souborů detecha/ghs/) */
+(function(){
+  function ghs(){
+    document.querySelectorAll('.dt-clp p').forEach(function(p){
+      if(p.getAttribute('data-ghs')||!/^Výstražné symboly/.test(p.textContent.trim()))return;
+      p.setAttribute('data-ghs','1');
+      var m=p.textContent.match(/GHS0\d\s*\([^)]*\)/g)||[];if(!m.length)return;
+      var box=document.createElement('div');box.className='dt-ghs';
+      m.forEach(function(s){var code=s.slice(0,5);var img=document.createElement('img');img.src='/user/documents/upload/detecha/ghs/'+code+'.svg';img.alt=s;img.title=s;img.width=64;img.height=64;img.loading='lazy';box.appendChild(img);});
+      p.parentNode.insertBefore(box,p.nextSibling);
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ghs);else ghs();
+})();
