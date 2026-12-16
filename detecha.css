@@ -1793,3 +1793,5 @@ form.dt-buy.dt-onreq .add-to-cart-button,form.dt-buy.dt-onreq .quantity,form.dt-
 .dt-pay .dt-pay-l img{display:block;width:auto;max-width:none}
 .dt-pay .dt-pay-z{font-size:13px;font-weight:700;color:#BA1B02!important}
 .dt-pay .dt-pay-z img{border-radius:3px}
+.dt-pay .dt-pay-l img{width:auto!important;max-width:none!important}
+.dt-pay img.dt-l-gp{height:16px!important}.dt-pay img.dt-l-vi{height:12px!important}.dt-pay img.dt-l-mc{height:24px!important}.dt-pay img.dt-l-ppl{height:13px!important}.dt-pay img.dt-l-zs{height:18px!important;width:18px!important}
