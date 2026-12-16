@@ -396,5 +396,15 @@ a{color:var(--dt-green)}
 #header .search{flex:0 1 440px!important;max-width:440px!important;padding:0!important}
 #header .search form,#header .search fieldset{width:100%!important;max-width:none!important}
 #header .navigation-buttons{flex:none!important;width:auto!important;margin-left:auto!important;padding:0!important}
-#navigation,.header-bottom-wrapper{min-height:0!important;height:auto!important}
 }
+#header .header-top-wrapper::before,#header .header-top-wrapper::after{display:none!important}
+@media (min-width:768px){
+#header .header-top-wrapper,.header-bottom-wrapper{padding-left:20px!important;padding-right:20px!important}
+#navigation,.header-bottom-wrapper,.menu-helper{height:52px!important;min-height:52px!important}
+#navigation .menu-level-1>li>a b{font-size:15.5px!important;font-weight:500!important}
+#navigation .menu-level-1>li.menu-item-707>a b{font-weight:700!important}
+#header .navigation-buttons .dt-contact{font-size:15.5px!important;font-weight:600;margin-right:8px}
+}
+body.type-index #content-wrapper,body.type-index #content{padding-top:0!important}
+@media (min-width:992px) and (max-width:1199px){.dt-hero h1{font-size:44px}.dt-hero-in{gap:32px}}
+@media (max-width:991px){.dt-hero-txt,.dt-hero-pic{flex:none!important}}

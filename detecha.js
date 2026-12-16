@@ -225,6 +225,7 @@ ready(function(){
     var nb=document.querySelector('.navigation-buttons');
     if(nb&&!nb.querySelector('.dt-user')){var u=document.createElement('a');u.className='dt-user';u.href='/login/';u.setAttribute('aria-label','Přihlásit');u.innerHTML=SVG_USER;var cart=nb.querySelector('.cart-count');nb.insertBefore(u,cart||null);}
     cartLabel();
+    document.querySelectorAll('.benefitBanner__title,.benefitBanner__data,.dt-ship').forEach(function(e){e.innerHTML=e.innerHTML.replace(/(\d) (\d{3}) Kč/g,'$1\u00a0$2\u00a0Kč');});
     var hc=document.querySelector('#header .cart-count');if(hc&&window.MutationObserver){new MutationObserver(cartLabel).observe(hc,{childList:true,subtree:true,characterData:true});}
     /* mobil: doprava + vyhledávání + kategorie pod hlavičkou */
     var cw=document.getElementById('content-wrapper');
@@ -234,7 +235,7 @@ ready(function(){
       var path=location.pathname;
       var chips=links.map(function(l,i){var on=(l[0]!=='/'&&path.indexOf(l[0])===0)?' is-on':'';return '<a class="dt-chip'+(i===0?' dt-chip-all':'')+on+'" href="'+l[0]+'">'+l[1]+'</a>';}).join('');
       var m=document.createElement('div');m.className='dt-mbar';
-      m.innerHTML='<div class="dt-mship">'+SHIP+'</div><form class="dt-msearch" action="/action/ProductSearch/prepareString/" method="post" role="search"><input type="hidden" name="language" value="cs"><input type="search" name="string" placeholder="'+PH+'" aria-label="Hledat v obchodě" required><button type="submit" aria-label="Hledat">'+SVG_SEARCH+'</button></form><nav class="dt-chips" aria-label="Kategorie">'+chips+'</nav>';
+      m.innerHTML='<div class="dt-mship">'+SHIP+'</div><form class="dt-msearch" action="/action/ProductSearch/prepareString/" method="post" role="search"><input type="hidden" name="language" value="cs"><input type="search" name="string" placeholder="Hledejte produkt nebo povrch" aria-label="Hledat v obchodě" required><button type="submit" aria-label="Hledat">'+SVG_SEARCH+'</button></form><nav class="dt-chips" aria-label="Kategorie">'+chips+'</nav>';
       cw.parentNode.insertBefore(m,cw);
       var on=m.querySelector('.dt-chip.is-on');if(on)m.querySelector('.dt-chips').scrollLeft=Math.max(0,on.offsetLeft-16);
     }
