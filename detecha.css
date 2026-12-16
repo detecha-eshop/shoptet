@@ -1854,3 +1854,5 @@ form.dt-buy.dt-onreq .add-to-cart-button,form.dt-buy.dt-onreq .quantity,form.dt-
 @media (max-width:1099px){.dt-mega-ci{display:none}.dt-mega-ct{display:block;font-family:Ubuntu,sans-serif;font-weight:700;font-size:16px;margin:0 0 6px;color:var(--dt-ink)!important;text-decoration:none!important}.dt-mega-ct small{display:none}}
 /* v69 karty: dostupnost dál od tlačítka */
 .products-page .p .availability,.products-page .p .p-bottom .availability,.products-block .p .availability{margin-top:12px!important;display:block}
+.dt-cshades{flex-wrap:nowrap!important;overflow:hidden}
+.dt-cshade-more{flex:none;white-space:nowrap}
