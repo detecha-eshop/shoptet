@@ -104,7 +104,7 @@ ready(function(){
   fm.querySelectorAll('select').forEach(function(sel){
     var row=sel.closest('tr, .variant-list, div');if(((row&&row.textContent)||'').toLowerCase().indexOf('balen')<0||sel.dataset.dtDone)return;sel.dataset.dtDone=1;
     var bx=document.createElement('div');bx.className='dt-packs';
-    [].forEach.call(sel.options,function(o){if(!o.value)return;var x=document.createElement('button');x.type='button';x.className='dt-pack';x.textContent=o.text.trim();
+    [].forEach.call(sel.options,function(o){if(!o.value)return;var x=document.createElement('button');x.type='button';x.className='dt-pack';x.textContent=o.text.trim();x.dataset.v=o.value;
       x.addEventListener('click',function(){sel.value=o.value;sel.dispatchEvent(new Event('change',{bubbles:true}));if(window.jQuery)jQuery(sel).trigger('change');bx.querySelectorAll('.dt-pack').forEach(function(y){y.classList.remove('is-on');});x.classList.add('is-on');});bx.appendChild(x);});
     sel.style.display='none';sel.parentNode.insertBefore(bx,sel.nextSibling);});
   /* Kalkulacka spotreby: <div class="dt-calc" data-coverage="6.7" data-layers="2"></div> v popisu produktu */
@@ -115,13 +115,15 @@ ready(function(){
     if(!packs.length)packs=(c.dataset.packs||'').split(/[;,]\s*/).map(function(v){return parseFloat(v);}).filter(Boolean);
     packs=packs.filter(function(v){return v<=30;}).sort(function(a,b){return a-b;});
     var L=parseInt(c.dataset.layers||'2',10);
+    function pprice(kg){var b=[].filter.call(document.querySelectorAll('.dt-pack'),function(x){return parseFloat(x.textContent.replace(',','.'))===kg;})[0];var v=b&&b.dataset.v;if(!v)return 0;var re=new RegExp('(^|-)'+v.replace(/[^\w-]/g,'')+'$');var best=0;document.querySelectorAll('#product-detail-form .price-final-holder.parameter-dependent').forEach(function(h){if(!h.className.split(/\s+/).some(function(t){return re.test(t);}))return;var m=(h.textContent||'').replace(/\s+/g,'').match(/(\d+)Kč/);var pr=m?parseInt(m[1],10):0;if(pr&&(!best||pr<best))best=pr;});return best;}
+    var PR=packs.map(pprice);var havePR=PR.length&&PR.every(function(x){return x>0;});
     c.innerHTML='<details class="dt-calc-box"><summary><span class="dt-calc-h">Kolik barvy potřebuji?</span><span class="dt-calc-t"><span class="dt-o">Spočítat</span><span class="dt-c">Zavřít</span></span></summary><div class="dt-calc-in">'+
       '<label>Plocha (m²)<input type="number" min="1" step="1" value="20" class="dt-calc-a"></label>'+
       '<label>Počet vrstev<select class="dt-calc-l"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>'+
       '<div class="dt-calc-out"></div><p class="dt-calc-note">Vydatnost '+String(cov).replace('.',',')+' m² z 1 kg na jednu vrstvu. Skutečná spotřeba závisí na savosti podkladu.</p></div></details>';
     var aI=c.querySelector('.dt-calc-a'),lI=c.querySelector('.dt-calc-l'),out=c.querySelector('.dt-calc-out');lI.value=String(L);
     function best(need){var bestC=null,mx=packs[packs.length-1],N=packs.map(function(p){return Math.ceil(need/p)+1;});
-      (function rec(i,cnt,kg){if(i===packs.length){if(kg>=need-1e-9){var n=cnt.reduce(function(s,v){return s+v;},0),sc=kg+0.5*n;if(!bestC||sc<bestC.sc-1e-9)bestC={kg:kg,n:n,sc:sc,cnt:cnt.slice()};}return;}
+      (function rec(i,cnt,kg){if(i===packs.length){if(kg>=need-1e-9){var n=cnt.reduce(function(s,v){return s+v;},0),pr=havePR?cnt.reduce(function(s,v,j){return s+v*PR[j];},0):0,sc=havePR?pr+n*0.01:kg+0.5*n;if(!bestC||sc<bestC.sc-1e-9)bestC={kg:kg,n:n,sc:sc,pr:pr,cnt:cnt.slice()};}return;}
         for(var k=0;k<=N[i];k++){cnt[i]=k;if(kg+k*packs[i]>need+2*mx)break;rec(i+1,cnt,kg+k*packs[i]);}cnt[i]=0;})(0,packs.map(function(){return 0;}),0);
       return bestC;}
     function fmt(v){return String(Math.round(v*10)/10).replace('.',',');}
@@ -130,7 +132,8 @@ ready(function(){
       var txt='<div class="dt-calc-need"><span>Potřebujete přibližně</span><strong>'+fmt(need)+' kg</strong></div>';
       var big=null;
       if(r){var li='';for(var i=packs.length-1;i>=0;i--){if(r.cnt[i]){li+='<li><b>'+r.cnt[i]+'×</b> '+fmt(packs[i])+' kg</li>';if(!big)big={p:packs[i],n:r.cnt[i]};}}
-        txt+='<div class="dt-calc-rec"><span>Doporučená balení</span><ul>'+li+'</ul><span class="dt-calc-tot">celkem '+fmt(r.kg)+' kg</span></div>';
+        txt+='<div class="dt-calc-rec"><span>Doporučená balení</span><ul>'+li+'</ul><span class="dt-calc-tot">celkem '+fmt(r.kg)+' kg'+(havePR&&r.pr?' · '+r.pr.toLocaleString('cs-CZ')+' Kč':'')+'</span></div>';
+        if(havePR&&r.pr){for(var k=0;k<packs.length;k++){if(packs[k]>r.kg+1e-9&&PR[k]<=r.pr*1.1&&!(r.cnt[k]===1&&r.n===1)){var d=PR[k]-r.pr;txt+='<p class="dt-calc-tip">'+(d<=0?'Výhodnější je 1× '+fmt(packs[k])+' kg za '+PR[k].toLocaleString('cs-CZ')+' Kč.':'Za +'+d.toLocaleString('cs-CZ')+' Kč máte 1× '+fmt(packs[k])+' kg – o '+fmt(packs[k]-r.kg)+' kg víc.')+'</p>';break;}}}
         if(big)txt+='<button type="button" class="dt-calc-pick">Vybrat '+big.n+'× '+fmt(big.p)+' kg</button>';}
       out.innerHTML=txt;
       var pk=out.querySelector('.dt-calc-pick');
@@ -490,7 +493,7 @@ window.DT=DT;
   var form,alertBox;
   function stepVal(vl){var sh=vl.querySelector('.dt-shade.is-on .dt-shade-n');if(sh)return txt(sh);
     var r=vl.querySelector('input[type=radio]:checked');if(r&&r.value){var lb=vl.querySelector('label[for="'+r.id+'"]');return lb?txt(lb):r.value;}
-    var sel=vl.querySelector('select');if(sel&&sel.value){var pk=vl.querySelector('.dt-pack.is-on');return pk?txt(pk):txt(sel.selectedOptions[0]);}
+    var sel=vl.querySelector('select');if(sel&&sel.value){var pk=vl.querySelector('.dt-pack.is-on');return pk?((pk.firstChild&&pk.firstChild.nodeType===3)?pk.firstChild.nodeValue.trim():txt(pk)):txt(sel.selectedOptions[0]);}
     return '';}
   function state(){if(!form)return [];var out=[];form.querySelectorAll('.variant-list').forEach(function(vl){var l=vl.querySelector('.dt-step');if(!l)return;var v=stepVal(vl);out.push({vl:vl,l:l,v:v});});return out;}
   function paint(){var st=state();if(!st.length)return;var all=true;
@@ -1066,3 +1069,9 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
   var t;if(window.MutationObserver)new MutationObserver(function(){clearTimeout(t);t=setTimeout(run,150);}).observe(document.body,{childList:true,subtree:true});
 })();
+
+/* v59 ceny přímo na tlačítkách balení */
+(function(){function run(){var f=document.getElementById('product-detail-form');if(!f)return;var hs=f.querySelectorAll('.price-final-holder.parameter-dependent');if(!hs.length)return;
+  f.querySelectorAll('.dt-pack').forEach(function(b){if(b.querySelector('.dt-pack-p')||!b.dataset.v)return;var re=new RegExp('(^|-)'+b.dataset.v.replace(/[^\w-]/g,'')+'$');var ps=[];hs.forEach(function(h){if(!h.className.split(/\s+/).some(function(t){return re.test(t);}))return;var m=(h.textContent||'').replace(/\s+/g,'').match(/(\d+)Kč/);if(m)ps.push(parseInt(m[1],10));});if(!ps.length)return;
+    var mn=Math.min.apply(null,ps),mx=Math.max.apply(null,ps);var sp=document.createElement('span');sp.className='dt-pack-p';sp.textContent=(mn<mx?'od ':'')+mn.toLocaleString('cs-CZ')+'\u00a0Kč';b.appendChild(sp);});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();setTimeout(run,600);setTimeout(run,1500);})();

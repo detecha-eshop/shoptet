@@ -1763,3 +1763,8 @@ form.dt-buy.dt-novar .p-to-cart-block{border-top:0!important;padding-top:0!impor
 .dt-ftag-all{border:0;background:none;padding:0 4px;min-height:36px;font:inherit;font-size:14.5px;font-weight:600;color:var(--dt-green);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 @media (max-width:767px){form.dt-buy .dt-packs{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:8px!important}form.dt-buy .dt-pack{min-width:0!important;width:100%;padding:6px 4px!important}}
 .dt-cmp{margin-top:8px!important;margin-bottom:56px}
+/* v59 ceny na balení + tip v kalkulačce */
+.dt-pack{display:inline-flex!important;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
+.dt-pack-p{display:block;font-size:13px;font-weight:400;color:#5B6159}
+.dt-pack.is-on .dt-pack-p{color:var(--dt-green)}
+.dt-calc-tip{margin:10px 0 0;padding:10px 12px;border-radius:8px;background:#FFF6E0;color:#5A4300;font-size:14.5px}
