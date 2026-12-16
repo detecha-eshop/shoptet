@@ -5,7 +5,7 @@ function slug(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').
 var DT={
  hp:'<div class="dt-hp"><section class="dt-hp-sec"><div class="dt-hp-head"><h2>Co budete natírat?</h2><p>Vyberte povrch, ukážeme vám jen produkty, které se na něj hodí.</p><a class="dt-more" href="/vsechny-produkty/">Všechny produkty</a></div><div class="dt-cats"><a class="dt-cat dt-cat--drevo" href="/barvy-na-drevo/"><span class="dt-cat-t">Barvy na dřevo</span><span class="dt-cat-s">Lazury, oleje a ochrana dřeva</span></a><a class="dt-cat dt-cat--kov" href="/barvy-na-kov/"><span class="dt-cat-t">Barvy na kov</span><span class="dt-cat-s">Antikorozní základy i vrchní barvy</span></a><a class="dt-cat dt-cat--strechy" href="/barvy-na-strechy/"><span class="dt-cat-t">Barvy na střechy</span><span class="dt-cat-s">Plechové i šindelové střechy, žlaby</span></a><a class="dt-cat dt-cat--beton" href="/natery-na-beton-a-podlahy/"><span class="dt-cat-t">Nátěry na beton a podlahy</span><span class="dt-cat-s">Garáže, sklepy, dílny, balkóny</span></a><a class="dt-cat dt-cat--plisne" href="/proti-plisnim/"><span class="dt-cat-t">Proti plísním</span><span class="dt-cat-s">Odstranění plísní a prevence</span></a></div></section><section class="dt-hp-sec"><h2>Nebo začněte tím, co řešíte</h2><div class="dt-tasks"><a href="/barvy-na-kov/">Plot a zábradlí</a><a href="/barvy-na-strechy/">Plechová střecha</a><a href="/barvy-na-strechy/">Šindelová střecha</a><a href="/natery-na-beton-a-podlahy/">Podlaha v garáži</a><a href="/natery-na-beton-a-podlahy/">Sklep a schody</a><a href="/natery-na-beton-a-podlahy/">Balkón a lodžie</a><a href="/barvy-na-kov/">Podvozek auta</a><a href="/proti-plisnim/">Plíseň v bytě</a></div></section><section class="dt-cta"><div><h2>Nevíte si rady s výběrem?</h2><p>Napište nám, co natíráte, a rádi poradíme.</p></div><a class="dt-btn" href="/poradna/">Zeptat se</a></section></div>',
  footer:function(logo){return '<div class="container"><div class="dt-foot">'+
-  '<div><a class="dt-foot-logo" href="/">'+(logo?'<img src="'+logo+'" alt="Detecha">':'DETECHA')+'</a><p>Oficiální e-shop značky Detecha. Prodej a dopravu zajišťuje KVADRANT ČÁSLAV, s.r.o.</p></div>'+
+  '<div><a class="dt-foot-logo" href="/">'+(logo?'<img src="'+logo+'" alt="Detecha">':'DETECHA')+'</a><p>Oficiální e-shop značky Detecha. Prodej a dopravu zajišťuje KVADRANT ČÁSLAV, s.r.o.</p><h2 class="dt-follow-h">Sledujte nás</h2><div class="dt-follow"><a href="https://www.facebook.com/detecha.cz" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/detecha.cz/" target="_blank" rel="noopener">Instagram</a></div></div>'+
   '<div><h2>Sortiment</h2><ul><li><a href="/vsechny-produkty/">Všechny produkty</a></li><li><a href="/barvy-na-drevo/">Barvy na dřevo</a></li><li><a href="/barvy-na-kov/">Barvy na kov</a></li><li><a href="/barvy-na-strechy/">Barvy na střechy</a></li><li><a href="/natery-na-beton-a-podlahy/">Nátěry na beton a podlahy</a></li><li><a href="/proti-plisnim/">Proti plísním</a></li><li><a href="/poradna/">Poradna</a></li></ul></div>'+
   '<div><h2>Nákup a reklamace</h2><ul><li><a href="/obchodni-podminky/">Obchodní podmínky</a></li><li><a href="/doprava-a-platba/">Doprava a platba</a></li><li><a href="/reklamace/">Reklamace a záruka</a></li><li><a href="/odstoupeni-od-smlouvy/">Odstoupení od smlouvy do 14 dnů</a></li><li><a href="/odstoupeni-od-smlouvy/#formular">Formulář pro odstoupení</a></li><li><a href="/podminky-ochrany-osobnich-udaju/">Ochrana osobních údajů</a></li><li><a href="/podminky-ochrany-osobnich-udaju/#cookies">Zásady cookies</a></li><li><a href="#" class="js-cookies-settings">Nastavení cookies</a></li></ul></div>'+
   '<div><h2>Kontakt</h2><ul><li><a href="tel:+420601203005">+420 601 203 005</a> (Po–Pá 7–16)</li><li><a href="mailto:info@barvarna.cz">info@barvarna.cz</a><br><small>objednávky, reklamace i odborné dotazy</small></li><li>Vrácení zboží: Husova 215/37, 286 01 Čáslav</li></ul><div class="dt-pay" aria-label="Platby a doprava"><span>GoPay</span><span>Visa</span><span>Mastercard</span><span>PPL</span><span>Zásilkovna</span></div></div>'+
@@ -256,7 +256,7 @@ ready(function(){
     var O=location.origin;
     if(document.body.classList.contains('type-index')){
       add({"@context":"https://schema.org","@graph":[
-        {"@type":"Organization","@id":O+"/#vyrobce","name":"DETECHA, chemické výrobní družstvo","alternateName":"Detecha","foundingDate":"1954","taxID":"00029785","address":{"@type":"PostalAddress","streetAddress":"Husovo náměstí 1208","postalCode":"549 01","addressLocality":"Nové Město nad Metují","addressCountry":"CZ"},"brand":{"@type":"Brand","name":"Detecha"}},
+        {"@type":"Organization","@id":O+"/#vyrobce","name":"DETECHA, chemické výrobní družstvo","alternateName":"Detecha","foundingDate":"1954","taxID":"00029785","address":{"@type":"PostalAddress","streetAddress":"Husovo náměstí 1208","postalCode":"549 01","addressLocality":"Nové Město nad Metují","addressCountry":"CZ"},"brand":{"@type":"Brand","name":"Detecha"},"sameAs":["https://www.facebook.com/detecha.cz","https://www.instagram.com/detecha.cz/"]},
         {"@type":"OnlineStore","@id":O+"/#obchod","name":"Detecha – oficiální e-shop","url":O+"/","legalName":"KVADRANT ČÁSLAV, s.r.o.","taxID":"26482967","vatID":"CZ26482967","address":{"@type":"PostalAddress","streetAddress":"Husova 215/37","postalCode":"286 01","addressLocality":"Čáslav","addressCountry":"CZ"},"brand":{"@id":O+"/#vyrobce"},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"CZ","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":14,"merchantReturnLink":O+"/odstoupeni-od-smlouvy/"}},
         {"@type":"WebSite","@id":O+"/#web","url":O+"/","name":"Detecha","inLanguage":"cs","publisher":{"@id":O+"/#obchod"}}
       ]});
@@ -273,4 +273,72 @@ ready(function(){
     f.innerHTML='<input type="hidden" name="language" value="cs"><input type="search" name="string" placeholder="Hledejte produkt nebo povrch" aria-label="Hledat v obchodě" required><button type="submit">Hledat</button>';
     b.parentNode.replaceChild(f,b);}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
+
+/* v11: detail produktu podle návrhu (mobil i desktop) + aktivní položka menu + videa */
+(function(){
+  var B=document.body;
+  function txt(e){return e?e.textContent.replace(/\s+/g,' ').trim():'';}
+  function menuOn(){
+    var path=location.pathname,cat=null;
+    if(B.classList.contains('type-detail')){var bl=document.querySelectorAll('.breadcrumbs a');if(bl.length>1)cat=bl[1].getAttribute('href');}
+    document.querySelectorAll('#navigation .menu-level-1>li>a').forEach(function(a){var h=a.getAttribute('href');if(!h||h==='/')return;if(path.indexOf(h)===0||(cat&&cat.indexOf(h)>=0))a.parentNode.classList.add('dt-on');});
+  }
+  function videos(){
+    document.querySelectorAll('.dt-videos').forEach(function(box){if(box.getAttribute('data-done'))return;box.setAttribute('data-done','1');
+      box.querySelectorAll('a[data-yt]').forEach(function(a){var id=a.getAttribute('data-yt'),cap=txt(a);
+        var f=document.createElement('figure');f.className='dt-vid';
+        f.innerHTML='<button type="button" class="dt-vid-play" aria-label="Přehrát video: '+cap.replace(/"/g,'')+'"><img src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="dt-vid-ico" aria-hidden="true"></span></button><figcaption>'+cap+'</figcaption>';
+        f.querySelector('button').addEventListener('click',function(){var w=document.createElement('div');w.className='dt-vid-frame';w.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" title="'+cap.replace(/"/g,'')+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';this.parentNode.replaceChild(w,this);});
+        a.parentNode.replaceChild(f,a);});});
+  }
+  function pdp(){
+    if(!B.classList.contains('type-detail')||document.querySelector('.dt-keys'))return;
+    var head=document.querySelector('.p-detail-inner-header');if(!head)return;
+    var fl=document.querySelector('.p-image .flags');
+    if(fl){var c=fl.cloneNode(true);c.className='dt-pflags';head.insertBefore(c,head.firstChild);fl.classList.add('dt-hidden-flags');}
+    var desc=document.querySelector('.dt-desc');
+    var keys=document.createElement('div');keys.className='dt-keys';var h='';
+    if(desc){
+      var uses=[].map.call(desc.querySelectorAll('.dt-uses li'),txt);
+      if(uses.length)h+='<p class="dt-use"><strong>Použití:</strong> '+uses.join(', ').toLowerCase().replace(/^./,function(m){return m;})+'.</p>';
+      var rows='';
+      desc.querySelectorAll('.dt-params tr').forEach(function(tr){var th=txt(tr.querySelector('th'));if(/^(Spotřeba|Ředidlo)$/.test(th))rows+='<tr><th>'+th+'</th><td>'+tr.querySelector('td').innerHTML+'</td></tr>';});
+      desc.querySelectorAll('p').forEach(function(p){var st=p.querySelector('strong');if(st&&/^Obsah sušiny/.test(txt(st))){var t=txt(p).replace(/^Obsah sušiny:\s*/,'').split('. ')[0];rows+='<tr><th>Obsah sušiny</th><td>'+t+'</td></tr>';}});
+      var ap=desc.querySelector('.dt-apply');
+      if(ap){var items=[].map.call(ap.querySelectorAll('.dt-apply-i'),function(i){return '<span class="dt-apply-i">'+i.innerHTML+'</span>';}).join('');rows+='<tr><th>Nanášení</th><td><div class="dt-apply dt-apply-top">'+items+'</div></td></tr>';ap.classList.add('dt-moved');}
+      if(rows)h+='<table class="dt-keytab"><tbody>'+rows+'</tbody></table>';
+    }
+    keys.innerHTML=h;
+    var sd=document.querySelector('.p-short-description');
+    if(h){if(sd)sd.parentNode.insertBefore(keys,sd.nextSibling);else head.parentNode.insertBefore(keys,head.nextSibling);}
+    var form=document.getElementById('product-detail-form');
+    if(form){form.classList.add('dt-buy');
+      var n=0;form.querySelectorAll('.variant-list .variant-label').forEach(function(l){var t=txt(l).replace(/[:*]/g,'').trim();n++;var lab=/Odstín/i.test(t)?'Vyberte odstín':(/Balení/i.test(t)?'Vyberte velikost balení':'Vyberte '+t.toLowerCase());l.innerHTML='<span class="dt-num">'+n+'</span>'+lab;l.classList.add('dt-step');});
+      var tcb=form.querySelector('.p-to-cart-block'),tab=form.querySelector('table.detail-parameters'),pw=form.querySelector('.p-final-price-wrapper');
+      if(tcb&&tab&&pw){pw.parentNode.insertBefore(tab,pw.nextSibling);}
+      var btn=form.querySelector('.add-to-cart-button');if(btn&&/Do košíku/.test(txt(btn)))btn.textContent='Přidat do košíku';
+      if(pw&&!pw.querySelector('.dt-vat')){var v=document.createElement('span');v.className='dt-vat';v.textContent='s DPH';pw.appendChild(v);}
+      function perKg(){var v=pw&&pw.querySelector('.dt-vat');if(!v)return;var on=form.querySelector('.dt-pack.is-on');var pr=pw.querySelector('.price-final-holder')||pw;var ptxt=txt(pr);var price=parseFloat(ptxt.replace(/[^\d,]/g,'').replace(',','.'));var m=on?txt(on).match(/([\d,]+)\s*(kg|g|l)\b/i):null;
+        if(!m){var one=txt(document.querySelector('.p-detail-inner-header h1'));}
+        if(m&&price&&!/^od/i.test(ptxt)){var q=parseFloat(m[1].replace(',','.'));var u=m[2].toLowerCase();if(u==='g'){q=q/1000;u='kg';}var per=Math.round(price/q);v.textContent='s DPH · '+per.toLocaleString('cs-CZ')+' Kč/'+u;}else v.textContent='s DPH';}
+      perKg();if(window.MutationObserver&&pw)new MutationObserver(function(){setTimeout(perKg,30);}).observe(pw,{subtree:true,childList:true,characterData:true});
+      form.addEventListener('click',function(e){if(e.target.closest('.dt-pack,.dt-shade'))setTimeout(perKg,250);});
+    }
+    var tip=document.querySelector('.dt-tip');
+    if(tip&&!tip.querySelector('.dt-tip-grid')){var g=document.createElement('div');g.className='dt-tip-grid';[].slice.call(tip.querySelectorAll(':scope > p')).forEach(function(p){var f=p.firstElementChild;if(f&&f.tagName==='STRONG'&&p.textContent.trim().indexOf(f.textContent.trim())===0){p.classList.add('dt-tip-i');g.appendChild(p);}else p.classList.add('dt-tip-lead');});if(g.children.length)tip.appendChild(g);}
+    var rh=document.querySelector('.products-related-header'),rw=document.querySelector('.products-related-wrapper');
+    if(rh&&rw&&!document.querySelector('.dt-relband')){var band=document.createElement('section');band.className='dt-relband';rh.parentNode.insertBefore(band,rh);rh.textContent='Hodí se k tomu';band.appendChild(rh);band.appendChild(rw);}
+  }
+  function run(){menuOn();videos();pdp();}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+  window.addEventListener('load',function(){videos();});
+})();
+/* v11.1: po AJAXu (řazení, filtry, stránkování) znovu upravit karty produktů */
+(function(){
+  function cards(){document.querySelectorAll('.products-block .p').forEach(function(p){var av=p.querySelector('.p-in-in .availability'),pr=p.querySelector('.prices');if(av&&pr&&!pr.contains(av))pr.appendChild(av);});}
+  var t;function later(){clearTimeout(t);t=setTimeout(cards,60);}
+  ['ShoptetDOMPageContentLoaded','ShoptetDOMPageMoreProductsLoaded','ShoptetDOMContentLoaded'].forEach(function(ev){document.addEventListener(ev,later);});
+  function obs(){var c=document.getElementById('content');if(c&&window.MutationObserver)new MutationObserver(later).observe(c,{childList:true,subtree:true});cards();}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',obs);else obs();
 })();
