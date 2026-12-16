@@ -2205,3 +2205,6 @@ html,body{overscroll-behavior:none}
   .dt-kp-faq .dt-kp-more{display:flex!important;justify-content:flex-end;margin-left:0!important}
 }
 @media (max-width:767px){html.dt-mh2.dt-navready #navigation{transition:transform .25s ease,visibility 0s linear .25s!important}html.dt-mh2.dt-navready body.navigation-window-visible #navigation{transition:transform .25s ease!important}}
+/* v99 rámečky obrázků ořezávají zvětšený packshot */
+.type-detail .p-image,.type-detail .p-image #wrap,.type-detail .p-image a.p-main-image,.type-detail .p-thumbnail,.products-block .p a.image,.products-page .p a.image{overflow:hidden!important}
+img.dt-fit{transition:none}
