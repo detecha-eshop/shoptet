@@ -1819,3 +1819,8 @@ form.dt-buy.dt-onreq .add-to-cart-button,form.dt-buy.dt-onreq .quantity,form.dt-
 .p a.image .dt-img2{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .25s ease;background:inherit;pointer-events:none}
 @media (hover:hover) and (pointer:fine){.p:hover a.image .dt-img2[src]{opacity:1}}
 @media (min-width:992px){.dt-kp-two>div:first-child{padding-top:28px}}
+/* v67 větší vzorky odstínů na kartách */
+.dt-cshades{gap:6px!important;margin-top:10px!important}
+.dt-cshade{width:24px!important;height:24px!important}
+.dt-cshade-more{font-size:14px!important}
+@media (max-width:767px){.dt-cshades{gap:5px!important}.dt-cshade{width:22px!important;height:22px!important}}
