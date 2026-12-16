@@ -2274,3 +2274,35 @@ img.dt-fit{transition:none}
   body.dt-kontakty .dt-kp-co h3{font-size:19px!important;font-weight:500!important}
   body.dt-kontakty .dt-kp-co p{font-size:16px!important}
 }
+
+/* v110 menu na mobilu: vzhled položek platí pořád, ne až po otevření – při otevírání a zavírání nic nepoblikne */
+@media (max-width:767px){
+  html.dt-mh2 #navigation .menu-level-1>li>a{min-height:48px!important;height:auto!important;padding:0 20px!important;font:400 15px/1.3 Ubuntu,sans-serif!important;color:var(--dt-ink)!important;border-bottom:1px solid #E6E9E2!important;display:flex!important;align-items:center}
+  html.dt-mh2 #navigation .menu-level-1>li>a b{font-weight:400!important;font-size:inherit!important}
+  html.dt-mh2 #navigation .menu-level-1>li.menu-item-707>a{min-height:56px!important;font-size:18px!important;font-weight:500!important;background:none!important;box-shadow:none!important;border-radius:0!important;margin:0!important;justify-content:space-between}
+  html.dt-mh2 #navigation .menu-level-1>li.menu-item-707>a b{font-weight:500!important}
+  html.dt-mh2 #navigation .menu-level-1>li.menu-item-707>a b::after{display:none!important}
+  html.dt-mh2 #navigation .dt-mchev{display:inline-flex;color:#5B6159;margin-left:auto}
+  html.dt-mh2 #navigation .menu-level-1>li::before,html.dt-mh2 #navigation .menu-level-1>li::after{display:none!important}
+  html.dt-mh2 #navigation .navigationActions{display:none!important}
+  html.dt-mh2 .dt-mnav-info{padding:24px 20px!important;border:0!important}
+  html.dt-mh2 .dt-mnav-info .dt-btn,html.dt-mh2 .dt-mnav-info .dt-mnav-ship,html.dt-mh2 .dt-mnav-info .dt-mnav-k b{display:none!important}
+  html.dt-mh2 .dt-mnav-info .dt-mnav-k{margin:0!important}
+  html.dt-mh2 .dt-mnav-info .dt-mnav-k a:first-of-type{font:700 17px/1.3 Ubuntu,sans-serif!important;color:var(--dt-green)!important;text-decoration:none!important}
+  html.dt-mh2 .dt-mnav-info .dt-mnav-k span{font-size:14px;color:#5B6159}
+  html.dt-mh2 .dt-mnav-info .dt-mnav-k a+span+a{font-size:15px}
+  html.dt-mh2 #navigation .menu-level-1>li>a{min-height:48px!important;font-size:15px!important}
+  html.dt-mh2 #navigation .menu-level-1>li.menu-item-707>a{min-height:56px!important;font-size:18px!important}
+  html.dt-mh2 #navigation .menu-level-1>li>a{border-bottom:2px solid #EFEFEC!important}
+  html.dt-mh2 .dt-mnav-info{padding:26px 20px 32px!important}
+  html.dt-mh2 .dt-mnav-info>*:not(.dt-mcall){display:none!important}
+  html.dt-mh2 #navigation .menu-level-1>li>a>b,html.dt-mh2 #navigation .menu-level-1>li>a>span:not(.dt-mchev){padding:0!important;margin:0!important;min-height:0!important;height:auto!important;line-height:1.3!important;display:inline!important;border:0!important}
+  html.dt-mh2 #navigation .menu-level-1>li>a{padding-top:0!important;padding-bottom:0!important;height:48px!important}
+  html.dt-mh2 #navigation .menu-level-1>li.menu-item-707>a{height:56px!important}
+  html.dt-mh2 #navigation .menu-level-1>li>a{font-size:16px!important}
+  html.dt-mh2 #navigation .menu-level-1>li.menu-item-707>a{font-size:19px!important}
+  html.dt-mh2 #navigation .menu-level-1>li.menu-item-722>a{border-bottom:3px solid #CFE0C2!important}
+  html.dt-mh2 #navigation,html.dt-mh2 #navigation *{transition:none!important;animation:none!important}
+  html.dt-mh2.dt-navready #navigation{transition:transform .28s ease,visibility 0s linear .28s!important}
+  html.dt-mh2.dt-navready body.navigation-window-visible #navigation{transition:transform .28s ease!important}
+}
