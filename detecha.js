@@ -122,7 +122,9 @@ ready(function(){
       '<label>Počet vrstev<select class="dt-calc-l"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>'+
       '<div class="dt-calc-out"></div><p class="dt-calc-note">Vydatnost '+String(cov).replace('.',',')+' m² z 1 kg na jednu vrstvu. Skutečná spotřeba závisí na savosti podkladu.</p></div></details>';
     var aI=c.querySelector('.dt-calc-a'),lI=c.querySelector('.dt-calc-l'),out=c.querySelector('.dt-calc-out');lI.value=String(L);
-    function best(need){var bestC=null,mx=packs[packs.length-1],N=packs.map(function(p){return Math.ceil(need/p)+1;});
+    function best(need){var opts=packs.map(function(p,j){var n=Math.ceil(need/p-1e-9);var cnt=packs.map(function(){return 0;});cnt[j]=n;return {kg:n*p,n:n,pr:havePR?n*PR[j]:0,cnt:cnt,j:j};});
+      var ok=opts.filter(function(o){return o.n<=3;});var pool=ok.length?ok:[opts[opts.length-1]];pool.sort(function(x,y){return havePR?(x.pr-y.pr)||(x.n-y.n):(x.kg-y.kg)||(x.n-y.n);});return pool[0];}
+    function bestOld(need){var bestC=null,mx=packs[packs.length-1],N=packs.map(function(p){return Math.ceil(need/p)+1;});
       (function rec(i,cnt,kg){if(cnt.filter(function(v){return v>0;}).length>1)return;if(i===packs.length){if(kg>=need-1e-9){var n=cnt.reduce(function(s,v){return s+v;},0),pr=havePR?cnt.reduce(function(s,v,j){return s+v*PR[j];},0):0,sc=havePR?pr+n*0.01:kg+0.5*n;if(!bestC||sc<bestC.sc-1e-9)bestC={kg:kg,n:n,sc:sc,pr:pr,cnt:cnt.slice()};}return;}
         for(var k=0;k<=N[i];k++){cnt[i]=k;if(kg+k*packs[i]>need+2*mx)break;rec(i+1,cnt,kg+k*packs[i]);}cnt[i]=0;})(0,packs.map(function(){return 0;}),0);
       return bestC;}
