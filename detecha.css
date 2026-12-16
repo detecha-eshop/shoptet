@@ -1951,3 +1951,11 @@ html.dt-has-usetop .p-data-wrapper .p-short-description p{-webkit-line-clamp:2}
 .dt-cshade-more{font-size:15px!important;margin-left:3px!important}
 @media (max-width:767px){.dt-cshades{gap:6px!important}.dt-cshade{width:26px!important;height:26px!important}.dt-cshade-more{font-size:14px!important}}
 @media (max-width:767px){.dt-av-dlv .dt-av-sep{display:none}.dt-av-dlv .dt-av-d{display:block;font-weight:500}}
+/* v78 horní souhrn na detailu: Použití, Spotřeba, Ředidlo, Nanášení – jedna osa štítků */
+.dt-usetop{display:grid!important;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:8px 14px!important}
+.dt-usetop-l{line-height:1.3!important;color:#5B6157!important}
+.dt-usetop .dt-ut-v{font-size:15px;line-height:1.4;color:var(--dt-ink)}
+.dt-usetop .dt-ut-v *{font-size:inherit!important;margin:0!important}
+.dt-usetop ul.dt-ut-ap li{display:inline-flex;align-items:center;gap:6px;padding:3px 12px 3px 4px!important;background:#fff!important;box-shadow:inset 0 0 0 1px #D3D8CF;color:var(--dt-ink);font-weight:600}
+.dt-usetop ul.dt-ut-ap li img{width:24px;height:24px}
+.dt-keytab tr.dt-moved-top,.dt-keys.dt-keys-empty{display:none!important}

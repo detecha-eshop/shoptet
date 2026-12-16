@@ -1184,7 +1184,14 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
     var sd=w.querySelector('.p-short-description');var f=document.getElementById('product-detail-form');
     var ref=sd||f;if(!ref||ref.parentNode!==w&&!w.contains(ref))return;ref.parentNode.insertBefore(d,ref);
     document.documentElement.classList.add('dt-has-usetop');}
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();setTimeout(run,1500);
+  /* v78 pod použití i spotřeba, ředidlo a nanášení (z tabulky klíčových parametrů) */
+  function rows(){var d=document.querySelector('.dt-usetop');if(!d||d.dataset.rows)return;var tab=document.querySelector('.dt-keytab');if(!tab)return;d.dataset.rows='1';var h='';
+    tab.querySelectorAll('tr').forEach(function(tr){var th=(tr.querySelector('th')||{}).textContent||'';th=th.trim();var td=tr.querySelector('td');if(!td)return;
+      if(/^(Spotřeba|Ředidlo)$/.test(th)){h+='<span class="dt-usetop-l">'+th+'</span><div class="dt-ut-v">'+td.innerHTML+'</div>';tr.classList.add('dt-moved-top');}
+      else if(th==='Nanášení'){var it=[].map.call(td.querySelectorAll('.dt-apply-i'),function(i){return '<li>'+i.innerHTML+'</li>';}).join('');if(it){h+='<span class="dt-usetop-l">Nanášení</span><ul class="dt-ut-ap">'+it+'</ul>';tr.classList.add('dt-moved-top');}}});
+    if(h){d.insertAdjacentHTML('beforeend',h);var k=tab.closest('.dt-keys');if(k&&!tab.querySelector('tr:not(.dt-moved-top)'))k.classList.add('dt-keys-empty');}}
+  function go(){run();rows();}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();setTimeout(go,800);setTimeout(go,1800);
 })();
 
 /* v74 česká typografie: jednopísmenné slovo ani krátká předložka nezůstane na konci řádku (nezlomitelná mezera) */
