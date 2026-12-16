@@ -2028,3 +2028,14 @@ input[aria-invalid=true]{border-color:#B3261E!important}
   .dt-hero-tiles{height:230px;gap:8px}.dt-ht{border-radius:16px}.dt-ht:nth-child(odd),.dt-ht:nth-child(2){margin:0}.dt-ht-l{left:8px;right:8px;top:8px;justify-content:center;padding:7px 6px;font-size:13px}.dt-ht-l i{display:none}.dt-ht img{bottom:12px;width:84%;max-height:52%}}
 .dt-hero2 p{max-width:490px!important}
 @media (max-width:767px){.dt-hero2 p{max-width:none!important}}
+/* v87 vzdušnější hlavní menu a výraznější pilulka; ikona účtu přesně uprostřed mezi telefonem a košíkem */
+@media (min-width:992px){
+  #navigation .menu-level-1>li>a{min-height:62px!important;padding:0 18px!important;font-size:16px!important}
+  #navigation .menu-level-1>li.menu-item-707>a{height:44px!important;line-height:44px!important;padding:0 18px 0 20px!important;margin-right:12px!important;background:#E2EDD8!important;color:#1F4A13!important;box-shadow:inset 0 0 0 1px #CFE0C2}
+  #navigation .menu-level-1>li.menu-item-707>a:hover,#navigation .menu-level-1>li.menu-item-707>a.is-open{background:#D3E5C6!important;color:#13380B!important}
+  #navigation{border-bottom:1px solid #E6E9E2}
+  #header .navigation-buttons{display:flex!important;align-items:center;gap:0!important}
+  #header .navigation-buttons>a{margin-left:0!important;margin-right:0!important}
+  #header .navigation-buttons a.dt-hcall{padding-right:0!important}
+  #header .navigation-buttons a.dt-user{margin:0 18px!important}
+}
