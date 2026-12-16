@@ -251,7 +251,7 @@ ready(function(){
       var m=document.createElement('div');m.className='dt-mbar';
       m.innerHTML='<div class="dt-mship">'+SHIP+'</div><form class="dt-msearch" action="/action/ProductSearch/prepareString/" method="post" role="search"><input type="hidden" name="language" value="cs"><input type="search" name="string" placeholder="Hledejte produkt nebo povrch" aria-label="Hledat v obchodě" required><button type="submit" aria-label="Hledat">'+SVG_SEARCH+'</button></form><nav class="dt-chips" aria-label="Kategorie">'+chips+'</nav>';
       cw.parentNode.insertBefore(m,cw);
-      var on=m.querySelector('.dt-chip.is-on');if(on)m.querySelector('.dt-chips').scrollLeft=Math.max(0,on.offsetLeft-16);
+      var on=m.querySelector('.dt-chip.is-on');if(on){var cb=m.querySelector('.dt-chips');var fix=function(){cb.scrollLeft=Math.max(0,cb.scrollLeft+on.getBoundingClientRect().left-cb.getBoundingClientRect().left-20);};fix();setTimeout(fix,300);}
     }
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
