@@ -1795,3 +1795,22 @@ form.dt-buy.dt-onreq .add-to-cart-button,form.dt-buy.dt-onreq .quantity,form.dt-
 .dt-pay .dt-pay-z img{border-radius:3px}
 .dt-pay .dt-pay-l img{width:auto!important;max-width:none!important}
 .dt-pay img.dt-l-gp{height:16px!important}.dt-pay img.dt-l-vi{height:12px!important}.dt-pay img.dt-l-mc{height:24px!important}.dt-pay img.dt-l-ppl{height:13px!important}.dt-pay img.dt-l-zs{height:18px!important;width:18px!important}
+/* v65 kontakty: loga sociálních sítí, kontrast formulář × FAQ; karty bez hranatého hoveru; kompaktní detail */
+.dt-kp-soc a.dt-soc-fb,.dt-kp-soc a.dt-soc-ig{width:48px;height:48px;min-height:48px;padding:0!important;justify-content:center;border-radius:50%!important;border:0!important}
+.dt-kp-soc a.dt-soc-fb{background:#fff;box-shadow:inset 0 0 0 1.5px var(--dt-line)}
+.dt-kp-soc a.dt-soc-ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
+.dt-kp-soc a.dt-soc-fb:hover,.dt-kp-soc a.dt-soc-ig:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.dt-kp-formbox{background:#fff!important;border:0!important;padding:0!important;border-radius:0!important}
+.dt-kp-two>div.dt-kp-faq{background:#F3F6F1!important;border-radius:20px!important;padding:28px 28px 32px!important}
+.dt-kp-faq details{background:#fff;border-radius:12px;margin-bottom:10px!important;border:0!important}
+@media (max-width:767px){.dt-kp-two>div.dt-kp-faq{padding:22px 18px 24px!important;margin-left:-4px;margin-right:-4px}}
+.products-page .product,.products-block .product{box-shadow:none!important;background:transparent!important;outline:0!important}
+.products-page .product:hover,.products-block .product:hover{box-shadow:none!important;background:transparent!important}
+.products-page .product .p,.products-block .product .p{transition:box-shadow .2s,border-color .2s}
+@media (hover:hover){.products-page .product:hover .p,.products-block .product:hover .p{box-shadow:0 8px 24px rgba(29,29,27,.10)!important;border-color:#C9D3C3!important}}
+.products-page .p a.name:hover,.products-page .p a.name:hover *,.products-block .p a.name:hover,.products-block .p a.name:hover *{text-decoration:none!important}
+.products-page .p a.name:hover .dt-cname,.products-block .p a.name:hover .dt-cname{color:var(--dt-green)}
+.p-data-wrapper .p-short-description p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:4px!important}
+.dt-more-desc{display:inline-block;margin:0 0 4px;font-size:15px;font-weight:600;color:var(--dt-green)!important;text-decoration:underline;text-underline-offset:3px}
+.dt-keys.dt-keys-below{margin-top:20px}
+.p-detail-inner-header h1{margin-bottom:6px!important}
