@@ -504,7 +504,8 @@ ready(function(){
     var hd=document.querySelector('.p-detail-inner-header');if(hd&&!hd.querySelector('.dt-rlink')){var r=document.createElement('a');r.className='dt-rlink';r.href='#ratingTab';r.textContent=n?('Hodnocení ('+n+') · Napsat hodnocení'):'Zatím bez hodnocení · Napsat hodnocení';
       var sub=hd.querySelector('.dt-appendix, .p-appendix, h1 + *');hd.appendChild(r);
       r.addEventListener('click',function(e){e.preventDefault();a.click();var tb=document.getElementById('p-detail-tabs');if(tb)tb.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){var bb=rt.querySelector('.rate-form-trigger button');if(bb&&bb.getAttribute('aria-expanded')!=='true')bb.click();},450);});}}
-  function run(){form=document.getElementById('product-detail-form');step(paint);step(keys);step(rating);}
+  function rel(){document.querySelectorAll('.dt-relband .products-block').forEach(function(pb){var seen={};[].slice.call(pb.children).forEach(function(it){var a=it.querySelector('a[href]');var k=a?a.getAttribute('href'):'';if(!k)return;if(seen[k])it.remove();else seen[k]=1;});});}
+  function run(){form=document.getElementById('product-detail-form');step(paint);step(keys);step(rating);step(rel);setTimeout(rel,800);setTimeout(rel,2500);}
   ready(function(){run();document.addEventListener('click',guard,true);
     if(form){form.addEventListener('click',function(){setTimeout(paint,60);setTimeout(paint,400);});form.addEventListener('change',function(){setTimeout(paint,60);});
       if(window.MutationObserver){var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(paint,80);}).observe(form,{subtree:true,childList:true,characterData:true});}}});

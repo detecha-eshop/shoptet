@@ -976,3 +976,5 @@ form.dt-buy .dt-vat{font-size:14.5px;color:#5B6159}
 #formRating .btn,#formRating button[type=submit]{min-height:48px;padding:0 22px!important;border:0!important;border-radius:10px!important;background:var(--dt-green)!important;color:#fff!important;font-weight:700!important;font-size:16px!important}
 #formRating .form-control{border-radius:10px}
 @media (max-width:767px){#extendedDescription table.detail-parameters tr{grid-template-columns:1fr;gap:2px}}
+#extendedDescription .extended-description,#extendedDescription>*{width:100%!important;max-width:none!important;float:none!important}
+.dt-relband .products-block .p{margin:0!important}
