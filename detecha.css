@@ -388,3 +388,13 @@ a{color:var(--dt-green)}
 .dt-chip.is-on{border-color:var(--dt-green);color:var(--dt-green)!important;box-shadow:inset 0 0 0 1px var(--dt-green)}
 .dt-chip-all.is-on{color:#fff!important}
 }
+/* v9.1 hlavička desktop – rozložení v jednom řádku */
+@media (min-width:768px){
+#header .header-top-wrapper{flex-wrap:nowrap!important;justify-content:flex-start!important}
+#header .site-name{flex:none!important;width:auto!important;max-width:none!important;padding:0!important;margin:0!important}
+#header .site-name a{display:block;margin:0!important;padding:0!important}
+#header .search{flex:0 1 440px!important;max-width:440px!important;padding:0!important}
+#header .search form,#header .search fieldset{width:100%!important;max-width:none!important}
+#header .navigation-buttons{flex:none!important;width:auto!important;margin-left:auto!important;padding:0!important}
+#navigation,.header-bottom-wrapper{min-height:0!important;height:auto!important}
+}
