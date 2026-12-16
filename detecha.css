@@ -2953,8 +2953,8 @@ body:has(.dt-porfaq) .listingControls:not(:has(a)){display:none!important}
 body:has(#register-form) .dt-acc-tabs{margin-bottom:16px!important}
 body:has(#register-form) .dt-acc-lead{margin-bottom:18px!important}
 /* v146 mega menu: dvě packshoty mají produkt malý a dole – zvětšit a vycentrovat, ať jsou stejně velké jako ostatní */
-.dt-mega .dt-mega-ci img[src*="detecha-karbolineum-olej"],.dt-mega-all2 .dt-mega-ti img[src*="detecha-karbolineum-olej"]{transform:scale(1.55) translateY(-16%)}
-.dt-mega .dt-mega-ci img[src*="detecha-protiskluzova-prisada"],.dt-mega-all2 .dt-mega-ti img[src*="detecha-protiskluzova-prisada"]{transform:scale(1.45) translateY(-13%)}
+.dt-mega .dt-mega-ci img[src*="detecha-karbolineum-olej"],.dt-mega-all2 .dt-mega-ti img[src*="detecha-karbolineum-olej"]{transform:scale(1.75) translateY(-16%)}
+.dt-mega .dt-mega-ci img[src*="detecha-protiskluzova-prisada"],.dt-mega-all2 .dt-mega-ti img[src*="detecha-protiskluzova-prisada"]{transform:scale(1.55) translateY(-13%)}
 /* v146 registrace: celý formulář vidět bez scrollování i na notebooku (cca 1280×720) */
 body:has(#register-form) .breadcrumbs,body:has(#register-form) .breadcrumbs-wrapper{display:none!important}
 body:has(#register-form) .dt-acc-tabs{margin:0 0 12px!important;padding:3px!important}
