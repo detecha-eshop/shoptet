@@ -2175,3 +2175,32 @@ input[aria-invalid=true]{border-color:#B3261E!important}
 /* v97 mobil: stránka se nenechá „přetáhnout“ dolů ani do stran (pružení a pull-to-refresh) */
 html,body{overscroll-behavior:none}
 @media (max-width:767px){html,body{overflow-x:hidden}}
+/* v98 Kontakty na mobilu poskládané jako Denatura: bez fotky, vše na střed, kontakt pod sebou, sociální sítě, čára, formulář na střed, FAQ */
+@media (max-width:767px){
+  .dt-kp-hero-i{display:none!important}
+  .dt-kp-hero{display:block!important;padding-top:8px!important;text-align:center}
+  .dt-kp-hero-t{text-align:center;display:flex;flex-direction:column;align-items:center}
+  .dt-kp-hero h1{text-align:center!important;margin:6px 0 14px!important}
+  .dt-kp-lead{text-align:center;max-width:340px;margin:0 auto!important;font-size:17px!important;line-height:1.55!important}
+  .dt-kp-lab{text-align:center;margin:36px 0 16px!important;font-size:14px!important}
+  .dt-kp-row{display:flex!important;flex-direction:column!important;align-items:center!important;gap:6px!important;text-align:center}
+  .dt-kp-row .dt-kp-pic{width:72px!important;height:72px!important;margin-bottom:12px}
+  .dt-kp-row .dt-kp-c{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0 0 16px!important}
+  .dt-kp-row .dt-kp-big{font-size:21px!important}
+  .dt-kp-row .dt-kp-c span{font-size:14.5px}
+  .dt-kp-lab2{margin-top:20px!important}
+  .dt-kp-soc{justify-content:center!important}
+  .dt-kp-two{display:block!important;margin-top:40px;padding-top:40px!important;border-top:2px solid #EFEFEC!important}
+  .dt-kp-form{text-align:center}
+  .dt-kp-form>h2,.dt-kp-form>p{text-align:center!important;margin-left:auto!important;margin-right:auto!important}
+  .dt-kp-form>p{max-width:340px;margin-bottom:24px!important}
+  .dt-kp-form label,.dt-kp-form .form-group label,.dt-kp-form .dt-consent,.dt-kp-form .consents,.dt-kp-form p{text-align:center!important}
+  .dt-kp-form label{display:block;width:100%}
+  .dt-kp-form .dt-emsg{text-align:center}
+  .dt-kp-two>div.dt-kp-faq{background:none!important;padding:0!important;border-radius:0!important;margin-top:48px}
+  .dt-kp-faq.dt-faq>h2,.dt-kp-faq.dt-faq>p{text-align:center!important}
+  .dt-kp-faq.dt-faq>p{margin-bottom:22px!important}
+  .dt-kp-faq details,.dt-kp-faq details:first-of-type{background:#EEF3EA!important;border:0!important}
+  .dt-kp-faq details[open]{background:#E6EEE0!important}
+  .dt-kp-faq .dt-kp-more{display:flex!important;justify-content:flex-end;margin-left:0!important}
+}
