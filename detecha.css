@@ -1109,7 +1109,9 @@ form.dt-buy .dt-vat{font-size:14.5px;color:#5B6159}
 .dt-art ol.dt-steps{width:100%}
 @media (max-width:767px){.dt-art table{display:block!important;overflow-x:auto}}
 /* v19 košík a pokladna – sjednocení s webem */
-.ordering-process .cart-content .step.active .step-number,.ordering-process .step.active>span:first-child,.cart-header .step.active span,.ordering-process [class*=step].active .step-number{color:#fff!important}
+.cart-header .step.active>strong::before,.cart-header .step.active>a::before,.cart-header .step.active::before{color:#fff!important}
+.cart-header .step span{color:var(--dt-ink)!important}
+.ordering-process .btn-conversion,.ordering-process .btn-conversion *{text-transform:none!important}
 .ordering-process .btn,.ordering-process .next-step-button,.ordering-process a.btn-conversion,.ordering-process .btn-conversion{border-radius:10px!important;text-transform:none!important;letter-spacing:0!important;font-weight:700!important}
 .ordering-process .quantity,.ordering-process .cart-table .quantity{border-radius:10px!important;overflow:hidden}
 .ordering-process .form-control,.ordering-process input[type=text],.ordering-process input[type=email],.ordering-process input[type=tel]{border-radius:10px!important}
