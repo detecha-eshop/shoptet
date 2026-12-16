@@ -509,16 +509,27 @@ ready(function(){
     var n=rt.querySelectorAll('.vote-wrap, .comment-wrap, [data-testid=ratingItem]').length;a.textContent='Hodnocení ('+n+')';
     var h1=document.querySelector('.p-detail-inner-header h1');var name=(h1&&h1.firstChild&&h1.firstChild.nodeType===3?h1.firstChild.textContent:txt(h1)).replace(/\s+/g,' ').trim().replace(/^Detecha\s+/,'');
     var h=rt.querySelector(':scope > h2'),p=rt.querySelector(':scope > p[data-testid=textCommentNotice]'),trg=rt.querySelector('.rate-form-trigger');
-    var box=document.createElement('div');box.className='dt-ratebox';var l=document.createElement('div');
-    if(h){h.textContent='Hodnocení zákazníků';l.appendChild(h);}
-    if(p){if(!n)p.textContent='Zatím bez hodnocení. Natírali jste '+name+'? Podělte se o zkušenost.';l.appendChild(p);}
-    box.appendChild(l);var b=trg&&trg.querySelector('button');if(b){b.textContent='Napsat hodnocení';box.appendChild(trg);}
-    rt.insertBefore(box,rt.firstChild);
+    var items=[].slice.call(rt.querySelectorAll('.vote-wrap, [data-testid=ratingItem]'));var dist=[0,0,0,0,0],sum=0;
+    items.forEach(function(it){var k=it.querySelectorAll('.star-on, .star.star-on').length;if(k>=1&&k<=5){dist[k-1]++;sum+=k;}});
+    var cnt=dist.reduce(function(x,y){return x+y;},0)||n;var avg=cnt&&sum?(sum/cnt):0;
+    var STAR='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>';
+    function stars(v){var o='';for(var i=1;i<=5;i++)o+='<span class="dt-st'+(v>=i-0.25?' on':'')+'">'+STAR+'</span>';return o;}
+    var side=document.createElement('aside');side.className='dt-rsum';
+    side.innerHTML='<div class="dt-rsum-top"><span class="dt-rsum-n">'+(avg?avg.toFixed(1).replace('.',','):'–')+'</span><span class="dt-rsum-r"><span class="dt-stars" aria-hidden="true">'+stars(avg)+'</span><span class="dt-rsum-c">'+(cnt?('Celkem '+cnt+' '+(cnt==1?'recenze':(cnt<5?'recenze':'recenzí'))):'Zatím bez recenzí')+'</span></span></div>'+
+      '<button type="button" class="dt-btn dt-rsum-add">Přidat recenzi</button>'+
+      '<ul class="dt-rsum-bars">'+[5,4,3,2,1].map(function(k){var c=dist[k-1],pc=cnt?Math.round(c/cnt*100):0;return '<li><span class="dt-stars dt-stars-s" aria-label="'+k+' z 5">'+stars(k)+'</span><span class="dt-bar"><span style="width:'+pc+'%"></span></span><span class="dt-bar-n">'+c+'×</span></li>';}).join('')+'</ul>';
+    var main=document.createElement('div');main.className='dt-rmain';
+    if(h){h.textContent='Recenze zákazníků';main.appendChild(h);}
+    if(p){if(!n)p.textContent='Natírali jste '+name+'? Podělte se o zkušenost – pomůžete ostatním s výběrem.';main.appendChild(p);}
+    var wr=rt.querySelector('#ratingWrapper');if(wr)main.appendChild(wr);
+    if(trg)trg.classList.add('dt-hide');
+    var lay=document.createElement('div');lay.className='dt-rlay';lay.appendChild(side);lay.appendChild(main);rt.insertBefore(lay,rt.firstChild);
+    side.querySelector('.dt-rsum-add').addEventListener('click',function(){var f=rt.querySelector('#rate-form');if(f){f.classList.remove('js-hidden');f.style.display='block';var i=f.querySelector('input:not([type=hidden])');f.scrollIntoView({behavior:'smooth',block:'start'});if(i)setTimeout(function(){i.focus({preventScroll:true});},400);}});
     var mh=document.querySelector('.p-detail-inner-header-mobile');var fl=document.querySelector('.p-detail-inner-header .dt-pflags');
     if(mh&&!mh.querySelector('.dt-pflags')&&fl)mh.insertBefore(fl.cloneNode(true),mh.firstChild);
     [document.querySelector('.p-detail-inner-header'),mh].forEach(function(hd){if(hd&&!hd.querySelector('.dt-rlink')){var r=document.createElement('a');r.className='dt-rlink';r.href='#ratingTab';r.textContent=n?('Hodnocení ('+n+') · Napsat hodnocení'):'Zatím bez hodnocení · Napsat hodnocení';
       var sub=hd.querySelector('.dt-appendix, .p-appendix, h1 + *');hd.appendChild(r);
-      r.addEventListener('click',function(e){e.preventDefault();var acc=a.closest('.shp-accordion');if(!acc||!acc.classList.contains('active'))a.click();var tb=document.getElementById('p-detail-tabs')||acc;if(tb)setTimeout(function(){window.scrollTo({top:tb.getBoundingClientRect().top+scrollY-12,behavior:'smooth'});},acc?700:0);setTimeout(function(){var bb=rt.querySelector('.rate-form-trigger button');if(bb&&bb.getAttribute('aria-expanded')!=='true')bb.click();},acc?900:500);});}});}
+      r.addEventListener('click',function(e){e.preventDefault();var acc=a.closest('.shp-accordion');if(!acc||!acc.classList.contains('active'))a.click();var tb=document.getElementById('p-detail-tabs')||acc;if(tb)setTimeout(function(){window.scrollTo({top:tb.getBoundingClientRect().top+scrollY-12,behavior:'smooth'});},acc?700:0);setTimeout(function(){var bb=rt.querySelector('.dt-rsum-add');if(bb)bb.click();},acc?900:500);});}});}
   function rel(){document.querySelectorAll('.dt-relband .products-block').forEach(function(pb){var seen={};[].slice.call(pb.children).forEach(function(it){var a=it.querySelector('a[href]');var k=a?a.getAttribute('href'):'';if(!k)return;if(seen[k])it.remove();else seen[k]=1;});});}
   function calcPos(){if(!form)return;var box=form.querySelector('.dt-calc-box');var cb=form.querySelector('.p-to-cart-block');if(!box||!cb)return;var host=box.closest('.dt-calc')||box;if(host.dataset.moved)return;host.dataset.moved='1';cb.parentNode.insertBefore(host,cb.nextSibling);host.classList.add('dt-calc-below');
     var steps=form.querySelectorAll('.dt-step');var l=[].filter.call(steps,function(x){return /balení/i.test(x.textContent);})[0];

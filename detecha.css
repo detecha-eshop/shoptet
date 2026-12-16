@@ -1252,3 +1252,27 @@ form.dt-buy .dt-calc-below{grid-column:1/-1;margin:16px 0 0!important}
 #ratingTab .vote-form{max-width:none!important}
 #formRating textarea{min-height:96px!important;height:96px;resize:vertical}
 @media (max-width:767px){#formRating{grid-template-columns:1fr}#formRating>.form-group:has(#ratingName),#formRating>.form-group:has(#ratingEmail){grid-column:1/-1}}
+/* v26 náhledy – clearfix pseudo nesmí zabrat buňku mřížky */
+.type-detail .p-thumbnails-inner>div::before,.type-detail .p-thumbnails-inner>div::after{display:none!important;content:none!important}
+/* v26 hodnocení – souhrn vlevo (průměr, počet, tlačítko, rozložení hvězd), recenze a formulář vpravo */
+.dt-rlay{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:24px 48px;align-items:start;margin:24px 0 8px}
+.dt-rsum{display:flex;flex-direction:column;gap:20px;padding:28px;border-radius:16px;background:#F5F4EF}
+.dt-rsum-top{display:flex;align-items:center;gap:16px}
+.dt-rsum-n{font-family:Ubuntu,sans-serif;font-size:56px;font-weight:700;line-height:1;color:var(--dt-ink)}
+.dt-rsum-r{display:flex;flex-direction:column;gap:6px}
+.dt-rsum-c{font-size:15px;color:#454B43}
+.dt-stars{display:inline-flex;gap:2px}
+.dt-st{display:inline-flex;color:#D5D9D0}
+.dt-st.on{color:#E0A100}
+.dt-stars-s svg{width:15px;height:15px}
+.dt-rsum-add{justify-content:center;width:100%;min-height:52px;border:0;cursor:pointer;font-size:16px}
+.dt-rsum-bars{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.dt-rsum-bars li{display:grid;grid-template-columns:auto 1fr 40px;align-items:center;gap:12px;padding:0!important}
+.dt-rsum-bars li::before{content:none!important}
+.dt-bar{height:6px;border-radius:3px;background:#E6E3DA;overflow:hidden}
+.dt-bar span{display:block;height:100%;background:var(--dt-green)}
+.dt-bar-n{font-size:14px;color:#454B43;text-align:right}
+.dt-rmain h2{margin:0 0 8px!important;font-size:24px!important}
+.dt-rmain>p{margin:0 0 16px!important;color:#5B6159}
+.dt-rmain #rate-form{margin-top:8px}
+@media (max-width:767px){.dt-rlay{grid-template-columns:1fr;gap:20px}.dt-rsum{padding:20px}.dt-rsum-n{font-size:44px}}
