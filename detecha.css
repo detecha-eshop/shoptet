@@ -1585,3 +1585,6 @@ ul.dt-mega-cat img{padding:3px!important}
   .dt-sb-b{flex:0 0 auto;min-height:48px;padding:0 22px;border:0;border-radius:10px;background:var(--dt-green);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
   html.dt-sb-on body{padding-bottom:76px}
 }
+/* v45 košík: proužek do dopravy zdarma v barvě značky */
+.extra.delivery .price-range{background:#E6E9E2!important;border-radius:99px!important;overflow:hidden;height:8px!important;border:0!important}
+.extra.delivery .price-range>div{background:var(--dt-green)!important;border-radius:99px!important;height:100%!important;min-width:8px}
