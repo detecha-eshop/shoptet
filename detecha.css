@@ -2166,8 +2166,8 @@ input[aria-invalid=true]{border-color:#B3261E!important}
 }
 /* v96 mobilní menu se otevírá i zavírá doleva (jako Denatura), telefon bez podtržení */
 @media (max-width:767px){
-  html.dt-mh2 #navigation{display:block!important;position:fixed!important;top:var(--dt-mh,100px)!important;left:0!important;right:auto!important;bottom:0!important;width:270px!important;max-width:78vw!important;height:auto!important;overflow-y:auto!important;background:#fff!important;z-index:1004!important;margin:0!important;transform:translateX(-100%)!important;visibility:hidden!important;transition:transform .25s ease,visibility 0s linear .25s!important;box-shadow:none}
-  html.dt-mh2 body.navigation-window-visible #navigation{transform:none!important;visibility:visible!important;transition:transform .25s ease!important;box-shadow:8px 0 24px rgba(0,0,0,.12)}
+  html.dt-mh2 #navigation{display:block!important;position:fixed!important;top:var(--dt-mh,100px)!important;left:0!important;right:auto!important;bottom:0!important;width:270px!important;max-width:78vw!important;height:auto!important;overflow-y:auto!important;background:#fff!important;z-index:1004!important;margin:0!important;transform:translateX(-100%)!important;visibility:hidden!important;transition:none!important;box-shadow:none}
+  html.dt-mh2 body.navigation-window-visible #navigation{transform:none!important;visibility:visible!important;box-shadow:8px 0 24px rgba(0,0,0,.12)}
   html.dt-mh2 .dt-nav-ov{display:block!important;position:fixed;left:0;right:0;bottom:0;top:var(--dt-mh,100px);background:rgba(20,22,18,.45);z-index:1001;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s linear .25s}
   html.dt-mh2 body.navigation-window-visible .dt-nav-ov{opacity:1;visibility:visible;transition:opacity .25s ease}
   html body #navigation a.dt-mcall,html body #navigation a.dt-mcall b,html body #navigation a.dt-mcall small{text-decoration:none!important;border:0!important;box-shadow:none!important}
@@ -2204,3 +2204,4 @@ html,body{overscroll-behavior:none}
   .dt-kp-faq details[open]{background:#E6EEE0!important}
   .dt-kp-faq .dt-kp-more{display:flex!important;justify-content:flex-end;margin-left:0!important}
 }
+@media (max-width:767px){html.dt-mh2.dt-navready #navigation{transition:transform .25s ease,visibility 0s linear .25s!important}html.dt-mh2.dt-navready body.navigation-window-visible #navigation{transition:transform .25s ease!important}}
