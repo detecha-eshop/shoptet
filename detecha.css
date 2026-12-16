@@ -1748,3 +1748,9 @@ form.dt-buy.dt-novar .p-to-cart-block{border-top:0!important;padding-top:0!impor
   .dt-mnav-k a{font-size:17px;font-weight:600;color:var(--dt-ink)!important}
   .dt-mnav-ship{margin:0;font-size:14.5px;font-weight:600;color:var(--dt-green)}
 }
+/* v54 hero: panel na hranu mřížky, packshoty uvnitř panelu */
+@media (min-width:992px){
+  .dt-hero-bg{left:0!important;right:0!important}
+  .dt-hero-pic img{width:34%!important}
+  .dt-hero-pic img:nth-of-type(2){width:38%!important}
+}
