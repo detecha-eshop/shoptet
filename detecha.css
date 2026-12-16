@@ -2509,3 +2509,4 @@ html.dt-sb-on #footer{padding-bottom:84px!important}
 }
 form.dt-buy.dt-onreq .dt-dlv{display:none!important}
 .dt-keys{display:none!important}
+@media (max-width:767px){html.dt-mh2 #header .dt-burger-l{font-size:14px!important}}
