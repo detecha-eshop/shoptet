@@ -2665,3 +2665,7 @@ body:has(form.dt-buy.dt-onreq) .dt-mprice{display:none!important}
 #footer .dt-foot2 .dt-follow-h{margin:24px 0 12px!important;font-size:15px!important}
 #footer .dt-follow a{border-radius:50%!important}
 @media (max-width:767px){#footer .dt-f-cl small{font-size:15px!important}#footer .dt-f-cl a.dt-f-big{font-size:17px!important}}
+#footer .dt-f-ret{margin:18px 0 0!important;padding-left:80px;font-size:14px!important;line-height:1.45;color:#C9D4C2!important}
+#footer .dt-f-ret b{display:block;font-size:14px!important;color:#E4EBDF;font-weight:600;margin-bottom:2px}
+#footer .dt-foot2 .dt-follow-h,#footer .dt-foot2 .dt-follow{margin-left:80px!important}
+@media (max-width:767px){#footer .dt-f-ret,#footer .dt-f-ret b{font-size:15px!important}}
