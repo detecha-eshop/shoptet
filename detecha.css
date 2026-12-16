@@ -2930,3 +2930,14 @@ body:has(.dt-porfaq) .listingControls:not(:has(a)){display:none!important}
   .dt-atc-head h2{font-size:22px!important}
   .dt-atc-cg{display:none}
 }
+/* v144 registrace ve dvou sloupcích */
+@media (min-width:900px){
+  #content form#register-form{width:min(960px,100%)!important;max-width:none!important}
+  .dt-reg-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px;align-items:start}
+  .dt-reg-r>fieldset,.dt-reg-l>div{margin:0 0 12px!important}
+  .dt-reg-r .dt-cap{grid-template-columns:auto 1fr}
+  #register-form .dt-reg-r p.label{white-space:normal!important;text-wrap:balance}
+}
+.dt-reg-r .dt-acc-alt{margin-top:12px!important}
+body:has(#register-form) .dt-acc-tabs{margin-bottom:16px!important}
+body:has(#register-form) .dt-acc-lead{margin-bottom:18px!important}
