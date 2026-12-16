@@ -691,3 +691,12 @@ ul.dt-mega-cat{margin:0 auto!important;max-width:1178px;padding:10px 10px 22px!i
 .dt-timeline li::before{content:none!important}
 .dt-timeline b{position:absolute;left:0;top:6px;color:var(--dt-green)}
 @media (max-width:767px){.dt-timeline li{padding-left:0;padding-top:26px}.dt-timeline b{top:4px}}
+/* ===== v13: šířka obsahu podle návrhu (1232 px), rozbalovací nabídka oddělená od stránky ===== */
+@media (min-width:768px){
+.container{width:auto!important;max-width:1272px!important}
+}
+.dt-mega{border-top:1px solid var(--dt-line);box-shadow:0 0 0 100vmax rgba(31,42,28,.38);clip-path:inset(0 -100vmax -100vmax -100vmax)}
+.dt-mega-in,.dt-mega-top,.dt-mega-foot{max-width:1272px!important;padding-left:20px!important;padding-right:20px!important}
+ul.dt-mega-cat{max-width:1272px!important;padding-left:10px!important;padding-right:10px!important}
+.dt-mega-foot{border-top:1px solid #EEF0EB;margin-top:8px!important;padding-top:10px!important}
+@media (max-width:1099px){.dt-mega{box-shadow:none;clip-path:none}}
