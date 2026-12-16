@@ -328,7 +328,7 @@ window.DT=DT;
     var keys=document.createElement('div');keys.className='dt-keys';var h='';
     if(desc){
       var uses=[].map.call(desc.querySelectorAll('.dt-uses li'),txt);
-      if(uses.length)h+='<p class="dt-use"><strong>Použití:</strong> '+uses.join(', ').toLowerCase().replace(/^./,function(m){return m;})+'.</p>';
+      /* v71: použití je nahoře jako štítky (dt-usetop) */
       var rows='';
       desc.querySelectorAll('.dt-params tr').forEach(function(tr){var th=txt(tr.querySelector('th'));if(/^(Spotřeba|Ředidlo)$/.test(th))rows+='<tr><th>'+th+'</th><td>'+tr.querySelector('td').innerHTML+'</td></tr>';});
       desc.querySelectorAll('p').forEach(function(p){var st=p.querySelector('strong');if(st&&/^Obsah sušiny/.test(txt(st))){var t=txt(p).replace(/^Obsah sušiny:\s*/,'').split('. ')[0];rows+='<tr><th>Obsah sušiny</th><td>'+t+'</td></tr>';p.classList.add('dt-moved');}});
@@ -1163,4 +1163,17 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
   setTimeout(run,1200);setTimeout(run,3000);setInterval(run,60000);
   window.DT=window.DT||{};window.DT.dlv=calc;
+})();
+
+/* v71 použití nahoře nad výběrem odstínu jako štítky; v popisu se neopakuje */
+(function(){
+  function run(){var w=document.querySelector('.p-data-wrapper');if(!w||w.querySelector('.dt-usetop'))return;
+    var L=[].map.call(document.querySelectorAll('.basic-description .dt-uses li, #description .dt-uses li'),function(li){return li.textContent.trim();}).filter(Boolean);
+    var seen={};L=L.filter(function(x){if(seen[x])return false;seen[x]=1;return true;});if(!L.length)return;
+    var d=document.createElement('div');d.className='dt-usetop';
+    d.innerHTML='<span class="dt-usetop-l">Použití</span><ul>'+L.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';
+    var sd=w.querySelector('.p-short-description');var f=document.getElementById('product-detail-form');
+    var ref=sd||f;if(!ref||ref.parentNode!==w&&!w.contains(ref))return;ref.parentNode.insertBefore(d,ref);
+    document.documentElement.classList.add('dt-has-usetop');}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();setTimeout(run,1500);
 })();
