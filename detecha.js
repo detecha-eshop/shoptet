@@ -1560,3 +1560,18 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
   if(document.body)mo.observe(document.body,{childList:true});
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('load',run);setTimeout(run,1200);setTimeout(run,2500);
 })();
+
+/* v126 příběh rozbalený jako časová osa; bezpečnostní informace jako samostatná sekce na konci stránky (2 sloupce); poměr stran fotek v galerii */
+(function(){
+  if(!document.body||!document.body.classList.contains('type-detail'))return;
+  function story(){document.querySelectorAll('details.dt-story').forEach(function(d){d.open=true;d.classList.add('dt-story-open');var s=d.querySelector('summary');if(s&&!s.dataset.dt){s.dataset.dt='1';s.setAttribute('tabindex','-1');s.addEventListener('click',function(e){e.preventDefault();});}});}
+  function clp(){var c=document.querySelector('#description .dt-clp');if(!c||document.querySelector('.dt-clpsec'))return;var h=c.previousElementSibling;
+    var sec=document.createElement('section');sec.className='dt-clpsec';sec.id='bezpecnost';var h2=document.createElement('h2');h2.textContent='Bezpečnostní informace';sec.appendChild(h2);sec.appendChild(c);if(h&&/^H[23]$/.test(h.tagName)&&/Bezpečnost/i.test(h.textContent))h.remove();
+    var ps=[].slice.call(c.querySelectorAll(':scope > p'));ps.forEach(function(p){var t=p.textContent;if(/^\s*(H\d{3}|EUH)/.test(t))p.classList.add('dt-clp-b');else if(/^\s*P\d{3}/.test(t)||/^\s*Podrobnosti/.test(t))p.classList.add('dt-clp-c');else p.classList.add('dt-clp-a');});
+    var anchor=document.querySelector('.dt-relband')||document.querySelector('.dt-pfaq');var pd=document.querySelector('.p-detail');
+    if(anchor&&anchor.classList.contains('dt-relband'))anchor.parentNode.insertBefore(sec,anchor.nextSibling);else if(anchor)anchor.parentNode.insertBefore(sec,anchor.nextSibling);else if(pd)pd.appendChild(sec);}
+  var mo=new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1&&n.classList.contains('dt-refm'))n.querySelectorAll('.dt-refm-g img').forEach(function(i){function s(){if(i.naturalWidth)i.style.setProperty('--ar',(i.naturalWidth/i.naturalHeight).toFixed(4));}s();i.addEventListener('load',s);});});});});
+  mo.observe(document.body,{childList:true});
+  function run(){try{story();clp();}catch(e){}}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('load',run);setTimeout(run,1500);setTimeout(run,3000);
+})();
