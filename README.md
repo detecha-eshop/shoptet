@@ -28,3 +28,12 @@ Ladění: `?dtdebug=<css selektor>` v adrese vypíše HTML daného prvku na zač
 - Obrázky odstínů: `odstiny/<url-produktu>/<odstin-bez-diakritiky>.jpg`
 - Dokumenty: `dokumenty/<url-produktu>/<soubor>.pdf`
 - Kalkulačka: v popisu produktu `<div class="dt-calc" data-coverage="6.7" data-layers="2"></div>` (vydatnost m² z 1 kg na vrstvu)
+
+## Pojmenování souborů (SEO)
+Každý soubor nahraný do e-shopu (PDF, obrázek) se jmenuje `detecha-<produkt>-<co-to-je>.<přípona>`: malá písmena, bez diakritiky, slova oddělená pomlčkou. Příklad: `dokumenty/detecha-izoban/detecha-izoban-technicky-list.pdf`. Prosinec 2026: všech 127 dokumentů přejmenováno a odkazy v popisech přepsány.
+
+## Kde je co pro SEO/GEO
+- Meta title a description: produkty, kategorie, stránky, články i rubrika Poradna (v adminu, záložka Pokročilé / SEO).
+- llms.txt: Vzhled a obsah → Editor → HTML kód → llms.txt (odkazy jsou relativní, po změně domény není potřeba upravovat).
+- Strukturovaná data: Shoptet sám (produkty, drobečková navigace, články) + detecha.js v10 (výrobce, prodávající, web, FAQ z bloků .dt-faq).
+- robots.txt: v trialu Shoptet blokuje vše; po spuštění ostré verze zkontrolovat, že je web indexovatelný.
