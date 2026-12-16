@@ -1054,3 +1054,15 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',nav);else nav();
   document.addEventListener('click',function(){setTimeout(sb,350);setTimeout(sb,800);});
 })();
+
+/* v58 výchozí pořadí ve výpisech: hlavní barvy dopředu, doplňky na konec (jen u výchozího řazení) */
+(function(){
+  var P=['karbolineum-extra','superkov','ekoban-forte-plus','izoban','superkov-satin','superfest','detastop','karbolineum-olej','epoxyban','ekoban-forte','ekoban','aluna','fest-primer','tlumex-plast','tlumex-plast-plus','detakryl-protiplisnovy','detastop-koncentrat','estedien-ek-90','ekoban-lak','protiskluzova-prisada'];
+  function rank(c){var a=c.querySelector('a.name')||c.querySelector('a[href*="/detecha-"]');var m=a&&(a.getAttribute('href')||'').match(/\/detecha-([a-z0-9-]+)\/?$/);var i=m?P.indexOf(m[1]):-1;return i<0?99:i;}
+  function run(){var pr=document.querySelector('#products.products-page, .products-page#products');if(!pr)return;if(/[?&]order=/.test(location.search))return;
+    var cur=document.querySelector('.listSorting__control--current');if(cur&&cur.getAttribute('data-sort')&&!/bestseller|default|most/i.test(cur.getAttribute('data-sort')))return;
+    var cards=[].slice.call(pr.children).filter(function(e){return e.classList.contains('product');});var key=cards.map(rank).join(',');if(pr.dataset.dtOrd===key)return;
+    var sorted=cards.slice().sort(function(a,b){return rank(a)-rank(b);});sorted.forEach(function(c){pr.appendChild(c);});pr.dataset.dtOrd=sorted.map(rank).join(',');}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+  var t;if(window.MutationObserver)new MutationObserver(function(){clearTimeout(t);t=setTimeout(run,150);}).observe(document.body,{childList:true,subtree:true});
+})();
