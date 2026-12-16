@@ -71,8 +71,8 @@ ready(function(){
         cw.insertBefore(band,cw.firstChild);if(sd&&!sd.textContent.trim())sd.remove();}
     }
     document.querySelectorAll('#newsWrapper .news-item').forEach(function(it){if(it.querySelector('.dt-ni-img'))return;var a=it.querySelector('h2 a, h3 a');if(!a)return;var href=a.getAttribute('href');
-      var im=it.querySelector('img');var src=im?(im.getAttribute('data-src')||im.getAttribute('src')):DT.artImg(href);
-      var fig=document.createElement('a');fig.className='dt-ni-img'+(im&&!/\/user\/shop\//.test(src)?'':' is-pk');fig.href=href;fig.setAttribute('tabindex','-1');fig.setAttribute('aria-hidden','true');fig.innerHTML='<img src="'+src+'" alt="" loading="lazy">';
+      var im=it.querySelector('img');var ph=DT.artPhoto(href);var src=ph?ph.src:(im?(im.getAttribute('data-src')||im.getAttribute('src')):DT.artImg(href));
+      var fig=document.createElement('a');fig.className='dt-ni-img'+(!/\/user\/shop\//.test(src)?'':' is-pk');fig.href=href;fig.setAttribute('tabindex','-1');fig.setAttribute('aria-hidden','true');fig.innerHTML='<img src="'+src+'" alt="" loading="lazy">';
       if(im)(im.closest('a')||im).remove();it.insertBefore(fig,it.firstChild);
       var t=it.querySelector('time'),h=a.closest('h2,h3');if(t&&h)it.insertBefore(t,h);
       var more=document.createElement('a');more.className='dt-ni-more';more.href=href;more.innerHTML='Číst dál<span class="sr-only">: '+a.textContent.trim()+'</span>';it.appendChild(more);});
@@ -200,7 +200,7 @@ ready(function(){
       var cards=items.map(function(it){
         var a=it.querySelector('a[href*="/poradna/"]')||it.querySelector('a');var href=a?a.getAttribute('href'):'/poradna/';
         var t=it.querySelector('.title, h2, h3');var title=(t?t.textContent:(a?a.textContent:'')).trim();
-        var im=it.querySelector('img');var src=im?(im.getAttribute('data-src')||im.getAttribute('src')):'';var pk=!src||/\/user\/shop\//.test(src);if(!src)src=DT.artImg(href);
+        var im=it.querySelector('img');var ph=DT.artPhoto(href);var src=ph?ph.src:(im?(im.getAttribute('data-src')||im.getAttribute('src')):'');var pk=!src||/\/user\/shop\//.test(src);if(!src)src=DT.artImg(href);
         var dt=it.querySelector('time, .date, [class*="date"]');var date=dt?dt.textContent.trim():'';
         var ds=it.querySelector('.dt-answer p')||it.querySelector('.description');var txt=ds?ds.textContent.trim().replace(/\s+/g,' '):'';if(txt.length>140)txt=txt.slice(0,137).replace(/\s\S*$/,'')+'…';
         return '<a class="dt-card dt-post" href="'+href+'">'+(src?'<span class="dt-post-img'+(pk?' dt-post-pk':'')+'"><img src="'+src+'" alt="" loading="lazy"></span>':'')+
