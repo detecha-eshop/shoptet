@@ -1357,3 +1357,8 @@ html.scrolled-down #header{transform:none!important}
 @media (max-width:767px){.dt-art-hero{margin:16px 0 20px;border-radius:12px}}
 /* v31 košík: proužek „zbývá do dopravy zdarma“ v barvě značky */
 .progress-bar,.cart-content .progress-bar,[class*="free-shipping"] .progress-bar,[class*="delivery"] .progress-bar{background-color:var(--dt-green)!important}
+/* v31 telefon a e-mail vždy podtržené – je jasné, že se na ně dá kliknout */
+a[href^="tel:"],a[href^="mailto:"],a[href^="tel:"]:hover,a[href^="mailto:"]:hover{text-decoration:underline!important;text-underline-offset:3px;text-decoration-thickness:1px}
+#header .dt-hcall{text-decoration:none!important}
+#header .dt-hcall-txt b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.dt-contact-box>:first-child{margin-top:0!important}
