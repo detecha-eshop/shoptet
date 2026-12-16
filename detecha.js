@@ -1613,3 +1613,38 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('load',run);setTimeout(run,1500);
   if(window.MutationObserver){var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(run,150);}).observe(document.documentElement,{childList:true,subtree:true});}
 })();
+
+/* v131 filtry: hodnoty seřazené podle počtu (nejvíc nahoře) – Barva i parametry */
+(function(){
+  function num(e){var m=(e&&e.textContent||'').match(/\d+/);return m?+m[0]:0;}
+  function sortKids(par,items,cnt){if(!par||items.length<2)return;var o=items.map(function(e,i){return {e:e,i:i,c:cnt(e)};});var s=o.slice().sort(function(a,b){return (b.c-a.c)||(a.i-b.i);});
+    if(s.every(function(x,k){return x.e===o[k].e;}))return;s.forEach(function(x){par.appendChild(x.e);});}
+  function run(){document.querySelectorAll('.dt-fbarva .dt-sws').forEach(function(w){var bs=[].slice.call(w.querySelectorAll(':scope > .dt-sw'));var more=w.querySelector(':scope > :not(.dt-sw)');sortKids(w,bs,function(b){return num(b.querySelector('em'));});if(more)w.appendChild(more);});
+    document.querySelectorAll('.filter-section-parametric fieldset').forEach(function(fs){var ds=[].slice.call(fs.children).filter(function(d){return d.tagName==='DIV'&&d.querySelector('input[type=checkbox]')&&d.querySelector('.filter-count');});if(ds.length<2)return;var rest=[].slice.call(fs.children).filter(function(d){return ds.indexOf(d)<0&&!d.classList.contains('advanced-filters-wrapper');});
+      sortKids(fs,ds,function(d){return num(d.querySelector('.filter-count'));});rest.forEach(function(r){fs.appendChild(r);});});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('load',run);setTimeout(run,1200);
+  if(window.MutationObserver){var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(run,150);}).observe(document.documentElement,{childList:true,subtree:true});}
+})();
+
+/* v131b mezera nad patičkou = mezera nahoře v patičce (od kraje patičky po logo), na všech stránkách */
+(function(){
+  var busy=false;
+  function vis(e){var c=getComputedStyle(e);return c.display!=='none'&&c.visibility!=='hidden'&&+c.opacity!==0;}
+  function boxy(c){return (c.backgroundColor&&c.backgroundColor!=='rgba(0, 0, 0, 0)'&&c.backgroundColor!=='rgb(255, 255, 255)')||parseFloat(c.borderBottomWidth)>0||(c.boxShadow&&c.boxShadow!=='none')||c.backgroundImage!=='none';}
+  function fit(){if(busy)return;var f=document.getElementById('footer');if(!f)return;var inner=f.querySelector('.dt-foot-logo, .dt-foot h2, .dt-foot > div');if(!inner)return;
+    busy=true;try{
+    var fr=f.getBoundingClientRect();var want=Math.round(inner.getBoundingClientRect().top-fr.top);if(want<16||want>120){busy=false;return;}
+    var mx=-1e9;var all=document.body.querySelectorAll('*');
+    for(var i=0;i<all.length;i++){var e=all[i];if(f.contains(e)||e===f)continue;var tn=e.tagName;if(/^(SCRIPT|STYLE|LINK|META|NOSCRIPT|BR|TEMPLATE)$/.test(tn))continue;
+      var r=e.getBoundingClientRect();if(!r.height||!r.width||r.top>=fr.top+1)continue;if(r.bottom<=mx)continue;
+      var c=getComputedStyle(e);if(c.position==='fixed'||c.position==='sticky')continue;if(e.closest('.dt-sbar,#cookies,.cookies,.siteCookies,.dt-mega,[class*=cookie],.dt-refm'))continue;if(!vis(e))continue;
+      var leaf=!e.children.length||/^(IMG|SVG|INPUT|BUTTON|SELECT|TEXTAREA|IFRAME|VIDEO|CANVAS|HR)$/i.test(tn);
+      if(!leaf&&!boxy(c))continue;if(leaf&&!/^(IMG|SVG|INPUT|BUTTON|SELECT|TEXTAREA|IFRAME|VIDEO|CANVAS|HR)$/i.test(tn)&&!e.textContent.trim()&&!boxy(c))continue;
+      mx=r.bottom;}
+    if(mx>-1e9){var gap=fr.top-mx;var cur=parseFloat(f.style.marginTop)||0;var d=Math.round(want-gap);if(Math.abs(d)>1){f.style.marginTop=(cur+d)+'px';}}
+    }catch(e){}busy=false;}
+  var t;function later(){clearTimeout(t);t=setTimeout(fit,250);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',later);else later();
+  window.addEventListener('load',function(){fit();setTimeout(fit,1500);setTimeout(fit,4000);});window.addEventListener('resize',later);
+  if(window.ResizeObserver){new ResizeObserver(later).observe(document.body);}
+})();

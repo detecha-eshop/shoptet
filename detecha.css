@@ -2671,3 +2671,5 @@ body:has(form.dt-buy.dt-onreq) .dt-mprice{display:none!important}
 @media (max-width:767px){#footer .dt-f-ret,#footer .dt-f-ret b{font-size:15px!important}}
 #footer .dt-f-ret{padding-left:0!important}
 #footer .dt-foot2 .dt-follow-h,#footer .dt-foot2 .dt-follow{margin-left:0!important}
+/* v131c patička: fotka/ikona svisle na středu bloku telefon + e-mail (jako Denatura) */
+.dt-f-card{align-items:center!important}
