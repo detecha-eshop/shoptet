@@ -852,7 +852,7 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
   function run(){try{build();}catch(e){}try{more();}catch(e){}}
   var t;function later(){clearTimeout(t);t=setTimeout(run,120);}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
-  if(window.MutationObserver)new MutationObserver(function(m){for(var i=0;i<m.length;i++){var n=m[i].target;if(n.closest&&n.closest('.dt-fbarva,.dt-count,.dt-fdf,.dt-cempty'))continue;later();return;}}).observe(document.body,{childList:true,subtree:true});
+  if(window.MutationObserver)new MutationObserver(function(m){for(var i=0;i<m.length;i++){var n=m[i].target;if(n.closest&&n.closest('.dt-fbarva,.dt-count,.dt-fdf,.dt-cempty,.dt-ftags,.dt-fbtn'))continue;if(n.classList&&(n.classList.contains('dt-ftags')))continue;later();return;}}).observe(document.body,{childList:true,subtree:true});
   ['ShoptetDOMPageContentLoaded','ShoptetDOMPageMoreProductsLoaded'].forEach(function(ev){document.addEventListener(ev,later);});
 })();
 
