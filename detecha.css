@@ -2158,3 +2158,9 @@ input[aria-invalid=true]{border-color:#B3261E!important}
   .dt-ct-i{width:58px!important;height:64px!important;background:none!important;border-radius:0!important;overflow:visible!important}
   .dt-ct-i img{transform:scale(1.45)!important;mix-blend-mode:multiply}
 }
+/* v95 mobilní menu: světle zelená linka odděluje produkty od Poradny a Kontaktu, písmo o 1 px větší */
+@media (max-width:767px){
+  body.navigation-window-visible #navigation .menu-level-1>li>a{font-size:16px!important}
+  body.navigation-window-visible #navigation .menu-level-1>li.menu-item-707>a{font-size:19px!important}
+  body.navigation-window-visible #navigation .menu-level-1>li.menu-item-722>a{border-bottom:3px solid #CFE0C2!important}
+}
