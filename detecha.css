@@ -1884,3 +1884,14 @@ form.dt-buy.dt-onreq .add-to-cart-button,form.dt-buy.dt-onreq .quantity,form.dt-
 #header .search-form fieldset,.dt-msearch{border-color:#D3D8CF!important}
 #header .search-form fieldset:hover,.dt-msearch:hover{border-color:#B5BBB0!important}
 #header .search-form fieldset:focus-within,.dt-msearch:focus-within{border-color:var(--dt-green)!important}
+/* v70d nákupní box: jedna osa ikon (střed 32 px od kraje) a textů (62 px) pro doručení, výhody i kalkulačku */
+form.dt-buy .availability-label{margin-left:0!important;left:auto!important;text-indent:0!important}
+.dt-dlv{padding:12px 14px!important;gap:12px!important;align-items:center!important}
+.dt-dlv-i{width:36px!important;height:36px!important}
+form.dt-buy .dt-trust{padding:12px 14px 0!important;gap:10px!important}
+form.dt-buy .dt-dlv~.dt-trust{padding-top:4px!important}
+form.dt-buy .dt-trust li{gap:12px!important}
+form.dt-buy .dt-trust svg{flex:0 0 20px!important;width:20px;height:20px;margin:0 8px!important}
+form.dt-buy .dt-calc-box summary{padding:12px 14px 12px 13px!important;gap:12px}
+form.dt-buy .dt-calc-h{gap:12px!important}
+form.dt-buy .dt-calc-h::before{width:22px!important;height:22px!important;margin:0 7px!important}
