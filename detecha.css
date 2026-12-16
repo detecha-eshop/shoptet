@@ -1276,3 +1276,5 @@ form.dt-buy .dt-calc-below{grid-column:1/-1;margin:16px 0 0!important}
 .dt-rmain>p{margin:0 0 16px!important;color:#5B6159}
 .dt-rmain #rate-form{margin-top:8px}
 @media (max-width:767px){.dt-rlay{grid-template-columns:1fr;gap:20px}.dt-rsum{padding:20px}.dt-rsum-n{font-size:44px}}
+#ratingTab #rate-form,#ratingTab #formRating,#ratingTab .rate-wrapper{width:100%!important;max-width:none!important;float:none!important}
+.dt-rsum-r .dt-stars svg{width:20px;height:20px}
