@@ -856,21 +856,37 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
   ['ShoptetDOMPageContentLoaded','ShoptetDOMPageMoreProductsLoaded'].forEach(function(ev){document.addEventListener(ev,later);});
 })();
 
-/* v43 Beton: srovnávací tabulka nátěrů podle zátěže */
+/* v43/v56 srovnávací tabulky v kategoriích (beton, kov, střechy) */
 (function(){
-  if(!/^\/natery-na-beton-a-podlahy\/?$/.test(location.pathname))return;
-  var R=[
-    ['ekoban','Ekoban','Mírná – pěší provoz','Sklepy, dílny, balkóny','Voda','5,5–7 m²','Mat','1'],
-    ['ekoban-forte','Ekoban forte','Střední, odolný olejům','Dílny, sklady, schody','Voda','6–7,5 m²','Polomat','1'],
-    ['ekoban-forte-plus','Ekoban forte plus','Vyšší – auta','Garáže, vjezdy','Voda','6–7,5 m²','Polomat','4'],
-    ['izoban','Izoban','Vysoká + trvale mokro','Garáže, bazény, jímky (atest SZÚ)','S 6005','6–8 m²','Hedvábný lesk','9'],
-    ['epoxyban','Epoxyban','Extrémní','Provozy, sklady, litá podlaha','S 6300','3,5 m²','Lesk','11'],
-    ['estedien-ek-90','Estedien EK 90','Impregnace, bez barvy','Beton, dlažba, zdivo (styk s potravinami)','S 6005','2–5 m²','–','Bezbarvý']
-  ];
+  var C={
+    '/natery-na-beton-a-podlahy/':{h:'Který nátěr na beton vybrat?',p:'Rozhoduje hlavně zátěž: co po podlaze bude chodit nebo jezdit a jestli na ni poteče voda.',c:['Nátěr','Zátěž','Typicky na','Ředidlo','Vydatnost z 1 kg<br><small>(1 vrstva)</small>','Lesk','Odstíny'],r:[
+      ['ekoban','Ekoban','Mírná – pěší provoz','Sklepy, dílny, balkóny','Voda','5,5–7 m²','Mat','1'],
+      ['ekoban-forte','Ekoban forte','Střední, odolný olejům','Dílny, sklady, schody','Voda','6–7,5 m²','Polomat','1'],
+      ['ekoban-forte-plus','Ekoban forte plus','Vyšší – auta','Garáže, vjezdy','Voda','6–7,5 m²','Polomat','4'],
+      ['izoban','Izoban','Vysoká + trvale mokro','Garáže, bazény, jímky (atest SZÚ)','S 6005','6–8 m²','Hedvábný lesk','9'],
+      ['epoxyban','Epoxyban','Extrémní','Provozy, sklady, litá podlaha','S 6300','3,5 m²','Lesk','11'],
+      ['estedien-ek-90','Estedien EK 90','Impregnace, bez barvy','Beton, dlažba, zdivo (styk s potravinami)','S 6005','2–5 m²','–','Bezbarvý']]},
+    '/barvy-na-kov/':{h:'Kterou barvu na kov vybrat?',p:'Na zdravý kov stačí barva 2 v 1 – základ i vrch v jednom. Rez a staré nedočištěné nátěry nejdřív ošetřete Fest primerem.',c:['Nátěr','K čemu','Vzhled','Vydatnost z 1 kg<br><small>(1 vrstva)</small>','Ředidlo','Odstíny'],r:[
+      ['fest-primer','Fest primer','Základ na zbytkovou rez a staré nátěry','Transparentní','15–20 m²','Neředí se','–'],
+      ['superkov','Superkov','Základ i vrch – ploty, střechy, konstrukce','Mat','7–9 m²','S 6005 / S 6006','5'],
+      ['superkov-satin','Superkov satin','Základ i vrch, modernější vzhled','Pololesk','9–11 m²','S 6005','8'],
+      ['superfest','Superfest','Základ i vrch do drsných podmínek','Polomat','6–8 m²','S 6006','4'],
+      ['aluna','Aluna','Vrchní barva na pozink a hliník','Stříbřitý, hedvábný lesk','7–10 m²','S 6005','1'],
+      ['tlumex-plast','Tlumex plast','Podvozky aut, kovové konstrukce','Asfaltový, černý','3–4 m²','S 6006','1'],
+      ['tlumex-plast-plus','Tlumex plast plus','Podvozky, žlaby, nádrže (atest na pitnou vodu)','Asfaltový, černý','1–2 m²','S 6005 / S 6006','1']]},
+    '/barvy-na-strechy/':{h:'Kterou barvu na střechu vybrat?',p:'Na plechovou střechu stačí barva 2 v 1 – základ i vrch v jednom. Na šindelové střechy je <a href="/detecha-karbolineum-extra/">Karbolineum extra</a>.',c:['Nátěr','Na jakou střechu','Vzhled','Vydatnost z 1 kg<br><small>(1 vrstva)</small>','Ředidlo','Odstíny'],r:[
+      ['superkov','Superkov','Plechová střecha, běžné podmínky','Mat','7–9 m²','S 6005 / S 6006','5'],
+      ['superkov-satin','Superkov satin','Plechová střecha, RAL odstíny','Pololesk','9–11 m²','S 6005','8'],
+      ['superfest','Superfest','Plech na horách a v drsném počasí','Polomat','6–8 m²','S 6006','4'],
+      ['aluna','Aluna','Pozinkovaný plech, stříbrný vzhled','Stříbřitý, hedvábný lesk','7–10 m²','S 6005','1'],
+      ['fest-primer','Fest primer','Základ na rezavá místa před nátěrem','Transparentní','15–20 m²','Neředí se','–'],
+      ['tlumex-plast-plus','Tlumex plast plus','Žlaby a svody','Asfaltový, černý','1–2 m²','S 6005 / S 6006','1']]}
+  };
+  var cfg=C[location.pathname];if(!cfg)return;
   function build(){var cw=document.getElementById('content-wrapper');if(!cw||document.getElementById('dt-srovnani'))return;var ins=cw.querySelector(':scope > .content-wrapper-in');if(!ins)return;
-    var h='<section class="dt-cmp" id="dt-srovnani" aria-labelledby="dt-cmp-h"><div class="dt-cmp-head"><h2 id="dt-cmp-h">Který nátěr na beton vybrat?</h2><p>Rozhoduje hlavně zátěž: co po podlaze bude chodit nebo jezdit a jestli na ni poteče voda.</p></div><div class="dt-cmp-scroll" tabindex="0" role="region" aria-label="Srovnání nátěrů na beton (posuňte do strany)"><table><thead><tr><th scope="col">Nátěr</th><th scope="col">Zátěž</th><th scope="col">Typicky na</th><th scope="col">Ředidlo</th><th scope="col">Vydatnost z 1 kg<br><small>(1 vrstva)</small></th><th scope="col">Lesk</th><th scope="col">Odstíny</th></tr></thead><tbody>';
-    R.forEach(function(r){h+='<tr><th scope="row"><a href="/detecha-'+r[0]+'/">'+r[1]+'</a></th><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td><td>'+r[5]+'</td><td>'+r[6]+'</td><td>'+r[7]+'</td></tr>';});
-    h+='</tbody></table></div><p class="dt-cmp-note">Vydatnost je orientační, záleží na savosti a stavu betonu. Přesné údaje jsou v technickém listu u každého produktu. Nevíte si rady? <a href="/kontakty/#napiste-nam">Napište nám</a>.</p></section>';
+    var h='<section class="dt-cmp" id="dt-srovnani" aria-labelledby="dt-cmp-h"><div class="dt-cmp-head"><h2 id="dt-cmp-h">'+cfg.h+'</h2><p>'+cfg.p+'</p></div><div class="dt-cmp-scroll" tabindex="0" role="region" aria-label="Srovnání (posuňte do strany)"><table><thead><tr>'+cfg.c.map(function(c){return '<th scope="col">'+c+'</th>';}).join('')+'</tr></thead><tbody>';
+    cfg.r.forEach(function(r){h+='<tr><th scope="row"><a href="/detecha-'+r[0]+'/">'+r[1]+'</a></th>'+r.slice(2).map(function(x){return '<td>'+x+'</td>';}).join('')+'</tr>';});
+    h+='</tbody></table></div><p class="dt-cmp-note">Vydatnost je orientační, záleží na podkladu. Přesné údaje jsou v technickém listu u každého produktu. Nevíte si rady? <a href="#pruvodce">Pomůžeme s výběrem</a>.</p></section>';
     var w=document.createElement('div');w.innerHTML=h;var sec=w.firstChild;var faq=cw.querySelector(':scope > .dt-faq2');
     if(faq)cw.insertBefore(sec,faq);else ins.parentNode.insertBefore(sec,ins.nextSibling);}
   function run(){try{build();var s=document.getElementById('dt-srovnani'),cw=document.getElementById('content-wrapper'),faq=cw&&cw.querySelector(':scope > .dt-faq2');if(s&&faq&&s.nextElementSibling!==faq)cw.insertBefore(s,faq);}catch(e){}}
