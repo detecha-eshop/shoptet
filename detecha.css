@@ -1186,3 +1186,5 @@ ul.dt-mega-cat li a{padding:6px 10px!important}
 }
 .dt-mega-foot{display:none!important}
 @media (max-width:1099px){.dt-mega-top{padding:12px 20px 4px!important}.dt-mega-top>.dt-mega-h{font-size:16px}.dt-mega-more{font-size:14px}}
+.dt-seller{text-align:center;font-size:13px!important}
+@media (min-width:768px){.dt-por-head{align-items:center!important}}

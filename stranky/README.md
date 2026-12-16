@@ -16,9 +16,9 @@ Odkazy v patičce (detecha.js) vedou na tyto URL, při změně URL je potřeba u
 ## Před spuštěním
 - Právní texty (obchodní podmínky, reklamace, odstoupení, ochrana osobních údajů) zkontroluje právník klienta.
 - Kvadrant potvrdí: kontaktní e-mail a telefon, ceny a způsoby dopravy, osobní odběr v Čáslavi, dopravu sudů a hořlavin, seznam zpracovatelů osobních údajů.
-- Doplnit datum účinnosti `[datum spuštění e-shopu]`.
+- Doplnit datum účinnosti `1. 1. 2027`.
 - Smazat žlutý rámeček `<p class="dt-draft">…</p>` na začátku každé stránky.
-- Provizorní kontakt `info@barvarna.cz` a `+420 601 203 005` je i v detecha.js (patička) – po potvrzení nahradit všude.
+- Provizorní kontakt `info@dtch.cz` a `+420 601 203 005` je i v detecha.js (patička) – po potvrzení nahradit všude.
 
 ## Zdroj
 Obchodní podmínky vycházejí ze stávajících podmínek Kvadrantu na eternalshop.cz (stejný prodávající, model výrobce + prodávající), upravené pro e-shop Detecha a aktualizované podle znění občanského zákoníku po novele 2023 (vadné plnění, 30denní lhůta, doba použitelnosti). Odkaz na evropskou platformu ODR je vynechaný, protože platforma byla v červenci 2025 zrušena. Ceny dopravy jsou převzaté z eshop.barvarna.cz.
