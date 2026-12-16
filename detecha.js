@@ -453,7 +453,9 @@ ready(function(){
     var l=document.createElement('div');l.className='dt-faq-l';l.appendChild(h);var m=f.querySelector('.dt-faq-more');
     if(m)l.appendChild(m);else{var p=document.createElement('p');p.className='dt-faq-more';p.innerHTML='Nenašli jste odpověď? <a href="/kontakty/">Napište nám</a>, rádi poradíme.';l.appendChild(p);}
     var r=document.createElement('div');r.className='dt-faq-r';ds.forEach(function(d){r.appendChild(d);});ds[0].open=true;
-    while(f.firstChild)f.removeChild(f.firstChild);f.appendChild(l);f.appendChild(r);f.classList.add('dt-faq2');});}
+    while(f.firstChild)f.removeChild(f.firstChild);f.appendChild(l);f.appendChild(r);f.classList.add('dt-faq2');
+    var cw=document.getElementById('content-wrapper'),ins=cw&&cw.querySelector(':scope > .content-wrapper-in');
+    if(ins){var o=cw.querySelector(':scope > .dt-faq2');if(o)o.remove();ins.parentNode.insertBefore(f,ins.nextSibling);}});}
   function run(){step(head);step(sortbar);step(fhead);step(faq);step(upd);}
   var t;function later(){clearTimeout(t);t=setTimeout(run,60);}
   ready(function(){run();var c=document.getElementById('content');if(c&&window.MutationObserver)new MutationObserver(later).observe(c,{childList:true,subtree:true});});

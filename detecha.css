@@ -872,3 +872,14 @@ ul.dt-mega-cat{max-width:1272px!important;padding-left:10px!important;padding-ri
 .dt-faq2 details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
 .dt-faq2 details p{padding:0 0 20px!important;max-width:680px;color:#454B43}
 @media (max-width:767px){.dt-faq.dt-faq2{margin:40px 0 48px;gap:16px}.dt-faq2 .dt-faq-l h2{font-size:24px!important}.dt-faq2 .dt-faq-r{flex-basis:100%}}
+/* v15.1 kategorie – zarovnání na mřížku 1232, šířka filtrů 250, checkboxy, FAQ přes celou šířku */
+@media (min-width:768px){body:not(.type-index) #content-wrapper.container{padding-left:20px!important;padding-right:20px!important}}
+@media (min-width:992px){
+.type-category .content-wrapper-in{display:flex!important}
+.type-category .sidebar{flex:0 0 250px!important;width:250px!important;max-width:250px!important;padding:0!important}
+.type-category .sidebar-inner{padding:0!important}
+.type-category #content{flex:1 1 0!important;width:auto!important;max-width:none!important;min-width:0;padding-left:32px!important;padding-right:0!important}
+}
+#filters fieldset>div>input[type=checkbox]{clip:auto!important;clip-path:none!important;opacity:1!important;appearance:auto!important;-webkit-appearance:checkbox!important;overflow:visible!important}
+.type-category .benefitBanner{display:none!important}
+.dt-faq.dt-faq2{margin:8px 0 64px}
