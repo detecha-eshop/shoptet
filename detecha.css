@@ -1223,3 +1223,14 @@ ul.dt-mega-cat img,ul.dt-mega-cat .dt-mega-noimg{flex:none;width:64px!important;
 .products-block .p .dt-flags-m{display:flex!important;position:static!important;flex-wrap:wrap;gap:4px;margin:0 0 8px!important;padding:0!important}
 .products-block .p .dt-flags-m .flag{position:static!important;margin:0!important;height:24px;padding:0 8px!important;font-size:13px!important}
 }
+/* v24 náhledy galerie podle návrhu: 5 sloupců, celé rámečky, výška 92 */
+.type-detail .p-thumbnails-wrapper{padding:0!important;margin:12px 0 0!important;width:100%!important;float:none!important}
+.type-detail .p-thumbnails{height:auto!important;overflow:visible!important;padding:0!important}
+.type-detail .p-thumbnails-inner{width:auto!important;transform:none!important;position:static!important}
+.type-detail .p-thumbnails-inner>div{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;width:auto!important}
+.type-detail .p-thumbnail{display:flex!important;align-items:center;justify-content:center;width:auto!important;height:92px!important;margin:0!important;padding:4px!important;border:1px solid var(--dt-line)!important;border-radius:12px!important;background:#F5F4EF!important;box-sizing:border-box;overflow:hidden;transition:border-color .15s}
+.type-detail .p-thumbnail img{width:auto!important;height:auto!important;max-height:76px!important;max-width:100%!important;object-fit:contain;mix-blend-mode:multiply}
+.type-detail .p-thumbnail:hover{border-color:#B9C2B1!important}
+.type-detail .p-thumbnail.highlighted{border:2px solid var(--dt-green)!important}
+.type-detail .p-thumbnails-wrapper .thumbnail-prev,.type-detail .p-thumbnails-wrapper .thumbnail-next,.type-detail .p-thumbnails-wrapper [class*=arrow]{display:none!important}
+@media (max-width:767px){.type-detail .p-thumbnails-inner>div{gap:8px}.type-detail .p-thumbnail{height:76px!important}.type-detail .p-thumbnail img{max-height:62px!important}}
