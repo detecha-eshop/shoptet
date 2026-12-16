@@ -1945,3 +1945,8 @@ html.dt-has-usetop .p-data-wrapper .p-short-description p{-webkit-line-clamp:2}
 .dt-kp-soc{gap:12px!important}
 .dt-kp-soc a.dt-soc-fb,.dt-kp-soc a.dt-soc-ig{width:48px!important;height:48px!important;background:#fff!important;box-shadow:inset 0 0 0 1.5px #C9D4CF!important;transition:box-shadow .15s ease,transform .15s ease}
 .dt-kp-soc a.dt-soc-fb:hover,.dt-kp-soc a.dt-soc-ig:hover{transform:none!important;box-shadow:inset 0 0 0 1.5px #9FB3AA,0 4px 12px rgba(29,29,27,.08)!important}
+/* v77 větší kolečka odstínů na kartách */
+.dt-cshades{gap:7px!important}
+.dt-cshade{width:30px!important;height:30px!important}
+.dt-cshade-more{font-size:15px!important;margin-left:3px!important}
+@media (max-width:767px){.dt-cshades{gap:6px!important}.dt-cshade{width:26px!important;height:26px!important}.dt-cshade-more{font-size:14px!important}}
