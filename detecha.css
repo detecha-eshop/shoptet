@@ -894,3 +894,13 @@ ul.dt-mega-cat{max-width:1272px!important;padding-left:10px!important;padding-ri
 }
 .dt-faq.dt-faq2{margin:56px 0 64px!important}
 @media (min-width:768px){.products-block .p-bottom .p-tools{padding:0!important}.products-block .p-bottom{padding-top:12px!important}}
+/* v15.4 ovládání výpisu (načíst další, stránkování) */
+.listingControls{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 20px;margin:28px 0 0!important;padding:0!important}
+.listingControls .goToTop,.listingControls .itemsTotal{display:none!important}
+.listingControls .loadMore{margin:0!important}
+.listingControls .loadMore__button{display:inline-flex!important;align-items:center;min-height:48px;padding:0 22px!important;border:1px solid #B9C2B1!important;border-radius:10px!important;background:#fff!important;color:var(--dt-ink)!important;font-size:15px!important;font-weight:600!important;box-shadow:none!important}
+.listingControls .loadMore__button:hover{border-color:var(--dt-green)!important;color:var(--dt-green)!important}
+.listingControls .pagination{margin:0!important}
+.listingControls .pagination__list{display:flex;gap:6px;margin:0;padding:0;list-style:none}
+.listingControls .pagination__list a,.listingControls .pagination__currentPage{display:inline-flex!important;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 6px!important;border:1px solid var(--dt-line)!important;border-radius:10px!important;background:#fff!important;color:var(--dt-ink)!important;font-size:15px;text-decoration:none!important}
+.listingControls .pagination__currentPage{background:var(--dt-green)!important;border-color:var(--dt-green)!important;color:#fff!important;font-weight:700}
