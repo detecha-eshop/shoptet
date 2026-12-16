@@ -1186,3 +1186,15 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
     document.documentElement.classList.add('dt-has-usetop');}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();setTimeout(run,1500);
 })();
+
+/* v74 česká typografie: jednopísmenné slovo ani krátká předložka nezůstane na konci řádku (nezlomitelná mezera) */
+(function(){
+  var RE=/(^|[\s („"])([aiouvkszAIOUVKSZ]|na|Na|do|Do|od|Od|po|Po|za|Za|ve|Ve|ke|Ke|ze|Ze|se|Se) +(?=\S)/g,SKIP=/^(SCRIPT|STYLE|TEXTAREA|INPUT|CODE|PRE|NOSCRIPT|SVG|OPTION)$/i;
+  function fix(root){if(!root||!document.createTreeWalker)return;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode;if(!p||SKIP.test(p.nodeName)||(p.closest&&p.closest('[contenteditable],svg')))return NodeFilter.FILTER_REJECT;return / /.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP;}}),n,a=[];
+    while((n=w.nextNode()))a.push(n);
+    a.forEach(function(n){var v=n.nodeValue,r=v.replace(RE,'$1$2 ').replace(RE,'$1$2 ');if(r!==v)n.nodeValue=r;});}
+  function go(){fix(document.body);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+  window.addEventListener('load',go);
+  var t;if(window.MutationObserver)new MutationObserver(function(ms){for(var k=0;k<ms.length;k++){if(ms[k].addedNodes.length){clearTimeout(t);t=setTimeout(go,200);return;}}}).observe(document.body,{childList:true,subtree:true});
+})();
