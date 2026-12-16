@@ -2063,3 +2063,17 @@ input[aria-invalid=true]{border-color:#B3261E!important}
 }
 /* v89b mobil: lišta s čipy při skrývání/vyjíždění zajíždí POD hlavičku s logem, ne přes ni */
 @media (max-width:1099px){#header{z-index:1002!important}.dt-mbar .dt-chips.dt-hfix{z-index:998!important}#header .header-top{position:relative;z-index:2;background:#fff}}
+/* v90 mobilní hlavička */
+@media (max-width:767px){
+  html.dt-mh #header .header-top-wrapper{display:flex!important;align-items:center;gap:0;padding:0!important}
+  html.dt-mh #header .dt-burger{order:-1;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:60px;height:56px;margin:0!important;padding:0!important;border-right:1px solid #E6E9E2;color:var(--dt-ink)!important;position:static!important}
+  html.dt-mh #header .dt-burger-l{font:700 12px/1 Ubuntu,sans-serif;letter-spacing:.02em}
+  html.dt-mh #header .dt-burger svg,html.dt-mh #header .dt-burger i,html.dt-mh #header .dt-burger::before{transform:scale(.85)}
+  html.dt-mh #header .site-name{padding-left:12px!important;flex:none}
+  html.dt-mh #header .navigation-buttons{margin-left:auto!important;position:static!important}
+  html.dt-mh #header .navigation-buttons>a{width:44px!important;min-width:44px!important;padding:0!important;display:flex!important;align-items:center;justify-content:center}
+  .dt-msico{color:var(--dt-ink)!important}
+  html.dt-mh form.dt-msearch{display:none!important}
+  html.dt-mh.dt-sopen form.dt-msearch{display:flex!important;position:fixed!important;top:56px;left:0;right:0;z-index:1003;margin:0!important;padding:10px 16px 12px!important;background:#fff;box-shadow:0 10px 24px rgba(31,42,28,.12);border-radius:0!important;border:0!important}
+  .dt-mship{height:42px!important;min-height:42px!important;padding-top:6px!important;box-sizing:border-box}
+}
