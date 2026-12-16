@@ -40,7 +40,7 @@ a{color:var(--dt-green)}
 /* detail produktu */
 .p-detail .social-buttons-wrapper{display:none}
 .p-detail-inner-header h1{font-size:32px}
-.dt-swatch-name{display:block;margin-top:4px;font-size:12px;line-height:1.2;color:var(--dt-muted);text-align:center}
+.dt-swatch-name{display:block;margin-top:4px;font-size:13px;line-height:1.2;color:var(--dt-muted);text-align:center}
 .dt-packs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
 .dt-pack{min-width:84px;min-height:44px;padding:6px 14px;border:1.5px solid var(--dt-line);border-radius:8px;background:#fff;color:var(--dt-ink);font-weight:600;cursor:pointer}
 .dt-pack:hover{border-color:var(--dt-green)}
@@ -79,7 +79,7 @@ a{color:var(--dt-green)}
 .dt-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:8px}
 .dt-files{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:10px;list-style:none;padding:0;margin:0}
 .dt-files a{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 14px;border:1px solid var(--dt-line);border-radius:8px;color:var(--dt-ink);font-weight:600;text-decoration:none}
-.dt-files a::before{content:"PDF";flex:none;width:38px;height:38px;border-radius:6px;background:var(--dt-green);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.dt-files a::before{content:"PDF";flex:none;width:42px;height:42px;border-radius:6px;background:var(--dt-green);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
 .dt-files a:hover{border-color:var(--dt-green)}
 .dt-clp{padding:16px 20px;border:1px solid var(--dt-line);border-radius:8px;font-size:14px;color:var(--dt-muted)}
 .dt-clp strong{color:var(--dt-ink)}
@@ -323,7 +323,7 @@ a{color:var(--dt-green)}
 .products-block .p .image{height:150px}
 .products-block .p .image img{max-height:120px}
 .products-block .p .flags{top:8px;left:8px}
-.products-block .p .flag{height:22px;padding:0 7px;font-size:11px}
+.products-block .p .flag{height:24px;padding:0 8px;font-size:13px;letter-spacing:0}
 .products-block .p-in{padding:12px 12px 14px}
 .products-block .p .name{font-size:16px}
 .products-block .p .name .product-appendix{font-size:13.5px}
