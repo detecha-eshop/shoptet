@@ -2120,3 +2120,13 @@ input[aria-invalid=true]{border-color:#B3261E!important}
 }
 .dt-ctiles{display:none}
 @media (max-width:767px){.dt-ctiles{display:grid}}
+/* v92 detail: těsnější název–podnázev–popis, vzdušnější parametry, štítky na ose s popiskem */
+.p-detail-inner-header h1{line-height:1.08!important}
+.p-detail-inner-header .product-appendix{margin-top:2px!important;line-height:1.25!important}
+.p-data-wrapper .p-short-description{margin-top:10px!important}
+.dt-usetop{align-items:start!important;row-gap:20px!important;margin-top:22px!important}
+.dt-usetop .dt-usetop-l{line-height:30px!important}
+.dt-usetop ul{row-gap:8px!important}
+.dt-usetop .dt-ut-v{padding-top:4.5px}
+@media (max-width:767px){.dt-usetop{row-gap:16px!important}}
+@media (max-width:767px){html.dt-mh #header .navigation-buttons>a.dt-burger-orig{display:none!important}}
