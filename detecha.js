@@ -1254,3 +1254,10 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
 (function(){if(!/[?&]dtfont=1/.test(location.search))return;setTimeout(function(){var out={},w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
   while((n=w.nextNode())){var t=n.nodeValue.trim();if(t.length<2)continue;var e=n.parentNode;if(!e||!e.getClientRects||!e.getClientRects().length)continue;var cs=getComputedStyle(e);if(cs.visibility==='hidden'||+cs.opacity===0)continue;var f=parseFloat(cs.fontSize);if(f<13){var k=e.tagName.toLowerCase()+'.'+(typeof e.className==='string'?e.className.trim().split(/\s+/).slice(0,2).join('.'):'')+' '+f+'px';(out[k]=out[k]||[]).push(t.slice(0,40));}}
   var pre=document.createElement('pre');pre.id='dt-debug';pre.style.cssText='white-space:pre-wrap;font-size:13px;padding:10px;background:#fff;border:2px solid red';pre.textContent='[dtfont] '+Object.keys(out).length+'\n'+Object.keys(out).map(function(k){return k+' :: '+out[k].slice(0,3).join(' | ');}).join('\n');document.body.insertBefore(pre,document.body.firstChild);},3000);})();
+
+/* v86 poděkování po odeslání formuláře: místo „zpráva byla odeslána“ jasný další krok */
+(function(){
+  var T='<strong>Děkujeme za zprávu, máme ji.</strong> Odpovíme vám nejpozději do 2 pracovních dnů na e-mail, který jste uvedli.';
+  function run(){document.querySelectorAll('.messages .msg, .msg-success, .message, [role=alert]').forEach(function(m){if(m.dataset.dtTy)return;var t=(m.textContent||'').replace(/\s+/g,' ').trim();if(/(zpráva|dotaz|vzkaz|formulář)[^.]{0,40}(byl[ao]? )?odeslán|úspěšně odeslán/i.test(t)&&t.length<160){m.dataset.dtTy='1';var tgt=m.querySelector('.msg-text, p, span')||m;if(tgt.children.length>3)tgt=m;tgt.innerHTML=T;m.classList.add('dt-thanks');}});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();setTimeout(run,600);setTimeout(run,1800);
+})();
