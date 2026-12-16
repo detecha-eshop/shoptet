@@ -2330,3 +2330,13 @@ img.dt-fit{transition:none}
 .dt-pfaq.dt-faq2{margin:56px 0 8px!important;padding-top:48px;border-top:1px solid var(--dt-line)}
 .dt-pfaq .dt-faq-r p{font-size:16px!important;line-height:1.6!important}
 @media (max-width:767px){.dt-pfaq.dt-faq2{margin:40px 0 0!important;padding-top:32px}.dt-pfaq summary{font-size:16.5px!important}}
+/* v114 formuláře v obsahu (přihlášení, registrace, zapomenuté heslo, zákaznický účet): stejný vzhled jako zbytek webu */
+#content form:not(.dt-kp-f):not(#formRating) input.form-control,#content form:not(.dt-kp-f):not(#formRating) select.form-control,#content form:not(.dt-kp-f):not(#formRating) textarea.form-control{border:1px solid #C9CEC4!important;border-radius:12px!important;background:#fff!important;font:400 16px/1.4 Ubuntu,sans-serif!important;color:var(--dt-ink)!important;box-shadow:none!important;min-height:52px}
+#content form:not(.dt-kp-f) .form-control:focus{border-color:var(--dt-green)!important;box-shadow:0 0 0 3px rgba(26,107,52,.15)!important;outline:0}
+#content form:not(.dt-kp-f) .smart-label-wrapper label{font-family:Ubuntu,sans-serif!important}
+#content form.login-form .btn,#content form[action*="Customer"] .btn-primary,#content form[action*="Password"] .btn-primary,#content form[action*="Registration"] .btn-primary{background:var(--dt-green)!important;border:0!important;color:#fff!important;border-radius:10px!important;min-height:52px;padding:0 28px!important;font:700 16px/52px Ubuntu,sans-serif!important}
+#content form.login-form .btn:hover,#content form[action*="Customer"] .btn-primary:hover{background:var(--dt-green-d,#155a2b)!important}
+#content form.login-form{max-width:440px}
+#content form.login-form .alternative-links{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:18px!important}
+#content form.login-form .alternative-links a{font-size:16px;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:767px){#content form.login-form .btn{width:100%}}
