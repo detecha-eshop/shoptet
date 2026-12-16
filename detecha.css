@@ -1472,3 +1472,5 @@ a[href^="tel:"],a[href^="mailto:"],a[href^="tel:"]:hover,a[href^="mailto:"]:hove
 .dt-kp-faq summary::after{font-size:22px;line-height:1}
 .dt-kp-faq details p{margin:0!important;padding:0 20px 18px!important;font-size:15.5px!important;line-height:1.6!important}
 .dt-kp-faq .dt-kp-more{margin-top:10px}
+.dt-kp-formbox form,.dt-kp-f,.dt-kp-f fieldset,.dt-kp-f .form-group,.dt-kp-f .form-control-wrapper,.dt-kp-f .submit-wrapper{width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;float:none!important;flex:none!important}
+.dt-kp-f .smart-label-wrapper,.dt-kp-f .form-group{display:block!important;columns:auto!important;grid-template-columns:none!important}
