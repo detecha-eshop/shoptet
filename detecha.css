@@ -1029,3 +1029,5 @@ form.dt-buy .dt-vat{font-size:14.5px;color:#5B6159}
 .dt-por-intro{font-size:16.5px!important}
 .dt-ask{flex-basis:100%}
 }
+@media (min-width:768px){.dt-por-head{padding-left:20px!important;padding-right:20px!important}}
+@media (max-width:767px){.dt-por-links{gap:2px 18px}}
