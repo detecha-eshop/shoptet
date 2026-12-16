@@ -1011,3 +1011,7 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
 (function(){function run(){var f=document.getElementById('product-detail-form');if(f&&!f.querySelector('.variant-list'))f.classList.add('dt-novar');
   document.querySelectorAll('.p-detail-inner-header a, .p-detail-inner-header span, .p-detail-inner-header div').forEach(function(e){if(/^Zatím bez hodnocení/.test((e.textContent||'').trim())&&!e.closest('.dt-norate')){var b=e.closest('.stars-wrapper,.p-detail-rating,.ratings-and-brand,[class*=rating]')||e;b.classList.add('dt-norate');}});}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();setTimeout(run,800);})();
+
+/* v50 články: výzva k fotce podle reality formuláře */
+(function(){function run(){document.querySelectorAll('.dt-art .dt-cta p').forEach(function(p){if(/^Pošlete nám fotku/.test(p.textContent.trim()))p.textContent='Napište nám, co natíráte. Fotku můžete poslat na eshop@detecha.cz.';});document.querySelectorAll('.dt-art .dt-cta a[href="/kontakty/"]').forEach(function(a){a.setAttribute('href','/kontakty/#napiste-nam');});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();
