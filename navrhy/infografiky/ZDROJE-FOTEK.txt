@@ -1,0 +1,4 @@
+Fotky pozadí: Unsplash (Unsplash License, volné komerční užití)
+bg-drevo.jpg  https://unsplash.com/photos/ (photo-1780400733662-1d56e3ad3a3e)
+bg-kov.jpg    https://unsplash.com/photos/low-angle-photography-of-gray-building-rxT2WDm-peU
+bg-beton.jpg  https://unsplash.com/photos/empty-industrial-warehouse-with-polished-concrete-floor-NADTQRbS0s4
