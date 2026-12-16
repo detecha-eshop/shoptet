@@ -1077,7 +1077,7 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
 
 /* v59 ceny přímo na tlačítkách balení */
 (function(){function run(){var f=document.getElementById('product-detail-form');if(!f)return;var hs=f.querySelectorAll('.price-final-holder.parameter-dependent');if(!hs.length)return;
-  f.querySelectorAll('.dt-pack').forEach(function(b){if(b.querySelector('.dt-pack-p')||!b.dataset.v)return;var re=new RegExp('(^|-)'+b.dataset.v.replace(/[^\w-]/g,'')+'$');var ps=[];hs.forEach(function(h){if(!h.className.split(/\s+/).some(function(t){return re.test(t);}))return;var m=(h.textContent||'').replace(/\s+/g,'').match(/(\d+)Kč/);if(m)ps.push(parseInt(m[1],10));});if(!ps.length)return;
+  f.querySelectorAll('.dt-pack').forEach(function(b){if(b.querySelector('.dt-pack-p')||!b.dataset.v)return;if(/sud/i.test(b.textContent)){var q=document.createElement('span');q.className='dt-pack-p';q.textContent='na dotaz';b.appendChild(q);b.classList.add('dt-pack-req');return;}var re=new RegExp('(^|-)'+b.dataset.v.replace(/[^\w-]/g,'')+'$');var ps=[];hs.forEach(function(h){if(!h.className.split(/\s+/).some(function(t){return re.test(t);}))return;var m=(h.textContent||'').replace(/\s+/g,'').match(/(\d+)Kč/);if(m)ps.push(parseInt(m[1],10));});if(!ps.length)return;
     var mn=Math.min.apply(null,ps),mx=Math.max.apply(null,ps);var sp=document.createElement('span');sp.className='dt-pack-p';sp.textContent=(mn<mx?'od ':'')+mn.toLocaleString('cs-CZ')+'\u00a0Kč';b.appendChild(sp);});}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();setTimeout(run,600);setTimeout(run,1500);})();
 
@@ -1085,7 +1085,7 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
 (function(){
   function packs(){var f=document.getElementById('product-detail-form');if(!f)return;var hs=f.querySelectorAll('.price-final-holder.parameter-dependent');if(!hs.length)return;
     var r=f.querySelector('.variant-list input[type=radio]:checked');var sv=r&&r.value?r.value.replace(/[^\w-]/g,''):'';var sre=sv?new RegExp('(^|-)'+sv+'(-|$)'):null;
-    f.querySelectorAll('.dt-pack').forEach(function(b){var sp=b.querySelector('.dt-pack-p');if(!sp||!b.dataset.v)return;var re=new RegExp('(^|-)'+b.dataset.v.replace(/[^\w-]/g,'')+'$');var ps=[];
+    f.querySelectorAll('.dt-pack').forEach(function(b){var sp=b.querySelector('.dt-pack-p');if(!sp||!b.dataset.v||b.classList.contains('dt-pack-req'))return;var re=new RegExp('(^|-)'+b.dataset.v.replace(/[^\w-]/g,'')+'$');var ps=[];
       hs.forEach(function(h){var tk=h.className.split(/\s+/);if(!tk.some(function(t){return re.test(t)&&(!sre||sre.test(t));}))return;var m=(h.textContent||'').replace(/\s+/g,'').match(/(\d+)Kč/);if(m)ps.push(parseInt(m[1],10));});
       if(!ps.length)return;var mn=Math.min.apply(null,ps),mx=Math.max.apply(null,ps);var t=(mn<mx?'od ':'')+mn.toLocaleString('cs-CZ')+'\u00a0Kč';if(sp.textContent!==t)sp.textContent=t;});}
   function flags(){document.querySelectorAll('.products-block .p').forEach(function(p){if(p.querySelector('.dt-flags-m'))return;var fl=p.querySelector('.image .flags');if(fl&&fl.children.length)return;var nm=p.querySelector('.p-in-in, .p-in');if(!nm)return;var d=document.createElement('div');d.className='flags dt-flags-m dt-flags-0';d.setAttribute('aria-hidden','true');nm.insertBefore(d,nm.firstChild);});}
@@ -1095,4 +1095,11 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();setTimeout(run,900);
   document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#product-detail-form'))setTimeout(packs,300);});
   var t;if(window.MutationObserver)new MutationObserver(function(m){for(var i=0;i<m.length;i++){var n=m[i].target;if(n.closest&&n.closest('.dt-pack,.dt-flags-0'))continue;clearTimeout(t);t=setTimeout(run,200);return;}}).observe(document.body,{childList:true,subtree:true});
+})();
+
+/* v61 sud na dotaz: místo košíku poptávka */
+(function(){function upd(){var f=document.getElementById('product-detail-form');if(!f)return;var on=f.querySelector('.dt-pack.is-on');var req=!!(on&&on.classList.contains('dt-pack-req'));f.classList.toggle('dt-onreq',req);
+  var c=f.querySelector('.dt-onreq-cta');if(req&&!c){var tc=f.querySelector('.p-to-cart-block');if(!tc)return;c=document.createElement('div');c.className='dt-onreq-cta';c.innerHTML='<p><b>Sud 180 kg dodáváme na objednávku.</b> Cenu a dopravu paletou vám potvrdíme po poptávce.</p><a class="dt-btn" href="/kontakty/#napiste-nam">Poptat sud</a>';tc.parentNode.insertBefore(c,tc.nextSibling);}
+  var sb=document.querySelector('.dt-sbar .dt-sb-b');if(sb&&req)sb.textContent='Poptat';}
+  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#product-detail-form, .dt-sbar'))setTimeout(upd,200);var b=e.target.closest&&e.target.closest('.dt-sbar .dt-sb-b');var f=document.getElementById('product-detail-form');if(b&&f&&f.classList.contains('dt-onreq')){e.stopImmediatePropagation();e.preventDefault();location.href='/kontakty/#napiste-nam';}},true);
 })();

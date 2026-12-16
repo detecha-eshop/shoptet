@@ -1779,3 +1779,9 @@ form.dt-buy.dt-novar .p-to-cart-block{border-top:0!important;padding-top:0!impor
 .dt-calc-alt{min-height:44px}
 @media (max-width:767px){.cart-table .remove-item{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}.dt-mnav-k a{display:flex;align-items:center;min-height:44px}.dt-wz-acts a{display:inline-flex;align-items:center;min-height:44px}}
 .dt-vat,.dt-pack-p,.dt-wz-step{font-size:13.5px!important}
+/* v61 sud na dotaz */
+.dt-onreq-cta{display:none}
+form.dt-buy.dt-onreq .p-to-cart-block .add-to-cart,form.dt-buy.dt-onreq .dt-trust,form.dt-buy.dt-onreq .p-final-price-wrapper,form.dt-buy.dt-onreq .availability-label,form.dt-buy.dt-onreq .dt-buyalert{display:none!important}
+form.dt-buy.dt-onreq .dt-onreq-cta{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:12px;background:#F7F9F5;border:1px solid #DDE2D8}
+.dt-onreq-cta p{margin:0;font-size:15px;line-height:1.45}
+.dt-onreq-cta .dt-btn{justify-content:center}
