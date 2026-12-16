@@ -904,3 +904,13 @@ ul.dt-mega-cat{max-width:1272px!important;padding-left:10px!important;padding-ri
 .listingControls .pagination__list{display:flex;gap:6px;margin:0;padding:0;list-style:none}
 .listingControls .pagination__list a,.listingControls .pagination__currentPage{display:inline-flex!important;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 6px!important;border:1px solid var(--dt-line)!important;border-radius:10px!important;background:#fff!important;color:var(--dt-ink)!important;font-size:15px;text-decoration:none!important}
 .listingControls .pagination__currentPage{background:var(--dt-green)!important;border-color:var(--dt-green)!important;color:#fff!important;font-weight:700}
+/* v15.5 šuplík filtrů na tabletu jako boční panel */
+.dt-fopen #filters fieldset{display:block!important;columns:auto!important}
+.dt-fopen #filters fieldset>div:not(.advanced-filters-wrapper){width:100%!important;float:none!important}
+.dt-fopen #filters .slider-wrapper{max-width:none!important;width:auto!important;padding-right:10px!important;padding-left:10px!important}
+.dt-fopen #filters .filter-section{padding-left:0!important;padding-right:0!important;margin:0!important}
+@media (min-width:768px) and (max-width:991px){
+.dt-fopen::after{content:"";position:fixed;inset:0;z-index:10000;background:rgba(31,42,28,.45)}
+.dt-fopen.type-category .sidebar,.dt-fopen.type-category #content #filters-wrapper{left:auto!important;width:420px!important}
+.dt-fopen .dt-fdh,.dt-fopen .dt-fdf{left:auto!important;width:420px}
+}
