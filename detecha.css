@@ -1103,3 +1103,6 @@ form.dt-buy .dt-vat{font-size:14.5px;color:#5B6159}
 .dt-art ol.dt-steps>li{padding:16px 16px 16px 64px!important}
 .dt-art ol.dt-steps>li::before{left:14px!important;top:16px!important}
 }
+.dt-art table{display:table!important;width:100%!important}
+.dt-art ol.dt-steps{width:100%}
+@media (max-width:767px){.dt-art table{display:block!important;overflow-x:auto}}

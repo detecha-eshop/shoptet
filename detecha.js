@@ -528,17 +528,17 @@ ready(function(){
   var MAP=[['betonovou-podlahu','77_detecha-izoban-5-kg.jpg'],['plechovou-strechu','53_detecha-superkov-5-kg.jpg'],['na-horach','59_detecha-superfest-5-kg.jpg'],['plot','44_detecha-karbolineum-extra-8-kg.jpg'],['plisen','101_detecha-detakryl-protiplisnovy-5-kg.jpg'],['rez','47_detecha-fest-primer-3-kg.jpg']];
   function pk(h){for(var i=0;i<MAP.length;i++)if(h.indexOf(MAP[i][0])>-1)return '/user/shop/detail/'+MAP[i][1];return '/user/shop/detail/44_detecha-karbolineum-extra-8-kg.jpg';}
   ready(function(){
-    var d=document.querySelector('.news-item-detail');if(!d)return;B.classList.add('dt-post');
+    var d=document.querySelector('.news-item-detail');if(!d)return;B.classList.add('dt-postpage');
     var per=d.querySelector('.dt-art-perex'),t=d.querySelector('time'),h1=d.querySelector('h1');
     if(per&&(t||h1)){var ref=t||h1;ref.parentNode.insertBefore(per,ref.nextSibling);}
     d.querySelectorAll('.dt-faq').forEach(function(f){var x=f.querySelector('details');if(x)x.open=true;});
-    [].forEach.call(document.querySelectorAll('#content h2, #content h3'),function(h){if(/^Diskuze\b/.test(h.textContent.trim())){var p=h.parentElement;if(p&&!p.querySelector('.dt-art')&&p.id!=='content')p.classList.add('dt-hide');else h.classList.add('dt-hide');}});
+    [].forEach.call(document.querySelectorAll('#content h2, #content h3'),function(h){if(/^Diskuze\b/.test(h.textContent.trim())){var p=h.parentElement;if(!p||p.querySelector('.dt-art')||p.id==='content'){h.classList.add('dt-hide');return;}if(p.querySelector('.next-prev')){[].forEach.call(p.children,function(c){if(!c.querySelector('.next-prev')&&!c.classList.contains('next-prev'))c.classList.add('dt-hide');});}else p.classList.add('dt-hide');}});
     var np=document.querySelector('.next-prev');if(np)np.classList.add('dt-np');
     if(!window.fetch||!window.DOMParser||document.querySelector('.dt-more'))return;
     var here=location.pathname;
     fetch('/poradna/',{credentials:'same-origin'}).then(function(r){return r.text();}).then(function(html){
       var doc=new DOMParser().parseFromString(html,'text/html');
-      var items=[].slice.call(doc.querySelectorAll('#newsWrapper .news-item')).map(function(it){var a=it.querySelector('h2 a, h3 a');if(!a)return null;var href=a.getAttribute('href');var ds=it.querySelector('.description');var tx=ds?ds.textContent.replace(/\s+/g,' ').trim():'';if(tx.length>110)tx=tx.slice(0,107).replace(/\s\S*$/,'')+'…';return {h:href,t:a.textContent.trim(),d:tx};}).filter(function(x){return x&&x.h.replace(/^https?:\/\/[^/]+/,'')!==here;}).slice(0,3);
+      var items=[].slice.call(doc.querySelectorAll('#newsWrapper .news-item')).map(function(it){var a=it.querySelector('h2 a, h3 a');if(!a)return null;var href=a.getAttribute('href');var ds=it.querySelector('.description');var tx=ds?ds.textContent.replace(/\s+/g,' ').trim():'';if(tx.length>110)tx=tx.slice(0,107).replace(/\s\S*$/,'').replace(/[.,;:–-]+$/,'')+'…';return {h:href,t:a.textContent.trim(),d:tx};}).filter(function(x){return x&&x.h.replace(/^https?:\/\/[^/]+/,'')!==here;}).slice(0,3);
       if(!items.length)return;
       var s=document.createElement('section');s.className='dt-more';
       s.innerHTML='<h2>Mohlo by vás zajímat</h2><div class="dt-more-g">'+items.map(function(x){return '<a class="dt-more-c" href="'+x.h+'"><span class="dt-more-i"><img src="'+pk(x.h)+'" alt="" loading="lazy"></span><span class="dt-more-b"><span class="dt-more-t">'+x.t+'</span>'+(x.d?'<span class="dt-more-p">'+x.d+'</span>':'')+'</span></a>';}).join('')+'</div>';
