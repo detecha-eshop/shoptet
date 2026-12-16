@@ -1915,3 +1915,11 @@ html.dt-has-usetop .basic-description h2:has(+ .dt-uses),html.dt-has-usetop .bas
 html.dt-has-usetop .p-data-wrapper .p-short-description{-webkit-line-clamp:2!important}
 html.dt-has-usetop .p-data-wrapper .p-short-description p{-webkit-line-clamp:2}
 .dt-usetop{margin:10px 0 12px!important}
+/* v71c mega kategorie: všechny produkty v jedné řadě, menu nezabere celou obrazovku */
+@media (min-width:1100px){
+  ul.dt-mega-cat.dt-mega-tiles{grid-template-columns:repeat(var(--n,6),minmax(0,1fr))!important;gap:16px 14px!important;padding-top:8px!important;padding-bottom:18px!important}
+  ul.dt-mega-tiles li a{gap:6px!important}
+  ul.dt-mega-tiles .dt-mega-t b{font-size:15px!important}
+  ul.dt-mega-tiles .dt-mega-t small{font-size:13.5px!important;line-height:1.3!important}
+  .dt-mega-top{padding-top:12px!important;padding-bottom:4px!important}
+}
