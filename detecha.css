@@ -1666,3 +1666,14 @@ html.dt-search #content h2+ul li::before,html.dt-search #content h3+ul li::befor
 html.dt-search #content h2+ul a,html.dt-search #content h3+ul a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid #DDE2D8;border-radius:20px;background:#fff;color:var(--dt-ink)!important;font-weight:600;text-decoration:none!important}
 html.dt-search #content h2+ul a:hover,html.dt-search #content h3+ul a:hover{border-color:var(--dt-green);color:var(--dt-green)!important}
 @media (max-width:767px){html.dt-search #content h1{font-size:28px!important}}
+/* v49 detail produktu: šířka popisu, záložky, vzorník odstínů */
+.type-detail .basic-description{padding-right:0!important}
+.type-detail #tab-content>.tab-pane{padding-left:0!important;padding-right:0!important}
+.type-detail .extended-description-inner,.type-detail .extended-description{padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important}
+form.dt-buy .dt-shades{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:12px 8px!important}
+form.dt-buy .dt-shade{width:auto!important;min-width:0}
+form.dt-buy .dt-shade-img{width:100%!important;height:42px}
+form.dt-buy .dt-shade-n{font-size:13px!important;line-height:1.25;overflow-wrap:anywhere;hyphens:manual}
+form.dt-buy .dt-shade-n small{display:block;font-size:13px;font-weight:400;color:#5B6159}
+.dt-shnote{margin-top:12px!important}
+@media (max-width:767px){form.dt-buy .dt-shades{grid-template-columns:repeat(4,minmax(0,1fr))}}

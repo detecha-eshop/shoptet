@@ -94,7 +94,7 @@ ready(function(){
       var im=document.createElement('span');im.className='dt-shade-img';im.style.backgroundColor=col;
       var url='/user/documents/upload/odstiny/'+prod+'/'+slug(name)+'.jpg';
       var t=new Image();t.onload=function(){im.style.backgroundImage='url('+url+')';};t.src=url;
-      var n=document.createElement('span');n.className='dt-shade-n';n.textContent=name;
+      var n=document.createElement('span');n.className='dt-shade-n';var rm=name.match(/^(.*?)\s+(RAL\s*\d{4})$/);n.textContent=(rm?rm[1]:name).replace(/(červeno|zeleno|modro|šedo|žluto|oblázko)(?=\S{4,})/g,'$1\u00AD');if(rm){n.appendChild(document.createTextNode(' '));var sm=document.createElement('small');sm.textContent=rm[2];n.appendChild(sm);}
       bt.appendChild(im);bt.appendChild(n);bt.addEventListener('click',function(){(lab||inp).click();sync();});bt._inp=inp;box.appendChild(bt);});
     var sync=function(){box.querySelectorAll('.dt-shade').forEach(function(x){x.classList.toggle('is-on',!!x._inp.checked);});};
     radios.forEach(function(i){i.addEventListener('change',sync);});
@@ -889,7 +889,7 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
     bar.innerHTML='<div class="dt-sb-t"><b class="dt-sb-p"></b><span class="dt-sb-v"></span></div><button type="button" class="dt-sb-b">Do košíku</button>';
     document.body.appendChild(bar);
     bar.querySelector('.dt-sb-b').addEventListener('click',function(){var b=form.querySelector('.add-to-cart-button');if(!form.classList.contains('is-ready')){var miss=form.querySelector('.variant-list .dt-step:not(.is-done)');(miss||blk).scrollIntoView({behavior:'smooth',block:'center'});if(b)b.click();return;}if(b)b.click();});
-    if('IntersectionObserver' in window){new IntersectionObserver(function(en){en.forEach(function(e){show(window.innerWidth<768&&!e.isIntersecting&&e.boundingClientRect.top<0);});}).observe(blk);}
+    if('IntersectionObserver' in window){new IntersectionObserver(function(en){en.forEach(function(e){show(window.innerWidth<768&&!e.isIntersecting);});}).observe(blk);}
     form.addEventListener('click',function(){setTimeout(upd,250);});form.addEventListener('change',function(){setTimeout(upd,250);});}
   function run(){try{note();}catch(e){}try{sticky();}catch(e){}}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
