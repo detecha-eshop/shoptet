@@ -2224,3 +2224,28 @@ img.dt-fit{transition:none}
   #navigation .menu-level-1>li>a{padding:0 clamp(11px,calc((100vw - 1040px)/9),18px)!important;font-size:15px!important}
   #navigation .menu-level-1>li>a::after{left:clamp(11px,calc((100vw - 1040px)/9),18px)!important;right:clamp(11px,calc((100vw - 1040px)/9),18px)!important}
 }
+/* v107 MOBIL: žádný běžný text pod 15 px (výjimky: štítek na fotce 13 px, popisek „Menu“ a nadpisky VERZÁLKAMI 14 px) */
+@media (max-width:767px){
+  .dt-ship,.dt-ship *{font-size:15px!important}
+  .dt-burger-l{font-size:14px!important}
+  .breadcrumbs,.breadcrumbs *,.breadcrumbs a,.breadcrumbs span{font-size:15px!important}
+  #footer p,#footer a,#footer li,#footer small,#footer strong,#footer span,#footer b,.dt-gdpr,.dt-pay-l{font-size:15px!important}
+  .dt-hero-eye{font-size:14px!important}
+  .dt-ht-l{font-size:15px!important}
+  .benefitBanner__data,.benefitBanner__data *{font-size:15px!important}
+  .dt-cat-s{font-size:15px!important}
+  .products-block .p .product-appendix,.products-page .p .product-appendix,.p .dt-cinfo,.p .availability,.p .availability *,.p .dt-av-d,.dt-cshade-more{font-size:15px!important}
+  .products-block .p .image .flags .flag,.products-page .p .image .flags .flag,.flags .flag{font-size:13px!important;padding:4px 8px!important}
+  .dt-post-d,time{font-size:15px!important}
+  .dt-sort,.dt-count{font-size:15px!important}
+  .dt-cmp th,.dt-cmp td,.dt-cmp a,table th,table td,.dt-cmp-note{font-size:15px!important}
+  .dt-usetop-l{font-size:14px!important}
+  .dt-usetop li,.dt-ut-ap li,.dt-uses li,.p-detail-inner li{font-size:15px!important}
+  .dt-shade-n,.dt-shnote,.dt-pack-p,.dt-vat,.dt-calc-link,.dt-calc-h,.dt-calc label,.dt-calc span,.dt-calc-tot,.dt-calc-note,.dt-o{font-size:15px!important}
+  .dt-dlv,.dt-dlv *,.p-detail-inner .delivery-time,.dt-pdp-dlv,.dt-pdp-dlv *{font-size:15px!important}
+  figcaption,.dt-clp,.dt-clp *,small{font-size:15px!important}
+  .dt-ask-s,.dt-ask-s a{font-size:15px!important}
+  .dt-kp-lab,.dt-kp-lab2,.dt-kp-hours,.dt-kp-hours *,.dt-kp-co-n,.dt-kp-co p,.dt-kp-band p,.dt-kp-band a,.dt-kp-band span,.dt-kp-band strong{font-size:15px!important}
+  body.dt-kontakty #content span,body.dt-kontakty #content p,body.dt-kontakty #content a,body.dt-kontakty #content label,body.dt-kontakty .form-group{font-size:max(15px,1em)}
+  .consents,.consents *,.form-group .consent,.dt-consent,.dt-consent *{font-size:15px!important}
+}

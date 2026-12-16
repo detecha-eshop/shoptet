@@ -1322,3 +1322,14 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
   var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){document.querySelectorAll(SEL).forEach(fit);},150);});
   var t;if(window.MutationObserver)new MutationObserver(function(){clearTimeout(t);t=setTimeout(all,250);}).observe(document.body,{childList:true,subtree:true});
 })();
+
+/* v107 pojistka MOBIL: cokoli viditelného pod 14 px (mimo štítky a „Menu“) dostane 15 px */
+(function(){if(!window.matchMedia||!matchMedia('(max-width:767px)').matches)return;
+  var SKIP='.flag,.dt-burger-l,.sr-only,#dt-debug,.dt-cart-n,.cart-count,[class*="badge"],sup,sub';
+  function fix(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,seen=[];while((n=w.nextNode())){if(n.nodeValue.trim().length<2)continue;var e=n.parentNode;if(!e||e.dataset&&e.dataset.dtFs)continue;if(e.closest&&e.closest(SKIP))continue;if(!e.getClientRects||!e.getClientRects().length)continue;var f=parseFloat(getComputedStyle(e).fontSize);if(f<14)seen.push(e);}
+    seen.forEach(function(e){e.style.setProperty('font-size','15px','important');e.dataset.dtFs='1';});}
+  function go(){try{fix();}catch(e){}}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+  window.addEventListener('load',function(){go();setTimeout(go,1500);});
+  var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(go,400);}).observe(document.documentElement,{childList:true,subtree:true});
+})();
