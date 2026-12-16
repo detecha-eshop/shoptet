@@ -1593,3 +1593,13 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
     a.forEach(function(n){var f=document.createDocumentFragment();n.nodeValue.split(/((?:poradna|eshop)@detecha\.cz)/).forEach(function(part){if(/^(poradna|eshop)@detecha\.cz$/.test(part)){var l=document.createElement('a');l.href='mailto:'+part;l.textContent=part;f.appendChild(l);}else if(part)f.appendChild(document.createTextNode(part));});n.parentNode.replaceChild(f,n);});}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('load',run);setTimeout(run,2000);
 })();
+
+/* v128 registrace: hesla vedle sebe, kontrolní kód v jednom řádku, skryté mezinadpisy */
+(function(){
+  function run(){var f=document.getElementById('register-form');if(!f||f.dataset.dtReg)return;f.dataset.dtReg='1';
+    var pw=f.querySelector('#password'),pa=f.querySelector('#passwordAgain');
+    if(pw&&pa){var g1=pw.closest('.form-group'),g2=pa.closest('.form-group');if(g1&&g2&&g1.parentNode===g2.parentNode){var row=document.createElement('div');row.className='dt-pw-row';g1.parentNode.insertBefore(row,g1);row.appendChild(g1);row.appendChild(g2);}}
+    var ci=f.querySelector('.captcha-image');if(ci){var fs=ci.closest('fieldset');var inp=ci.parentNode.querySelector('.form-group:not(.captcha-image)');if(inp){var w=document.createElement('div');w.className='dt-cap';ci.parentNode.insertBefore(w,ci);w.appendChild(ci);w.appendChild(inp);}if(fs){var h=fs.querySelector('h2');if(h)h.classList.add('dt-reg-hide');}}
+    f.querySelectorAll('h2').forEach(function(h){if(/^(Odebírat newsletter|Potvrzení|Bezpečnostní kontrola)$/i.test(h.textContent.trim()))h.classList.add('dt-reg-hide');});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('load',run);setTimeout(run,1200);
+})();

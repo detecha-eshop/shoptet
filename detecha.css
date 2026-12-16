@@ -2626,3 +2626,21 @@ form.login-form .dt-alt a::before,form.login-form .dt-alt a::after{content:none!
 @media (hover:hover){.dt-post:hover{border-color:#9DB98C!important;box-shadow:0 10px 28px rgba(29,29,27,.10);transform:translateY(-2px)}
   .dt-post:hover h3{color:#2C5C1B}.dt-post:hover .dt-post-more{text-decoration:underline;text-underline-offset:3px}.dt-post:hover .dt-post-more svg{transform:translateX(4px)}}
 body:has(form.dt-buy.dt-onreq) .dt-mprice{display:none!important}
+/* v128 registrace bez scrollování: kompaktní, hesla vedle sebe, kontrola v jednom řádku, bez zbytečných nadpisů */
+#register-form{max-width:580px}
+#register-form fieldset,#register-form .co-box{margin:0 0 14px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+#register-form fieldset h2{font-size:18px!important;margin:0 0 10px!important}
+#register-form .form-legend{display:none!important}
+#register-form .form-group{margin:0 0 12px!important}
+#register-form fieldset.stay-in-touch h2,#register-form fieldset.stay-in-touch+h2{display:none}
+#register-form h2:has(+fieldset.stay-in-touch){display:none}
+#register-form .dt-reg-hide{display:none!important}
+#register-form .dt-pw-hint{margin:-4px 0 12px;font-size:14px;color:#5B6157}
+#register-form .submit-wrapper{margin-top:4px!important}
+#register-form .submit-wrapper .btn{min-width:220px}
+@media (min-width:768px){
+  #register-form .dt-pw-row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  #register-form .dt-cap{display:grid;grid-template-columns:auto 1fr;gap:0 14px;align-items:end}
+  #register-form .dt-cap .form-group{margin-bottom:12px!important}
+}
+@media (max-width:767px){#register-form .submit-wrapper .btn{width:100%}}
