@@ -1927,3 +1927,4 @@ html.dt-has-usetop .p-data-wrapper .p-short-description p{-webkit-line-clamp:2}
 /* v71e mega menu: podtržení názvu při najetí (jako Denatura) */
 .dt-mega .dt-mega-ct:hover b,.dt-mega ul.dt-mega-tiles li a:hover .dt-mega-t b,.dt-mega .dt-mega-pl li a:hover span,.dt-mega li a:hover>span,.dt-mega-h:hover,.dt-mega-more:hover{text-decoration:underline!important;text-decoration-thickness:1.5px!important;text-underline-offset:4px!important}
 .dt-mega .dt-mega-ct:hover b,.dt-mega ul.dt-mega-tiles li a:hover .dt-mega-t b,.dt-mega .dt-mega-pl li a:hover span{color:var(--dt-ink)!important}
+.dt-mega li a:hover>span.dt-mega-t,.dt-mega li a:hover>span.dt-mega-ci,.dt-mega li a:hover small{text-decoration:none!important}
