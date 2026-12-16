@@ -3,7 +3,9 @@
 function ready(f){if(document.readyState!='loading')f();else document.addEventListener('DOMContentLoaded',f);}
 function slug(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
 var DT={
- artImg:function(h){var m=[['betonovou-podlahu','77_detecha-izoban-5-kg.jpg'],['plechovou-strechu','53_detecha-superkov-5-kg.jpg'],['na-horach','59_detecha-superfest-5-kg.jpg'],['plot','44_detecha-karbolineum-extra-8-kg.jpg'],['plisen','101_detecha-detakryl-protiplisnovy-5-kg.jpg'],['rez','47_detecha-fest-primer-3-kg.jpg']];for(var i=0;i<m.length;i++){if((h||'').indexOf(m[i][0])>=0)return '/user/shop/detail/'+m[i][1];}return '/user/shop/detail/44_detecha-karbolineum-extra-8-kg.jpg';},
+ artPh:[['betonovou-podlahu','1734477127040-c5845f5af500','Čistá garáž se světlou betonovou podlahou a zaparkovaným autem'],['plechovou-strechu','1527330726166-5f43cbf330a2','Červená plechová střecha s bílou věžičkou'],['na-horach','1773818069675-3e69a0a56c0c','Horská chata s plechovou střechou pod zasněženými vrcholy']],
+ artPhoto:function(h,w){var m=DT.artPh;for(var i=0;i<m.length;i++){if((h||'').indexOf(m[i][0])>=0)return {src:'https://images.unsplash.com/photo-'+m[i][1]+'?w='+(w||800)+'&q=80&auto=format&fit=crop',alt:m[i][2]};}return null;},
+ artImg:function(h){var p=DT.artPhoto(h);if(p)return p.src;var m=[['betonovou-podlahu','77_detecha-izoban-5-kg.jpg'],['plechovou-strechu','53_detecha-superkov-5-kg.jpg'],['na-horach','59_detecha-superfest-5-kg.jpg'],['plot','44_detecha-karbolineum-extra-8-kg.jpg'],['plisen','101_detecha-detakryl-protiplisnovy-5-kg.jpg'],['rez','47_detecha-fest-primer-3-kg.jpg']];for(var i=0;i<m.length;i++){if((h||'').indexOf(m[i][0])>=0)return '/user/shop/detail/'+m[i][1];}return '/user/shop/detail/44_detecha-karbolineum-extra-8-kg.jpg';},
  hp:'<div class="dt-hp"><section class="dt-hp-sec" id="dt-povrch"><div class="dt-hp-head"><div><h2>Co budete natírat?</h2><p>Vyberte povrch, ukážeme vám jen produkty, které se na něj hodí.</p></div><a class="dt-more" href="/vsechny-produkty/">Všechny produkty <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><div class="dt-cats"><a class="dt-cat" href="/barvy-na-drevo/"><span class="dt-cat-img"><img src="/user/shop/detail/44_detecha-karbolineum-extra-8-kg.jpg" alt="" loading="lazy" width="187" height="140"></span><span class="dt-cat-b"><span class="dt-cat-t">Barvy na dřevo</span><span class="dt-cat-s">Lazury, oleje a ochrana dřeva</span></span></a><a class="dt-cat" href="/barvy-na-kov/"><span class="dt-cat-img"><img src="/user/shop/detail/53_detecha-superkov-5-kg.jpg" alt="" loading="lazy" width="187" height="140"></span><span class="dt-cat-b"><span class="dt-cat-t">Barvy na kov</span><span class="dt-cat-s">Antikorozní základy i vrchní barvy</span></span></a><a class="dt-cat" href="/barvy-na-strechy/"><span class="dt-cat-img"><img src="/user/shop/detail/59_detecha-superfest-5-kg.jpg" alt="" loading="lazy" width="187" height="140"></span><span class="dt-cat-b"><span class="dt-cat-t">Barvy na střechy</span><span class="dt-cat-s">Plechové i šindelové střechy, žlaby</span></span></a><a class="dt-cat" href="/natery-na-beton-a-podlahy/"><span class="dt-cat-img"><img src="/user/shop/detail/77_detecha-izoban-5-kg.jpg" alt="" loading="lazy" width="187" height="140"></span><span class="dt-cat-b"><span class="dt-cat-t">Nátěry na beton a podlahy</span><span class="dt-cat-s">Garáže, sklepy, dílny, balkóny</span></span></a><a class="dt-cat" href="/proti-plisnim/"><span class="dt-cat-img"><img src="/user/shop/detail/101_detecha-detakryl-protiplisnovy-5-kg.jpg" alt="" loading="lazy" width="187" height="140"></span><span class="dt-cat-b"><span class="dt-cat-t">Proti plísním</span><span class="dt-cat-s">Odstranění plísní a prevence</span></span></a></div><div class="dt-tiles-w"><h2 class="dt-h2s">Nebo začněte tím, co řešíte</h2><div class="dt-tiles"><a class="dt-tile" href="/barvy-na-kov/"><span class="dt-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V7l2-3 2 3v14M10 21V7l2-3 2 3v14M16 21V7l2-3 2 3v14M3 11h18M3 17h18"/></svg></span>Plot a zábradlí</a><a class="dt-tile" href="/barvy-na-strechy/"><span class="dt-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12 12 4l10 8"/><path d="M5 10v10h14V10"/><path d="M8 14h8M8 17h8"/></svg></span>Plechová střecha</a><a class="dt-tile" href="/barvy-na-strechy/"><span class="dt-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12 12 4l10 8"/><path d="M6 13h4v3H6zM10 13h4v3h-4zM14 13h4v3h-4zM8 16h4v3H8zM12 16h4v3h-4z"/></svg></span>Šindelová střecha</a><a class="dt-tile" href="/natery-na-beton-a-podlahy/"><span class="dt-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-5 9 5v12"/><path d="M7 21v-8h10v8"/><path d="M7 16h10"/></svg></span>Podlaha v garáži</a><a class="dt-tile" href="/natery-na-beton-a-podlahy/"><span class="dt-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h5v-4h4v-4h4V9h5"/><path d="M3 21V3"/></svg></span>Sklep a schody</a><a class="dt-tile" href="/natery-na-beton-a-podlahy/"><span class="dt-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v9H6z"/><path d="M3 14h18M4 14v7M9 14v7M14 14v7M20 14v7M3 21h18"/></svg></span>Balkón a lodžie</a><a class="dt-tile" href="/barvy-na-kov/"><span class="dt-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16v-4l2-5h14l2 5v4"/><path d="M3 16h18"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></span>Podvozek auta</a><a class="dt-tile" href="/proti-plisnim/"><span class="dt-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/><circle cx="10" cy="14" r="1"/><circle cx="14" cy="16" r="1"/><circle cx="13" cy="12" r="1"/></svg></span>Plíseň v bytě</a></div></div><div class="dt-cta dt-cta-hp"><div><h2>Nevíte si rady s výběrem?</h2><p>Napište nám, co natíráte, a rádi poradíme.</p></div><a class="dt-btn" href="/kontakty/">Zeptat se</a></div></section></div>',
  footer:function(logo){return '<div class="container"><div class="dt-foot">'+
   '<div><a class="dt-foot-logo" href="/">'+(logo?'<img src="'+logo+'" alt="Detecha">':'DETECHA')+'</a><p>Oficiální e-shop značky Detecha. Prodej a dopravu zajišťuje KVADRANT ČÁSLAV, s.r.o.</p><h2 class="dt-follow-h">Sledujte nás</h2><div class="dt-follow"><a href="https://www.facebook.com/detecha.cz" target="_blank" rel="noopener" aria-label="Detecha na Facebooku (otevře se v novém okně)" title="Facebook"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg></a><a href="https://www.instagram.com/detecha.cz/" target="_blank" rel="noopener" aria-label="Detecha na Instagramu (otevře se v novém okně)" title="Instagram"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a></div></div>'+
@@ -208,6 +210,7 @@ ready(function(){
     }).catch(function(){box.remove();});
   });
 });
+window.DT=DT;
 })();
 /* v8: výstražné symboly GHS v bloku Bezpečnostní informace (obrázky ze Správce souborů detecha/ghs/) */
 (function(){
@@ -361,7 +364,7 @@ ready(function(){
 
 /* v11.3: filtr v kategorii jede se scrollem jen když se vejde na výšku okna (plynulé, bez vnitřního posuvníku) */
 (function(){
-  function fit(){var s=document.querySelector('.type-category .sidebar-inner');if(!s)return;var ok=window.innerWidth>=992;s.classList.toggle('dt-stick',ok);s.style.top=ok?Math.min(16,window.innerHeight-s.offsetHeight-16)+'px':'';}
+  function fit(){var s=document.querySelector('.type-category .sidebar-inner');if(!s)return;var ok=window.innerWidth>=992;s.classList.toggle('dt-stick',ok);var ht=document.querySelector('#header .header-top'),off=ok&&ht?ht.offsetHeight:0;s.style.top=ok?Math.min(16+off,window.innerHeight-s.offsetHeight-16)+'px':'';}
   var t;function later(){clearTimeout(t);t=setTimeout(fit,120);}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fit);else fit();
   window.addEventListener('load',fit);window.addEventListener('resize',later);document.addEventListener('ShoptetDOMPageContentLoaded',later);
@@ -639,4 +642,61 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
   var t;if(window.MutationObserver)new MutationObserver(function(){clearTimeout(t);t=setTimeout(run,120);}).observe(document.body,{childList:true,subtree:true});
+})();
+
+/* v27 hlavička: kontakt na zákaznickou péči (foto, telefon, hodiny) + plovoucí hlavička – při scrollu dolů zůstává řádek s logem, při scrollu nahoru se ukáže i menu */
+(function(){
+  var PHONE='+420 777 777 777',TEL='+420777777777',HOURS='Po–Pá 8:00–16:00',PHOTO='';
+  var SVG_HEAD='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.5-2 2.5-5 2.5"/></svg>';
+  var SVG_TEL='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>';
+  function isOpen(){try{var d=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Prague'}));var w=d.getDay(),m=d.getHours()*60+d.getMinutes();return w>=1&&w<=5&&m>=480&&m<960;}catch(e){return false;}}
+  function contact(){
+    var nb=document.querySelector('#header .navigation-buttons');if(!nb||nb.querySelector('.dt-hcall'))return;
+    var a=document.createElement('a');a.className='dt-hcall'+(isOpen()?' is-open':'');a.href='tel:'+TEL;
+    a.setAttribute('aria-label','Zavolat na '+PHONE+' ('+HOURS+')');
+    a.innerHTML='<span class="dt-hcall-pic" aria-hidden="true">'+(PHOTO?'<img src="'+PHOTO+'" alt="" width="44" height="44">':SVG_HEAD)+'</span><span class="dt-hcall-ico" aria-hidden="true">'+SVG_TEL+'</span><span class="dt-hcall-txt"><b>'+PHONE+'</b><small>'+HOURS+'</small></span>';
+    nb.insertBefore(a,nb.firstChild);
+  }
+  function floating(){
+    var A=document.querySelector('#header .header-top');if(!A||A.getAttribute('data-dtf'))return;A.setAttribute('data-dtf','1');
+    var sa=document.createElement('div');sa.className='dt-hsp';A.parentNode.insertBefore(sa,A);
+    var B=null,sb=null,lastY=window.scrollY,dir=0,tick=false,de=document.documentElement;
+    function pickB(){
+      if(B){B.classList.remove('dt-hfix','dt-hshow');if(sb)sb.style.height='0';}
+      var b=window.innerWidth>=1100?document.querySelector('#header .header-bottom'):document.querySelector('.dt-mbar .dt-chips');
+      B=b&&b.offsetHeight?b:null;sb=null;
+      if(B){sb=B.previousElementSibling&&B.previousElementSibling.classList.contains('dt-hsp')?B.previousElementSibling:null;if(!sb){sb=document.createElement('div');sb.className='dt-hsp';B.parentNode.insertBefore(sb,B);}}
+    }
+    function top(el){return el.getBoundingClientRect().top+window.scrollY;}
+    function upd(){
+      tick=false;var y=window.scrollY;
+      if(y>lastY+4)dir=1;else if(y<lastY-4)dir=-1;
+      if(Math.abs(y-lastY)>4)lastY=y;
+      if(document.body.classList.contains('dt-fopen'))return;
+      var H=document.getElementById('header'),nf=H&&getComputedStyle(H).position==='fixed',hA,fa;
+      if(nf){A.classList.remove('dt-hfix');sa.style.height='0';hA=H.offsetHeight;fa=true;}
+      else{hA=A.offsetHeight;fa=y>top(sa)+0.5;A.classList.toggle('dt-hfix',fa);sa.style.height=fa?hA+'px':'0';}
+      de.style.setProperty('--dt-hoff',(fa?hA:0)+'px');
+      if(B){
+        var hB=B.offsetHeight||sb.offsetHeight,fb=fa&&(top(sb)-y<hA);
+        if(fb&&!B.classList.contains('dt-hfix')){B.classList.add('dt-hfix');sb.style.height=hB+'px';B.style.top=hA+'px';de.style.setProperty('--dt-mtop',(hA+hB)+'px');}
+        else if(!fb&&B.classList.contains('dt-hfix')){B.classList.remove('dt-hfix','dt-hshow');sb.style.height='0';B.style.top='';}
+        if(fb){B.classList.toggle('dt-hshow',dir<0);if(B.style.top!==hA+'px')B.style.top=hA+'px';}
+      }
+    }
+    pickB();upd();
+    window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});
+    var rw=window.innerWidth;window.addEventListener('resize',function(){if(window.innerWidth===rw)return;rw=window.innerWidth;A.classList.remove('dt-hfix');sa.style.height='0';pickB();upd();});
+  }
+  function run(){contact();if(!document.body.classList.contains('ordering-process'))setTimeout(floating,50);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
+
+/* v30 fotky k článkům (Unsplash, licence umožňuje komerční použití zdarma) – úvodní fotka pod perexem */
+(function(){
+  function run(){var art=document.querySelector('.dt-art');if(!art||art.querySelector('.dt-art-hero')||!window.DT||!DT.artPhoto)return;
+    var p=DT.artPhoto(location.pathname,1600);if(!p)return;
+    var f=document.createElement('figure');f.className='dt-art-hero';f.innerHTML='<img src="'+p.src+'" alt="'+p.alt+'" width="1600" height="900">';
+    var per=document.querySelector('.dt-art-perex');if(per&&per.parentNode)per.parentNode.insertBefore(f,per.nextSibling);else art.insertBefore(f,art.firstChild);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(run,60);});else setTimeout(run,60);
 })();
