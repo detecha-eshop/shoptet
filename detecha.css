@@ -2689,3 +2689,5 @@ body:has(.dt-acc-tabs) #content h1{margin-bottom:0!important}
 .dt-btn.dt-btn-o:hover{background:#2C5C1B!important;color:#fff!important}
 form.login-form .dt-alt{border:0}
 @media (max-width:767px){.dt-acc-tabs{width:100%}.dt-acc-tabs a{flex:1;justify-content:center}.dt-acc-new .dt-btn{width:100%;justify-content:center}}
+.dt-f-av{overflow:visible!important;width:72px!important;height:72px!important}
+.dt-f-dot{right:2px!important;bottom:2px!important;width:14px!important;height:14px!important;box-shadow:0 0 0 3px #1F2A1C!important}
