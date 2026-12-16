@@ -1510,3 +1510,8 @@ a[href^="tel:"],a[href^="mailto:"],a[href^="tel:"]:hover,a[href^="mailto:"]:hove
 .dt-mega li img,ul.dt-mega-cat img,.dt-mega-all li img{background:#fff!important;border:1px solid #E6E9E2!important;mix-blend-mode:normal!important;box-sizing:border-box}
 ul.dt-mega-cat img{padding:3px!important}
 .dt-mega li a:hover img{border-color:#C5D3BC!important}
+/* v37 záhlaví kategorií nižší: perex přes celou šířku (na desktopu na 1 řádek), menší mezery */
+@media (min-width:992px){
+.dt-phead{padding:24px 0 26px!important;margin:0 0 20px!important;gap:8px!important}
+.dt-phead .category-perex{max-width:none!important;font-size:17px}
+}
