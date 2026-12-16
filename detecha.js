@@ -175,11 +175,14 @@ ready(function(){
     if(document.querySelector('.dt-hero'))return;
     var anc=document.querySelector('.benefitBanner');if(!anc)return;
     var imgs=[];document.querySelectorAll('.products-block .p .image img, .products .product img').forEach(function(i){var u=i.getAttribute('data-src')||i.getAttribute('src');if(u&&imgs.indexOf(u)<0&&imgs.length<3)imgs.push(u);});
-    var h=document.createElement('section');h.className='dt-hero';
-    h.innerHTML='<div class="dt-hero-in"><div class="dt-hero-txt"><span class="dt-badge">Oficiální e-shop značky Detecha</span>'+
-      '<h1>Poctivé české barvy<br>a nátěry DETECHA®</h1><p>Barvy na beton, kov, dřevo a střechy z Nového Města nad Metují. Vysoká kvalita, příznivá cena a výborné užitné vlastnosti.</p>'+
+    var h=document.createElement('section');h.className='dt-hero dt-hero2';
+    /* v85 nový hero: text + 3 dlaždice podle povrchu (černobílá fotka, barevný produkt; po najetí se fotka probarví) */
+    var HB='https://cdn.jsdelivr.net/gh/detecha-eshop/shoptet@80daf8ee697ad606cd46ed344fc1f9ee2b16ace9/img/';
+    var T=[['/barvy-na-drevo/','Na dřevo','drevo','karbolineum-extra','Detecha Karbolineum extra'],['/barvy-na-kov/','Na kov a střechy','kov','superkov','Detecha Superkov'],['/natery-na-beton-a-podlahy/','Na beton','beton','ekoban-forte-plus','Detecha Ekoban forte plus']];
+    h.innerHTML='<div class="dt-hero-in"><div class="dt-hero-txt"><span class="dt-hero-eye">Česká výroba od roku 1954</span>'+
+      '<h1>Poctivé české barvy<br>a nátěry DETECHA®</h1><p>Barvy na dřevo, kov, střechy i beton přímo od výrobce z Nového Města nad Metují. Vysoká kvalita, příznivá cena a výborné užitné vlastnosti.</p>'+
       '<div class="dt-hero-btns"><a class="dt-btn" href="#dt-povrch">Vybrat podle povrchu</a><a class="dt-ghost" href="#pruvodce">Poradit s výběrem</a></div></div>'+
-      '<div class="dt-hero-pic" aria-hidden="true"><span class="dt-hero-bg"></span>'+imgs.map(function(u){return '<img src="'+u+'" alt="">';}).join('')+'</div></div>';
+      '<div class="dt-hero-tiles">'+T.map(function(t){return '<a class="dt-ht" href="'+t[0]+'"><span class="dt-ht-bg" style="background-image:url('+HB+'hero-'+t[2]+'.webp)"></span><span class="dt-ht-l">'+t[1]+' <i aria-hidden="true">→</i></span><img src="'+HB+'hero-cut-'+t[3]+'.webp" alt="'+t[4]+'" width="300" height="400" fetchpriority="high"></a>';}).join('')+'</div></div>';
     anc.parentNode.insertBefore(h,anc);
     /* puvodni uvitaci nadpis skryt (H1 je v heru) */
     document.querySelectorAll('#content h1, .welcome h1, .welcome-wrapper h1').forEach(function(x){if(!x.closest('.dt-hero')){var w=x.closest('.welcome-wrapper,.welcome');if(w)w.classList.add('dt-hide');if(document.querySelector('.dt-hero h1')){var d=document.createElement('p');d.className=x.className;d.innerHTML=x.innerHTML;x.parentNode.replaceChild(d,x);}else if(!w)x.classList.add('dt-hide');}});
