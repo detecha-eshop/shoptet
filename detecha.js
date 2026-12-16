@@ -1245,3 +1245,8 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
     document.querySelectorAll('form p, form .consents, form label, form div').forEach(function(p){if(p.children.length>2)return;var t=p.textContent.replace(/\s+/g,' ').trim();if(/^Vložením zprávy souhlasíte s/.test(t)){var a=p.querySelector('a');var href=a?a.getAttribute('href'):'/podminky-ochrany-osobnich-udaju/';p.innerHTML='Vaše údaje použijeme jen k vyřízení dotazu. Více v <a href="'+href+'">zásadách ochrany osobních údajů</a>.';p.classList.add('dt-consent');}});}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();setTimeout(run,1200);
 })();
+
+/* ladění: ?dtfont=1 vypíše viditelné texty menší než 13 px */
+(function(){if(!/[?&]dtfont=1/.test(location.search))return;setTimeout(function(){var out={},w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+  while((n=w.nextNode())){var t=n.nodeValue.trim();if(t.length<2)continue;var e=n.parentNode;if(!e||!e.getClientRects||!e.getClientRects().length)continue;var cs=getComputedStyle(e);if(cs.visibility==='hidden'||+cs.opacity===0)continue;var f=parseFloat(cs.fontSize);if(f<13){var k=e.tagName.toLowerCase()+'.'+(typeof e.className==='string'?e.className.trim().split(/\s+/).slice(0,2).join('.'):'')+' '+f+'px';(out[k]=out[k]||[]).push(t.slice(0,40));}}
+  var pre=document.createElement('pre');pre.id='dt-debug';pre.style.cssText='white-space:pre-wrap;font-size:13px;padding:10px;background:#fff;border:2px solid red';pre.textContent='[dtfont] '+Object.keys(out).length+'\n'+Object.keys(out).map(function(k){return k+' :: '+out[k].slice(0,3).join(' | ');}).join('\n');document.body.insertBefore(pre,document.body.firstChild);},3000);})();
