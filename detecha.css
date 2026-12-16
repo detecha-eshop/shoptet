@@ -781,3 +781,11 @@ ul.dt-mega-cat{max-width:1272px!important;padding-left:10px!important;padding-ri
 .dt-legal{color:#AEBBA7!important;border-top-color:#33432E!important}
 .dt-legal strong{color:#E4EBDF}
 #footer .footer-bottom{background:#18211A!important;color:#9AA893}
+/* v14.3 kategorie titulka: tablet 3+2, desktop 5 */
+@media (min-width:768px) and (max-width:1099px){
+.dt-cats{grid-template-columns:repeat(6,1fr)!important}
+.dt-cats>.dt-cat{grid-column:span 2}
+.dt-cats>.dt-cat:nth-child(n+4){grid-column:span 3}
+.dt-cats>.dt-cat:nth-child(n+4) .dt-cat-img{height:150px}
+}
+@media (min-width:1100px){.dt-cats{grid-template-columns:repeat(5,1fr)!important}}
