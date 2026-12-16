@@ -438,3 +438,21 @@ body.type-index #content-wrapper,body.type-index #content{padding-top:0!importan
 .dt-desc h2{font-size:20px;margin:26px 0 10px}
 }
 @media (max-width:767px){.dt-hp-head .dt-more,.dt-sec-head .dt-more{min-height:44px;padding:0 16px}}
+/* v9.6 tablet 768–1099 px: menu jako na mobilu (čipy + vyhledávání pod hlavičkou) */
+@media (min-width:768px) and (max-width:1099px){
+.header-bottom{display:none!important}
+#header .search{display:none!important}
+.dt-mbar{display:block}
+.dt-mship{display:none}
+.dt-msearch{display:flex;align-items:center;gap:6px;height:48px;margin:14px 20px 4px;padding:0 3px 0 14px;border:1.5px solid #858B80;border-radius:12px;background:#fff}
+.dt-msearch:focus-within{border-color:var(--dt-green)}
+.dt-msearch input{flex:1;min-width:0;height:42px;border:0;outline:0;background:transparent;font:inherit;font-size:16px;color:var(--dt-ink)}
+.dt-msearch button{display:inline-flex;align-items:center;justify-content:center;flex:none;width:42px;height:40px;border:0;border-radius:8px;background:#F2F4EF;color:#454B43}
+.dt-chips{display:flex;gap:8px;overflow-x:auto;padding:10px 20px 12px;border-bottom:1px solid var(--dt-line);scrollbar-width:none}
+.dt-chips::-webkit-scrollbar{display:none}
+.dt-chip{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid var(--dt-line);border-radius:20px;background:#fff;color:var(--dt-ink)!important;font-weight:600;font-size:15px;text-decoration:none!important;white-space:nowrap}
+.dt-chip-all{background:var(--dt-green);border-color:var(--dt-green);color:#fff!important}
+.dt-chip.is-on{border-color:var(--dt-green);color:var(--dt-green)!important;box-shadow:inset 0 0 0 1px var(--dt-green)}
+.dt-chip-all.is-on{color:#fff!important}
+.dt-mbar .dt-chip[href="/kontakty/"]{display:none}
+}
