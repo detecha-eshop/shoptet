@@ -2644,3 +2644,12 @@ body:has(form.dt-buy.dt-onreq) .dt-mprice{display:none!important}
   #register-form .dt-cap .form-group{margin-bottom:12px!important}
 }
 @media (max-width:767px){#register-form .submit-wrapper .btn{width:100%}}
+/* v128c patička – specifičnost (#footer přebíjel velikosti) */
+#footer .dt-foot2 li,#footer .dt-foot2 li a,#footer .dt-foot2 p{font-size:15px!important}
+#footer .dt-foot2 a.dt-f-big{font-size:16.5px!important;font-weight:700!important;color:#fff!important;text-decoration:none!important}
+#footer .dt-foot2 a.dt-f-big:hover{text-decoration:underline!important}
+#footer .dt-foot2 .dt-f-kl small{font-size:14px!important}
+#footer .dt-fbar h2{font-size:15px!important}
+#footer .dt-fbar-r{font-size:14px!important}
+@media (max-width:767px){#footer .dt-foot2 .dt-f-kl small,#footer .dt-fbar-r{font-size:15px!important}#footer .dt-foot2 a.dt-f-big{font-size:17px!important}}
+.type-register h1,body:has(#register-form) #content h1{margin-bottom:20px!important}
