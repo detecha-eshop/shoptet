@@ -2868,3 +2868,4 @@ body:has(.dt-porfaq) .listingControls:not(:has(a)){display:none!important}
 }
 .dt-ask .dt-ask-photo{margin:12px 0 0!important;font-size:15px;color:#4A5046}
 .dt-ask p{text-wrap:balance}
+.dt-kp-band{padding-bottom:48px!important;margin-bottom:0!important}
