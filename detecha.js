@@ -1341,6 +1341,6 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
   function thumbs(){return [].slice.call(document.querySelectorAll('.p-thumbnails-inner a.p-thumbnail'));}
   function show(a){if(!a)return;try{a.click();}catch(e){}}
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.dt-pack');if(!b)return;var s=slug(b.textContent);if(!s)return;
-    setTimeout(function(){var th=thumbs();if(!th.length)return;var re=new RegExp(s.replace(/[-]/g,'\\-')+'\\.(jpe?g|png|webp)(\\?|$)','i');
+    setTimeout(function(){var th=thumbs();if(!th.length)return;var re=new RegExp('[^0-9]'+s.replace(/[-]/g,'\\-')+'\\.(jpe?g|png|webp)(\\?|$)','i');
       var hit=th.filter(function(a){return re.test(a.getAttribute('href')||'');})[0];show(hit||th[0]);},60);},true);
 })();
