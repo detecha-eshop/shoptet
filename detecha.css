@@ -2213,3 +2213,9 @@ img.dt-fit{transition:none}
   #navigation,.header-bottom-wrapper,.menu-helper{height:80px!important;min-height:80px!important}
   #navigation .menu-level-1>li>a{min-height:80px!important}
 }
+/* v105 nižší hero na desktopu: méně místa nad a pod dlaždicemi */
+@media (min-width:1200px){.dt-hero-tiles{height:400px!important}}
+@media (min-width:992px){
+  .dt-hero2 .dt-hero-in{padding:36px 0 40px!important}
+  .dt-ht:nth-child(odd){margin-top:28px}.dt-ht:nth-child(2){margin-bottom:28px}
+}
