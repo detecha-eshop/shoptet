@@ -2930,14 +2930,25 @@ body:has(.dt-porfaq) .listingControls:not(:has(a)){display:none!important}
   .dt-atc-head h2{font-size:22px!important}
   .dt-atc-cg{display:none}
 }
-/* v144 registrace ve dvou sloupcích */
-@media (min-width:900px){
-  #content form#register-form{width:min(960px,100%)!important;max-width:none!important}
-  .dt-reg-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px;align-items:start}
-  .dt-reg-r>fieldset,.dt-reg-l>div{margin:0 0 12px!important}
-  .dt-reg-r .dt-cap{grid-template-columns:auto 1fr}
-  #register-form .dt-reg-r p.label{white-space:normal!important;text-wrap:balance}
-}
-.dt-reg-r .dt-acc-alt{margin-top:12px!important}
+/* v145 registrace: jeden kompaktní sloupec – e-mail, hesla, (kontrola), newsletter, tlačítko, souhlas, přihlášení */
+@media (min-width:768px){#content form#register-form{width:620px!important;max-width:100%!important}}
+@media (max-width:767px){#content form#register-form{width:100%!important;max-width:100%!important;min-width:0!important}}
+#register-form .dt-reg-grid>*{margin:0!important}
+#register-form .dt-reg-grid .form-group,#register-form .dt-reg-grid .form-control-wrapper,#register-form .dt-reg-grid input.form-control{width:100%!important;max-width:none!important;margin-right:0!important}
+#register-form .dt-reg-grid .form-group{margin:0 0 12px!important}
+#register-form .dt-reg-grid .dt-pw-row{gap:0 12px}
+#register-form .dt-reg-grid .dt-pw-hint{margin:-4px 0 16px!important}
+#register-form .dt-reg-grid fieldset.stay-in-touch .form-group{margin:0 0 18px!important}
+#register-form .dt-reg-grid .submit-wrapper{margin:0 0 12px!important}
+#register-form .dt-reg-grid .consents{margin:0 0 14px!important}
+#register-form .dt-reg-grid .consents p.label{margin:0!important}
+#register-form .dt-reg-grid .dt-acc-alt{margin:0!important}
+@media (min-width:768px){#register-form .dt-reg-grid .consents p.label{white-space:nowrap!important;text-wrap:nowrap}}
+#register-form .dt-reg-grid .co-box>fieldset{margin:0!important}
+#register-form .dt-reg-grid .dt-cap{align-items:center!important;margin:0 0 14px!important;padding:0!important}
+#register-form .dt-reg-grid .dt-cap .form-group{margin:0!important}
+#register-form .dt-reg-grid .dt-cap .captcha-image img{display:block}
+#register-form .dt-reg-grid .dt-pw-hint{margin:-4px 0 14px!important}
+@media (max-width:767px){#register-form .dt-reg-grid .dt-cap{display:grid!important;grid-template-columns:auto 1fr;gap:0 12px}#register-form .dt-reg-grid .dt-cap .captcha-image img{max-width:120px;height:auto}}
 body:has(#register-form) .dt-acc-tabs{margin-bottom:16px!important}
 body:has(#register-form) .dt-acc-lead{margin-bottom:18px!important}

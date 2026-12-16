@@ -1793,8 +1793,9 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
   function run(){var f=document.getElementById('register-form');if(!f||f.querySelector('.dt-reg-grid'))return;
     var lab=f.querySelector('label[for=passwordAgain] .required-asterisk, label[for=passwordAgain]');if(lab&&/kontrola/i.test(lab.textContent))lab.textContent=lab.textContent.replace(/Heslo \(kontrola\)/,'Heslo znovu');
     var pers=f.querySelector('#email');pers=pers&&pers.closest('div.co-box');var cap=f.querySelector('.dt-cap, .captcha-image');cap=cap&&cap.closest('fieldset');var nl=f.querySelector('fieldset.stay-in-touch');var btn=f.querySelector('.submit-wrapper');var cons=btn&&btn.closest('fieldset');var alt=f.querySelector('.dt-acc-alt');
-    if(!pers||!cons)return;var g=document.createElement('div');g.className='dt-reg-grid';var L=document.createElement('div');L.className='dt-reg-l';var R=document.createElement('div');R.className='dt-reg-r';
-    pers.parentNode.insertBefore(g,pers);g.appendChild(L);g.appendChild(R);L.appendChild(pers);[cap,nl,cons,alt].forEach(function(x){if(x)R.appendChild(x);});
+    if(!pers||!cons)return;var g=document.createElement('div');g.className='dt-reg-grid';
+    pers.parentNode.insertBefore(g,pers);[pers,cap,nl,cons,alt].forEach(function(x){if(x)g.appendChild(x);});
+    var cs=cons.querySelector('.consents');if(cs&&btn&&btn.parentNode===cs.parentNode)cs.parentNode.insertBefore(btn,cs);
     var h=pers.querySelector('h2');if(h&&/Osobní údaje/.test(h.textContent))h.classList.add('dt-reg-hide');}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(run,50);});else setTimeout(run,50);window.addEventListener('load',run);setTimeout(run,1500);
 })();
