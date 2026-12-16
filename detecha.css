@@ -1234,3 +1234,6 @@ ul.dt-mega-cat img,ul.dt-mega-cat .dt-mega-noimg{flex:none;width:64px!important;
 .type-detail .p-thumbnail.highlighted{border:2px solid var(--dt-green)!important}
 .type-detail .p-thumbnails-wrapper .thumbnail-prev,.type-detail .p-thumbnails-wrapper .thumbnail-next,.type-detail .p-thumbnails-wrapper [class*=arrow]{display:none!important}
 @media (max-width:767px){.type-detail .p-thumbnails-inner>div{gap:8px}.type-detail .p-thumbnail{height:76px!important}.type-detail .p-thumbnail img{max-height:62px!important}}
+.type-detail .p-thumbnails-inner{margin:0!important;left:0!important;right:auto!important;text-align:left!important}
+.type-detail .p-thumbnails-inner>div{justify-content:start!important;margin:0!important;max-width:none!important}
+.type-detail .p-thumbnails{display:block!important;justify-content:flex-start!important;margin:0!important}
