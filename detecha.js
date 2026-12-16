@@ -1498,8 +1498,9 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
   function spray(){var ap=document.querySelector('ul.dt-ut-ap');if(!ap||ap.dataset.dtSp)return;ap.dataset.dtSp='1';if(/stříkán/i.test(ap.textContent))return;
     var red=[].filter.call(document.querySelectorAll('.dt-usetop .dt-ut-v, .dt-params td'),function(t){return /pro stříkání/i.test(t.textContent);})[0];if(!red)return;
     var li=document.createElement('li');li.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 21h8V11H7z"/><path d="M9 11V8h4v3"/><path d="M13 8h3l2-2"/><path d="M19 3v.01M21 5v.01M21 1v.01"/></svg>Stříkání';ap.appendChild(li);}
-  function mprice(){if(!window.matchMedia||!matchMedia('(max-width:767px)').matches)return;if(document.querySelector('.dt-mprice'))return;var h=document.querySelector('.p-detail-inner-header');var p=document.querySelector('.dt-sbar .dt-sb-p');if(!h||!p||!p.textContent.trim())return;
-    var d=document.createElement('p');d.className='dt-mprice';d.innerHTML='<b>'+p.textContent.trim()+'</b> s DPH';h.appendChild(d);}
+  function mprice(){if(!window.matchMedia||!matchMedia('(max-width:767px)').matches)return;if(document.querySelector('.dt-mprice'))return;var h=document.querySelector('.p-detail-inner-header');if(!h)return;var ps=[].map.call(document.querySelectorAll('.dt-pack-p'),function(e){return parseInt(e.textContent.replace(/[^0-9]/g,''),10);}).filter(function(x){return x>0;});
+    var t='';if(ps.length){var mn=Math.min.apply(null,ps);t=(ps.length>1?'od ':'')+mn.toLocaleString('cs-CZ').replace(/\s/g,'\u00A0')+'\u00A0Kč';}else{var pf=document.querySelector('.p-final-price-wrapper .price-final, .price-final-holder');if(pf)t=pf.textContent.replace(/\s+/g,' ').trim();}
+    if(!t)return;var d=document.createElement('p');d.className='dt-mprice';d.innerHTML='<b>'+t+'</b> s\u00A0DPH';h.appendChild(d);}
   function run(){try{shades();spray();mprice();}catch(e){}}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();setTimeout(run,1200);setTimeout(run,3000);
 })();

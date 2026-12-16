@@ -2455,3 +2455,4 @@ html.dt-noscroll,html.dt-noscroll body{overflow:hidden}
 .dt-mprice b{font:700 20px Ubuntu,sans-serif;color:var(--dt-ink)}
 /* pokladna: „ZDARMA“ normálně */
 .ordering-process .shipping-billing-table .payment-info,.ordering-process .price-free,.ordering-process [class*="free"]{text-transform:none!important}
+ul.dt-ut-ap li svg{flex:none;width:28px;height:28px;padding:4px;border:1px solid #C9CEC4;border-radius:50%;background:#fff}
