@@ -18,7 +18,8 @@ ready(function(){
   /* Ladeni: ?dtdebug=<css selektor> vypise HTML prvku na zacatek stranky */
   setTimeout(function(){var m=location.search.match(/[?&]dtdebug=([^&]+)/);if(!m)return;var q=decodeURIComponent(m[1]);
     var pre=document.createElement('pre');pre.id='dt-debug';pre.style.cssText='white-space:pre-wrap;font-size:11px;padding:10px;background:#fff;border:2px solid red';
-    var out=[];document.querySelectorAll(q).forEach(function(e,i){if(i<3)out.push(e.outerHTML.replace(/\s+/g,' ').replace(/<svg.*?<\/svg>/g,'<svg/>').slice(0,6000));});
+    var tree=/^~/.test(q);if(tree)q=q.slice(1);function outl(e,d){var r=e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\s+/).join('.'):'')+' ['+Math.round(e.getBoundingClientRect().left)+'-'+Math.round(e.getBoundingClientRect().right)+' w'+Math.round(e.getBoundingClientRect().width)+' pad:'+getComputedStyle(e).paddingLeft+'/'+getComputedStyle(e).paddingRight+']';if(d<3)[].slice.call(e.children,0,12).forEach(function(c){r+='\n'+'  '.repeat(d+1)+outl(c,d+1);});return r;}
+    var out=[];document.querySelectorAll(q).forEach(function(e,i){if(i<3)out.push(tree?outl(e,0):e.outerHTML.replace(/\s+/g,' ').replace(/<svg.*?<\/svg>/g,'<svg/>').slice(0,6000));});
     pre.textContent='['+q+'] '+out.length+'\n'+out.join('\n----\n');document.body.insertBefore(pre,document.body.firstChild);},2500);
 });
 ready(function(){
