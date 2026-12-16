@@ -1019,3 +1019,14 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
 /* v50b karty: název produktu do vlastního prvku, aby šel zarovnat (2 řádky) */
 (function(){function run(){document.querySelectorAll('.products-page .p a.name > span, #products .p a.name > span').forEach(function(sp){if(sp.querySelector('.dt-cname'))return;var t=sp.firstChild;if(!t||t.nodeType!==3||!t.nodeValue.trim())return;var b=document.createElement('span');b.className='dt-cname';b.textContent=t.nodeValue.trim();sp.replaceChild(b,t);});}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();var t;if(window.MutationObserver)new MutationObserver(function(){clearTimeout(t);t=setTimeout(run,120);}).observe(document.body,{childList:true,subtree:true});})();
+
+/* v53 mobilní menu: kontakt a pomoc dole, lepivý pruh se při otevřeném menu schová */
+(function(){
+  function nav(){var n=document.getElementById('navigation');if(!n||n.querySelector('.dt-mnav-info'))return;var w=n.querySelector('.navigation-in')||n;
+    var d=document.createElement('div');d.className='dt-mnav-info';
+    d.innerHTML='<a class="dt-btn" href="#pruvodce">Pomoct s výběrem nátěru</a><p class="dt-mnav-k"><b>Zákaznická péče</b><a href="tel:+420777777777">+420 777 777 777</a><span>Po–Pá 8:00–16:00</span><a href="mailto:eshop@detecha.cz">eshop@detecha.cz</a></p><p class="dt-mnav-ship">Doprava zdarma od 2 500 Kč</p>';
+    w.appendChild(d);}
+  function sb(){var b=document.querySelector('.dt-sbar');var n=document.getElementById('navigation');if(!b||!n)return;var open=n.getBoundingClientRect().width>100&&window.innerWidth<768;b.classList.toggle('dt-sb-hide',open);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',nav);else nav();
+  document.addEventListener('click',function(){setTimeout(sb,350);setTimeout(sb,800);});
+})();
