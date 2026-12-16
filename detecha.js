@@ -249,3 +249,20 @@ ready(function(){
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
   window.addEventListener('resize',function(){setTimeout(dedupe,300);});
 })();
+/* v10: strukturovaná data (JSON-LD) – výrobce, prodávající, web; FAQ z bloků .dt-faq */
+(function(){
+  function add(o){var s=document.createElement('script');s.type='application/ld+json';s.text=JSON.stringify(o);document.head.appendChild(s);}
+  function run(){
+    var O=location.origin;
+    if(document.body.classList.contains('type-index')){
+      add({"@context":"https://schema.org","@graph":[
+        {"@type":"Organization","@id":O+"/#vyrobce","name":"DETECHA, chemické výrobní družstvo","alternateName":"Detecha","foundingDate":"1954","taxID":"00029785","address":{"@type":"PostalAddress","streetAddress":"Husovo náměstí 1208","postalCode":"549 01","addressLocality":"Nové Město nad Metují","addressCountry":"CZ"},"brand":{"@type":"Brand","name":"Detecha"}},
+        {"@type":"OnlineStore","@id":O+"/#obchod","name":"Detecha – oficiální e-shop","url":O+"/","legalName":"KVADRANT ČÁSLAV, s.r.o.","taxID":"26482967","vatID":"CZ26482967","address":{"@type":"PostalAddress","streetAddress":"Husova 215/37","postalCode":"286 01","addressLocality":"Čáslav","addressCountry":"CZ"},"brand":{"@id":O+"/#vyrobce"},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"CZ","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":14,"merchantReturnLink":O+"/odstoupeni-od-smlouvy/"}},
+        {"@type":"WebSite","@id":O+"/#web","url":O+"/","name":"Detecha","inLanguage":"cs","publisher":{"@id":O+"/#obchod"}}
+      ]});
+    }
+    var qs=[];document.querySelectorAll('.dt-faq details').forEach(function(d){var q=d.querySelector('summary'),a=d.querySelector('p');if(q&&a)qs.push({"@type":"Question","name":q.textContent.trim(),"acceptedAnswer":{"@type":"Answer","text":a.textContent.trim()}});});
+    if(qs.length)add({"@context":"https://schema.org","@type":"FAQPage","mainEntity":qs});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
