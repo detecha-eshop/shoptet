@@ -2851,3 +2851,11 @@ body:has(.dt-porfaq) .listingControls:not(:has(a)){display:none!important}
 .products-block .p .price-standard,.products-block .p .price-standard span{color:#B3261E!important;text-decoration:line-through!important;font-size:15px!important;font-weight:500!important;margin-right:8px}
 .products-block .p .flag-discount,.products-block .p .flags-extra .flag-discount{position:absolute!important;top:12px!important;right:12px!important;left:auto!important;display:inline-flex!important;align-items:center;justify-content:center;width:54px!important;height:54px!important;padding:0!important;border-radius:50%!important;background:#C62828!important;color:#fff!important;font:700 16px/1 Ubuntu,sans-serif!important;z-index:3}
 .products-block .p .flag-discount .price-standard,.products-block .p .flag-discount .price-save{color:#fff!important;text-decoration:none!important}
+/* v140b patička dole zarovnaná s obsahem patičky, i na mobilu vlevo */
+.footer-bottom .container{text-align:left!important}
+@media (min-width:768px){.footer-bottom .container{padding-left:10px!important;padding-right:10px!important}}
+@media (max-width:767px){.footer-bottom .container{justify-content:flex-start!important}.footer-bottom #signature,.footer-bottom .copyright{text-align:left!important;width:auto!important;display:inline!important}}
+/* Časté dotazy: nadpis blíž k otázkám; v Poradně menší mezera od návodů */
+.dt-faq2 .dt-faq-l{margin:0 0 14px!important}
+.dt-faq2 .dt-faq-l h2{margin:0!important;line-height:1.15!important}
+.dt-porfaq.dt-faq2{margin-top:40px!important}
