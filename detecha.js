@@ -962,7 +962,7 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
   var PROT=['protiskluzova-prisada','Do barvy přidejte Protiskluzovou přísadu – podlaha méně klouže a pneumatiky méně pískají.'];
   var DETA=['detakryl-protiplisnovy','V interiéru pak přemalujte protiplísňovou barvou Detakryl.'];
   var R={
-    'karb-extra':['karbolineum-extra','Impregnační, ochranná a dekorativní lazura 3 v 1 v 11 odstínech. Na ploty, pergoly, dřevostavby i šindelové střechy.'],
+    'karb-extra':['karbolineum-extra','Impregnační, ochranná a dekorativní lazura 3v1 v 11 odstínech. Na ploty, pergoly, dřevostavby i šindelové střechy.'],
     'karb-olej':['karbolineum-olej','Olej na dřevěné podlahy, terasy a zahradní nábytek. Bezbarvý nebo ve 3 odstínech.'],
     'superkov':['superkov','Antikorozní základ i vrchní barva v jednom, matná, v 5 odstínech.',['superkov-satin','Chcete pololesklý, modernější vzhled? Vyberte Superkov satin v 8 odstínech.']],
     'fest':['fest-primer','Základní nátěr na staré a nedočištěné nátěry se zbytkovou rzí.',['superkov','Potom natřete vrchní barvou Superkov v odstínu, který chcete.']],
@@ -1025,7 +1025,7 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
     [/plot|zábradl|zabradl|branka|vrat/i,'Na ploty a zábradlí',[['/detecha-karbolineum-extra/','Karbolineum extra','dřevěný plot'],['/detecha-superkov/','Superkov','kovový plot'],['/detecha-superkov-satin/','Superkov satin','kov, pololesk']]],
     [/garáž|garaz|podlah|beton/i,'Na beton a podlahy',[['/detecha-ekoban-forte-plus/','Ekoban forte plus','garáže'],['/detecha-izoban/','Izoban','garáže, bazény'],['/detecha-epoxyban/','Epoxyban','extrémní zátěž']]],
     [/plís|plis|řas|ras|mech/i,'Proti plísním',[['/detecha-detastop/','Detastop','menší plochy'],['/detecha-detastop-koncentrat/','Detastop koncentrát','velké plochy'],['/detecha-detakryl-protiplisnovy/','Detakryl','protiplísňová barva']]],
-    [/šindel|sindel|lazur|dřev|drev|pergol|altán|altan/i,'Na dřevo',[['/detecha-karbolineum-extra/','Karbolineum extra','lazura 3 v 1'],['/detecha-karbolineum-olej/','Karbolineum olej','terasy a nábytek']]],
+    [/šindel|sindel|lazur|dřev|drev|pergol|altán|altan/i,'Na dřevo',[['/detecha-karbolineum-extra/','Karbolineum extra','lazura 3v1'],['/detecha-karbolineum-olej/','Karbolineum olej','terasy a nábytek']]],
     [/teras|nábyt|nabyt|olej/i,'Na terasy a nábytek',[['/detecha-karbolineum-olej/','Karbolineum olej','olej na dřevo']]],
     [/pozink|zinek|hliník|hlinik|stříbr|stribr/i,'Na pozink',[['/detecha-aluna/','Aluna','stříbřitá barva'],['/detecha-superkov/','Superkov','na pozinkované podklady']]],
     [/bazén|bazen|jímk|jimk/i,'Na bazény',[['/detecha-izoban/','Izoban','atest SZÚ']]],
