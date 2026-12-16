@@ -2569,3 +2569,12 @@ fieldset.co-registration:has(#wholesale){display:none!important}
 @media (max-width:767px){.dt-clpsec{margin-top:36px}.dt-clpsec>h2{font-size:22px!important}.dt-clpsec .dt-clp{padding:18px 16px!important}.dt-clpsec .dt-clp p{font-size:15px!important}}
 .dt-refm-g img{width:calc(var(--h,300px) * var(--ar,1.33))}
 @media (max-width:767px){.dt-refm-g img{width:100%!important;height:auto;aspect-ratio:var(--ar,1.33)}}
+/* v126b */
+.dt-story.dt-story-open .dt-timeline li::before{content:""!important}
+.dt-story.dt-story-open .dt-timeline li:last-child::before{right:auto;width:14px}
+.dt-prefs-h{display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:end}
+.dt-prefs-h h2,.dt-prefs-h p{grid-column:1}
+.dt-prefs-h .dt-prefs-nav{grid-column:2;grid-row:1 / span 2}
+.dt-clpsec{margin-bottom:64px!important}
+.dt-clpsec .dt-clp em,.dt-clpsec .dt-clp i{font-style:normal}
+@media (max-width:767px){.dt-clpsec{margin-bottom:40px!important}}
