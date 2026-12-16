@@ -1353,7 +1353,7 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
     thumbs().forEach(function(x){x.classList.toggle('highlighted',x===a);});}
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.dt-pack');if(!b)return;var s=slug(b.textContent);if(!s)return;
     function go(){var th=thumbs();if(!th.length)return;var re=new RegExp('[^0-9]'+s.replace(/[-]/g,'\\-')+'(-[a-z0-9-]+)?\\.(jpe?g|png|webp)(\\?|$)','i');
-      var hit=th.filter(function(a){return re.test(a.getAttribute('href')||'');})[0]||th[0];var nm=(hit.getAttribute('href')||'').split('?')[0].split('/').pop();
+      var re2=new RegExp(s.replace(/[-]/g,'\\-')+'(-[a-z0-9-]+)?\\.(jpe?g|png|webp)(\\?|$)','i');var hit=th.filter(function(a){return re.test(a.getAttribute('href')||'');})[0]||th.filter(function(a){return re2.test(a.getAttribute('href')||'');})[0]||th[0];var nm=(hit.getAttribute('href')||'').split('?')[0].split('/').pop();
       var main=document.querySelector('.p-image img');if(main&&nm&&((main.getAttribute('src')||'').indexOf(nm)>=0))return;show(hit);}
     window.__dtPackGo=go;[80,700,1600,2600].forEach(function(d){setTimeout(go,d);});},true);
   ['ShoptetVariantAvailable','ShoptetVariantUnavailable','ShoptetDOMContentLoaded'].forEach(function(ev){document.addEventListener(ev,function(){if(window.__dtPackGo){setTimeout(window.__dtPackGo,80);setTimeout(window.__dtPackGo,600);}});});
@@ -1631,13 +1631,13 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
   var busy=false;
   function vis(e){var c=getComputedStyle(e);return c.display!=='none'&&c.visibility!=='hidden'&&+c.opacity!==0;}
   function boxy(c){return (c.backgroundColor&&c.backgroundColor!=='rgba(0, 0, 0, 0)'&&c.backgroundColor!=='rgb(255, 255, 255)')||parseFloat(c.borderBottomWidth)>0||(c.boxShadow&&c.boxShadow!=='none')||c.backgroundImage!=='none';}
-  function fit(){if(busy)return;var f=document.getElementById('footer');if(!f)return;var inner=f.querySelector('.dt-foot-logo, .dt-foot h2, .dt-foot > div');if(!inner)return;
+  function fit(){if(busy)return;var f=document.getElementById('footer');if(!f)return;var ft=f.querySelector('.dt-foot');if(!ft)return;
     busy=true;try{
-    var fr=f.getBoundingClientRect();var want=Math.round(inner.getBoundingClientRect().top-fr.top);if(want<16||want>120){busy=false;return;}
+    var fr=f.getBoundingClientRect();var tops=[].map.call(ft.querySelectorAll('h2,a,p,img,span'),function(x){var q=x.getBoundingClientRect();return q.height?q.top:1e9;});var want=Math.round(Math.min.apply(null,tops)-fr.top);if(want<16||want>120){busy=false;return;}
     var mx=-1e9;var all=document.body.querySelectorAll('*');
     for(var i=0;i<all.length;i++){var e=all[i];if(f.contains(e)||e===f)continue;var tn=e.tagName;if(/^(SCRIPT|STYLE|LINK|META|NOSCRIPT|BR|TEMPLATE)$/.test(tn))continue;
-      var r=e.getBoundingClientRect();if(!r.height||!r.width||r.top>=fr.top+1)continue;if(r.bottom<=mx)continue;
-      var c=getComputedStyle(e);if(c.position==='fixed'||c.position==='sticky')continue;if(e.closest('.dt-sbar,#cookies,.cookies,.siteCookies,.dt-mega,[class*=cookie],.dt-refm'))continue;if(!vis(e))continue;
+      var r=e.getBoundingClientRect();if(r.height<3||r.width<3||r.top>=fr.top+1)continue;if(r.bottom<=mx)continue;
+      var c=getComputedStyle(e);if(c.position==='fixed'||c.position==='sticky')continue;if(e.closest('.dt-sbar,#cookies,.cookies,.siteCookies,.dt-mega,[class*=cookie],[class*=Cookie],.dt-refm,.sr-only'))continue;if(!vis(e))continue;
       var leaf=!e.children.length||/^(IMG|SVG|INPUT|BUTTON|SELECT|TEXTAREA|IFRAME|VIDEO|CANVAS|HR)$/i.test(tn);
       if(!leaf&&!boxy(c))continue;if(leaf&&!/^(IMG|SVG|INPUT|BUTTON|SELECT|TEXTAREA|IFRAME|VIDEO|CANVAS|HR)$/i.test(tn)&&!e.textContent.trim()&&!boxy(c))continue;
       mx=r.bottom;}
@@ -1647,4 +1647,18 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',later);else later();
   window.addEventListener('load',function(){fit();setTimeout(fit,1500);setTimeout(fit,4000);});window.addEventListener('resize',later);
   if(window.ResizeObserver){new ResizeObserver(later).observe(document.body);}
+})();
+
+/* v132 přihlášení a registrace: přepínač Přihlášení | Registrace, srozumitelné nadpisy a přínos účtu */
+(function(){
+  var P=location.pathname;var isL=/^\/login\/?$/.test(P),isR=/^\/registrace\/?$/.test(P);if(!isL&&!isR)return;
+  function run(){var c=document.querySelector('#content .content-inner')||document.getElementById('content');if(!c||c.querySelector('.dt-acc-tabs'))return;var h1=c.querySelector('h1');if(!h1)return;
+    var t=document.createElement('nav');t.className='dt-acc-tabs';t.setAttribute('aria-label','Účet');
+    t.innerHTML='<a href="/login/"'+(isL?' aria-current="page"':'')+'>Přihlášení</a><a href="/registrace/"'+(isR?' aria-current="page"':'')+'>Registrace</a>';
+    h1.parentNode.insertBefore(t,h1);
+    h1.textContent=isL?'Přihlášení do účtu':'Nový zákaznický účet';
+    var lead=document.createElement('p');lead.className='dt-acc-lead';lead.textContent=isL?'Máte u nás účet? Přihlaste se e-mailem a heslem.':'Založení zabere minutu. V účtu uvidíte své objednávky a adresu nebudete muset vyplňovat znovu.';h1.parentNode.insertBefore(lead,h1.nextSibling);
+    if(isR){var f=document.getElementById('register-form');if(f&&!f.querySelector('.dt-acc-alt')){var p=document.createElement('p');p.className='dt-acc-alt';p.innerHTML='Už máte účet? <a href="/login/">Přihlaste se</a>';f.appendChild(p);}}
+    if(isL){var fm=c.querySelector('form.login-form');var alt=fm&&fm.querySelector('.dt-alt-reg');if(alt&&!fm.querySelector('.dt-acc-new')){var box=document.createElement('div');box.className='dt-acc-new';box.innerHTML='<h2>Nemáte u nás účet?</h2><p>V účtu uvidíte své objednávky a adresu nebudete muset vyplňovat znovu.</p><a class="dt-btn dt-btn-o" href="/registrace/">Zaregistrovat se</a>';alt.style.display='none';fm.parentNode.insertBefore(box,fm.nextSibling);}}}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('load',run);setTimeout(run,1600);
 })();
