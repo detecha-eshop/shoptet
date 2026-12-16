@@ -788,7 +788,7 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
     document.querySelectorAll('.product .p a.name').forEach(function(a){
       var box=a.parentNode;if(!box||box.querySelector('.dt-cshades'))return;
       var m=(a.getAttribute('href')||'').match(/\/detecha-([a-z0-9-]+)\/?$/);if(!m||!D[m[1]])return;var L=D[m[1]],max=window.innerWidth<768?6:9,h='';
-      L.slice(0,L.length>max?max-1:max).forEach(function(s){var img=m[1]==='karbolineum-extra'?'url(/user/documents/upload/odstiny/detecha-'+m[1]+'/'+s[2]+'.jpg) center/cover,':'';h+='<span class="dt-cshade" title="'+s[0]+'" style="background:'+img+s[1]+'"></span>';});
+      L.slice(0,L.length>max?max-1:max).forEach(function(s){var img=m[1]==='karbolineum-extra'?'url(/user/documents/upload/odstiny/detecha-'+m[1]+'/'+s[2]+'.jpg) center/cover,':'';var bg=(!img&&/bezbarv|transparent/.test(s[0]))?'repeating-conic-gradient(#DCDCD4 0 25%,#fff 0 50%) 0 0/8px 8px':img+s[1];h+='<span class="dt-cshade" title="'+s[0]+'" style="background:'+bg+'"></span>';});
       if(L.length>max)h+='<span class="dt-cshade-more">+'+(L.length-max+1)+'</span>';
       var d=document.createElement('div');d.className='dt-cshades';d.setAttribute('aria-label','Odstíny: '+L.map(function(s){return s[0];}).join(', '));d.innerHTML=h;
       var info=box.querySelector('.dt-cinfo');(info||a).insertAdjacentElement('afterend',d);
