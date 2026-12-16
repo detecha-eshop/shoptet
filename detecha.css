@@ -2831,3 +2831,7 @@ body:has(.dt-porfaq) .listingControls:not(:has(a)){display:none!important}
 .dt-porfaq.dt-faq2{margin-top:56px!important}
 .dt-kp-band{margin-top:12px!important}
 @media (min-width:768px){#content form#register-form{width:620px!important;max-width:100%!important}}
+/* v139 mobil: počet v košíku v levém dolním rohu ikony (ikona zůstane vidět), jako Denatura */
+@media (max-width:767px){
+  #header a.cart-count>i[data-testid=headerCartCount]{top:auto!important;bottom:6px!important;right:auto!important;left:6px!important;width:20px!important;height:20px!important;min-width:20px!important;padding:0 4px!important;border-radius:10px!important;font:700 13px/20px "Source Sans 3",sans-serif!important;font-style:normal!important;text-align:center;box-shadow:0 0 0 2px #fff!important;transform:none!important}
+}
