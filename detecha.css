@@ -2758,3 +2758,4 @@ form.login-form .dt-alt{border:0}
 .dt-usetop .dt-usetop-l:has(+ ul.dt-ut-ap){align-self:center!important;line-height:1.2!important;padding:0!important}
 .dt-usetop ul.dt-ut-ap{align-self:center!important}
 @media (min-width:1100px){.dt-desc .dt-checks{display:block!important;columns:3!important;column-gap:36px!important}.dt-desc .dt-checks li{break-inside:avoid;margin:0 0 6px!important}}
+@media (max-width:767px){.dt-usetop .dt-usetop-l:has(+ ul.dt-ut-ap){align-self:start!important;line-height:var(--dt-chip-h,32px)!important}.dt-usetop ul.dt-ut-ap{align-self:start!important}}

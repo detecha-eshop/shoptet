@@ -1694,3 +1694,7 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
   function run(){try{menu();faq1();}catch(e){}}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('load',run);setTimeout(run,1500);setTimeout(run,3500);setTimeout(run,6000);
 })();
+
+/* v135c výška štítku Nanášení pro zarovnání popisku na mobilu */
+(function(){function run(){var li=document.querySelector('.dt-usetop ul.dt-ut-ap li');if(!li)return;var h=Math.round(li.getBoundingClientRect().height);if(h)document.documentElement.style.setProperty('--dt-chip-h',h+'px');}
+  window.addEventListener('load',function(){run();setTimeout(run,1500);});window.addEventListener('resize',run);})();
