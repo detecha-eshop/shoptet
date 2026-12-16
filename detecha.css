@@ -2314,3 +2314,13 @@ img.dt-fit{transition:none}
   body.dt-kontakty .dt-kp-form label,body.dt-kontakty .dt-kp-form .form-group,body.dt-kontakty .dt-kp-form .dt-consent{text-align:left!important;justify-content:flex-start!important}
   body.dt-kontakty .dt-kp-form label{display:block;padding-left:4px}
 }
+/* v112 Co budete natírat: černobílá fotka povrchu + plechovka (stejný jazyk jako hero), po najetí se fotka probarví */
+.dt-cat-ph .dt-cat-img{position:relative;height:auto!important;aspect-ratio:4/3;background:#2A2D28!important;overflow:hidden;align-items:flex-end!important}
+.dt-cat-ph .dt-cat-bg{position:absolute;inset:0;background:center/cover no-repeat;filter:grayscale(1) contrast(1.05);transition:transform .6s ease,filter .6s ease}
+.dt-cat-ph .dt-cat-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.3) 100%)}
+.dt-cat-ph .dt-cat-img img{position:relative;z-index:1;height:72%!important;width:auto!important;max-width:70%!important;margin:0 auto 7%!important;object-fit:contain;mix-blend-mode:normal!important;filter:drop-shadow(0 12px 14px rgba(0,0,0,.4));transition:transform .4s ease}
+@media (hover:hover){.dt-cat-ph:hover .dt-cat-bg{filter:grayscale(0);transform:scale(1.05)}.dt-cat-ph:hover .dt-cat-img img{transform:translateY(-4px)}}
+@media (max-width:767px){
+  .dt-cats>.dt-cat.dt-cat-ph:last-child:nth-child(odd) .dt-cat-img{aspect-ratio:auto;min-height:150px}
+  .dt-cat-ph .dt-cat-img img{height:76%!important}
+}
