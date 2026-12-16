@@ -1950,3 +1950,4 @@ html.dt-has-usetop .p-data-wrapper .p-short-description p{-webkit-line-clamp:2}
 .dt-cshade{width:30px!important;height:30px!important}
 .dt-cshade-more{font-size:15px!important;margin-left:3px!important}
 @media (max-width:767px){.dt-cshades{gap:6px!important}.dt-cshade{width:26px!important;height:26px!important}.dt-cshade-more{font-size:14px!important}}
+@media (max-width:767px){.dt-av-dlv .dt-av-sep{display:none}.dt-av-dlv .dt-av-d{display:block;font-weight:500}}

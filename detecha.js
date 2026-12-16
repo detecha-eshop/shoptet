@@ -1166,8 +1166,8 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
     var sub=c.today?'Objednejte do '+DLV.cut+':00 (zbývá '+lft(c.left)+') a odešleme ještě dnes.':'Objednáte-li teď, odešleme '+sstr(c.ship,c.t)+'.';
     box.innerHTML='<span class="dt-dlv-i">'+TR+'</span><span class="dt-dlv-t"><b>'+top+'</b><span>'+sub+' Doručuje PPL, Zásilkovna obvykle o den později.</span></span>';
     var al=f.querySelector('.availability-label');if(al&&!al.dataset.dtOrig){al.dataset.dtOrig=al.textContent;}if(al&&/Odesíláme/.test(al.textContent))al.textContent='Skladem';}
-  function cards(){var c=calc();var s='Skladem · doručíme '+(dstr(c.del,c.t)==='zítra'?'zítra':DV[c.del.getDay()]);
-    document.querySelectorAll('.product .p .availability').forEach(function(a){if(!/Odesíláme|Skladem/.test(a.textContent))return;var sp=a.querySelector('span')||a;if(sp.textContent!==s){sp.textContent=s;a.classList.add('dt-av-dlv');}});}
+  function cards(){var c=calc();var dd=(dstr(c.del,c.t)==='zítra'?'zítra':DV[c.del.getDay()]),s='Skladem · doručíme '+dd,hh='Skladem<span class="dt-av-sep"> · </span><span class="dt-av-d">doručíme\u00a0'+dd.replace(' ','\u00a0')+'</span>';
+    document.querySelectorAll('.product .p .availability').forEach(function(a){if(!/Odesíláme|Skladem/.test(a.textContent))return;var sp=a.querySelector('span')||a;if(sp.textContent.replace(/\u00a0/g,' ')!==s){sp.innerHTML=hh;a.classList.add('dt-av-dlv');}});}
   function run(){try{pdp();cards();}catch(e){}}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
   setTimeout(run,1200);setTimeout(run,3000);setInterval(run,60000);
