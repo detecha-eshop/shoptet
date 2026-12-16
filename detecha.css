@@ -1652,3 +1652,17 @@ html.dt-wz-open,html.dt-wz-open body{overflow:hidden}
 .dt-nf-cats a:hover{border-color:var(--dt-green);color:var(--dt-green)!important}
 .dt-nf-help{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 @media (max-width:767px){.dt-404 h1{font-size:30px!important}.dt-nf-help>a{flex:1 1 auto;justify-content:center}}
+/* v48 hledání + hlavička + drobnosti z auditu */
+.top-navigation-bar.dt-hfix{z-index:10010!important}
+#products.products-block:not(.products-page){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%!important;margin:0!important}
+@media (min-width:768px){#products.products-block:not(.products-page){grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media (min-width:1200px){#products.products-block:not(.products-page){grid-template-columns:repeat(4,minmax(0,1fr))}}
+#products.products-block:not(.products-page)>.product{width:auto!important;max-width:none!important;flex:none!important;margin:0!important}
+html.dt-search #content h1{font-size:40px!important;line-height:1.15;margin:8px 0 20px!important}
+html.dt-search #content h2{font-size:20px!important;margin:24px 0 10px!important}
+html.dt-search #content h2+ul,html.dt-search #content h3+ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 8px!important;padding:0!important}
+html.dt-search #content h2+ul li,html.dt-search #content h3+ul li{margin:0!important;padding:0!important}
+html.dt-search #content h2+ul li::before,html.dt-search #content h3+ul li::before{display:none!important}
+html.dt-search #content h2+ul a,html.dt-search #content h3+ul a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid #DDE2D8;border-radius:20px;background:#fff;color:var(--dt-ink)!important;font-weight:600;text-decoration:none!important}
+html.dt-search #content h2+ul a:hover,html.dt-search #content h3+ul a:hover{border-color:var(--dt-green);color:var(--dt-green)!important}
+@media (max-width:767px){html.dt-search #content h1{font-size:28px!important}}

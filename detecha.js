@@ -992,3 +992,16 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
   setTimeout(run,700);setTimeout(run,2000);
 })();
+
+/* v48 hledání: vlastní vzhled, „“ uvozovky, předvyplněné pole; drobnosti z auditu */
+(function(){
+  function txt(e){return e?(e.textContent||'').replace(/\s+/g,' ').trim():'';}
+  var H=document.documentElement;
+  function srch(){if(!/^\/vyhledavani\//.test(location.pathname))return;H.classList.add('dt-search');
+    var q=(location.search.match(/[?&]string=([^&]*)/)||[,''])[1];try{q=decodeURIComponent(q.replace(/\+/g,' '));}catch(e){}
+    var h1=document.querySelector('#content h1');if(h1&&!h1.dataset.dt&&q){h1.dataset.dt='1';h1.textContent='Výsledky hledání „'+q+'“';}
+    document.querySelectorAll('input[name="string"]').forEach(function(i){if(!i.value&&q)i.value=q;});}
+  function steps(){document.querySelectorAll('.cart-header .step, .cart-header li, [class*="step"] strong, [class*="step"] span').forEach(function(e){if(!e.children.length&&/&/.test(e.textContent))e.textContent=e.textContent.replace(/\s*&\s*/,' a ');});}
+  function run(){try{srch();}catch(e){}try{steps();}catch(e){}}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();setTimeout(run,800);
+})();
