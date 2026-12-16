@@ -2079,3 +2079,4 @@ input[aria-invalid=true]{border-color:#B3261E!important}
   html.dt-mh.dt-sopen form.dt-msearch{display:flex!important;position:fixed!important;top:56px;left:0;right:0;z-index:1003;margin:0!important;padding:10px 16px 12px!important;background:#fff;box-shadow:0 10px 24px rgba(31,42,28,.12);border-radius:0!important;border:0!important}
   .dt-mship{height:42px!important;min-height:42px!important;padding-top:6px!important;box-sizing:border-box}
 }
+@media (max-width:767px){html.dt-mh #header .navigation-buttons>a.dt-burger-orig{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:0!important;pointer-events:none;right:0;top:0}}
