@@ -1677,3 +1677,6 @@ form.dt-buy .dt-shade-n{font-size:13px!important;line-height:1.25;overflow-wrap:
 form.dt-buy .dt-shade-n small{display:block;font-size:13px;font-weight:400;color:#5B6159}
 .dt-shnote{margin-top:12px!important}
 @media (max-width:767px){form.dt-buy .dt-shades{grid-template-columns:repeat(4,minmax(0,1fr))}}
+form.dt-buy.dt-novar .p-variants-block{display:none!important}
+form.dt-buy.dt-novar .p-to-cart-block{border-top:0!important;padding-top:0!important;margin-top:0!important}
+@media (max-width:767px){.dt-norate{display:none!important}}
