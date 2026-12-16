@@ -2397,3 +2397,4 @@ body.dt-fewp .sidebar,body.dt-fewp .dt-fbtn{display:none!important}
 .dt-relband .products-block{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))!important;gap:16px!important}
 .dt-relband .products-block>.product{width:auto!important;max-width:none!important;flex:none!important}
 @media (max-width:767px){.dt-relband .products-block{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}}
+body.dt-fewp #filters-wrapper,body.dt-fewp .filters-wrapper,body.dt-fewp #filters,body.dt-fewp .dt-fh{display:none!important}
