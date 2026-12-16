@@ -403,7 +403,7 @@ window.DT=DT;
   function rep(c){var k=REP[c.u],r=null;c.p.forEach(function(x){if(!r&&k&&x[0].indexOf('/detecha-'+k)===0&&x[2])r=x;});return r||c.p[0]||[];}
   function img(x,sz){var u=x[2]&&sz>=120?x[2].replace(/\/(category|related|thumb|big)\//,'/detail/'):x[2];return x[2]?'<img src="'+u+'" alt="" width="'+sz+'" height="'+sz+'" loading="lazy">':'<span class="dt-mega-noimg"></span>';}
   var XB='<button type="button" class="dt-mega-x" aria-label="Zavřít nabídku"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
-  function htmlAll(d){return '<div class="dt-mega-top"><a class="dt-mega-h" href="/vsechny-produkty/">Všechny produkty</a><span class="dt-mega-tr"><a class="dt-mega-more" href="/vsechny-produkty/">Zobrazit všechny produkty <span aria-hidden="true">→</span></a>'+XB+'</span></div><div class="dt-mega-in dt-mega-all">'+d.map(function(c){return '<div class="dt-mega-col"><a class="dt-mega-ct" href="'+c.u+'"><span class="dt-mega-ci">'+img(rep(c),120)+'</span><b>'+c.n+'</b><small>'+c.p.length+' '+(c.p.length==1?'produkt':c.p.length<5?'produkty':'produktů')+'</small></a><ul class="dt-mega-pl">'+c.p.map(function(x){return '<li><a href="'+x[0]+'"><span>'+x[1]+'</span></a></li>';}).join('')+'</ul></div>';}).join('')+'</div>';}
+  function htmlAll(d){return '<div class="dt-mega-top"><a class="dt-mega-h" href="/vsechny-produkty/">Všechny produkty</a><span class="dt-mega-tr"><a class="dt-mega-more" href="/vsechny-produkty/">Zobrazit všechny produkty <span aria-hidden="true">→</span></a>'+XB+'</span></div><div class="dt-mega-in dt-mega-all dt-mega-all2">'+d.map(function(c){return '<div class="dt-mega-col"><a class="dt-mega-ch" href="'+c.u+'">'+c.n+'</a><ul class="dt-mega-pl2">'+c.p.map(function(x){return '<li><a href="'+x[0]+'"><span class="dt-mega-ti">'+img(x,120)+'</span><span class="dt-mega-tn">'+x[1]+'</span></a></li>';}).join('')+'</ul></div>';}).join('')+'</div>';}
   function htmlCat(c){return '<div class="dt-mega-top"><a class="dt-mega-h" href="'+c.u+'">'+c.n+'</a><span class="dt-mega-tr"><a class="dt-mega-more" href="'+c.u+'">Zobrazit celou kategorii <span aria-hidden="true">→</span></a>'+XB+'</span></div><ul class="dt-mega-in dt-mega-cat dt-mega-tiles'+(c.p.length>6?' dt-mega-2r':'')+'" style="--n:'+(c.p.length>6?Math.ceil(c.p.length/2):Math.max(c.p.length,6))+'">'+c.p.map(function(x){return '<li><a href="'+x[0]+'"><span class="dt-mega-ci">'+img(x,120)+'</span><span class="dt-mega-t"><b>'+x[1]+'</b>'+(x[3]?'<small>'+x[3]+'</small>':'')+'</span></a></li>';}).join('')+'</ul>';}
   var panel=null,trig=[],cur=null,hb=null,sy0=0;
   function ensure(anchor){if(!panel){panel=document.createElement('div');panel.className='dt-mega';panel.id='dt-mega';panel.setAttribute('role','region');}
@@ -544,7 +544,7 @@ window.DT=DT;
       '<ul class="dt-rsum-bars">'+[5,4,3,2,1].map(function(k){var c=dist[k-1],pc=cnt?Math.round(c/cnt*100):0;return '<li><span class="dt-stars dt-stars-s" aria-label="'+k+' z 5">'+stars(k)+'</span><span class="dt-bar"><span style="width:'+pc+'%"></span></span><span class="dt-bar-n">'+c+'×</span></li>';}).join('')+'</ul>';
     var main=document.createElement('div');main.className='dt-rmain';
     if(h){h.textContent='Recenze zákazníků';main.appendChild(h);}
-    if(p){if(!n)p.textContent='Natírali jste '+name+'? Podělte se o zkušenost – pomůžete ostatním s výběrem.';main.appendChild(p);}
+    if(p){if(!n){p.innerHTML='<strong>Recenze na e-shopu teprve sbíráme.</strong> Barvy Detecha vyrábíme v Novém Městě nad Metují už desítky let a dosud jste je kupovali hlavně v obchodech s barvami. Nově je najdete i na našem oficiálním e-shopu. Natírali jste už barvami Detecha? Podělte se o zkušenost – pomůžete ostatním s výběrem.'+' <a class="dt-rv-ref" href="#reference">Podívejte se, kde už naše barvy slouží&nbsp;→</a>';p.classList.add('dt-rv-empty');setTimeout(function(){if(!document.getElementById('reference')){var l=p.querySelector('.dt-rv-ref');if(l)l.remove();}},6000);}main.appendChild(p);}
     var wr=rt.querySelector('#ratingWrapper');if(wr)main.appendChild(wr);
     if(trg)trg.classList.add('dt-hide');
     var lay=document.createElement('div');lay.className='dt-rlay';lay.appendChild(side);lay.appendChild(main);rt.insertBefore(lay,rt.firstChild);
@@ -1736,4 +1736,53 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
   function run(){document.querySelectorAll(SEL).forEach(function(e){if(e.children.length&&[].some.call(e.children,function(k){return /^(P|DIV|UL|OL|LI|TABLE|SECTION|DETAILS)$/.test(k.tagName);}))return;try{fixEl(e);}catch(x){}});}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('load',run);setTimeout(run,2000);setTimeout(run,5000);
   if(window.MutationObserver){var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,300);}).observe(document.body,{childList:true,subtree:true});}
+})();
+
+/* v143 po přidání do košíku: okno s potvrzením, dopravou zdarma a tím, co k produktu technicky patří (jen z vlastní nabídky) */
+(function(){
+  var FREE=2500;
+  var REC={
+    'superkov':[['fest-primer','Na rezavý nebo nedočištěný kov dejte nejdřív základ Fest primer.']],
+    'superkov-satin':[['fest-primer','Na rezavý nebo nedočištěný kov dejte nejdřív základ Fest primer.']],
+    'fest-primer':[['superkov-satin','Vrchní barvu naneste 2–24 hodin po základu.'],['superkov','Vrchní barvu naneste 2–24 hodin po základu.']],
+    'tlumex-plast':[['fest-primer','Na zkorodovaný povrch dejte jako základ Fest primer.']],
+    'tlumex-plast-plus':[['fest-primer','Na zkorodovaný povrch dejte jako základ Fest primer.']],
+    'karbolineum-extra':[['detastop-koncentrat','Mech a lišejníky před natíráním odstraňte Detastopem koncentrátem.']],
+    'epoxyban':[['protiskluzova-prisada','Přidejte do poslední vrstvy a podlaha nebude klouzat.']],
+    'izoban':[['protiskluzova-prisada','Přidejte do poslední vrstvy a podlaha nebude klouzat.']],
+    'protiskluzova-prisada':[['epoxyban','Přísada se přidává do poslední vrstvy Epoxybanu nebo Izobanu.']],
+    'detakryl-protiplisnovy':[['detastop','Plíseň nejdřív odstraňte Detastopem, pak vymalujte.']],
+    'detastop':[['detakryl-protiplisnovy','Po ošetření vymalujte barvou s preventivní ochranou proti plísním.']],
+    'detastop-koncentrat':[['detakryl-protiplisnovy','Po ošetření vymalujte barvou s preventivní ochranou proti plísním.']]};
+  var pend=null;
+  function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function kc(n){return Math.round(n).toLocaleString('cs-CZ').replace(/\s/g,' ')+' Kč';}
+  function slugOf(h){var m=(h||'').match(/\/detecha-([a-z0-9-]+)\/?(\?|#|$)/);return m?m[1]:null;}
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.add-to-cart-button,[data-testid=buttonAddToCart],button.btn-cart,.p-tools button[type=submit],.dt-sbar .dt-sb-b');if(!b)return;
+    var card=b.closest('.product,.p');var info={};
+    if(card&&!b.closest('#product-detail-form')&&!b.closest('.dt-sbar')){var a=card.querySelector('a.name,a[href*="/detecha-"]');info.slug=slugOf(a&&a.getAttribute('href'));info.name=(card.querySelector('.dt-cname,[data-testid=productCardName]')||a||{}).textContent;var im=card.querySelector('img');info.img=im&&(im.currentSrc||im.src);}
+    else{info.slug=slugOf(location.pathname);var h=document.querySelector('.p-detail-inner-header h1');info.name=h?(h.firstChild&&h.firstChild.nodeType===3?h.firstChild.textContent:h.textContent):'';var on=document.querySelector('#product-detail-form .dt-pack.is-on');var sh=document.querySelector('#product-detail-form .dt-swatches .is-on, #product-detail-form .dt-sw.is-on, #product-detail-form [aria-pressed=true][data-shade]');
+      var pk=on?(on.textContent.match(/\d+(?:[.,]\d+)?\s*(?:kg|g|l|ml)/i)||[''])[0]:'';var shn=sh?(sh.getAttribute('data-name')||sh.textContent||'').trim():'';info.variant=[shn,pk].filter(Boolean).join(' · ');var mi=document.querySelector('.p-image img');info.img=mi&&(mi.currentSrc||mi.src);}
+    info.name=String(info.name||'').replace(/\s+/g,' ').replace(/^Detecha\s+/,'').trim();pend={info:info,t:Date.now()};},true);
+  function total(){var e=document.querySelector('#header a.cart-count .cart-price, [data-testid=headerCartPrice]');var m=e&&e.textContent.replace(/\s| /g,'').match(/(\d+)Kč/);return m?+m[1]:0;}
+  function close(d){d.classList.remove('is-on');document.documentElement.classList.remove('dt-noscroll');setTimeout(function(){d.remove();},200);}
+  function show(info){var old=document.querySelector('.dt-atc');if(old)old.remove();var t=total();var left=Math.max(0,FREE-t),pc=Math.min(100,Math.round(t/FREE*100));
+    var TR='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>';
+    var OK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    var d=document.createElement('div');d.className='dt-atc';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','dt-atc-h');
+    d.innerHTML='<div class="dt-atc-in"><button type="button" class="dt-atc-x" aria-label="Zavřít">×</button>'+
+      '<div class="dt-atc-head"><span class="dt-atc-ok">'+OK+'</span><h2 id="dt-atc-h">Přidáno do košíku</h2></div>'+
+      '<div class="dt-atc-prod">'+(info.img?'<span class="dt-atc-pi"><img src="'+esc(info.img)+'" alt=""></span>':'')+'<span class="dt-atc-pt"><b>'+esc(info.name)+'</b>'+(info.variant?'<small>'+esc(info.variant)+'</small>':'')+'</span></div>'+
+      '<div class="dt-atc-ship'+(left?'':' is-free')+'"><div class="dt-atc-st"><span class="dt-atc-truck">'+TR+'</span><span>'+(left?'Do dopravy zdarma vám chybí <b>'+kc(left)+'</b>':'Máte <b>dopravu zdarma</b>')+'</span></div><div class="dt-atc-bar"><span style="width:'+pc+'%"></span></div></div>'+
+      '<div class="dt-atc-btns"><a class="dt-btn dt-atc-go" href="/kosik/">Přejít do košíku</a><button type="button" class="dt-atc-cont">Pokračovat v nákupu</button></div>'+
+      '<div class="dt-atc-rec" hidden></div></div>';
+    document.body.appendChild(d);requestAnimationFrame(function(){d.classList.add('is-on');});document.documentElement.classList.add('dt-noscroll');
+    d.addEventListener('click',function(e){if(e.target===d||e.target.closest('.dt-atc-x,.dt-atc-cont'))close(d);});
+    var kd=function(e){if(e.key==='Escape'){close(d);document.removeEventListener('keydown',kd);}};document.addEventListener('keydown',kd);
+    var bar=d.querySelector('.dt-atc-bar span');bar.style.width='0';setTimeout(function(){bar.style.width=pc+'%';},120);
+    d.querySelector('.dt-atc-go').focus({preventScroll:true});
+    var r=REC[info.slug];if(r&&window.DT&&DT.megaLoad){DT.megaLoad().then(function(data){var all={};data.forEach(function(c){c.p.forEach(function(x){all[x[0]]=x;});});
+      var cards=r.map(function(it){var x=all['/detecha-'+it[0]+'/'];if(!x)return '';var u=x[2]?x[2].replace(/\/(category|related|thumb|big)\//,'/detail/'):'';return '<a class="dt-atc-card" href="'+x[0]+'">'+(u?'<span class="dt-atc-ci"><img src="'+esc(u)+'" alt=""></span>':'')+'<span class="dt-atc-ct"><b>'+esc(x[1])+'</b><small>'+esc(it[1])+'</small></span><span class="dt-atc-cg">Zobrazit</span></a>';}).filter(Boolean);
+      if(cards.length){var box=d.querySelector('.dt-atc-rec');box.innerHTML='<p class="dt-atc-rh">Hodí se k tomu</p>'+cards.slice(0,2).join('');box.hidden=false;}}).catch(function(){});}}
+  document.addEventListener('ShoptetCartUpdated',function(){if(!pend||Date.now()-pend.t>8000)return;var i=pend.info;pend=null;setTimeout(function(){show(i);},150);});
 })();
