@@ -672,3 +672,4 @@ ul.dt-mega-cat img,ul.dt-mega-cat .dt-mega-noimg{width:64px;height:64px}
 .dt-mega-t b{font-size:15.5px;color:var(--dt-ink)}
 .dt-mega-t small{font-size:13.5px;line-height:1.35;color:var(--dt-muted)}
 .dt-mega li a:hover b{color:var(--dt-green)}
+ul.dt-mega-cat{margin:0 auto!important;max-width:1178px;padding:10px 10px 22px!important}
