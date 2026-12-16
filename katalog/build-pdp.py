@@ -32,6 +32,8 @@ for x in t['qa']:
     for p in x.get('products',[]):
         if p in out:out[p]['faq'].append([x['q_short'].strip(),x.get('answer_short_cs','').strip()])
 def fx(v):
+    import re as _r
+    v=_r.sub(r'\s*Přečtěte si hodnocení[^.]*\.?','',v)
     return v.replace('na vlhký poklad','na vlhký podklad').replace('Plechová střešní krytiny','Plechová střešní krytina').replace('chlór','chlor')
 for s_,v in out.items():
     seen=set()
