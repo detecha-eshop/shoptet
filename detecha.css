@@ -490,7 +490,7 @@ body.ordering-process .dt-msearch,body.ordering-process .dt-chips{display:none!i
 /* kategorie: blok Nejprodávanější skrytý vždy (i po změně řazení) */
 .category-top .products-top-wrapper,#productsTopHeading{display:none!important}
 /* kategorie desktop: filtr jede se scrollem */
-@media (min-width:992px){.type-category .sidebar-inner.dt-stick{position:sticky;top:16px}}
+@media (min-width:992px){.type-category .sidebar-inner.dt-stick{position:sticky;top:16px;align-self:flex-start}}
 /* --- detail produktu podle návrhu --- */
 .type-detail .breadcrumbs{margin-bottom:14px}
 .type-detail .benefitBanner{display:none!important}

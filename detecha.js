@@ -350,7 +350,7 @@ ready(function(){
 
 /* v11.3: filtr v kategorii jede se scrollem jen když se vejde na výšku okna (plynulé, bez vnitřního posuvníku) */
 (function(){
-  function fit(){var s=document.querySelector('.type-category .sidebar-inner');if(!s)return;var ok=window.innerWidth>=992&&s.scrollHeight+32<=window.innerHeight;s.classList.toggle('dt-stick',ok);}
+  function fit(){var s=document.querySelector('.type-category .sidebar-inner');if(!s)return;var ok=window.innerWidth>=992;s.classList.toggle('dt-stick',ok);s.style.top=ok?Math.min(16,window.innerHeight-s.offsetHeight-16)+'px':'';}
   var t;function later(){clearTimeout(t);t=setTimeout(fit,120);}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fit);else fit();
   window.addEventListener('load',fit);window.addEventListener('resize',later);document.addEventListener('ShoptetDOMPageContentLoaded',later);
