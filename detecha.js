@@ -1349,5 +1349,6 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
     function go(){var th=thumbs();if(!th.length)return;var re=new RegExp('[^0-9]'+s.replace(/[-]/g,'\\-')+'\\.(jpe?g|png|webp)(\\?|$)','i');
       var hit=th.filter(function(a){return re.test(a.getAttribute('href')||'');})[0]||th[0];var nm=(hit.getAttribute('href')||'').split('?')[0].split('/').pop();
       var main=document.querySelector('.p-image img');if(main&&nm&&((main.currentSrc||main.src||'').indexOf(nm)>=0))return;show(hit);}
-    [80,700,1600].forEach(function(d){setTimeout(go,d);});},true);
+    window.__dtPackGo=go;[80,700,1600,2600].forEach(function(d){setTimeout(go,d);});},true);
+  ['ShoptetVariantAvailable','ShoptetVariantUnavailable','ShoptetDOMContentLoaded'].forEach(function(ev){document.addEventListener(ev,function(){if(window.__dtPackGo){setTimeout(window.__dtPackGo,80);setTimeout(window.__dtPackGo,600);}});});
 })();
