@@ -1120,3 +1120,15 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
 (function(){function run(){var f=document.getElementById('product-detail-form');var k=document.querySelector('.p-data-wrapper > .dt-keys');if(f&&k&&!k.dataset.dtMoved){k.dataset.dtMoved='1';f.parentNode.insertBefore(k,f.nextSibling);k.classList.add('dt-keys-below');}
   var sd=document.querySelector('.p-data-wrapper .p-short-description');if(sd&&!sd.querySelector('.dt-more-desc')){var a=document.createElement('a');a.className='dt-more-desc';a.href='#description';a.textContent='Více o produktu';a.addEventListener('click',function(e){var t=document.querySelector('#p-detail-tabs a[href="#description"]')||document.querySelector('a[href="#description"]');var d=document.getElementById('description');if(d){e.preventDefault();if(t&&t!==a)t.click();(document.querySelector('#p-detail-tabs')||d).scrollIntoView({behavior:'smooth',block:'start'});}});sd.appendChild(a);}}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();setTimeout(run,700);})();
+
+/* v66 karty produktů: při najetí myší druhá fotka produktu (jen zařízení s myší) */
+(function(){
+  if(!window.matchMedia||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  var M={"karbolineum-extra":"44-1_detecha-karbolineum-extra-3-5-kg.jpg","karbolineum-olej":"50-1_detecha-karbolineum-olej-0-6-kg.jpg","fest-primer":"47-1_detecha-fest-primer-0-8-kg.jpg","superkov":"53-1_detecha-superkov-2-5-kg.jpg","superkov-satin":"56-1_detecha-superkov-satin-2-5-kg.jpg","superfest":"59-1_detecha-superfest-2-5-kg.jpg","aluna":"62-1_detecha-aluna-2-kg.jpg","ekoban-lak":"65-1_detecha-ekoban-lak-0-7-kg.jpg","izoban":"77-1_detecha-izoban-2-kg.jpg","estedien-ek-90":"83-1_detecha-estedien-ek-90-2-kg.jpg","tlumex-plast":"89-1_detecha-tlumex-plast-2-kg.jpg","tlumex-plast-plus":"92-1_detecha-tlumex-plast-plus-2-kg.jpg","detastop":"95-1_detecha-detastop-0-9-kg.jpg","detakryl-protiplisnovy":"101-1_detecha-detakryl-protiplisnovy-2-5-kg.jpg"};
+  var BASE='https://cdn.myshoptet.com/usr/833470.myshoptet.com/user/shop/detail/';
+  function run(){document.querySelectorAll('.products-block .p a.image, .products-page .p a.image').forEach(function(a){if(a.dataset.dtAlt)return;var m=(a.getAttribute('href')||'').match(/\/detecha-([a-z0-9-]+)\/?$/);if(!m||!M[m[1]])return;var img=a.querySelector('img');if(!img)return;a.dataset.dtAlt='1';
+    var b=document.createElement('img');b.className='dt-img2';b.alt='';b.loading='lazy';b.setAttribute('aria-hidden','true');b.dataset.src=BASE+M[m[1]];a.classList.add('dt-has2');a.appendChild(b);
+    a.closest('.p').addEventListener('mouseenter',function(){if(!b.src)b.src=b.dataset.src;},{once:true});});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+  var t;if(window.MutationObserver)new MutationObserver(function(){clearTimeout(t);t=setTimeout(run,200);}).observe(document.body,{childList:true,subtree:true});
+})();
