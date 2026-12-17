@@ -3035,3 +3035,21 @@ html:not(.dt-pass) body{overflow:hidden!important;background:#F4F3EE!important}
 @media (max-width:767px){.dt-cflag{top:auto;bottom:8px;right:8px;height:24px;padding:0 9px;font-size:13px}}
 /* detail: sleva jen u ceny, ne duplicitně na fotce */
 .p-detail .flags-extra .flag-discount,.p-image-wrapper .flags-extra .flag-discount{display:none!important}
+/* v153 PDP – sjednocení mezer na všech produktech (vzor Karbolineum extra)
+   - sekce pod popisem: desktop 48 px, mobil 40 px, měřeno od spodku předchozího bloku
+   - Detecha tip a karty Tipů: symetrický vnitřní okraj, poslední prvek bez spodního marginu
+   - delší texty v kartách bez text-wrap:balance (jinak se lámou v půlce šířky) */
+#description .dt-desc>:last-child{margin-bottom:0!important}
+.dt-prefs,.dt-tips,section.dt-pfaq,.dt-relband,.dt-clpsec{margin-top:48px!important}
+section.dt-pfaq{margin-bottom:0!important}
+@media (max-width:767px){.dt-prefs,.dt-tips,section.dt-pfaq,.dt-relband,.dt-clpsec{margin-top:40px!important}}
+.dt-tip{padding:24px 26px!important}
+.dt-tip>:last-child,.dt-tip-grid>:last-child,.dt-tip-grid>:last-child>:last-child,.dt-tip-i:last-child{margin-bottom:0!important}
+@media (max-width:767px){.dt-tip{padding:20px 20px!important}}
+.dt-tipc{padding:22px!important}
+.dt-tipc>:last-child{margin-bottom:0!important}
+.dt-tipc p,.dt-tips p,.dt-tip-lead,.dt-tip h2+p,.dt-tip-i{text-wrap:pretty!important}
+@media (max-width:767px){.dt-tipc{padding:20px!important}}
+.p-detail section.dt-faq.dt-pfaq{margin-top:48px!important;margin-bottom:0!important}
+#description .dt-desc>.dt-tip{margin-top:32px!important}
+@media (max-width:767px){.p-detail section.dt-faq.dt-pfaq{margin-top:40px!important}#description .dt-desc>.dt-tip{margin-top:26px!important}}
