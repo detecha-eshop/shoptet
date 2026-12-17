@@ -1,4 +1,17 @@
 var DT_BASE=((document.currentScript&&document.currentScript.src)||'https://cdn.jsdelivr.net/gh/detecha-eshop/shoptet@main/detecha.js').replace(/detecha\.js.*$/,'');
+/* v150 náhled na heslo: dokud e-shop nespustíme, web uvidí jen ten, kdo zná heslo (zámek proti náhodným návštěvníkům, ne zabezpečení). Vypnutí: DT_GATE=false */
+(function(){
+  var DT_GATE=true,H='f91cc3ed696b8fc78b9ea6e86bb9403f852e3ad154ddc7da5aaa1e032ba1e57d',R=document.documentElement;
+  function ok(){R.classList.add('dt-pass');var g=document.getElementById('dt-gate');if(g)g.remove();}
+  if(!DT_GATE||/(^|; )dt_pass=1/.test(document.cookie)){ok();return;}
+  function hex(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2);}).join('');}
+  function show(){if(document.getElementById('dt-gate'))return;var g=document.createElement('div');g.id='dt-gate';
+    g.innerHTML='<form class="dt-gate-box" autocomplete="off"><img src="https://cdn.myshoptet.com/usr/833470.myshoptet.com/user/logos/detecha-logo.png" alt="Detecha" width="180"><h1>E-shop Detecha připravujeme</h1><p>Pro náhled zadejte heslo.</p><label class="sr-only" for="dt-gate-pw">Heslo</label><input id="dt-gate-pw" type="password" placeholder="Heslo" autofocus><button type="submit">Vstoupit</button><p class="dt-gate-err" hidden>Heslo nesedí, zkuste to znovu.</p></form>';
+    document.body.appendChild(g);var f=g.querySelector('form'),i=g.querySelector('input'),e=g.querySelector('.dt-gate-err');
+    f.addEventListener('submit',function(ev){ev.preventDefault();if(!window.crypto||!crypto.subtle)return;crypto.subtle.digest('SHA-256',new TextEncoder().encode(i.value)).then(function(b){
+      if(hex(b)===H){document.cookie='dt_pass=1; path=/; max-age=31536000; SameSite=Lax; Secure';ok();}else{e.hidden=false;i.value='';i.focus();}});});}
+  if(document.body)show();else document.addEventListener('DOMContentLoaded',show);
+})();
 /* DETECHA e-shop – vlastni skripty (Disco) */
 (function(){
 function ready(f){if(document.readyState!='loading')f();else document.addEventListener('DOMContentLoaded',f);}

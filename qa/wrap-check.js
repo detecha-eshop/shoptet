@@ -7,7 +7,7 @@ const {chromium}=require('playwright');const fs=require('fs');
 const BASE=(process.argv[2]||fs.readFileSync(__dirname+'/../DOMAIN.txt','utf8')).trim().replace(/\/$/,'');
 const PAGES=(process.argv[3]||'/,/vsechny-produkty/,/barvy-na-drevo/,/barvy-na-kov/,/barvy-na-strechy/,/natery-na-beton-a-podlahy/,/proti-plisnim/,/detecha-karbolineum-extra/,/detecha-epoxyban/,/detecha-superkov/,/detecha-izoban/,/detecha-aluna/,/kontakty/,/poradna/,/login/,/registrace/,/obchodni-podminky/').split(',');
 (async()=>{const b=await chromium.launch();let total=0;
-for(const [n,vp] of [['desktop',{width:1440,height:900}],['mobil',{width:390,height:844}]]){const c=await b.newContext({viewport:vp,isMobile:n==='mobil',hasTouch:n==='mobil'});const p=await c.newPage();await p.route(/twitter|facebook|google|ytimg|youtube|gopay|zasilkovna|unsplash/,r=>r.abort());
+for(const [n,vp] of [['desktop',{width:1440,height:900}],['mobil',{width:390,height:844}]]){const c=await b.newContext({viewport:vp,isMobile:n==='mobil',hasTouch:n==='mobil'});await c.addCookies([{name:'dt_pass',value:'1',domain:new URL(BASE).hostname,path:'/'}]);const p=await c.newPage();await p.route(/twitter|facebook|google|ytimg|youtube|gopay|zasilkovna|unsplash/,r=>r.abort());
  for(const u of PAGES){try{await p.goto(BASE+u,{waitUntil:'load',timeout:45000});await p.waitForTimeout(4000);
   await p.evaluate(()=>{document.querySelectorAll('details').forEach(d=>d.open=true);document.querySelectorAll('.dt-faq-hid').forEach(d=>d.classList.remove('dt-faq-hid'));});await p.waitForTimeout(300);
   const res=await p.evaluate(()=>{const out=[];const SEL='p,li,label,h1,h2,h3,h4,small,summary,figcaption,td,th,dd,dt,.dt-cat-s,.dt-pref-t,.dt-pref-p,.dt-tipc strong';

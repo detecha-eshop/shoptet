@@ -3003,3 +3003,16 @@ ul.dt-mega-all3 .dt-mega-tn{white-space:nowrap}
 @media (max-width:1249px){ul.dt-mega-all3{column-gap:10px!important}ul.dt-mega-all3 .dt-mega-ti{width:48px;height:48px}ul.dt-mega-all3>li>a{gap:10px!important;min-height:56px}}
 /* v149 mobil: „Doprava zdarma od 2 500 Kč, jinak od 85 Kč“ na jeden řádek */
 @media (max-width:767px){form.dt-buy .dt-trust{padding-right:6px!important}form.dt-buy .dt-trust li{gap:8px}}
+/* v150 náhled na heslo (viz detecha.js DT_GATE) */
+html:not(.dt-pass) body>*:not(#dt-gate){display:none!important}
+html:not(.dt-pass) body{overflow:hidden!important;background:#F4F3EE!important}
+#dt-gate{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:20px;background:#F4F3EE;font-family:"Source Sans 3",sans-serif}
+.dt-gate-box{width:min(480px,100%);background:#fff;border-radius:22px;padding:36px 32px 32px;box-shadow:0 10px 40px rgba(29,29,27,.08);display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;margin:0}
+.dt-gate-box img{width:180px;height:auto;margin:0 0 10px}
+.dt-gate-box h1{font:700 26px/1.2 Ubuntu,sans-serif;color:#1D1D1B;margin:0}
+.dt-gate-box p{margin:0;font-size:17px;color:#454B43}
+.dt-gate-box input{width:100%;height:52px;margin-top:8px;padding:0 16px;border:1px solid #D9DCD4;border-radius:12px;font-size:17px;color:#1D1D1B;background:#fff}
+.dt-gate-box input:focus{outline:2px solid #006B2D;outline-offset:1px;border-color:#006B2D}
+.dt-gate-box button{width:100%;height:52px;border:0;border-radius:12px;background:#006B2D;color:#fff;font:700 17px Ubuntu,sans-serif;cursor:pointer}
+.dt-gate-box button:hover{background:#00561F}
+.dt-gate-box .dt-gate-err{color:#B3261E;font-size:15px}
