@@ -1745,7 +1745,7 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
 /* v139 typografie: začátek věty nevisí na konci řádku a poslední slovo odstavce nezůstane samo (nezlomitelné mezery) */
 (function(){
   var SEL='#content p,#content li,#content td,#content figcaption,#content summary,#content small,#content h2,#content h3,#content strong,.dt-hp p,.dt-hp h2,.dt-hp h3,.dt-tipc,.dt-tip p,.dt-cinfo,.dt-pref-t,.dt-pref-p,.dt-cat-s,.dt-post p,.dt-post h3,.dt-acc-new li,.dt-kp p,#footer p,.dt-clpsec p,.dt-cmp-note,.p-short-description p';
-  var SENT=/([.!?]) ([A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][a-záčďéěíňóřšťúůýž]{0,10}|[A-Z]{1,3}\d[\dA-Z+]*) /g;
+  var SENT=/([.!?]) ([A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][a-záčďéěíňóřšťúůýž]{0,10}[,;:]?|[A-Z]{1,3}\d[\dA-Z+]*) /g;
   function fixEl(el){if(el.dataset.dtTy||el.closest('#navigation,.dt-mega,#footer .dt-legal,script,style,textarea'))return;el.dataset.dtTy='1';
     var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n,arr=[];while((n=w.nextNode()))arr.push(n);
     arr.forEach(function(t){var v=t.nodeValue,o=v.replace(SENT,'$1 $2 ').replace(/(\d)–(\d)/g,'$1–\u2060$2');if(o!==v)t.nodeValue=o;});
