@@ -3053,3 +3053,6 @@ section.dt-pfaq{margin-bottom:0!important}
 .p-detail section.dt-faq.dt-pfaq{margin-top:48px!important;margin-bottom:0!important}
 #description .dt-desc>.dt-tip{margin-top:32px!important}
 @media (max-width:767px){.p-detail section.dt-faq.dt-pfaq{margin-top:40px!important}#description .dt-desc>.dt-tip{margin-top:26px!important}}
+/* v153 „Mohlo by vás zajímat“: náhledová fotka článku stejně jako v Poradně */
+.dt-artmore-i.dt-artmore-ph{display:block;height:190px;overflow:hidden;background:var(--dt-soft,#F5F4EF)}
+.dt-artmore-i.dt-artmore-ph img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;display:block;mix-blend-mode:normal}
