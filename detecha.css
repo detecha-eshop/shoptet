@@ -3016,3 +3016,22 @@ html:not(.dt-pass) body{overflow:hidden!important;background:#F4F3EE!important}
 .dt-gate-box button{width:100%;height:52px;border:0;border-radius:12px;background:#006B2D;color:#fff;font:700 17px Ubuntu,sans-serif;cursor:pointer}
 .dt-gate-box button:hover{background:#00561F}
 .dt-gate-box .dt-gate-err{color:#B3261E;font-size:15px}
+/* v151 sleva: na detailu jen naše přeškrtnutá cena a štítek (Shoptetí duplicitní skryté), štítek na fotce detailu červený; karty */
+.p-final-price-wrapper>.price-standard,.p-final-price-wrapper>.price-save{display:none!important}
+.p-detail .flags-extra .flag-discount,.p-image-wrapper .flags-extra .flag-discount{width:auto!important;height:auto!important;min-width:0!important;border-radius:999px!important;padding:6px 14px!important;background:#C62828!important;color:#fff!important;font:700 16px/1.2 Ubuntu,sans-serif!important;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.p-detail .flags-extra .flag-discount .price-standard,.p-image-wrapper .flags-extra .flag-discount .price-standard{display:none!important}
+.p-detail .flags-extra .flag-discount .price-save,.p-image-wrapper .flags-extra .flag-discount .price-save{font-size:16px!important;color:#fff!important;display:inline!important}
+.product.dt-sale .price-save{display:none!important}
+.product.dt-sale .image,.product.dt-sale a.image{position:relative}
+.dt-cflag{position:absolute;top:12px;right:12px;z-index:3;display:inline-flex;align-items:center;height:28px;padding:0 11px;border-radius:14px;background:#C62828;color:#fff;font:700 15px/1 Ubuntu,sans-serif;white-space:nowrap;pointer-events:none}
+.product.dt-sale .price-final,.product.dt-sale .price-final strong{color:#B3261E!important}
+.product.dt-sale .prices>.price-standard{display:none!important}
+.product .dt-cwas{margin-left:8px;font:500 15px/1.2 'Source Sans 3',sans-serif;color:#6B7068;text-decoration:line-through;text-decoration-thickness:1.5px;white-space:nowrap}
+
+.p-image-wrapper .flags-extra,.p-detail .p-image .flags-extra{top:16px!important;right:16px!important;bottom:auto!important;left:auto!important}
+.p-detail .flags-extra .flag-discount,.p-image-wrapper .flags-extra .flag-discount{display:inline-flex!important;align-items:center;min-height:0!important;max-height:none!important;line-height:1.2!important}
+.flags-extra .flag-discount .noDisplay,.flags-extra .flag-discount .no-display{display:none!important}
+.p-image-wrapper .flags-extra .flag-discount,.p-detail .flags-extra .flag-discount,.p-detail .flags-extra .flag-discount *{text-transform:none!important}
+@media (max-width:767px){.dt-cflag{top:auto;bottom:8px;right:8px;height:24px;padding:0 9px;font-size:13px}}
+/* detail: sleva jen u ceny, ne duplicitně na fotce */
+.p-detail .flags-extra .flag-discount,.p-image-wrapper .flags-extra .flag-discount{display:none!important}

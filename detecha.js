@@ -1836,3 +1836,13 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
   window.addEventListener('load',function(){run();setTimeout(run,1200);});document.addEventListener('ShoptetVariantChanged',later);
   if(window.MutationObserver)document.addEventListener('DOMContentLoaded',function(){var f=document.getElementById('product-detail-form');if(f)new MutationObserver(later).observe(f,{childList:true,subtree:true});});
 })();
+
+/* v151 karty produktů se slevou: štítek „−X %“ na fotku, Shoptetí text „(až –X %)“ pod cenou pryč */
+(function(){
+  function run(){document.querySelectorAll('.product .price-save').forEach(function(s){var p=s.closest('.product');if(!p||p.querySelector('.dt-cflag'))return;
+    var t=s.textContent.replace(/[()]/g,'').replace(/\s+/g,' ').trim().replace(/–|-/,'−');if(!/\d/.test(t))return;
+    var im=p.querySelector('a.image, .image');if(!im)return;var f=document.createElement('span');f.className='dt-cflag';f.textContent=t;im.appendChild(f);p.classList.add('dt-sale');var ps=p.querySelector('.prices>.price-standard'),pf=p.querySelector('.price-final');if(ps&&pf&&!pf.querySelector('.dt-cwas')){var w=document.createElement('span');w.className='dt-cwas';w.textContent=ps.textContent.replace(/\s+/g,' ').trim();pf.appendChild(w);}});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+  window.addEventListener('load',run);document.addEventListener('ShoptetDOMPageContentLoaded',run);
+  if(window.MutationObserver)new MutationObserver(function(){clearTimeout(run.t);run.t=setTimeout(run,120);}).observe(document.documentElement,{childList:true,subtree:true});
+})();
