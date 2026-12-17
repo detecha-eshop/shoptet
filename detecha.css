@@ -3044,15 +3044,21 @@ html:not(.dt-pass) body{overflow:hidden!important;background:#F4F3EE!important}
 section.dt-pfaq{margin-bottom:0!important}
 @media (max-width:767px){.dt-prefs,.dt-tips,section.dt-pfaq,.dt-relband,.dt-clpsec{margin-top:40px!important}}
 .dt-tip{padding:24px 26px!important}
-.dt-tip>:last-child,.dt-tip-grid>:last-child,.dt-tip-grid>:last-child>:last-child,.dt-tip-i:last-child{margin-bottom:0!important}
+.dt-tip>:last-child,.dt-tip-grid>:last-child{margin-bottom:0!important}
 @media (max-width:767px){.dt-tip{padding:20px 20px!important}}
 .dt-tipc{padding:22px!important}
 .dt-tipc>:last-child{margin-bottom:0!important}
-.dt-tipc p,.dt-tips p,.dt-tip-lead,.dt-tip h2+p,.dt-tip-i{text-wrap:pretty!important}
+.dt-tipc p,.dt-tips p,.dt-tip-lead,.dt-tip h2+p,.dt-tip-i{text-wrap:wrap!important}
 @media (max-width:767px){.dt-tipc{padding:20px!important}}
 .p-detail section.dt-faq.dt-pfaq{margin-top:48px!important;margin-bottom:0!important}
 #description .dt-desc>.dt-tip{margin-top:32px!important}
 @media (max-width:767px){.p-detail section.dt-faq.dt-pfaq{margin-top:40px!important}#description .dt-desc>.dt-tip{margin-top:26px!important}}
+@media (max-width:767px){#description .dt-desc>h2+table.dt-params{margin-top:0!important}}
+/* Tipy od specialistů: sloupcové (masonry) rozvržení – karty mají přirozenou výšku, žádné prázdné místo dole ani díry v řadě */
+.dt-tips-g{display:grid!important;grid-template-columns:repeat(var(--dt-tc,2),minmax(0,1fr))!important;gap:14px!important;align-items:start}
+.dt-tips-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.dt-tips-col>.dt-tipc{margin:0!important}
+@media (max-width:767px){.dt-tips-g{grid-template-columns:1fr!important}}
 /* v153 „Mohlo by vás zajímat“: náhledová fotka článku stejně jako v Poradně */
 .dt-artmore-i.dt-artmore-ph{display:block;height:190px;overflow:hidden;background:var(--dt-soft,#F5F4EF)}
 .dt-artmore-i.dt-artmore-ph img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;display:block;mix-blend-mode:normal}
@@ -3064,3 +3070,5 @@ ul.dt-mega-all3{column-gap:16px!important}
 ul.dt-mega-all3 .dt-mega-tn{font-size:16px}
 @media (max-width:1399px){ul.dt-mega-all3{column-gap:14px!important}ul.dt-mega-all3>li>a{min-height:76px;gap:12px!important}ul.dt-mega-all3 .dt-mega-ti{width:66px;height:66px}ul.dt-mega-all3 .dt-mega-tn{font-size:15px}}
 @media (max-width:1249px){ul.dt-mega-all3{grid-template-columns:repeat(5,minmax(0,1fr))!important;column-gap:10px!important}ul.dt-mega-all3>li>a{min-height:70px;gap:10px!important}ul.dt-mega-all3 .dt-mega-ti{width:58px;height:58px;flex:none}ul.dt-mega-all3 .dt-mega-tn{white-space:normal;text-wrap:balance}}
+.dt-tip-grid .dt-tip-i{margin:0!important}
+@media (max-width:767px){.dt-tip-grid{gap:18px!important}}

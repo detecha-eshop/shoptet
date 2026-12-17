@@ -1481,6 +1481,10 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
     s.addEventListener('click',function(e){var b=e.target.closest('.dt-pref');if(b)modal(list[+b.dataset.i],list,+b.dataset.i);});setTimeout(function(){try{document.dispatchEvent(new Event('dt:prefs'));}catch(e){}},0);}
   function tips(list){if(!list||!list.length||document.querySelector('.dt-tips'))return;var dtip=(document.querySelector('.dt-tip')||{}).textContent||'';list=list.filter(function(t){return dtip.indexOf(t[0].slice(0,30))<0&&dtip.indexOf(t[1].slice(0,40))<0;});if(!list.length)return;var anchor=document.querySelector('.dt-pfaq')||document.querySelector('.dt-relband');var host=tabsHost();
     var s=document.createElement('section');s.className='dt-tips';s.innerHTML='<h2>Tipy od specialistů Detechy</h2><div class="dt-tips-g">'+list.map(function(t){return '<div class="dt-tipc"><strong>'+esc(t[0])+'</strong><p>'+esc(t[1])+'</p></div>';}).join('')+'</div>';
+    (function(){var g=s.querySelector('.dt-tips-g'),cards=[].slice.call(g.children),c=(list.length%3===0||list.length>4)?3:Math.min(2,list.length),cols=[],w=[];
+      for(var i=0;i<c;i++){var d=document.createElement('div');d.className='dt-tips-col';cols.push(d);w.push(0);}
+      cards.forEach(function(el,i){var k=w.indexOf(Math.min.apply(null,w));cols[k].appendChild(el);w[k]+=90+list[i][0].length+list[i][1].length;});
+      g.style.setProperty('--dt-tc',c);cols.forEach(function(d){g.appendChild(d);});})();
     if(anchor)anchor.parentNode.insertBefore(s,anchor);else if(host)host.parentNode.insertBefore(s,host.nextSibling);}
   function faq(list,cur){if(!list||!list.length)return;var sec=document.querySelector('.dt-pfaq');
     if(!sec){var anchor=document.querySelector('.dt-relband');var host=tabsHost();sec=document.createElement('section');sec.className='dt-faq dt-faq2 dt-pfaq';sec.id='caste-dotazy';
