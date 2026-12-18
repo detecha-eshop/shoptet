@@ -17,7 +17,9 @@ Shoptet soubory načítá přes jsDelivr z konkrétního commitu
 
 Větev `@main` se nepoužívá: jsDelivr ji drží v cache i po vyčištění, změny se pak neprojeví.
 
-Ladění: `?dtdebug=<css selektor>` v adrese vypíše HTML daného prvku na začátek stránky.
+## Kontroly
+`node qa/rules-check.js` (mezera nad patičkou, velikost písma, e-mail, odkazy) a `node qa/wrap-check.js` (zalomení textů). Vypíšou jen porušení a skončí chybou, když nějaké najdou.
+Přepínače: `--web=<adresa>`, `--cesty=/,/kosik/`, `--kod=<složka>` (místní `detecha.css` a `detecha.js` místo nasazených).
 
 ## Co je nastavené v Shoptetu (ne v kódu)
 - Produkty → Titulní strana: skupina „Doporučujeme“ (max. 4 produkty), skupina „Akční zboží“ prázdná.
@@ -35,5 +37,5 @@ Každý soubor nahraný do e-shopu (PDF, obrázek) se jmenuje `detecha-<produkt>
 ## Kde je co pro SEO/GEO
 - Meta title a description: produkty, kategorie, stránky, články i rubrika Poradna (v adminu, záložka Pokročilé / SEO).
 - llms.txt: Vzhled a obsah → Editor → HTML kód → llms.txt (odkazy jsou relativní, po změně domény není potřeba upravovat).
-- Strukturovaná data: Shoptet sám (produkty, drobečková navigace, články) + detecha.js v10 (výrobce, prodávající, web, FAQ z bloků .dt-faq).
+- Strukturovaná data: Shoptet sám (produkty, drobečková navigace, články) + `detecha.js` (výrobce, prodávající, web, FAQ z bloků .dt-faq).
 - robots.txt: v trialu Shoptet blokuje vše; po spuštění ostré verze zkontrolovat, že je web indexovatelný.
