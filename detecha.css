@@ -2389,7 +2389,7 @@ h1,h2,h3{text-wrap:balance}
 @media (min-width:768px){.products-block .p .dt-cname,.products-page .p .dt-cname{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}}
 /* košík: větší miniatury, bez výchozího textu o souvisejících produktech */
 .cart-table td.cart-p-image img{width:72px!important;height:auto!important}
-.cart-related-info,.cart-related-products-info,.related-products-info{display:none!important}
+.cart-related-products-info,.related-products-info{display:none!important}
 /* v117 */
 body.dt-fewp .sidebar,body.dt-fewp .dt-fbtn{display:none!important}
 @media (min-width:992px){body.dt-fewp #content,body.dt-fewp .content{flex:1 1 100%!important;max-width:100%!important;width:100%!important;margin-left:0!important}}
@@ -3072,3 +3072,40 @@ ul.dt-mega-all3 .dt-mega-tn{font-size:16px}
 @media (max-width:1249px){ul.dt-mega-all3{grid-template-columns:repeat(5,minmax(0,1fr))!important;column-gap:10px!important}ul.dt-mega-all3>li>a{min-height:70px;gap:10px!important}ul.dt-mega-all3 .dt-mega-ti{width:58px;height:58px;flex:none}ul.dt-mega-all3 .dt-mega-tn{white-space:normal;text-wrap:balance}}
 .dt-tip-grid .dt-tip-i{margin:0!important}
 @media (max-width:767px){.dt-tip-grid{gap:18px!important}}
+/* v150 noční kontrola 17. 12. 2026 */
+/* záložky produktu na mobilu: všechny čtyři v jednom řádku */
+.shp-tabs-row.responsive-nav>.navigation-btn,.shp-tabs-row.responsive-nav>.hidden-links{display:none!important}
+@media (max-width:767px){
+  .shp-tabs-row .shp-tabs-holder{overflow-x:auto;scrollbar-width:none}
+  .shp-tabs-row .shp-tabs-holder::-webkit-scrollbar{display:none}
+  #p-detail-tabs{display:flex!important;flex-wrap:nowrap!important;justify-content:space-between;gap:8px;width:auto!important}
+  #p-detail-tabs .shp-tab{flex:0 0 auto;margin:0!important}
+  #p-detail-tabs .shp-tab a{font-size:15px!important;padding:12px 0!important}
+}
+#p-detail-tabs{scroll-margin-top:56px}
+/* patička: tečka zelená jen v pracovní době */
+.dt-f-dot{background:#9AA893}
+.dt-f-dot.is-open{background:#6FBF4A}
+/* reference: přechod vlevo zakrýval první písmena názvů */
+.dt-prefs-wrap::before{display:none!important}
+/* košík: řádek souvisejícího produktu */
+.cart-related-info{display:flex!important;align-items:center;gap:14px}
+.cart-related-img img{width:56px!important;height:56px!important;object-fit:contain}
+.cart-related-name{font-size:15px;line-height:1.35}
+.cart-related-availability{font-size:15px;white-space:nowrap}
+/* zapomenuté heslo: pryč box „Zákaznické centrum“ */
+.in-zapomenute-heslo .sidebar{display:none!important}
+/* formulář na Kontaktech: mezera nad tlačítkem */
+#content form fieldset .submit-wrapper{margin-top:18px!important}
+/* košík a pokladna: minimální velikost písma */
+.dt-seller{font-size:14px!important}
+@media (max-width:767px){
+  .dt-seller,.cart-table .main-link-variant,.shipping-billing-name,.payment-shipping-price,.ordering-process #content label,.ordering-process #content label *,#ratingTab label,#ratingTab form p,#ratingTab form span{font-size:15px!important}
+}
+/* záložky: obsah začíná na stejném okraji jako text, bez zeleného rámečku kolem celého panelu */
+@media (max-width:767px){#p-detail-tabs{padding:0!important}.shp-tabs-row .shp-tabs-holder{padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important}}
+#tab-content .tab-pane:focus,#tab-content .tab-pane:focus-visible{outline:0!important;box-shadow:none!important}
+/* Kontakty: „Bezpečnostní kontrola“ jako podnadpis formuláře vlevo */
+.dt-kp-form .contact-form fieldset h2{font-size:17px!important;text-align:left!important;margin:18px 0 8px!important}
+/* titulka: popisky karet povrchů na jeden řádek */
+@media (min-width:1280px){.dt-cat .dt-cat-s{white-space:nowrap;margin-right:-16px}}

@@ -108,8 +108,8 @@ ready(function(){
       var col='',h=lab||inp.parentNode;[h].concat([].slice.call(h.querySelectorAll('*'))).some(function(e){var c=getComputedStyle(e).backgroundColor;if(c&&c!='rgba(0, 0, 0, 0)'&&c!='transparent'){col=c;return true;}});
       var bt=document.createElement('button');bt.type='button';bt.className='dt-shade';bt.setAttribute('aria-label',name);
       var im=document.createElement('span');im.className='dt-shade-img';im.style.backgroundColor=col;
-      var url='/user/documents/upload/odstiny/'+prod+'/'+slug(name)+'.jpg';
-      var t=new Image();t.onload=function(){im.style.backgroundImage='url('+url+')';};t.src=url;
+      var url=DT_BASE+'img/odstiny/'+prod+'-'+slug(name)+'.webp';
+      if(prod==='detecha-karbolineum-extra'){var t=new Image();t.onload=function(){im.style.backgroundImage='url('+url+')';};t.src=url;} /* fotky odstínů jsou jen u Karbolinea extra, jinde by vznikaly chyby 404 */
       var n=document.createElement('span');n.className='dt-shade-n';var rm=name.match(/^(.*?)\s+(RAL\s*\d{4})$/);n.textContent=(rm?rm[1]:name).replace(/(červeno|zeleno|modro|šedo|žluto|oblázko)(?=\S{4,})/g,'$1\u00AD');if(rm){n.appendChild(document.createTextNode(' '));var sm=document.createElement('small');sm.textContent=rm[2];n.appendChild(sm);}
       bt.appendChild(im);bt.appendChild(n);bt.addEventListener('click',function(){(lab||inp).click();sync();});bt._inp=inp;box.appendChild(bt);});
     var sync=function(){box.querySelectorAll('.dt-shade').forEach(function(x){x.classList.toggle('is-on',!!x._inp.checked);});};
@@ -131,8 +131,8 @@ ready(function(){
     if(!packs.length)packs=(c.dataset.packs||'').split(/[;,]\s*/).map(function(v){return parseFloat(v);}).filter(Boolean);
     packs=packs.filter(function(v){return v<=30;}).sort(function(a,b){return a-b;});
     var L=parseInt(c.dataset.layers||'2',10);
-    function pprice(kg){var b=[].filter.call(document.querySelectorAll('.dt-pack'),function(x){return parseFloat(x.textContent.replace(',','.'))===kg;})[0];var v=b&&b.dataset.v;if(!v)return 0;var re=new RegExp('(^|-)'+v.replace(/[^\w-]/g,'')+'$');var best=0;document.querySelectorAll('#product-detail-form .price-final-holder.parameter-dependent').forEach(function(h){if(!h.className.split(/\s+/).some(function(t){return re.test(t);}))return;var m=(h.textContent||'').replace(/\s+/g,'').match(/(\d+)Kč/);var pr=m?parseInt(m[1],10):0;if(pr&&(!best||pr<best))best=pr;});return best;}
-    var PR=packs.map(pprice);var havePR=PR.length&&PR.every(function(x){return x>0;});
+    function pprice(kg){var b=[].filter.call(document.querySelectorAll('.dt-pack'),function(x){return parseFloat(x.textContent.replace(',','.'))===kg;})[0];var v=b&&b.dataset.v;if(!v)return 0;var re=new RegExp('(^|-)'+v.replace(/[^\w-]/g,'')+'$');var sr=document.querySelector('#product-detail-form .variant-list input[type=radio]:checked'),sv=sr&&sr.value?sr.value.replace(/[^\w-]/g,''):'',sre=sv?new RegExp('(^|-)'+sv+'(-|$)'):null;var best=0;document.querySelectorAll('#product-detail-form .price-final-holder.parameter-dependent').forEach(function(h){if(!h.className.split(/\s+/).some(function(t){return re.test(t)&&(!sre||sre.test(t));}))return;var m=(h.textContent||'').replace(/\s+/g,'').match(/(\d+)Kč/);var pr=m?parseInt(m[1],10):0;if(pr&&best&&pr!==best)vary=true;if(pr&&(!best||pr<best))best=pr;});return best;}
+    var vary=false,PR,havePR;function prices(){vary=false;PR=packs.map(pprice);havePR=PR.length&&PR.every(function(x){return x>0;});}prices();
     c.innerHTML='<details class="dt-calc-box"><summary><span class="dt-calc-h">Kolik barvy potřebuji?</span><span class="dt-calc-t"><span class="dt-o">Spočítat</span><span class="dt-c">Zavřít</span></span></summary><div class="dt-calc-in">'+
       '<label>Plocha (m²)<input type="number" min="1" step="1" value="20" class="dt-calc-a"></label>'+
       '<label>Počet vrstev<select class="dt-calc-l"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>'+
@@ -150,7 +150,7 @@ ready(function(){
       var txt='<div class="dt-calc-need"><span>Potřebujete přibližně</span><strong>'+fmt(need)+' kg</strong></div>';
       var big=null;
       if(r){var li='';for(var i=packs.length-1;i>=0;i--){if(r.cnt[i]){li+='<li><b>'+r.cnt[i]+'×</b> '+fmt(packs[i])+' kg</li>';if(!big)big={p:packs[i],n:r.cnt[i]};}}
-        txt+='<div class="dt-calc-rec"><span>Doporučená balení</span><ul>'+li+'</ul><span class="dt-calc-tot">celkem '+fmt(r.kg)+' kg'+(havePR&&r.pr?' · '+r.pr.toLocaleString('cs-CZ')+' Kč':'')+'</span></div>';
+        txt+='<div class="dt-calc-rec"><span>Doporučená balení</span><ul>'+li+'</ul><span class="dt-calc-tot">celkem '+fmt(r.kg)+' kg'+(havePR&&r.pr?' · '+(vary?'od ':'')+r.pr.toLocaleString('cs-CZ')+' Kč':'')+'</span></div>';
         if(havePR&&r.pr){for(var k=0;k<packs.length;k++){if(packs[k]>r.kg+1e-9&&PR[k]<=r.pr*1.1&&!(r.cnt[k]===1&&r.n===1)){var d=PR[k]-r.pr;txt+='<p class="dt-calc-tip">'+(d<=0?'Výhodnější je 1× '+fmt(packs[k])+' kg za '+PR[k].toLocaleString('cs-CZ')+' Kč.':'Za +'+d.toLocaleString('cs-CZ')+' Kč máte 1× '+fmt(packs[k])+' kg – o '+fmt(packs[k]-r.kg)+' kg víc.')+' <button type="button" class="dt-calc-alt" data-kg="'+packs[k]+'">Vybrat '+fmt(packs[k])+' kg</button></p>';break;}}}
         if(havePR&&r.pr&&packs.length>1){var bm=null;for(var i1=0;i1<packs.length;i1++)for(var j1=i1+1;j1<packs.length;j1++){var mx1=Math.ceil(need/packs[i1])+1;for(var a1=1;a1<=mx1;a1++){var rest=need-a1*packs[i1];var b1=rest>0?Math.ceil(rest/packs[j1]-1e-9):0;if(b1<1)continue;var pr1=a1*PR[i1]+b1*PR[j1];if(!bm||pr1<bm.pr)bm={pr:pr1,a:a1,i:i1,b:b1,j:j1,kg:a1*packs[i1]+b1*packs[j1]};}}
           if(bm&&bm.pr<r.pr*0.97)txt+='<p class="dt-calc-tip">Levnější kombinace: '+bm.b+'× '+fmt(packs[bm.j])+' kg + '+bm.a+'× '+fmt(packs[bm.i])+' kg = '+fmt(bm.kg)+' kg za '+bm.pr.toLocaleString('cs-CZ')+' Kč (ušetříte '+(r.pr-bm.pr).toLocaleString('cs-CZ')+' Kč).</p>';}
@@ -160,6 +160,8 @@ ready(function(){
       var pk=out.querySelector('.dt-calc-pick');
       if(pk&&big)pk.addEventListener('click',function(){var t=fmt(big.p)+' kg';var b=[].filter.call(document.querySelectorAll('.dt-pack'),function(x){return x.textContent.replace(/\s+/g,' ').trim().indexOf(t)===0;})[0];if(b)b.click();var q=document.querySelector('#product-detail-form .quantity input, #product-detail-form input[name=amount]');if(q){q.value=big.n;q.dispatchEvent(new Event('change',{bubbles:true}));}var d=c.querySelector('details');if(d)d.open=false;var cb=document.querySelector('#product-detail-form .p-to-cart-block');if(cb)cb.scrollIntoView({behavior:'smooth',block:'center'});});}
     aI.addEventListener('input',calc);lI.addEventListener('change',calc);calc();
+    /* po výběru odstínu přepočítat podle jeho ceny */
+    document.addEventListener('change',function(e){if(e.target.closest&&e.target.closest('#product-detail-form .variant-list'))setTimeout(function(){prices();calc();},60);});
     var anchorEl=document.querySelector('.dt-packs');if(anchorEl&&anchorEl.parentNode)anchorEl.parentNode.insertBefore(c,anchorEl.nextSibling);
   })();
 });
@@ -751,7 +753,7 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
   function open(){try{var d=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Prague'}));var w=d.getDay(),m=d.getHours()*60+d.getMinutes();return w>=1&&w<=5&&m>=480&&m<960;}catch(e){return false;}}
   var FAQ=[
     ['Jak rychle zboží odešlete?','Objednávky odesíláme do 3 pracovních dnů. Při nákupu od 2 500 Kč máte dopravu zdarma. Možnosti dopravy a ceny najdete na stránce <a href="/doprava-a-platba/">Doprava a platba</a>.'],
-    ['Kolik barvy potřebuji?','Na stránce každého produktu je kalkulačka spotřeby. Zadáte plochu a počet vrstev a ukáže vám, jaké balení koupit. Na savém nebo starém podkladu počítejte s větší spotřebou.'],
+    ['Kolik barvy potřebuji?','Na stránce každé barvy je kalkulačka spotřeby. Zadáte plochu a počet vrstev a ukáže vám, jaké balení koupit. Na savém nebo starém podkladu počítejte s větší spotřebou.'],
     ['Jakou barvu zvolit na můj povrch?','Napište nám, co natíráte. Fotku povrchu můžete poslat na eshop@detecha.cz. Poradíme vám konkrétní nátěr i postup. Návody krok za krokem najdete také v <a href="/poradna/">Poradně</a>.'],
     ['Kde najdu technický a bezpečnostní list?','U každého produktu v záložce <strong>Ke stažení</strong>. Najdete tam technický list, bezpečnostní list a další dokumenty ke stažení v PDF.'],
     ['Jak můžu vrátit zboží?','Nepoužité zboží můžete vrátit do 14 dnů od převzetí bez udání důvodu. Postup a formulář najdete na stránce <a href="/odstoupeni-od-smlouvy/">Odstoupení od smlouvy</a>.']
@@ -823,7 +825,7 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
     document.querySelectorAll('.product .p a.name').forEach(function(a){
       var box=a.parentNode;if(!box||box.querySelector('.dt-cshades'))return;
       var m=(a.getAttribute('href')||'').match(/\/detecha-([a-z0-9-]+)\/?$/);if(!m||!D[m[1]])return;var L=D[m[1]],mob=window.innerWidth<768,st=mob?27:30,cw=box.clientWidth,cs=getComputedStyle(box);cw-=(parseFloat(cs.paddingLeft)||0)+(parseFloat(cs.paddingRight)||0);var max=cw>80?Math.max(3,Math.floor((cw+(mob?5:6))/st)):(mob?6:9),h='';
-      L.slice(0,L.length>max?max-1:max).forEach(function(s){var img=m[1]==='karbolineum-extra'?'url(/user/documents/upload/odstiny/detecha-'+m[1]+'/'+s[2]+'.jpg) center/cover,':'';var bg=(!img&&/bezbarv|transparent/.test(s[0]))?'repeating-conic-gradient(#DCDCD4 0 25%,#fff 0 50%) 0 0/8px 8px':img+s[1];h+='<span class="dt-cshade" title="'+s[0]+'" style="background:'+bg+'"></span>';});
+      L.slice(0,L.length>max?max-1:max).forEach(function(s){var img=m[1]==='karbolineum-extra'?'url('+DT_BASE+'img/odstiny/detecha-'+m[1]+'-'+s[2]+'.webp) center/cover,':'';var bg=(!img&&/bezbarv|transparent/.test(s[0]))?'repeating-conic-gradient(#DCDCD4 0 25%,#fff 0 50%) 0 0/8px 8px':img+s[1];h+='<span class="dt-cshade" title="'+s[0]+'" style="background:'+bg+'"></span>';});
       if(L.length>max)h+='<span class="dt-cshade-more">+'+(L.length-max+1)+'</span>';
       var d=document.createElement('div');d.className='dt-cshades';d.setAttribute('aria-label','Odstíny: '+L.map(function(s){return s[0];}).join(', '));d.innerHTML=h;d.setAttribute('data-n',L.length);
       var info=box.querySelector('.dt-cinfo');(info||a).insertAdjacentElement('afterend',d);
@@ -913,7 +915,7 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
 (function(){
   var C={
     '/natery-na-beton-a-podlahy/':{h:'Který nátěr na beton vybrat?',p:'Rozhoduje hlavně zátěž: co po podlaze bude chodit nebo jezdit a jestli na ni poteče voda.',c:['Nátěr','Zátěž','Typicky na','Ředidlo','Vydatnost z 1 kg<br><small>(1 vrstva)</small>','Lesk','Odstíny'],r:[
-      ['ekoban','Ekoban','Mírná – pěší provoz','Sklepy, dílny, balkóny','Voda','5,5–7 m²','Mat','1'],
+      ['ekoban','Ekoban','Mírná – pěší provoz','Šatny, spíže, stěny','Voda','5,5–7 m²','Mat','1'],
       ['ekoban-forte','Ekoban forte','Střední, odolný olejům','Dílny, sklady, schody','Voda','6–7,5 m²','Polomat','1'],
       ['ekoban-forte-plus','Ekoban forte plus','Vyšší – auta','Garáže, vjezdy','Voda','6–7,5 m²','Polomat','4'],
       ['izoban','Izoban','Vysoká + trvale mokro','Garáže, bazény, jímky (atest SZÚ)','S 6005','6–8 m²','Hedvábný lesk','9'],
@@ -980,7 +982,7 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
     drevo:{q:'Co přesně natíráte?',o:[['r:karb-extra','Plot, pergolu, dřevostavbu nebo šindel'],['r:karb-olej','Terasu, dřevěnou podlahu nebo zahradní nábytek']]},
     kov:{q:'V jakém stavu je kov?',o:[['r:superkov','Nový nebo dobře očištěný od rzi'],['r:fest','Se zbytky rzi nebo starého nátěru, které nejdou dočistit'],['r:aluna','Pozink nebo hliník – chci stříbrný vzhled'],['r:tlumex','Podvozek auta, žlaby nebo nádrže'],['r:superfest','Venku v drsných podmínkách (hory, mráz, vítr)']]},
     strecha:{q:'Jakou máte střechu?',o:[['r:str-plech','Plechovou'],['r:superfest','Plechovou na horách nebo v drsném počasí'],['r:aluna','Pozinkovanou – chci stříbrný vzhled'],['r:karb-extra','Šindelovou (dřevěnou)']]},
-    beton:{q:'Co bude po podlaze chodit nebo jezdit?',o:[['r:ekoban','Jen lidé – sklep, balkón, chodba'],['r:ekoban-forte','Dílna nebo sklad, může ukápnout olej'],['r:ekoban-forte-plus','Auto – garáž, vjezd'],['r:izoban','Bude trvale mokro – bazén, jímka'],['r:epoxyban','Extrémní zátěž – provoz, vozíky'],['r:estedien','Nechci barvu, jen impregnaci (beton, dlažba)']]},
+    beton:{q:'Co bude po podlaze chodit nebo jezdit?',o:[['r:ekoban','Jen lidé – šatna, spíž, technická místnost'],['r:ekoban-forte','Dílna nebo sklad, může ukápnout olej'],['r:ekoban-forte-plus','Auto – garáž, vjezd; nebo balkón'],['r:izoban','Bude trvale mokro – bazén, jímka'],['r:epoxyban','Extrémní zátěž – provoz, vozíky'],['r:estedien','Nechci barvu, jen impregnaci (beton, dlažba)']]},
     plisen:{q:'Co potřebujete?',o:[['r:detastop','Odstranit plíseň z menší plochy (koupelna, spáry)'],['r:detastop-k','Ošetřit velkou plochu (fasáda, střecha, sklep)'],['r:detakryl','Přemalovat stěnu, aby se plíseň nevracela']]}
   };
   var PROT=['protiskluzova-prisada','Do barvy přidejte Protiskluzovou přísadu – podlaha méně klouže a pneumatiky méně pískají.'];
@@ -1200,6 +1202,7 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
   function run(){try{pdp();cards();}catch(e){}}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
   setTimeout(run,1200);setTimeout(run,3000);setInterval(run,60000);
+  ['ShoptetDOMPageContentLoaded','ShoptetDOMPageMoreProductsLoaded'].forEach(function(ev){document.addEventListener(ev,function(){setTimeout(run,50);setTimeout(run,600);});});
   window.DT=window.DT||{};window.DT.dlv=calc;
 })();
 
@@ -1421,7 +1424,7 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
     var r='<div class="dt-faq-r">'+Q[m[1]].map(function(q){return '<details><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>';}).join('')+'</div>';
     s.innerHTML=l+r;
     if(anchor)anchor.parentNode.insertBefore(s,anchor);else if(host&&host.parentNode)host.parentNode.insertBefore(s,host.nextSibling);else{var c=document.getElementById('content');if(c)c.appendChild(s);else return;}
-    try{var ld={"@context":"https://schema.org","@type":"FAQPage","mainEntity":Q[m[1]].map(function(q){return {"@type":"Question","name":q[0],"acceptedAnswer":{"@type":"Answer","text":q[1]}};})};var sc=document.createElement('script');sc.type='application/ld+json';sc.textContent=JSON.stringify(ld);document.head.appendChild(sc);}catch(e){}}
+    try{var ld={"@context":"https://schema.org","@type":"FAQPage","mainEntity":Q[m[1]].map(function(q){return {"@type":"Question","name":q[0],"acceptedAnswer":{"@type":"Answer","text":q[1]}};})};var sc=document.createElement('script');sc.type='application/ld+json';sc.setAttribute('data-dt-faq','1');sc.textContent=JSON.stringify(ld);document.head.appendChild(sc);}catch(e){}}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(run,300);});else setTimeout(run,300);setTimeout(run,1500);
 })();
 
@@ -1442,8 +1445,8 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
   function av(){document.querySelectorAll('.availability-label,.cart-table .availability,.cart-table .availability *').forEach(function(e){if(e.children.length)return;if(/Odesíláme do\s*3\s*pracovních dnů/.test(e.textContent)){if(!e.dataset.dtOrig)e.dataset.dtOrig=e.textContent;e.textContent='Skladem';}});}
   function params(){if(!document.body.classList.contains('type-detail'))return;var dp=document.querySelector('#description .dt-params tbody,.dt-params tbody');
     document.querySelectorAll('table.detail-parameters tr').forEach(function(tr){var th=tr.querySelector('th');if(!th)return;var t=th.textContent.replace(/\s+/g,' ').trim();if(/^(Dostupnost|Kategorie|Značka|Kód|EAN|Hmotnost|Odstín|Balení|Velikost)/i.test(t))return;if(tr.dataset.dtMv)return;
-      if(dp){var td=tr.querySelector('td');var n=document.createElement('tr');n.innerHTML='<th>'+t+'</th><td>'+(td?td.textContent.replace(/\s+/g,' ').trim():'')+'</td>';dp.appendChild(n);}tr.dataset.dtMv='1';tr.style.display='none';});
-    document.querySelectorAll('table.detail-parameters').forEach(function(tb){var vis=[].some.call(tb.querySelectorAll('tr'),function(r){return r.style.display!=='none'&&r.offsetParent!==null;});if(!vis&&!tb.closest('form'))tb.style.display='none';});}
+      if(dp){var td=tr.querySelector('td');var n=document.createElement('tr');n.innerHTML='<th>'+t+'</th><td>'+(td?td.textContent.replace(/\s+/g,' ').trim():'')+'</td>';dp.appendChild(n);}tr.dataset.dtMv='1';if(!tr.closest('#extendedDescription'))tr.style.display='none';});
+    document.querySelectorAll('table.detail-parameters').forEach(function(tb){if(tb.closest('#extendedDescription'))return;var vis=[].some.call(tb.querySelectorAll('tr'),function(r){return r.style.display!=='none'&&r.offsetParent!==null;});if(!vis&&!tb.closest('form'))tb.style.display='none';});}
   function run(){try{av();params();}catch(e){}}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('load',run);setTimeout(run,1500);
   document.addEventListener('ShoptetVariantAvailable',function(){setTimeout(av,50);});
@@ -1462,15 +1465,16 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
   var base=(typeof DT_BASE==='string'&&DT_BASE)?DT_BASE:'https://cdn.jsdelivr.net/gh/detecha-eshop/shoptet@main';
   function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function tabsHost(){var t=document.getElementById('p-detail-tabs');return t?(t.closest('.shp-tabs-wrapper,.p-detail-tabs-wrapper')||t.parentNode):null;}
-  function modal(r,L,I){var d=document.createElement('div');d.className='dt-refm';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+  function modal(r,L,I){var opener=document.activeElement;var d=document.createElement('div');d.className='dt-refm';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
     var AL='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',AR='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     var multi=L&&L.length>1;
     function body(r,i){return '<button type="button" class="dt-refm-x" aria-label="Zavřít">×</button><h3>'+esc(r.t)+'</h3>'+(r.p?'<p class="dt-refm-p">'+esc(r.p)+'</p>':'')+'<p>'+esc(r.x)+'</p><div class="dt-refm-g">'+r.i.map(function(u){return '<img src="'+esc(u)+'" alt="'+esc(r.t)+'" loading="eager">';}).join('')+'</div><p class="dt-refm-s">'+(multi?'<span class="dt-refm-n">'+(i+1)+' / '+L.length+'</span>':'')+'Foto: reference zákazníků Detecha</p>';}
     d.innerHTML='<div class="dt-refm-in">'+body(r,I||0)+'</div>'+(multi?'<button type="button" class="dt-refm-nav dt-refm-pv" aria-label="Předchozí realizace">'+AL+'</button><button type="button" class="dt-refm-nav dt-refm-nx" aria-label="Další realizace">'+AR+'</button>':'');
     var cur=I||0,inn=d.querySelector('.dt-refm-in');
     function go(k){if(!multi)return;cur=(cur+k+L.length)%L.length;inn.innerHTML=body(L[cur],cur);inn.scrollTop=0;var g=inn.querySelector('.dt-refm-g');if(g&&window.DT_gal)window.DT_gal(g);}
-    function close(){d.remove();document.documentElement.classList.remove('dt-noscroll');document.removeEventListener('keydown',k);}
-    function k(e){if(e.key==='Escape')close();else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);}
+    function close(){d.remove();document.documentElement.classList.remove('dt-noscroll');document.removeEventListener('keydown',k);if(opener&&opener.focus)opener.focus({preventScroll:true});}
+    function k(e){if(e.key==='Escape')close();else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);
+      else if(e.key==='Tab'){var fs=[].filter.call(d.querySelectorAll('button,a[href]'),function(x){return x.getClientRects().length;});if(!fs.length)return;var a=fs[0],z=fs[fs.length-1];if(!d.contains(document.activeElement)){e.preventDefault();a.focus();}else if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}}
     d.addEventListener('click',function(e){if(e.target===d||e.target.closest('.dt-refm-x'))close();else if(e.target.closest('.dt-refm-nx'))go(1);else if(e.target.closest('.dt-refm-pv'))go(-1);});document.addEventListener('keydown',k);
     var tx=null;inn.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});inn.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>60)go(dx<0?1:-1);tx=null;},{passive:true});
     document.body.appendChild(d);document.documentElement.classList.add('dt-noscroll');d.querySelector('.dt-refm-x').focus();}
@@ -1727,7 +1731,7 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
    ['Kolik vrstev dát na nové dřevo?','Na nové, neošetřené dřevo dejte 2 vrstvy. Vlhkost dřeva by neměla přesáhnout 15 % – čerstvé trámy proto nechte nejdřív co nejdéle vyschnout.','/detecha-karbolineum-extra/','Karbolineum extra'],
    ['Za jakého počasí natírat dřevo?','Pevný teplotní limit není – barva musí mít dobrý rozliv a dřevo nemá být rozpálené ani vlhké. Nenatírejte před deštěm ani ve velkém chladu. Září a začátek podzimu bývají ideální.','/detecha-karbolineum-extra/','Karbolineum extra'],
    ['Čím natřít podlahu v garáži nebo dílně?','Doporučujeme Epoxyban. Je odolnější vůči posypovým solím, otěru i běžným rozpouštědlům, jako je benzín, nafta nebo brzdová kapalina.','/detecha-epoxyban/','Epoxyban'],
-   ['Kolik barvy budu potřebovat na podlahu?','Orientačně: na garáž o ploše necelých 22 m² cca 7–10 kg Izobanu (penetrace a 2 vrstvy), na podlahu o ploše 31 m² zhruba 12 kg Epoxybanu. Hodně záleží na savosti podkladu. Přesněji spočítáte v kalkulačce u každého produktu.','/natery-na-beton-a-podlahy/','Nátěry na beton a podlahy'],
+   ['Kolik barvy budu potřebovat na podlahu?','Orientačně: na garáž o ploše necelých 22 m² cca 7–10 kg Izobanu (penetrace a 2 vrstvy), na podlahu o ploše 31 m² zhruba 12 kg Epoxybanu. Hodně záleží na savosti podkladu. Přesněji spočítáte v kalkulačce u každé barvy.','/natery-na-beton-a-podlahy/','Nátěry na beton a podlahy'],
    ['Jak dlouho po dešti můžu natírat beton?','Maximální vlhkost podkladu je cca 15 %. Bez vlhkoměru počkejte na slunečné počasí a natírejte alespoň 3 dny po dešti. Po natření by mělo minimálně 24 hodin nepršet.','/detecha-izoban/','Izoban'],
    ['Jak natřít pozinkovanou plechovou střechu?','Plech bez rzi můžete natírat přímo – nejdřív ho očistěte a odmastěte vodou se saponátem a opláchněte čistou vodou. Doporučujeme 2 neředěné vrstvy, ideální teplota je cca 20 °C.','/detecha-superfest/','Superfest'],
    ['Jak dlouho vydrží nátěr plechové střechy?','Náš specialista viděl střechy natřené Superkovem i po 14 letech zcela bez poškození. Životnost ale vždy závisí na přípravě podkladu a provedení nátěru.','/detecha-superkov/','Superkov'],
@@ -1746,9 +1750,9 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
 (function(){
   var SEL='#content p,#content li,#content td,#content figcaption,#content summary,#content small,#content h2,#content h3,#content strong,.dt-hp p,.dt-hp h2,.dt-hp h3,.dt-tipc,.dt-tip p,.dt-cinfo,.dt-pref-t,.dt-pref-p,.dt-cat-s,.dt-post p,.dt-post h3,.dt-acc-new li,.dt-kp p,#footer p,.dt-clpsec p,.dt-cmp-note,.p-short-description p';
   var SENT=/([.!?]) ([A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][a-záčďéěíňóřšťúůýž]{0,10}[,;:]?|[A-Z]{1,3}\d[\dA-Z+]*) /g;
-  function fixEl(el){if(el.dataset.dtTy||el.closest('#navigation,.dt-mega,#footer .dt-legal,script,style,textarea'))return;el.dataset.dtTy='1';
+  function fixEl(el){if(el.dataset.dtTy||el.closest('#navigation,.dt-mega,#footer .dt-legal,script,style,textarea'))return;el.dataset.dtTy='1';var num=/^H\d$/.test(el.tagName)&&/^\s*\d+\./.test(el.textContent);
     var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n,arr=[];while((n=w.nextNode()))arr.push(n);
-    arr.forEach(function(t){var v=t.nodeValue,o=v.replace(SENT,'$1 $2 ').replace(/(\d)–(\d)/g,'$1–\u2060$2');if(o!==v)t.nodeValue=o;});
+    arr.forEach(function(t){var v=t.nodeValue,o=(num?v:v.replace(SENT,'$1 $2 ')).replace(/(\d)–(\d)/g,'$1–\u2060$2');if(o!==v)t.nodeValue=o;});
     var full=el.textContent.replace(/\s+/g,' ').trim();if(full.length<20)return;
     for(var i=arr.length-1;i>=0;i--){var t=arr[i],v=t.nodeValue;if(!v.trim())continue;var m=v.match(/^([\s\S]*\S) (\S{1,12})\s*$/);if(m){t.nodeValue=m[1]+' '+m[2]+v.slice(m[0].length);}else if(/^ \S{1,12}\s*$/.test(v)){t.nodeValue=' '+v.slice(1);}break;}}
   function run(){document.querySelectorAll(SEL).forEach(function(e){if(e.children.length&&[].some.call(e.children,function(k){return /^(P|DIV|UL|OL|LI|TABLE|SECTION|DETAILS)$/.test(k.tagName);}))return;try{fixEl(e);}catch(x){}});}
@@ -1766,8 +1770,8 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
     'tlumex-plast':[['fest-primer','Na zkorodovaný povrch dejte jako základ Fest primer.']],
     'tlumex-plast-plus':[['fest-primer','Na zkorodovaný povrch dejte jako základ Fest primer.']],
     'karbolineum-extra':[['detastop-koncentrat','Mech a lišejníky před natíráním odstraňte Detastopem koncentrátem.']],
-    'epoxyban':[['protiskluzova-prisada','Přidejte do poslední vrstvy a podlaha nebude klouzat.']],
-    'izoban':[['protiskluzova-prisada','Přidejte do poslední vrstvy a podlaha nebude klouzat.']],
+    'epoxyban':[['protiskluzova-prisada','Přidejte do poslední vrstvy a podlaha bude méně klouzat.']],
+    'izoban':[['protiskluzova-prisada','Přidejte do poslední vrstvy a podlaha bude méně klouzat.']],
     'protiskluzova-prisada':[['epoxyban','Přísada se přidává do poslední vrstvy Epoxybanu nebo Izobanu.']],
     'detakryl-protiplisnovy':[['detastop','Plíseň nejdřív odstraňte Detastopem, pak vymalujte.']],
     'detastop':[['detakryl-protiplisnovy','Po ošetření vymalujte barvou s preventivní ochranou proti plísním.']],
@@ -1849,4 +1853,14 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
   window.addEventListener('load',run);document.addEventListener('ShoptetDOMPageContentLoaded',run);
   if(window.MutationObserver)new MutationObserver(function(){clearTimeout(run.t);run.t=setTimeout(run,120);}).observe(document.documentElement,{childList:true,subtree:true});
+})();
+
+/* v150 záložky produktu na mobilu: všechny čtyři vidět (bez šedého tlačítka ☰); tečka u kontaktu v patičce svítí zeleně jen v pracovní době */
+(function(){
+  function tabs(){var row=document.querySelector('.shp-tabs-row.responsive-nav');if(!row)return;var ul=row.querySelector('#p-detail-tabs'),h=row.querySelector('.hidden-links');if(!ul||!h)return;while(h.firstElementChild)ul.appendChild(h.firstElementChild);}
+  function dot(){var d=document.querySelector('.dt-f-dot');if(!d)return;try{var n=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Prague'})),w=n.getDay(),m=n.getHours()*60+n.getMinutes();d.classList.toggle('is-open',w>=1&&w<=5&&m>=480&&m<960);}catch(e){}}
+  function run(){tabs();dot();}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+  window.addEventListener('load',run);setTimeout(run,1500);setTimeout(run,4000);window.addEventListener('resize',function(){setTimeout(tabs,300);});
+  if(window.MutationObserver)document.addEventListener('DOMContentLoaded',function(){var r=document.querySelector('.shp-tabs-row');if(r)new MutationObserver(tabs).observe(r,{childList:true,subtree:true});});
 })();

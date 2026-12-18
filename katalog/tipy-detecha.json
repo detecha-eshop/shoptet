@@ -88,7 +88,7 @@
   },
   {
    "title": "Slabší vrstvy dříve uschnou",
-   "text": "Vždy je lepší dělat více slabších vrstev, než méně silnějších.",
+   "text": "Vždy je lepší dělat více slabších vrstev než méně silnějších.",
    "products": [
     "izoban"
    ],
@@ -116,7 +116,7 @@
    ]
   },
   {
-   "title": "Zbavte se plísně na stěnách jednou provždy",
+   "title": "Jak na plíseň na stěnách",
    "text": "Detastop plíseň zlikviduje, malířský nátěr Detakryl má vysoké překrývací schopnosti a preventivní účinky.",
    "products": [
     "detakryl-protiplisnovy",
@@ -204,7 +204,7 @@
   },
   {
    "title": "Ani ta nejlepší barva nedokáže zpevnit nesoudržný beton",
-   "text": "Vždy je potřeba mechanicky nesoudržné části betonu odstranit. Následně lokálně opravit pevnou stěrkou, tmelem, nivelační hmotou, apod. Až poté provést samotný nátěr.",
+   "text": "Vždy je potřeba mechanicky nesoudržné části betonu odstranit. Následně lokálně opravit pevnou stěrkou, tmelem, nivelační hmotou apod. Až poté provést samotný nátěr.",
    "products": [
     "ekoban",
     "ekoban-forte",
@@ -265,7 +265,7 @@
   },
   {
    "title": "Pozor na teplotu při natírání",
-   "text": "Zejména v letním období nenatírejte při vysokých letních teplotách, barva by vám zvrásněla.",
+   "text": "V létě nenatírejte při vysokých teplotách, barva by se zvrásnila.",
    "products": [
     "superfest",
     "superkov",
@@ -333,7 +333,7 @@
    ]
   },
   {
-   "title": "Zbavte se plísně na stěnách jednou provždy",
+   "title": "Jak na plíseň na stěnách",
    "text": "Detastop bude mít ještě spolehlivější účinek, pokud ho aplikujete na vlhký poklad nebo při vyšší vlhkosti vzduchu.",
    "products": [
     "detastop",
@@ -439,7 +439,7 @@
    "question": "Řeším čím utěsnit (přetřít) starou nezastřešenou balkonovou dlažbu. Nevím totiž, kde ve spárách zatéká a nechce se mi celou plochu demontovat a dělat novu izolaci. Dlažba je na jedné straně u domu a na druhé se svažuje k okapu. Jde mi o to, zdali nejdřív na přechodu domu (nad dlažbou u domu je do výšky 10 cm omítka a nad ní už nová fasáda) a dlažby nejprve použít např. nějaký těsnící pás a poté Izoban na podlahy, nebo mi doporučíte jiný výrobek typu Tekutá dlažba.",
    "q_short": "Můžu Izobanem utěsnit omítku nebo dlažbu na balkoně?",
    "answer": "Na omítku můžete Izoban bez problému použít. Pouze je třeba počítat s tím, že není paropropustný.\n\nS dlažbou je to složitější. Pokud je glazovaná, to znamená hladká, nesavá, tak bych to nedoporučoval. Pokud by se jednalo např. o teraso, které není glazované a má jakousi pórovitost, pak by to mohlo fungovat. Izoban má izolační vlastnosti, takže nějakým průsakům je schopen zamezit.",
-   "answer_short_cs": "Izoban lze použít na omítku, ale není paropropustný. Na glazovanou (hladkou, nesavou) dlažbu ho nedoporučujeme; na neglazovanou pórovitou dlažbu (např. teraso) může fungovat a díky izolačním vlastnostem zamezí průsakům.",
+   "answer_short_cs": "Izoban lze použít na omítku, ale není paropropustný. Na glazovanou (hladkou, nesavou) dlažbu ho nedoporučujeme; na neglazovanou pórovitou dlažbu (např. teraco) může fungovat a díky izolačním vlastnostem zamezí průsakům.",
    "author": "Stanislav, specialista na nátěrové hmoty a barvy",
    "products": [
     "izoban"
