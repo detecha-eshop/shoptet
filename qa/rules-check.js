@@ -10,7 +10,7 @@ const CSS=process.argv[3],JS=process.argv[4];
 const PAGES='/,/vsechny-produkty/,/barvy-na-drevo/,/barvy-na-kov/,/barvy-na-strechy/,/natery-na-beton-a-podlahy/,/proti-plisnim/,/detecha-karbolineum-extra/,/detecha-epoxyban/,/detecha-izoban/,/kontakty/,/poradna/,/login/,/registrace/,/obchodni-podminky/,/kosik/'.split(',');
 (async()=>{const b=await chromium.launch();
 for(const [n,vp] of [['desktop',{width:1440,height:900}],['mobil',{width:390,height:844}]]){
- const c=await b.newContext({viewport:vp,isMobile:n==='mobil',hasTouch:n==='mobil'});const p=await c.newPage();
+ const c=await b.newContext({viewport:vp,isMobile:n==='mobil',hasTouch:n==='mobil'});await c.addCookies([{name:'dt_pass',value:'1',domain:new URL(BASE).hostname,path:'/'}]);const p=await c.newPage();
  await p.route(/twitter|facebook|google|ytimg|youtube|unsplash/,r=>r.abort());
  if(CSS)await p.route(/shoptet@[0-9a-f]{40}\/detecha\.css/,r=>r.fulfill({path:CSS,contentType:'text/css'}));
  if(JS)await p.route(/shoptet@[0-9a-f]{40}\/detecha\.js/,r=>r.fulfill({path:JS,contentType:'application/javascript'}));

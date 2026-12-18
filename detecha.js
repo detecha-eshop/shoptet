@@ -756,7 +756,7 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
     ['Kolik barvy potřebuji?','Na stránce každé barvy je kalkulačka spotřeby. Zadáte plochu a počet vrstev a ukáže vám, jaké balení koupit. Na savém nebo starém podkladu počítejte s větší spotřebou.'],
     ['Jakou barvu zvolit na můj povrch?','Napište nám, co natíráte. Fotku povrchu můžete poslat na eshop@detecha.cz. Poradíme vám konkrétní nátěr i postup. Návody krok za krokem najdete také v <a href="/poradna/">Poradně</a>.'],
     ['Kde najdu technický a bezpečnostní list?','U každého produktu v záložce <strong>Ke stažení</strong>. Najdete tam technický list, bezpečnostní list a další dokumenty ke stažení v PDF.'],
-    ['Jak můžu vrátit zboží?','Nepoužité zboží můžete vrátit do 14 dnů od převzetí bez udání důvodu. Postup a formulář najdete na stránce <a href="/odstoupeni-od-smlouvy/">Odstoupení od smlouvy</a>.']
+    ['Jak můžu vrátit zboží?','Zboží můžete vrátit do 14 dnů od převzetí bez udání důvodu. Postup a formulář najdete na stránce <a href="/odstoupeni-od-smlouvy/">Odstoupení od smlouvy</a>.']
   ];
   var LINKS=[['/doprava-a-platba/','Doprava a platba','Možnosti dopravy a způsoby platby'],['/reklamace/','Reklamace a záruka','Jak postupovat, když něco nesedí'],['/odstoupeni-od-smlouvy/','Vrácení zboží','Do 14 dnů bez udání důvodu'],['/obchodni-podminky/','Obchodní podmínky','Pravidla nákupu na e-shopu'],['/poradna/','Poradna','Návody a odpovědi na časté otázky'],['/vsechny-produkty/','Všechny produkty','Barvy a nátěry Detecha']];
   function build(){

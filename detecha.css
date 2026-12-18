@@ -3109,3 +3109,16 @@ ul.dt-mega-all3 .dt-mega-tn{font-size:16px}
 .dt-kp-form .contact-form fieldset h2{font-size:17px!important;text-align:left!important;margin:18px 0 8px!important}
 /* titulka: popisky karet povrchů na jeden řádek */
 @media (min-width:1280px){.dt-cat .dt-cat-s{white-space:nowrap;margin-right:-16px}}
+/* v156 noční kontrola 18. 12. 2026 */
+/* Kontakty: pole captchy nesmí sedět na tlačítku; nadpis „Bezpečnostní kontrola“ vlevo jako zbytek formuláře */
+form.dt-kp-f .submit-wrapper{margin-top:20px!important}
+form.dt-kp-f fieldset h2{text-align:left!important}
+/* vyskakovací košík: ukazatel dopravy zdarma ve stylu značky místo černého obdélníku přes stránku */
+.cart-widget .cart-free-shipping .price-range{position:relative;overflow:hidden;height:8px!important;background:#E6E9E2!important;border:0!important;border-radius:99px!important}
+.cart-widget .cart-free-shipping .price-range>div{height:100%!important;background:var(--dt-green,#006B2D)!important;border-radius:99px!important}
+/* desktop min. 14 px: štítek slevy v tlačítku balení, řádek varianty v mini-košíku, výdejní místo v pokladně */
+.dt-pack .dt-pack-was{font-size:14px!important}
+.cart-widget .main-link-variant,.cart-widget-product-variant,.ordering-process .new-widget-choose,.ordering-process .new-widget-choose a{font-size:14px!important}
+@media (max-width:767px){.cart-widget .main-link-variant,.cart-widget-product-variant,.ordering-process .new-widget-choose,.ordering-process .new-widget-choose a,.dt-mprice .dt-off{font-size:15px!important}}
+/* patička: telefon a e-mail s hoverem jako ostatní odkazy */
+.dt-f-kont a:hover{text-decoration:underline;text-underline-offset:3px}
