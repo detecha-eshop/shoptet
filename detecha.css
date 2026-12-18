@@ -3122,3 +3122,6 @@ form.dt-kp-f fieldset h2{text-align:left!important}
 @media (max-width:767px){.cart-widget .main-link-variant,.cart-widget-product-variant,.ordering-process .new-widget-choose,.ordering-process .new-widget-choose a,.dt-mprice .dt-off{font-size:15px!important}}
 /* patička: telefon a e-mail s hoverem jako ostatní odkazy */
 .dt-f-kont a:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* v157 zboží se nepodařilo přidat do košíku: hláška pod tlačítkem */
+.dt-buystatus.is-err{color:#B3261E}

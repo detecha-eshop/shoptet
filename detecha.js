@@ -606,6 +606,19 @@ window.DT=DT;
   });
 })();
 
+/* v157 zboží se opravdu přidalo do košíku: po povedeném přidání Shoptet nejdřív přepočítá počet v košíku (#header .cart-count dostane třídu full)
+   a pak ohlásí ShoptetCartAddCartItem. Totéž ohlásí i po nepovedeném přidání a po prázdné odpovědi serveru, jen je pak počet nula nebo beze změny.
+   ShoptetCartUpdated chodí z jakékoli změny košíku, proto se na něj nevážeme. Okno i potvrzení pod tlačítkem čekají na naši událost dt:added. */
+(function(){
+  var ok=null;
+  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.add-to-cart-button,[data-testid=buttonAddToCart],button.btn-cart,.p-tools button[type=submit],.dt-sbar .dt-sb-b'))ok=null;},true);
+  document.addEventListener('ShoptetDOMCartCountUpdated',function(){ok=!!document.querySelector('#header .cart-count.full');});
+  document.addEventListener('ShoptetCartAddCartItem',function(){var r=ok;ok=null;
+    if(r)document.dispatchEvent(new CustomEvent('dt:added'));
+    else if(r===false){document.dispatchEvent(new CustomEvent('dt:addfail'));if(window.showMessage)setTimeout(function(){showMessage('Zboží se nepodařilo přidat do košíku. Zkuste to prosím znovu.','error');},50);}});
+  document.addEventListener('ShoptetCartUpdated',function(){ok=null;});
+})();
+
 /* v20: opravy po nezávislé kontrole – košík (potvrzení, prodávající v pokladně), EAN, Doporučujeme bez karuselu */
 (function(){
   var B=document.body;if(!B)return;
@@ -619,12 +632,13 @@ window.DT=DT;
       if(btn){var nm=txt(document.querySelector('.p-detail-inner-header h1'));btn.setAttribute('aria-label','Přidat do košíku: '+nm);}
       var st=null,armed=false;
       if(form)form.addEventListener('click',function(e){if(e.target.closest('.add-to-cart-button'))armed=true;});
+      function box(){if(!st){st=document.createElement('p');st.setAttribute('role','status');var tc=form.querySelector('.p-to-cart-block');tc.parentNode.insertBefore(st,tc.nextSibling);}st.className='dt-buystatus';}
       function done(){if(!armed||!form)return;armed=false;
         var vals=[].map.call(form.querySelectorAll('.dt-stepv'),function(x){return txt(x).replace(/^·\s*/,'');}).filter(Boolean);
         var q=form.querySelector('input[name=amount]');var n=q?q.value:'1';
-        if(!st){st=document.createElement('p');st.className='dt-buystatus';st.setAttribute('role','status');var tc=form.querySelector('.p-to-cart-block');tc.parentNode.insertBefore(st,tc.nextSibling);}
-        st.innerHTML='✓ Přidáno do košíku: '+n+'× '+(vals.length?vals.slice().reverse().join(', odstín '):'produkt')+'. <a href="/kosik/">Přejít do košíku</a>';}
-      ['ShoptetCartUpdated','ShoptetCartAddCartItem'].forEach(function(ev){document.addEventListener(ev,function(){setTimeout(done,50);});});
+        box();st.innerHTML='✓ Přidáno do košíku: '+n+'× '+(vals.length?vals.slice().reverse().join(', odstín '):'produkt')+'. <a href="/kosik/">Přejít do košíku</a>';}
+      document.addEventListener('dt:added',function(){setTimeout(done,50);});
+      document.addEventListener('dt:addfail',function(){if(!armed||!form)return;armed=false;box();st.className='dt-buystatus is-err';st.textContent='Zboží se nepodařilo přidat do košíku. Zkuste to prosím znovu.';});
     }
     /* pokladna: prodávající */
     if(/^\/(kosik|objednavka)\//.test(location.pathname)&&!document.querySelector('.dt-seller')){
@@ -1807,7 +1821,7 @@ if(document.readyState!='loading')run();else document.addEventListener('DOMConte
     var r=REC[info.slug];if(r&&window.DT&&DT.megaLoad){DT.megaLoad().then(function(data){var all={};data.forEach(function(c){c.p.forEach(function(x){all[x[0]]=x;});});
       var cards=r.map(function(it){var x=all['/detecha-'+it[0]+'/'];if(!x)return '';var u=x[2]?x[2].replace(/\/(category|related|thumb|big)\//,'/detail/'):'';return '<a class="dt-atc-card" href="'+x[0]+'">'+(u?'<span class="dt-atc-ci"><img src="'+esc(u)+'" alt=""></span>':'')+'<span class="dt-atc-ct"><b>'+esc(x[1])+'</b><small>'+esc(it[1])+'</small></span><span class="dt-atc-cg">Zobrazit</span></a>';}).filter(Boolean);
       if(cards.length){var box=d.querySelector('.dt-atc-rec');box.innerHTML='<p class="dt-atc-rh">Hodí se k tomu</p>'+cards.slice(0,2).join('');box.hidden=false;}}).catch(function(){});}}
-  document.addEventListener('ShoptetCartUpdated',function(){if(!pend||Date.now()-pend.t>8000)return;var i=pend.info;pend=null;setTimeout(function(){show(i);},150);});
+  document.addEventListener('dt:added',function(){if(!pend||Date.now()-pend.t>60000)return;var i=pend.info;pend=null;setTimeout(function(){show(i);},150);});
 })();
 
 /* v144 registrace: na desktopu dva sloupce (údaje | ověření + souhlas + tlačítko), tlačítko bez scrollování; „Heslo znovu“ */
