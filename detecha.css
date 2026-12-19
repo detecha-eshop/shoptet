@@ -2548,7 +2548,7 @@ form.dt-buy .dt-packs:has(.dt-pack-sale){margin-top:14px!important}
 .dt-pack.dt-pack-sale .dt-pack-p{font-weight:700}
 .dt-pack .dt-pack-was{top:-15px;white-space:nowrap}
 .p-final-price-wrapper:has(.dt-off) .price-final,.p-final-price-wrapper .price-final-holder:has(.dt-off):not(.noDisplay):not(.no-display){display:contents!important}
-.p-final-price-wrapper:has(.dt-off) .price-final-holder{color:#B3261E!important}
+.p-final-price-wrapper .price-final-holder:has(.dt-off){color:#B3261E!important}
 .p-final-price-wrapper:has(.dt-off) .default-variant .nowrap{margin-left:-5px}
 .p-final-price-wrapper .dt-was,.p-final-price-wrapper .dt-off{order:-1;margin-left:0;align-self:center}
 .p-final-price-wrapper .dt-was,.dt-mprice .dt-was{color:#5B6159;text-decoration:line-through}
@@ -2572,3 +2572,7 @@ form.dt-buy .dt-packs:has(.dt-pack-sale){margin-top:14px!important}
 form.dt-buy:has(.dt-packs) .p-to-cart-block{margin-top:-18px!important;padding-top:4px!important;border-top:0!important}
 .dt-off,.dt-save,.dt-pack .dt-pack-was{font-weight:500}
 .p-final-price-wrapper .dt-was{font-weight:400!important}
+/* karty ve výpisu: povrch a odstíny drží v řadě ve stejné výšce, na mobilu je údaj o povrchu na jeden řádek */
+.products-block .p-in-in{display:flex;flex-direction:column;flex:1 1 auto}
+.products-block .p-in-in>.dt-utags,.products-block .p-in-in>.name+.dt-cinfo{margin-top:auto!important;padding-top:6px}
+@media (max-width:767px){.products-block .dt-cinfo span:nth-child(2):not(:last-child){display:none}}

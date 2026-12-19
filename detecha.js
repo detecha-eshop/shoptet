@@ -932,7 +932,7 @@ var SHADES,CLEAR='repeating-conic-gradient(#DCDCD4 0 25%,#fff 0 50%) 0 0/8px 8px
     var p=el('p','dt-shnote');p.textContent='Odstíny na obrazovce jsou orientační. Výsledný vzhled ovlivní podklad, jeho savost a počet vrstev.';sh.parentNode.insertBefore(p,sh.nextSibling);}
   var bar,blk,vis=false;
   function price(){var c=[].slice.call(document.querySelectorAll('.p-final-price-wrapper .price-final-holder, .p-final-price-wrapper .price-final, .price-final-holder'));
-    var v=c.filter(function(e){return e.getClientRects().length&&!e.querySelector('.price-final-holder');})[0]||c[0];var t=txt(v);var m=t.match(/(od\s*)?\d[\d\s\u00a0]*Kč/i);return m?m[0].replace(/^od\s*/i,'od ').replace(/\s+/g,' '):t;}
+    var v=c.filter(function(e){return !e.closest('.noDisplay,.no-display')&&!e.querySelector('.price-final-holder');})[0]||c[0];var t=txt(v);var m=t.match(/(od\s*)?\d[\d\s\u00a0]*Kč/i);return m?m[0].replace(/^od\s*/i,'od ').replace(/\s+/g,' '):t;}
   function upd(){if(!bar||!form)return;var ready=form.classList.contains('is-ready');var steps=[].slice.call(form.querySelectorAll('.variant-list .dt-step'));
     var vals=steps.map(function(l){var v=l.querySelector('.dt-stepv');return txt(v).replace(/^·\s*/,'');}).filter(Boolean);
     var miss=steps.filter(function(l){return !l.classList.contains('is-done');}).map(function(l){return /odstín/i.test(txt(l))?'odstín':'balení';});
@@ -1626,7 +1626,7 @@ boot(function(){textNodes(document.getElementById('content')||document.body,'a,s
     var mp=document.querySelector('.dt-mprice'),cur=[].filter.call(f.querySelectorAll('.price-final-holder'),function(h){return !h.matches('.noDisplay,.no-display');})[0];
     if(mp&&cur){var g=function(c){var e=cur.querySelector(c);return e?e.outerHTML+' ':'';},pre=g('.dt-was')+g('.dt-off'),end=g('.dt-save');
       if(mp.dataset.sale!==pre+end){mp.dataset.sale=pre+end;mp.querySelectorAll('.dt-was,.dt-off,.dt-save').forEach(function(e){e.remove();});mp.insertAdjacentHTML('afterbegin',pre);mp.insertAdjacentHTML('beforeend',end);}}
-    var sb=document.querySelector('.dt-sbar');if(sb)sb.classList.add('dt-sb-sale');
+    var sb=document.querySelector('.dt-sbar');if(sb)sb.classList.toggle('dt-sb-sale',!!(cur&&cur.querySelector('.dt-off')));
     document.documentElement.classList.add('dt-has-sale');}
   var form=document.getElementById('product-detail-form');if(!form)return;
   boot(run,[300,1200],true);on('ShoptetVariantChanged',debounce(run,80));onDom(run,80,form);
