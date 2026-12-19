@@ -1611,14 +1611,21 @@ boot(function(){textNodes(document.getElementById('content')||document.body,'a,s
   function num(s){var m=String(s||'').replace(/\s| /g,'').match(/\d+(?:[.,]\d+)?/);return m?parseFloat(m[0].replace(',','.')):0;}
   function data(){var d=window.shoptet&&shoptet.variantsSplit&&shoptet.variantsSplit.necessaryVariantData;if(!d)return null;var o={},any=0;
     Object.keys(d).forEach(function(k){var v=d[k];var p=+v.priceUnformatted||num(v.price),s=num(v.standardPrice);if(p&&s>p){o[k]={p:p,s:s,off:Math.round((1-p/s)*100)};any=1;}});return any?o:null;}
-  function run(){var D=data();if(!D)return;var f=document.getElementById('product-detail-form')||document;
-    Object.keys(D).forEach(function(k){var x=D[k];f.querySelectorAll('.price-final-holder.parameter-dependent').forEach(function(h){if(!h.classList.contains(k)||h.querySelector('.dt-was'))return;
-      h.insertAdjacentHTML('beforeend','<span class="dt-was">'+kc(x.s)+'</span><span class="dt-off">−'+x.off+' %</span>');});});
-    var offs=Object.keys(D).map(function(k){return D[k].off;}),max=Math.max.apply(null,offs),lab='Akce '+(Math.min.apply(null,offs)<max?'až ':'')+'−'+max+'\u00a0%';
-    f.querySelectorAll('.price-final-holder.default-variant').forEach(function(h){if(h.querySelector('.dt-off'))return;h.insertAdjacentHTML('beforeend','<span class="dt-off">'+lab+'</span>');});
-    f.querySelectorAll('.dt-pack').forEach(function(b){if(!b.dataset.v||b.classList.contains('dt-pack-sale'))return;var re=packRe(b.dataset.v);var ks=Object.keys(D).filter(function(k){return re.test(k);});if(!ks.length)return;
-      b.classList.add('dt-pack-sale');var sp=b.querySelector('.dt-pack-p');if(sp&&!b.querySelector('.dt-pack-was')){var mx=Math.max.apply(null,ks.map(function(k){return D[k].off;}));sp.insertAdjacentHTML('afterend','<span class="dt-pack-was">−'+mx+' %</span>');}});
-    var mp=document.querySelector('.dt-mprice');if(mp&&!mp.querySelector('.dt-off'))mp.insertAdjacentHTML('beforeend','<span class="dt-off">'+lab+'</span>');
+  /* Zobrazené pořadí (původní cena, %, nová cena, úspora) dělá CSS, v HTML musí být nová cena první, čtou ji další skripty. s = „až “, když sleva neplatí pro všechny varianty */
+  function put(h,x,s){if(h.querySelector('.dt-off'))return;
+    h.insertAdjacentHTML('beforeend',(x.s?' <span class="dt-was">'+kc(x.s)+'</span>':'')+' <span class="dt-off">'+s+'−'+x.off+'\u00a0%</span> <span class="dt-save">Ušetříte '+s+kc(x.save)+'</span>'+(s?'':'<span class="dt-low">Nejnižší cena za 30\u00a0dní před slevou: '+kc(x.s)+'</span>'));}
+  function run(){var D=data();if(!D)return;var f=document.getElementById('product-detail-form')||document,A=shoptet.variantsSplit.necessaryVariantData;
+    var K=Object.keys(D),top=function(ks,p){return Math.max.apply(null,ks.map(function(k){return D[k][p];}));};K.forEach(function(k){D[k].save=D[k].s-D[k].p;});
+    K.forEach(function(k){f.querySelectorAll('.price-final-holder.parameter-dependent').forEach(function(h){if(h.classList.contains(k))put(h,D[k],'');});});
+    var all=K.length===Object.keys(A).length&&K.every(function(k){return D[k].off===D[K[0]].off&&D[k].save===D[K[0]].save;});
+    var low=Object.keys(A).sort(function(a,b){var p=function(k){return +A[k].priceUnformatted||num(A[k].price);};return p(a)-p(b);})[0];
+    f.querySelectorAll('.price-final-holder.default-variant').forEach(function(h){put(h,{s:D[low]&&D[low].s,off:top(K,'off'),save:top(K,'save')},all?'':'až ');});
+    f.querySelectorAll('.dt-pack').forEach(function(b){if(!b.dataset.v||b.classList.contains('dt-pack-sale'))return;var re=packRe(b.dataset.v);var ks=K.filter(function(k){return re.test(k);});if(!ks.length)return;
+      b.classList.add('dt-pack-sale');var sp=b.querySelector('.dt-pack-p');if(sp)sp.insertAdjacentHTML('afterend','<span class="dt-pack-was">−'+kc(top(ks,'save'))+'</span>');});
+    /* cena pod názvem na mobilu ukazuje totéž co hlavní cena vybrané varianty */
+    var mp=document.querySelector('.dt-mprice'),cur=[].filter.call(f.querySelectorAll('.price-final-holder'),function(h){return !h.matches('.noDisplay,.no-display');})[0];
+    if(mp&&cur){var g=function(c){var e=cur.querySelector(c);return e?e.outerHTML+' ':'';},pre=g('.dt-was')+g('.dt-off'),end=g('.dt-save');
+      if(mp.dataset.sale!==pre+end){mp.dataset.sale=pre+end;mp.querySelectorAll('.dt-was,.dt-off,.dt-save').forEach(function(e){e.remove();});mp.insertAdjacentHTML('afterbegin',pre);mp.insertAdjacentHTML('beforeend',end);}}
     var sb=document.querySelector('.dt-sbar');if(sb)sb.classList.add('dt-sb-sale');
     document.documentElement.classList.add('dt-has-sale');}
   var form=document.getElementById('product-detail-form');if(!form)return;

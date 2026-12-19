@@ -2542,3 +2542,33 @@ form.dt-kp-f fieldset h2{text-align:left!important}
 @media (max-width:767px){#product-detail-form input[name=amount],#product-detail-form .dt-calc-in input,#product-detail-form .dt-calc-in select,.dt-calc-a,.dt-calc-l{font-size:16px}}
 /* štítek slevy na tlačítku balení: na mobilu 15 px jako ostatní text */
 @media (max-width:767px){.dt-pack .dt-pack-was{font-size:15px!important;height:22px;border-radius:11px}}
+
+/* sleva na detailu: původní cena, sleva, nová cena, úspora */
+form.dt-buy .dt-packs:has(.dt-pack-sale){margin-top:14px!important}
+.dt-pack.dt-pack-sale .dt-pack-p{font-weight:700}
+.dt-pack .dt-pack-was{top:-15px;white-space:nowrap}
+.p-final-price-wrapper:has(.dt-off) .price-final,.p-final-price-wrapper .price-final-holder:has(.dt-off):not(.noDisplay):not(.no-display){display:contents!important}
+.p-final-price-wrapper:has(.dt-off) .price-final-holder{color:#B3261E!important}
+.p-final-price-wrapper:has(.dt-off) .default-variant .nowrap{margin-left:-5px}
+.p-final-price-wrapper .dt-was,.p-final-price-wrapper .dt-off{order:-1;margin-left:0;align-self:center}
+.p-final-price-wrapper .dt-was,.dt-mprice .dt-was{color:#5B6159;text-decoration:line-through}
+.p-final-price-wrapper:has(.dt-off)::after{content:"";order:2;flex-basis:100%;height:0}
+.p-final-price-wrapper:has(.dt-off) .dt-vat{order:1}
+.p-final-price-wrapper:has(.dt-off) .price-measure{display:none}
+.dt-save{color:#0B5A26;font:700 16px/1.3 Ubuntu,sans-serif;white-space:nowrap}
+.p-final-price-wrapper .dt-save{order:3}
+.p-final-price-wrapper .dt-low{order:4;color:#5B6159;font:400 14px/1.35 'Source Sans 3',sans-serif}
+.dt-mprice:has(.dt-off) b{color:#B3261E}
+.dt-mprice .dt-off{margin-left:4px;margin-right:4px}
+.dt-mprice .dt-save{display:block;margin-top:4px}
+@media (max-width:767px){
+  form.dt-buy .p-final-price-wrapper:has(.dt-off){gap:2px 6px}.p-final-price-wrapper .dt-off{padding:0 8px}
+  .p-final-price-wrapper:has(.dt-off) .default-variant .nowrap{margin-left:0}
+  .p-final-price-wrapper .dt-low{font-size:15px}
+  form.dt-buy .dt-packs:has(.dt-pack-sale){row-gap:16px!important}
+}
+
+/* cena hned pod baleními: bez čáry a prázdného místa; u slevy je tučná jen nová cena */
+form.dt-buy:has(.dt-packs) .p-to-cart-block{margin-top:-18px!important;padding-top:4px!important;border-top:0!important}
+.dt-off,.dt-save,.dt-pack .dt-pack-was{font-weight:500}
+.p-final-price-wrapper .dt-was{font-weight:400!important}
