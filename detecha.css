@@ -2538,3 +2538,7 @@ form.dt-kp-f fieldset h2{text-align:left!important}
 .dt-f-kont a:hover{text-decoration:underline;text-underline-offset:3px}
 /* zboží se nepodařilo přidat do košíku */
 .dt-buystatus.is-err{color:#B3261E}
+/* iOS nezvětšuje stránku při psaní jen u polí s písmem aspoň 16 px */
+@media (max-width:767px){#product-detail-form input[name=amount],#product-detail-form .dt-calc-in input,#product-detail-form .dt-calc-in select,.dt-calc-a,.dt-calc-l{font-size:16px}}
+/* štítek slevy na tlačítku balení: na mobilu 15 px jako ostatní text */
+@media (max-width:767px){.dt-pack .dt-pack-was{font-size:15px!important;height:22px;border-radius:11px}}
