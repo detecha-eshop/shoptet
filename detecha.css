@@ -922,7 +922,7 @@ form.dt-buy .dt-vat{font-size:14.5px;color:#5B6159}
 .dt-buystatus{grid-column:1/-1;margin:12px 0 0!important;font-weight:600;color:#1F4A13;font-size:15px}
 .dt-buystatus a{color:#2C5C1B;text-decoration:underline}
 .dt-art ol.dt-steps{margin-left:0!important;margin-right:0!important;padding:0!important}
-.dt-seller{margin:14px 0 0!important;line-height:1.45;color:#5B6159;text-align:center}
+.dt-seller{margin:14px 0 0!important;line-height:1.45;color:#5B6159;text-align:right}
 .dt-seller strong{color:var(--dt-ink)}
 .ordering-process .summary-wrapper .price,.ordering-process .recapitulation-single .price,.ordering-process [class*=recapitulation] td:last-child,.ordering-process [class*=recapitulation] .price{padding-left:12px!important;white-space:nowrap}
 /* mobil: jednotné okraje 20 px, velikosti nadpisů, dotykové plochy */
@@ -1922,7 +1922,7 @@ body.dt-fewp #content,body.dt-fewp .content,body.dt-fewp #content .content-inner
 /* lišta s nákupem, když nákupní box odjede nahoru */
 .dt-sb-i,.dt-sb-n{display:none}
 @media (min-width:768px){
-  .dt-sbar{display:flex;align-items:center;gap:20px;position:fixed;left:0;right:0;bottom:0;z-index:1002;background:#fff;box-shadow:0 -4px 18px rgba(0,0,0,.10);transform:translateY(110%);transition:transform .2s ease;padding:12px max(24px,calc((100vw - 1232px) / 2))!important}
+  .dt-sbar{display:flex;align-items:center;gap:20px;position:fixed;left:0;right:0;bottom:0;z-index:1002;background:#fff;box-shadow:0 -4px 18px rgba(0,0,0,.10);transform:translateY(110%);transition:transform .2s ease;padding:12px max(24px,calc((100% - 1232px) / 2))!important}
   .dt-sbar.is-on{transform:none}
   .dt-sb-i{display:block;width:56px;height:42px;object-fit:contain;border-radius:8px;background:#F5F4EF}
   .dt-sb-n{display:block;font:700 18px/1.2 Ubuntu,sans-serif;color:var(--dt-ink);white-space:nowrap}
@@ -2544,7 +2544,7 @@ form.dt-kp-f fieldset h2{text-align:left!important}
 @media (max-width:767px){.dt-pack .dt-pack-was{font-size:15px!important;height:22px;border-radius:11px}}
 
 /* sleva na detailu: původní cena, sleva, nová cena, úspora */
-form.dt-buy .dt-packs:has(.dt-pack-sale){margin-top:14px!important}
+form.dt-buy .dt-packs:has(.dt-pack-sale){margin-top:22px!important}
 .dt-pack.dt-pack-sale .dt-pack-p{font-weight:700}
 .dt-pack .dt-pack-was{top:-15px;white-space:nowrap}
 .p-final-price-wrapper:has(.dt-off) .price-final,.p-final-price-wrapper .price-final-holder:has(.dt-off):not(.noDisplay):not(.no-display){display:contents!important}
@@ -2576,3 +2576,14 @@ form.dt-buy:has(.dt-packs) .p-to-cart-block{margin-top:-18px!important;padding-t
 .products-block .p-in-in{display:flex;flex-direction:column;flex:1 1 auto}
 .products-block .p-in-in>.dt-utags,.products-block .p-in-in>.name+.dt-cinfo{margin-top:auto!important;padding-top:6px}
 @media (max-width:767px){.products-block .dt-cinfo span:nth-child(2):not(:last-child){display:none}}
+
+/* kontrola 20. 12.: prázdná měrná cena nepřidává mezeru před „s DPH“ */
+.p-final-price-wrapper .price-measure:not(:has(> :not(.sr-only))){display:none}
+/* hover na křížcích oken a šipce slideru referencí */
+.dt-refm-x:hover,.dt-atc-x:hover{background:#E3E6E1}
+.dt-prefs-arr:hover{color:#1F4A13}
+/* mobil: mini-košík pod fixní hlavičkou a spodní lišta produktu ho nepřekrývá */
+@media (max-width:767px){
+  .cart-widget.popup-widget{top:100px!important;max-height:calc(100dvh - 100px)!important}
+  html:has(.cart-widget.visible) .dt-sbar,html:has(.user-action-cart.visible) .dt-sbar{transform:translateY(110%)!important}
+}

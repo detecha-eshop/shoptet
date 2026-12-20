@@ -29,7 +29,7 @@ function big(u){return u.replace(/\/(category|related|thumb|big)\//,'/detail/');
 function svg(size,width,paths){return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths+'</svg>';}
 var ARROW='<path d="M5 12h14M13 6l6 6-6 6"/>',CROSS='<path d="M6 6l12 12M18 6L6 18"/>',HEADSET='<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.5-2 2.5-5 2.5"/>';
 var PREV='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',NEXT=PREV.replace('M15 5l-7 7 7 7','M9 5l7 7-7 7');
-function getDoc(url){return fetch(url,{credentials:'same-origin'}).then(function(r){return r.text();}).then(function(t){return new DOMParser().parseFromString(t,'text/html');});}
+function getDoc(url){return fetch(url,{credentials:'same-origin'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();}).then(function(t){return new DOMParser().parseFromString(t,'text/html');});}
 function isOpen(){var d=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Prague'})),w=d.getDay(),m=d.getHours()*60+d.getMinutes();return w>=1&&w<=5&&m>=480&&m<960;}
 function jsonLd(o){var s=el('script');s.type='application/ld+json';s.text=JSON.stringify(o);document.head.appendChild(s);}
 function faqLd(list){jsonLd({"@context":"https://schema.org","@type":"FAQPage","mainEntity":list.map(function(q){return {"@type":"Question","name":q[0],"acceptedAnswer":{"@type":"Answer","text":q[1]}};})});}
@@ -186,7 +186,13 @@ function calculator(){
   function combo(need){var bm=null;packs.forEach(function(pi,i){for(var j=i+1;j<packs.length;j++)for(var a=1;a<=Math.ceil(need/pi)+1;a++){var b=Math.ceil((need-a*pi)/packs[j]-1e-9);if(b<1)continue;var pr=a*PR[i]+b*PR[j];if(!bm||pr<bm.pr)bm={pr:pr,a:a,i:i,b:b,j:j,kg:a*pi+b*packs[j]};}});return bm;}
   function fmt(v){return String(Math.round(v*10)/10).replace('.',',');}
   function cz(n){return n.toLocaleString('cs-CZ')+' Kč';}
-  function choose(kg,n){var f=document.getElementById('product-detail-form'),b=packBtns().filter(function(x){return kgOf(x)===kg;})[0];if(b)b.click();var q=f.querySelector('.quantity input, input[name=amount]');if(q){q.value=n;q.dispatchEvent(new Event('change',{bubbles:true}));}c.querySelector('details').open=false;var cb=f.querySelector('.p-to-cart-block');if(cb)cb.scrollIntoView({behavior:'smooth',block:'center'});}
+  function choose(kg,n){var f=document.getElementById('product-detail-form'),b=packBtns().filter(function(x){return kgOf(x)===kg;})[0];if(b)b.click();var q=f.querySelector('.quantity input, input[name=amount]');if(q){q.value=n;q.dispatchEvent(new Event('change',{bubbles:true}));f.dataset.dtQty=n;}c.querySelector('details').open=false;var miss=f.querySelector('.variant-list .dt-step:not(.is-done)'),cb=miss||f.querySelector('.p-to-cart-block');if(cb)cb.scrollIntoView({behavior:'smooth',block:'center'});}
+  /* Shoptet po změně varianty vrací množství na 1: zachovat množství z kalkulačky, dokud ho zákazník sám nezmění */
+  function keepQty(){[80,400].forEach(function(ms){setTimeout(function(){var f=document.getElementById('product-detail-form'),q=f&&f.querySelector('.quantity input, input[name=amount]');if(q&&f.dataset.dtQty&&q.value!==f.dataset.dtQty){q.value=f.dataset.dtQty;q.dispatchEvent(new Event('change',{bubbles:true}));}},ms);});}
+  on('ShoptetVariantChanged',keepQty);
+  document.addEventListener('change',function(e){var t=e.target;if(t&&t.closest&&t.closest('#product-detail-form')&&!t.matches('input[name=amount], .quantity input'))keepQty();},true);
+  document.addEventListener('input',function(e){if(e.isTrusted&&e.target.matches&&e.target.matches('#product-detail-form .quantity input, #product-detail-form input[name=amount]'))delete e.target.form.dataset.dtQty;});
+  document.addEventListener('click',function(e){if(e.isTrusted&&e.target.closest&&e.target.closest('#product-detail-form .quantity .increase, #product-detail-form .quantity .decrease')){var f=document.getElementById('product-detail-form');if(f)delete f.dataset.dtQty;}});
   function calc(){var a=parseFloat(aI.value);if(!(a>0)){out.textContent='';return;}
     var need=a*lI.value/cov,r=packs.length?best(need):null,h='<div class="dt-calc-need"><span>Potřebujete přibližně</span><strong>'+fmt(need)+' kg</strong></div>';
     if(r){h+='<div class="dt-calc-rec"><span>Doporučená balení</span><ul><li><b>'+r.n+'×</b> '+fmt(r.p)+' kg</li></ul><span class="dt-calc-tot">celkem '+fmt(r.kg)+' kg'+(r.pr?' · '+(vary?'od ':'')+cz(r.pr):'')+'</span></div>';
@@ -436,7 +442,8 @@ var loadProducts;
     document.addEventListener('click',function(e){if(e.target.closest('.dt-mega-x')){e.preventDefault();close();}});
     window.addEventListener('scroll',function(){if(panel&&panel.classList.contains('is-open')&&Math.abs(window.scrollY-sy0)>60&&window.innerWidth>=1100)close();},{passive:true});
     document.addEventListener('click',function(e){if(panel&&panel.classList.contains('is-open')&&!panel.contains(e.target)&&!trig.some(function(t){return t.a.contains(e.target);}))close();});
-    if(trig.length)setTimeout(load,1200);
+    /* produkty pro megamenu stahovat až při najetí myší na hlavičku, ne při každém načtení stránky */
+    if(trig.length&&hov&&hb){var hd=document.querySelector('#header')||hb;hd.addEventListener('mouseenter',function(){if(window.innerWidth>=1100)load();},{once:true});}
   }
   ready(run);
 })();
@@ -964,7 +971,7 @@ var SHADES,CLEAR='repeating-conic-gradient(#DCDCD4 0 25%,#fff 0 50%) 0 0/8px 8px
   var PROT=['protiskluzova-prisada','Do barvy přidejte Protiskluzovou přísadu – podlaha méně klouže a pneumatiky méně pískají.'];
   var DETA=['detakryl-protiplisnovy','V interiéru pak přemalujte protiplísňovou barvou Detakryl.'];
   var R={
-    'karb-extra':['karbolineum-extra','Impregnační, ochranná a dekorativní lazura 3v1 v 11 odstínech. Na ploty, pergoly, dřevostavby i šindelové střechy.'],
+    'karb-extra':['karbolineum-extra','Impregnační, ochranná a dekorativní lazura 3 v 1 v 11 odstínech. Na ploty, pergoly, dřevostavby i šindelové střechy.'],
     'karb-olej':['karbolineum-olej','Olej na dřevěné podlahy, terasy a zahradní nábytek. Bezbarvý nebo ve 3 odstínech.'],
     'superkov':['superkov','Antikorozní základ i vrchní barva v jednom, matná, v 5 odstínech.',['superkov-satin','Chcete pololesklý, modernější vzhled? Vyberte Superkov satin v 8 odstínech.']],
     'fest':['fest-primer','Základní nátěr na staré a nedočištěné nátěry se zbytkovou rzí.',['superkov','Potom natřete vrchní barvou Superkov v odstínu, který chcete.']],
@@ -1023,7 +1030,7 @@ var SHADES,CLEAR='repeating-conic-gradient(#DCDCD4 0 25%,#fff 0 50%) 0 0/8px 8px
     [/plot|zábradl|zabradl|branka|vrat/i,'Na ploty a zábradlí',[['/detecha-karbolineum-extra/','Karbolineum extra','dřevěný plot'],['/detecha-superkov/','Superkov','kovový plot'],['/detecha-superkov-satin/','Superkov satin','kov, pololesk']]],
     [/garáž|garaz|podlah|beton/i,'Na beton a podlahy',[['/detecha-ekoban-forte-plus/','Ekoban forte plus','garáže'],['/detecha-izoban/','Izoban','garáže, bazény'],['/detecha-epoxyban/','Epoxyban','extrémní zátěž']]],
     [/plís|plis|řas|ras|mech/i,'Proti plísním',[['/detecha-detastop/','Detastop','menší plochy'],['/detecha-detastop-koncentrat/','Detastop koncentrát','velké plochy'],['/detecha-detakryl-protiplisnovy/','Detakryl','protiplísňová barva']]],
-    [/šindel|sindel|lazur|dřev|drev|pergol|altán|altan/i,'Na dřevo',[['/detecha-karbolineum-extra/','Karbolineum extra','lazura 3v1'],['/detecha-karbolineum-olej/','Karbolineum olej','terasy a nábytek']]],
+    [/šindel|sindel|lazur|dřev|drev|pergol|altán|altan/i,'Na dřevo',[['/detecha-karbolineum-extra/','Karbolineum extra','lazura 3 v 1'],['/detecha-karbolineum-olej/','Karbolineum olej','terasy a nábytek']]],
     [/teras|nábyt|nabyt|olej/i,'Na terasy a nábytek',[['/detecha-karbolineum-olej/','Karbolineum olej','olej na dřevo']]],
     [/pozink|zinek|hliník|hlinik|stříbr|stribr/i,'Na pozink',[['/detecha-aluna/','Aluna','stříbřitá barva'],['/detecha-superkov/','Superkov','na pozinkované podklady']]],
     [/bazén|bazen|jímk|jimk/i,'Na bazény',[['/detecha-izoban/','Izoban','atest SZÚ']]],
