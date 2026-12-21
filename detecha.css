@@ -1261,7 +1261,7 @@ ul.dt-mega-cat img{padding:3px!important}
 @media (min-width:768px){
   .dt-por-intro{max-width:none!important}
   .dt-por-links{display:grid;grid-template-columns:repeat(2,max-content);gap:2px 32px}
-  .dt-por-head{padding-left:22px!important;padding-right:22px!important}
+  .dt-por-head{padding-left:20px!important;padding-right:20px!important}
 }
 /* srovnávací tabulka */
 .dt-cmp{margin:56px 0 0}
@@ -1289,7 +1289,7 @@ ul.dt-mega-cat img{padding:3px!important}
 .dt-shnote{margin:2px 0 10px!important;font-size:13.5px!important;line-height:1.4;color:#5B6159!important}
 .dt-sbar{display:none}
 @media (max-width:767px){
-  .dt-sbar{display:flex;align-items:center;gap:12px;position:fixed;left:0;right:0;bottom:0;z-index:1002;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -4px 16px rgba(0,0,0,.12);transform:translateY(110%);transition:transform .2s ease}
+  .dt-sbar{display:flex;align-items:center;gap:12px;position:fixed;left:0;right:0;bottom:0;z-index:1002;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -4px 16px rgba(0,0,0,.12);transform:translateY(110%);transition:transform .2s ease}
   .dt-sbar.is-on{transform:none}
   .dt-sb-t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
   .dt-sb-p{font-size:17px;font-weight:700;color:var(--dt-ink)}
@@ -1922,7 +1922,7 @@ body.dt-fewp #content,body.dt-fewp .content,body.dt-fewp #content .content-inner
 /* lišta s nákupem, když nákupní box odjede nahoru */
 .dt-sb-i,.dt-sb-n{display:none}
 @media (min-width:768px){
-  .dt-sbar{display:flex;align-items:center;gap:20px;position:fixed;left:0;right:0;bottom:0;z-index:1002;background:#fff;box-shadow:0 -4px 18px rgba(0,0,0,.10);transform:translateY(110%);transition:transform .2s ease;padding:12px max(24px,calc((100% - 1232px) / 2))!important}
+  .dt-sbar{display:flex;align-items:center;gap:20px;position:fixed;left:0;right:0;bottom:0;z-index:1002;background:#fff;box-shadow:0 -4px 18px rgba(0,0,0,.10);transform:translateY(110%);transition:transform .2s ease;padding:12px max(20px,calc((100% - 1232px) / 2))!important}
   .dt-sbar.is-on{transform:none}
   .dt-sb-i{display:block;width:56px;height:42px;object-fit:contain;border-radius:8px;background:#F5F4EF}
   .dt-sb-n{display:block;font:700 18px/1.2 Ubuntu,sans-serif;color:var(--dt-ink);white-space:nowrap}
@@ -1991,7 +1991,8 @@ p,li,dd{text-wrap:pretty}
 .cart-table th.cart-total,.cart-table th[class*="price"],.cart-table td.p-total{text-align:right!important}
 .type-detail .quantity,.type-detail .quantity input,.type-detail .quantity button{min-height:52px}
 @media (max-width:767px){
-  .dt-sortbar,.dt-sorts{padding-right:20px!important}
+  .dt-sortbar{padding-right:0!important}
+  .dt-sorts{padding-right:0!important;scroll-padding-right:20px}
   #footer li{margin-bottom:12px!important}
   .type-blog .news-wrapper,#newsWrapper{margin-top:40px!important}
 }
@@ -2581,9 +2582,30 @@ form.dt-buy:has(.dt-packs) .p-to-cart-block{margin-top:-18px!important;padding-t
 .p-final-price-wrapper .price-measure:not(:has(> :not(.sr-only))){display:none}
 /* hover na křížcích oken a šipce slideru referencí */
 .dt-refm-x:hover,.dt-atc-x:hover{background:#E3E6E1}
-.dt-prefs-arr:hover{color:#1F4A13}
+.dt-prefs-arr:hover{background:#1F4A13;color:#fff}
 /* mobil: mini-košík pod fixní hlavičkou a spodní lišta produktu ho nepřekrývá */
 @media (max-width:767px){
   .cart-widget.popup-widget{top:100px!important;max-height:calc(100dvh - 100px)!important}
-  html:has(.cart-widget.visible) .dt-sbar,html:has(.user-action-cart.visible) .dt-sbar{transform:translateY(110%)!important}
+  body.cart-window-visible .dt-sbar,html:has(.cart-widget.visible) .dt-sbar,html:has(.user-action-cart.visible) .dt-sbar{transform:translateY(110%)!important}
+}
+
+/* kontrola 21. 12. */
+/* megamenu: při prvním načtení drží výšku, „Všechny produkty“ nepřečnívá doprava */
+.dt-mega-load{min-height:240px;display:flex;align-items:center;justify-content:center}
+ul.dt-mega-all{grid-template-columns:repeat(5,minmax(0,max-content))!important}
+ul.dt-mega-all .dt-mega-tn{white-space:normal;text-wrap:balance}
+/* hlavní menu: najetí myší neposouvá ostatní položky */
+#navigation .menu-level-1>li>a:hover{margin-left:0;margin-right:0}
+/* Doporučujeme a Hodí se k tomu: karty zarovnané s nadpisem */
+@media (min-width:768px){.dt-rec .products,.dt-relband .products{margin-left:0!important;padding-left:0!important;padding-right:0!important}}
+@media (max-width:767px){.dt-rec .products.product-slider,.dt-relband .products.product-slider{margin:0 -5px!important}}
+/* hover u FAQ, záložek detailu a „Spočítat“ */
+.dt-faq2 summary:hover{color:var(--dt-green)}
+.dt-faq2 summary:hover::after{background:#D5E6C9}
+#p-detail-tabs .shp-tab-link:hover{color:var(--dt-green)!important}
+.dt-calc-box summary:hover .dt-calc-t{background:#D5E6C9}
+/* mobil: počet produktů vpravo i v kategorii bez filtru, kroky košíku uvnitř okraje */
+@media (max-width:767px){
+  body.dt-fewp .dt-sort-r{justify-content:flex-end}
+  .cart-header{padding:0 10px!important}
 }

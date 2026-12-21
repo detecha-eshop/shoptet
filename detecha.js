@@ -32,7 +32,7 @@ var PREV='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><pa
 function getDoc(url){return fetch(url,{credentials:'same-origin'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();}).then(function(t){return new DOMParser().parseFromString(t,'text/html');});}
 function isOpen(){var d=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Prague'})),w=d.getDay(),m=d.getHours()*60+d.getMinutes();return w>=1&&w<=5&&m>=480&&m<960;}
 function jsonLd(o){var s=el('script');s.type='application/ld+json';s.text=JSON.stringify(o);document.head.appendChild(s);}
-function faqLd(list){jsonLd({"@context":"https://schema.org","@type":"FAQPage","mainEntity":list.map(function(q){return {"@type":"Question","name":q[0],"acceptedAnswer":{"@type":"Answer","text":q[1]}};})});}
+function faqLd(list){if(window.dtFaqLd)return;window.dtFaqLd=1;jsonLd({"@context":"https://schema.org","@type":"FAQPage","mainEntity":list.map(function(q){return {"@type":"Question","name":q[0],"acceptedAnswer":{"@type":"Answer","text":q[1]}};})});}
 function faqSection(cls,items){var s=el('section','dt-faq dt-faq2 '+cls,'<div class="dt-faq-l"><h2>Časté dotazy</h2><p class="dt-faq-more">Odpovídají specialisté Detechy. Nenašli jste odpověď? <a href="/kontakty/#napiste-nam">Napište nám</a>.</p></div><div class="dt-faq-r">'+items+'</div>');s.id='caste-dotazy';return s;}
 function textNodes(root,skip){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n,a=[];while((n=w.nextNode()))if(!skip||!n.parentNode.closest(skip))a.push(n);return a;}
 function searchQuery(){var q=(location.search.match(/[?&]string=([^&]*)/)||[,''])[1];try{return decodeURIComponent(q.replace(/\+/g,' '));}catch(e){return q;}}
@@ -413,7 +413,7 @@ var loadProducts;
     try{var c=sessionStorage.getItem(KEY);if(c){data=JSON.parse(c);return Promise.resolve(data);}}catch(e){}
     loading=Promise.all(CATS.map(function(c){return getDoc(c[0]).then(function(d){var seen={},out=[];
       d.querySelectorAll('.products-page .product a.name').forEach(function(a){var h=a.getAttribute('href');if(!h||seen[h])return;seen[h]=1;var sp=a.querySelector('[data-testid="productCardName"]')||a;var n=(sp.firstChild&&sp.firstChild.nodeType===3?sp.firstChild.nodeValue:sp.textContent).replace(/\s+/g,' ').trim();var ap=a.querySelector('.product-appendix');var card=a.closest('.p');var im=card&&card.querySelector('.image img');var src=im?(im.getAttribute('data-src')||im.getAttribute('src')||''):'';out.push([h,n.replace(/^Detecha\s+/,''),src,ap?txt(ap):'']);});
-      return out.sort(function(a,b){return (pri(c[0],a[0])-pri(c[0],b[0]))||a[1].localeCompare(b[1],'cs');});}).catch(function(){return [];});})).then(function(lists){data=CATS.map(function(c,i){return {u:c[0],n:c[1],p:lists[i]};});try{sessionStorage.setItem(KEY,JSON.stringify(data));}catch(e){}return data;});
+      return out.sort(function(a,b){return (pri(c[0],a[0])-pri(c[0],b[0]))||a[1].localeCompare(b[1],'cs');});}).catch(function(){return [];});})).then(function(lists){data=CATS.map(function(c,i){return {u:c[0],n:c[1],p:lists[i]};});if(lists.every(function(l){return l.length;})){try{sessionStorage.setItem(KEY,JSON.stringify(data));}catch(e){}}else{loading=null;var r=data;data=null;return r;}return data;});
     return loading;}
   loadProducts=load;
   function img(x){return x[2]?'<img src="'+big(x[2])+'" alt="" width="120" height="120" loading="lazy">':'<span class="dt-mega-noimg"></span>';}
@@ -443,7 +443,7 @@ var loadProducts;
     window.addEventListener('scroll',function(){if(panel&&panel.classList.contains('is-open')&&Math.abs(window.scrollY-sy0)>60&&window.innerWidth>=1100)close();},{passive:true});
     document.addEventListener('click',function(e){if(panel&&panel.classList.contains('is-open')&&!panel.contains(e.target)&&!trig.some(function(t){return t.a.contains(e.target);}))close();});
     /* produkty pro megamenu stahovat až při najetí myší na hlavičku, ne při každém načtení stránky */
-    if(trig.length&&hov&&hb){var hd=document.querySelector('#header')||hb;hd.addEventListener('mouseenter',function(){if(window.innerWidth>=1100)load();},{once:true});}
+    if(trig.length&&hov&&hb){var hd=document.querySelector('#header')||hb;hd.addEventListener('mouseenter',function(){if(window.innerWidth>=1100)load();},{once:true});document.addEventListener('mousemove',function mm(){document.removeEventListener('mousemove',mm);if(window.innerWidth>=1100)load();},{passive:true});}
   }
   ready(run);
 })();
@@ -756,7 +756,7 @@ setTimeout(function(){var art=document.querySelector('.dt-art'),p=artPhoto(locat
       '<div><h3>Prodávající a provozovatel e-shopu</h3><p>KVADRANT ČÁSLAV, s.r.o.<br>Husova 215/37<br>286 01 Čáslav<br>IČO 26482967, DIČ CZ26482967</p><p class="dt-kp-co-n">Vyřizuje objednávky, platby, dopravu, reklamace i vrácení zboží. Zapsaná u Městského soudu v Praze, oddíl C, vložka 85103.</p></div>'+
       '<div><h3>Adresa pro vrácení zboží</h3><p>KVADRANT ČÁSLAV, s.r.o.<br>Husova 215/37<br>286 01 Čáslav</p><p class="dt-kp-co-n">Než zboží pošlete, dejte nám prosím vědět – poradíme, jak hořlavé zboží bezpečně zabalit.</p></div>'+
       '<div><h3>Výrobce a vlastník značky</h3><p>DETECHA, chemické výrobní družstvo<br>Husovo náměstí 1208<br>549 01 Nové Město nad Metují<br>IČO 00029785</p><p class="dt-kp-co-n">Barvy a nátěry vyrábíme od roku 1954.</p></div></section></div>';
-    host.innerHTML='';host.appendChild(w);
+    host.innerHTML='';host.appendChild(w);faqLd(FAQ.map(function(q){return [q[0].replace(/<[^>]+>/g,'').trim(),q[1].replace(/<[^>]+>/g,'').trim()];}));
     if(location.hash==='#napiste-nam'){var go=function(){var t=document.getElementById('napiste-nam');if(t)window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--dt-hoff'))||72)-16});};setTimeout(go,80);setTimeout(go,700);}if(h1&&!w.contains(h1))h1.style.display='none';
     document.body.classList.add('dt-kontakty');
     var box=w.querySelector('.dt-kp-formbox');
@@ -1262,11 +1262,14 @@ var noOrphans;
     var all=document.querySelector('#navigation .menu-level-1>li.menu-item-707>a');if(all&&!all.querySelector('.dt-mchev')){var c=el('span','dt-mchev');c.setAttribute('aria-hidden','true');c.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';all.appendChild(c);}
     hdr();}
   boot(run,[900]);window.addEventListener('load',hdr);window.addEventListener('resize',hdr);
+  /* kontrola 21. 12.: dlaždice se vykreslí hned z CATS (bez posunu obsahu), obrázky se doplní až po načtení kategorií */
   function tiles(){if(!/\/vsechny-produkty\/?$/.test(location.pathname)||document.querySelector('.dt-ctiles'))return;
-    loadProducts().then(function(d){if(document.querySelector('.dt-ctiles'))return;var ref=document.querySelector('.dt-sortbar, .category-header, #products, .products-page');if(!ref)return;
-      var g=el('nav','dt-ctiles');g.setAttribute('aria-label','Kategorie');
-      var TP={'/barvy-na-drevo/':'karbolineum-extra','/barvy-na-kov/':'superkov','/barvy-na-strechy/':'aluna','/natery-na-beton-a-podlahy/':'ekoban-forte-plus','/proti-plisnim/':'detakryl'};g.innerHTML=d.map(function(c){var pk=c.p.filter(function(x){return TP[c.u]&&x[0].indexOf('/detecha-'+TP[c.u])===0;})[0]||c.p[0];var im=(pk&&pk[2])||'';im=big(im);return '<a href="'+c.u+'"><span class="dt-ct-i">'+(im?'<img src="'+im+'" alt="" loading="lazy">':'')+'</span><span class="dt-ct-n">'+c.n+'</span></a>';}).join('');
-      ref.parentNode.insertBefore(g,ref);});}
+    var ref=document.querySelector('.dt-sortbar, .category-header, #products, .products-page');if(!ref)return;
+    var g=el('nav','dt-ctiles');g.setAttribute('aria-label','Kategorie');
+    var TP={'/barvy-na-drevo/':'karbolineum-extra','/barvy-na-kov/':'superkov','/barvy-na-strechy/':'aluna','/natery-na-beton-a-podlahy/':'ekoban-forte-plus','/proti-plisnim/':'detakryl'};
+    g.innerHTML=CATS.map(function(c){return '<a href="'+c[0]+'"><span class="dt-ct-i"></span><span class="dt-ct-n">'+c[1]+'</span></a>';}).join('');
+    ref.parentNode.insertBefore(g,ref);
+    loadProducts().then(function(d){var a=g.querySelectorAll('a');d.forEach(function(c,k){var pk=c.p.filter(function(x){return TP[c.u]&&x[0].indexOf('/detecha-'+TP[c.u])===0;})[0]||c.p[0];var im=big((pk&&pk[2])||'');var sp=a[k]&&a[k].querySelector('.dt-ct-i');if(im&&sp&&!sp.firstChild)sp.innerHTML='<img src="'+im+'" alt="" loading="lazy">';});});}
   boot(tiles,[1200]);
 })();
 
