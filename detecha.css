@@ -647,7 +647,7 @@ ul.dt-mega-cat img,ul.dt-mega-cat .dt-mega-noimg{width:64px;height:64px}
 #filters .filter-label::before,#filters .filter-label::after,#filters .filter-section-count{display:none!important}
 #filters .filter-label .filter-count{margin-left:auto!important;padding:0!important;background:none!important;border-radius:0!important;min-width:0!important;height:auto!important;color:#5B6159!important;font-size:13.5px!important;font-weight:400!important}
 #filters .filter-label.disabled,#filters input:disabled+label{opacity:.45;cursor:default}
-#filters .slider-header{font-size:14.5px;color:#454B43}
+#filters .slider-header{font-size:15px;color:#454B43}
 /* panel filtrů: šuplík na mobilu a tabletu */
 @media (max-width:991px){
   .type-category .sidebar,.type-category #content #filters-wrapper{display:none!important}
@@ -1711,7 +1711,7 @@ input[aria-invalid=true]{border-color:#B3261E!important}
   html.dt-mh #header .navigation-buttons{margin-left:auto!important;position:static!important;display:flex!important;align-items:center;flex:none}
   html.dt-mh #header .navigation-buttons>a.dt-hcall,html.dt-mh #header .navigation-buttons>a.dt-msico,html.dt-mh #header .navigation-buttons>a.dt-user{width:44px!important;min-width:44px!important;height:48px;padding:0!important;display:flex!important;align-items:center;justify-content:center}
   .dt-msico{color:var(--dt-ink)!important}
-  html.dt-mh.dt-sopen form.dt-msearch{display:flex!important;position:fixed!important;top:56px;left:0;right:0;z-index:1003;margin:0!important;padding:10px 16px 12px!important;background:#fff;box-shadow:0 10px 24px rgba(31,42,28,.12);border-radius:0!important;border:0!important}
+  html.dt-mh.dt-sopen form.dt-msearch{display:flex!important;position:fixed!important;top:56px;left:0;right:0;z-index:1003;margin:0!important;padding:10px 20px 12px!important;background:#fff;box-shadow:0 10px 24px rgba(31,42,28,.12);border-radius:0!important;border:0!important}
   .dt-mship{height:42px!important;min-height:42px!important;padding-top:6px!important;box-sizing:border-box}
   html.dt-mh #header .navigation-buttons>a.dt-burger-orig{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:0!important;pointer-events:none;right:0;top:0;display:none!important}
   html.dt-mh2 #header .dt-mship{display:flex!important;height:36px!important;min-height:36px!important;padding:0!important;margin:0!important}
@@ -2608,4 +2608,17 @@ ul.dt-mega-all .dt-mega-tn{white-space:normal;text-wrap:balance}
 @media (max-width:767px){
   body.dt-fewp .dt-sort-r{justify-content:flex-end}
   .cart-header{padding:0 10px!important}
+}
+/* v164 noční kontrola 22. 12. */
+/* mobil: řádky karet zarovnané – název max. 3 řádky s rezervou, popis max. 3 řádky (ř. 169 rušil omezení) */
+@media (max-width:767px){
+  .products-block .p .name .dt-cname,.products-page .p .name .dt-cname{display:-webkit-box!important;-webkit-box-orient:vertical!important;overflow:hidden!important;-webkit-line-clamp:3!important;min-height:3.75em!important}
+  .products-block .p .name .product-appendix,.products-page .p .name .product-appendix{display:-webkit-box!important;-webkit-box-orient:vertical!important;overflow:hidden!important;-webkit-line-clamp:3!important}
+  .products-page .p .dt-cinfo,.products-block .p .dt-cinfo{min-height:2.7em}
+  .dt-fshow{margin-left:auto}
+}
+/* aktivní Kontakt v menu má podtržení jako ostatní položky */
+@media (min-width:768px){
+  #navigation .menu-level-1>li.dt-menu-kontakt>a.active{color:var(--dt-green)}
+  #navigation .menu-level-1>li.dt-menu-kontakt>a.active::after{background:var(--dt-green)}
 }

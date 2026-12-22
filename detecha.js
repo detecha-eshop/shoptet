@@ -184,7 +184,7 @@ function calculator(){
     return (ok.length?ok:o.slice(-1)).sort(function(x,y){return (havePR?x.pr-y.pr:x.kg-y.kg)||(x.n-y.n);})[0];}
   /* levnější kombinace dvou různých balení */
   function combo(need){var bm=null;packs.forEach(function(pi,i){for(var j=i+1;j<packs.length;j++)for(var a=1;a<=Math.ceil(need/pi)+1;a++){var b=Math.ceil((need-a*pi)/packs[j]-1e-9);if(b<1)continue;var pr=a*PR[i]+b*PR[j];if(!bm||pr<bm.pr)bm={pr:pr,a:a,i:i,b:b,j:j,kg:a*pi+b*packs[j]};}});return bm;}
-  function fmt(v){return String(Math.round(v*10)/10).replace('.',',');}
+  function fmt(v){return (Math.round(v*10)/10).toLocaleString('cs-CZ',{maximumFractionDigits:1});}
   function cz(n){return n.toLocaleString('cs-CZ')+' Kč';}
   function choose(kg,n){var f=document.getElementById('product-detail-form'),b=packBtns().filter(function(x){return kgOf(x)===kg;})[0];if(b)b.click();var q=f.querySelector('.quantity input, input[name=amount]');if(q){q.value=n;q.dispatchEvent(new Event('change',{bubbles:true}));f.dataset.dtQty=n;}c.querySelector('details').open=false;var miss=f.querySelector('.variant-list .dt-step:not(.is-done)'),cb=miss||f.querySelector('.p-to-cart-block');if(cb)cb.scrollIntoView({behavior:'smooth',block:'center'});}
   /* Shoptet po změně varianty vrací množství na 1: zachovat množství z kalkulačky, dokud ho zákazník sám nezmění */
@@ -193,11 +193,11 @@ function calculator(){
   document.addEventListener('change',function(e){var t=e.target;if(t&&t.closest&&t.closest('#product-detail-form')&&!t.matches('input[name=amount], .quantity input'))keepQty();},true);
   document.addEventListener('input',function(e){if(e.isTrusted&&e.target.matches&&e.target.matches('#product-detail-form .quantity input, #product-detail-form input[name=amount]'))delete e.target.form.dataset.dtQty;});
   document.addEventListener('click',function(e){if(e.isTrusted&&e.target.closest&&e.target.closest('#product-detail-form .quantity .increase, #product-detail-form .quantity .decrease')){var f=document.getElementById('product-detail-form');if(f)delete f.dataset.dtQty;}});
-  function calc(){var a=parseFloat(aI.value);if(!(a>0)){out.textContent='';return;}
-    var need=a*lI.value/cov,r=packs.length?best(need):null,h='<div class="dt-calc-need"><span>Potřebujete přibližně</span><strong>'+fmt(need)+' kg</strong></div>';
+  function calc(){var a=parseFloat(String(aI.value).replace(',','.'));if(!(a>0)){out.innerHTML=aI.value===''?'':'<p class="dt-calc-tip">Zadejte plochu větší než 0 m².</p>';return;}
+    var need=a*lI.value/cov,r=packs.length?best(need):null,h='<div class="dt-calc-need"><span>Potřebujete přibližně</span><strong>'+fmt(Math.ceil(need*10-1e-9)/10)+' kg</strong></div>';
     if(r){h+='<div class="dt-calc-rec"><span>Doporučená balení</span><ul><li><b>'+r.n+'×</b> '+fmt(r.p)+' kg</li></ul><span class="dt-calc-tot">celkem '+fmt(r.kg)+' kg'+(r.pr?' · '+(vary?'od ':'')+cz(r.pr):'')+'</span></div>';
       if(r.pr){packs.some(function(p,k){if(p<=r.kg+1e-9||PR[k]>r.pr*1.1)return false;var d=PR[k]-r.pr;h+='<p class="dt-calc-tip">'+(d<=0?'Výhodnější je 1× '+fmt(p)+' kg za '+cz(PR[k])+'.':'Za +'+cz(d)+' máte 1× '+fmt(p)+' kg – o '+fmt(p-r.kg)+' kg víc.')+' <button type="button" class="dt-calc-alt" data-kg="'+p+'">Vybrat '+fmt(p)+' kg</button></p>';return true;});
-        var m=combo(need);if(m&&m.pr<r.pr*0.97)h+='<p class="dt-calc-tip">Levnější kombinace: '+m.b+'× '+fmt(packs[m.j])+' kg + '+m.a+'× '+fmt(packs[m.i])+' kg = '+fmt(m.kg)+' kg za '+cz(m.pr)+' (ušetříte '+cz(r.pr-m.pr)+').</p>';}
+        var m=combo(need);if(m&&m.pr<r.pr*0.97)h+='<p class="dt-calc-tip">Levnější je například kombinace '+m.b+'× '+fmt(packs[m.j])+' kg + '+m.a+'× '+fmt(packs[m.i])+' kg = '+fmt(m.kg)+' kg za '+cz(m.pr)+' (ušetříte '+cz(r.pr-m.pr)+').</p>';}
       h+='<button type="button" class="dt-calc-pick">Vybrat '+r.n+'× '+fmt(r.p)+' kg</button>';}
     out.innerHTML=h;
     var alt=out.querySelector('.dt-calc-alt'),pick=out.querySelector('.dt-calc-pick');
@@ -433,7 +433,7 @@ var loadProducts;
     hb=document.querySelector('.header-bottom');var hov=matchMedia('(hover: hover)').matches,tIn,tOut;
     document.querySelectorAll('#navigation .menu-level-1>li>a').forEach(function(a){var h=a.getAttribute('href')||'';var key=/\/vsechny-produkty\/?$/.test(h)?'all':(CATS.filter(function(c){return h.indexOf(c[0])>=0;})[0]||[])[0];if(!key||!hb)return;
       var t={a:a,key:key};trig.push(t);a.setAttribute('aria-expanded','false');a.setAttribute('aria-controls','dt-mega');
-      if(hov){a.parentNode.addEventListener('mouseenter',function(){if(window.innerWidth<1100)return;clearTimeout(tOut);clearTimeout(tIn);tIn=setTimeout(function(){open(t,hb);},cur?0:140);});
+      if(hov){a.parentNode.addEventListener('mouseenter',function(){if(window.innerWidth<1100)return;clearTimeout(tOut);clearTimeout(tIn);tIn=setTimeout(function(){open(t,hb);},cur?160:140);});
         a.parentNode.addEventListener('mouseleave',function(){clearTimeout(tIn);tOut=setTimeout(close,240);});}
       a.addEventListener('focus',function(){if(window.innerWidth>=1100)open(t,hb);});});
     if(hov)document.addEventListener('mouseover',function(e){if(panel&&panel.contains(e.target))clearTimeout(tOut);});
@@ -1349,7 +1349,7 @@ if(CATEGORY)boot(function(){var n=document.querySelectorAll('.products-page .pro
 /* detail: realizace zákazníků, tipy specialistů a časté dotazy z data/pdp.json a data/faq.json */
 (function(){
   var slug=DETAIL&&slugOf(location.pathname);if(!slug)return;
-  function tabsHost(){var t=document.getElementById('p-detail-tabs');return t?(t.closest('.shp-tabs-wrapper,.p-detail-tabs-wrapper')||t.parentNode):null;}
+  function tabsHost(){var t=document.getElementById('p-detail-tabs');return t?(t.closest('.shp-tabs-wrapper,.p-detail-tabs-wrapper')||t.parentNode):document.querySelector('.p-detail-tabs-wrapper');}
   function modal(r,L,I){var opener=document.activeElement;var d=el('div','dt-refm');d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
     var multi=L&&L.length>1;
     function body(r,i){return '<button type="button" class="dt-refm-x" aria-label="Zavřít">×</button><h3>'+esc(r.t)+'</h3>'+(r.p?'<p class="dt-refm-p">'+esc(r.p)+'</p>':'')+'<p>'+esc(r.x)+'</p><div class="dt-refm-g">'+r.i.map(function(u){return '<img src="'+esc(u)+'" alt="'+esc(r.t)+'" loading="eager">';}).join('')+'</div><p class="dt-refm-s">'+(multi?'<span class="dt-refm-n">'+(i+1)+' / '+L.length+'</span>':'')+'Foto: reference zákazníků Detecha</p>';}
