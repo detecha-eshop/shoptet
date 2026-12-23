@@ -716,7 +716,9 @@ ul.dt-mega-cat img,ul.dt-mega-cat .dt-mega-noimg{width:64px;height:64px}
 .listingControls .pagination__currentPage{background:var(--dt-green)!important;border-color:var(--dt-green)!important;color:#fff!important;font-weight:700}
 .dt-fopen #filters fieldset{display:block!important;columns:auto!important}
 .dt-fopen #filters fieldset>div:not(.advanced-filters-wrapper){width:100%!important;float:none!important}
-.dt-fopen #filters .slider-wrapper{max-width:none!important;width:auto!important;padding-right:10px!important;padding-left:10px!important}
+.dt-fopen #filters .slider-wrapper{max-width:none!important;width:auto!important;padding-right:0!important;padding-left:0!important}
+.dt-fopen #filters .slider-wrapper .slider{margin-left:10px;margin-right:10px}
+.dt-fopen #filters .filter-sections{padding-left:0!important;padding-right:0!important}
 .dt-fopen #filters .filter-section{padding-left:0!important;padding-right:0!important;margin:0!important}
 @media (min-width:768px) and (max-width:991px){
   .dt-fopen::after{content:"";position:fixed;inset:0;z-index:10000;background:rgba(31,42,28,.45)}
@@ -2622,3 +2624,8 @@ ul.dt-mega-all .dt-mega-tn{white-space:normal;text-wrap:balance}
   #navigation .menu-level-1>li.dt-menu-kontakt>a.active{color:var(--dt-green)}
   #navigation .menu-level-1>li.dt-menu-kontakt>a.active::after{background:var(--dt-green)}
 }
+
+/* kalkulačka: tipy přes celou šířku, ať nestlačí sloupec s doporučením (23. 12.) */
+.dt-calc-out>.dt-calc-tip{grid-column:1/-1}
+.dt-porfaq .dt-biocid{margin:16px 0 0;font-size:14px;color:var(--dt-muted)}
+@media (max-width:767px){.dt-porfaq .dt-biocid{font-size:15px}}

@@ -194,10 +194,10 @@ function calculator(){
   document.addEventListener('input',function(e){if(e.isTrusted&&e.target.matches&&e.target.matches('#product-detail-form .quantity input, #product-detail-form input[name=amount]'))delete e.target.form.dataset.dtQty;});
   document.addEventListener('click',function(e){if(e.isTrusted&&e.target.closest&&e.target.closest('#product-detail-form .quantity .increase, #product-detail-form .quantity .decrease')){var f=document.getElementById('product-detail-form');if(f)delete f.dataset.dtQty;}});
   function calc(){var a=parseFloat(String(aI.value).replace(',','.'));if(!(a>0)){out.innerHTML=aI.value===''?'':'<p class="dt-calc-tip">Zadejte plochu větší než 0 m².</p>';return;}
-    var need=a*lI.value/cov,r=packs.length?best(need):null,h='<div class="dt-calc-need"><span>Potřebujete přibližně</span><strong>'+fmt(Math.ceil(need*10-1e-9)/10)+' kg</strong></div>';
-    if(r){h+='<div class="dt-calc-rec"><span>Doporučená balení</span><ul><li><b>'+r.n+'×</b> '+fmt(r.p)+' kg</li></ul><span class="dt-calc-tot">celkem '+fmt(r.kg)+' kg'+(r.pr?' · '+(vary?'od ':'')+cz(r.pr):'')+'</span></div>';
+    var need=a*lI.value/cov,r=packs.length?best(need):null,m=r&&r.pr?combo(need):null;if(m&&!(m.pr<r.pr*0.97))m=null;var h='<div class="dt-calc-need"><span>Potřebujete přibližně</span><strong>'+fmt(Math.ceil(need*10-1e-9)/10)+' kg</strong></div>';
+    if(r){h+='<div class="dt-calc-rec"><span>'+(m?'Jedním druhem balení':'Doporučená balení')+'</span><ul><li><b>'+r.n+'×</b> '+fmt(r.p)+' kg</li></ul><span class="dt-calc-tot">celkem '+fmt(r.kg)+' kg'+(r.pr?' · '+(vary?'od ':'')+cz(r.pr):'')+'</span></div>';
       if(r.pr){packs.some(function(p,k){if(p<=r.kg+1e-9||PR[k]>r.pr*1.1)return false;var d=PR[k]-r.pr;h+='<p class="dt-calc-tip">'+(d<=0?'Výhodnější je 1× '+fmt(p)+' kg za '+cz(PR[k])+'.':'Za +'+cz(d)+' máte 1× '+fmt(p)+' kg – o '+fmt(p-r.kg)+' kg víc.')+' <button type="button" class="dt-calc-alt" data-kg="'+p+'">Vybrat '+fmt(p)+' kg</button></p>';return true;});
-        var m=combo(need);if(m&&m.pr<r.pr*0.97)h+='<p class="dt-calc-tip">Levnější je například kombinace '+m.b+'× '+fmt(packs[m.j])+' kg + '+m.a+'× '+fmt(packs[m.i])+' kg = '+fmt(m.kg)+' kg za '+cz(m.pr)+' (ušetříte '+cz(r.pr-m.pr)+').</p>';}
+        if(m)h+='<p class="dt-calc-tip dt-calc-cheap"><b>Nejlevněji:</b> '+m.b+'× '+fmt(packs[m.j])+' kg + '+m.a+'× '+fmt(packs[m.i])+' kg = '+fmt(m.kg)+' kg za '+cz(m.pr)+' (ušetříte '+cz(r.pr-m.pr)+'). Do košíku přidejte obě balení postupně.</p>';}
       h+='<button type="button" class="dt-calc-pick">Vybrat '+r.n+'× '+fmt(r.p)+' kg</button>';}
     out.innerHTML=h;
     var alt=out.querySelector('.dt-calc-alt'),pick=out.querySelector('.dt-calc-pick');
@@ -660,10 +660,15 @@ ready(function(){document.querySelectorAll('#footer a[href^="http"]').forEach(fu
       var box=a.parentNode;if(!box||box.querySelector('.dt-cinfo'))return;
       var d=I[slugOf(a.getAttribute('href'))],h='';if(!d)return;
       if(beton&&d[2])h+='<div class="dt-utags" aria-label="Vhodné na">'+d[2].map(function(t){return '<span class="dt-utag">'+t+'</span>';}).join('')+'</div>';
-      h+='<p class="dt-cinfo">'+(beton&&d[1]||d[0]).split(' · ').map(function(x,i,a){return '<span'+(x.length>22?' class="dt-ci-l"':'')+'>'+x+(i<a.length-1?' ·':'')+'</span>';}).join(' ')+'</p>';
+      h+='<p class="dt-cinfo">'+(beton&&d[1]||d[0]).split(' · ').map(function(x,i,a){return '<span'+(x.length>22?' class="dt-ci-l"':'')+'>'+x+(i<a.length-1?'<i class="dt-ci-d"> ·</i>':'')+'</span>';}).join(' ')+'</p>';
       a.insertAdjacentHTML('afterend',h);
     });
+    dots();
   }
+  /* oddělovač „·“ na konci řádku skrýt (další část začíná na novém řádku) */
+  function dots(){document.querySelectorAll('.dt-cinfo').forEach(function(p){var sp=p.querySelectorAll('span');sp.forEach(function(x,i){var d=x.querySelector('.dt-ci-d'),n=null;for(var k=i+1;k<sp.length&&!n;k++)if(sp[k].getClientRects().length)n=sp[k];if(!d||!n||!x.getClientRects().length)return;d.style.visibility='';var r=d.getBoundingClientRect(),q=n.getClientRects()[0];d.style.visibility=q&&q.top>r.top+3?'hidden':'';});});}
+  var dw=window.innerWidth;window.addEventListener('resize',function(){if(window.innerWidth===dw)return;dw=window.innerWidth;dots();});
+  window.addEventListener('load',dots);
   ready(run);
   onDom(run,120);
 })();
@@ -716,8 +721,9 @@ ready(function(){document.querySelectorAll('#footer a[href^="http"]').forEach(fu
 })();
 
 /* úvodní fotka článku pod perexem */
-setTimeout(function(){var art=document.querySelector('.dt-art'),p=artPhoto(location.pathname,1600);if(!art||!p)return;
-  var f=el('figure','dt-art-hero','<img src="'+p.src+'" alt="'+p.alt+'" width="1600" height="900">'),per=document.querySelector('.dt-art-perex');if(per)after(per,f);else art.insertBefore(f,art.firstChild);},60);
+(function(){function hero(){var art=document.querySelector('.dt-art'),p=artPhoto(location.pathname,1600);if(!art||!p||art.querySelector('.dt-art-hero'))return !!art;
+  var f=el('figure','dt-art-hero','<img src="'+p.src+'" alt="'+p.alt+'" width="1600" height="900" fetchpriority="high">'),per=document.querySelector('.dt-art-perex');if(per)after(per,f);else art.insertBefore(f,art.firstChild);return true;}
+  if(!hero())setTimeout(hero,60);})();
 
 /* stránka Kontakty: kontakt, sociální sítě, formulář (převzatý z /napiste-nam/), časté dotazy, údaje firem */
 (function(){
@@ -938,7 +944,7 @@ var SHADES,CLEAR='repeating-conic-gradient(#DCDCD4 0 25%,#fff 0 50%) 0 0/8px 8px
   function note(){form=document.getElementById('product-detail-form');if(!form)return;var sh=form.querySelector('.dt-shades');if(!sh||form.querySelector('.dt-shnote'))return;
     var p=el('p','dt-shnote');p.textContent='Odstíny na obrazovce jsou orientační. Výsledný vzhled ovlivní podklad, jeho savost a počet vrstev.';sh.parentNode.insertBefore(p,sh.nextSibling);}
   var bar,blk,vis=false;
-  function price(){var c=[].slice.call(document.querySelectorAll('.p-final-price-wrapper .price-final-holder, .p-final-price-wrapper .price-final, .price-final-holder'));
+  function price(){if(form&&!form.classList.contains('is-ready')){var pk=form.querySelector('.dt-pack.is-on .dt-pack-p');if(pk&&txt(pk))return txt(pk).replace(/\s+/g,' ');}var c=[].slice.call(document.querySelectorAll('.p-final-price-wrapper .price-final-holder, .p-final-price-wrapper .price-final, .price-final-holder'));
     var v=c.filter(function(e){return !e.closest('.noDisplay,.no-display')&&!e.querySelector('.price-final-holder');})[0]||c[0];var t=txt(v);var m=t.match(/(od\s*)?\d[\d\s\u00a0]*Kč/i);return m?m[0].replace(/^od\s*/i,'od ').replace(/\s+/g,' '):t;}
   function upd(){if(!bar||!form)return;var ready=form.classList.contains('is-ready');var steps=[].slice.call(form.querySelectorAll('.variant-list .dt-step'));
     var vals=steps.map(function(l){var v=l.querySelector('.dt-stepv');return txt(v).replace(/^·\s*/,'');}).filter(Boolean);
@@ -1147,8 +1153,8 @@ ready(function(){var f=document.getElementById('product-detail-form');if(f&&!f.q
   function pdp(){var f=document.getElementById('product-detail-form');if(!f)return;var c=calc();
     var box=f.querySelector('.dt-dlv');if(!box){var b=f.querySelector('.p-to-cart-block');if(!b)return;box=el('div','dt-dlv');box.setAttribute('aria-live','polite');b.parentNode.insertBefore(box,b.nextSibling);}
     var tr=f.querySelector('.dt-trust');if(tr&&box.nextElementSibling!==tr)tr.parentNode.insertBefore(box,tr);
-    var top='Doručení u vás <em>'+dstr(c.del,c.t)+'</em>';
-    var sub=c.today?'Objednejte do '+DLV.cut+':00 (zbývá '+lft(c.left)+') a odešleme ještě dnes.':'Objednáte-li teď, odešleme '+(same(c.ship,c.t)?'ještě dnes':dstr(c.ship,c.t).replace(/\.$/,''))+'.';
+    var top='Doručení u\u00a0vás <em>'+dstr(c.del,c.t)+'</em>';
+    var sub=c.today?'Objednejte do '+DLV.cut+':00 (zbývá '+lft(c.left)+') a\u00a0odešleme ještě dnes.':'Objednáte-li teď, odešleme '+(same(c.ship,c.t)?'ještě dnes':dstr(c.ship,c.t).replace(/\.$/,''))+'.';
     box.innerHTML='<span class="dt-dlv-i">'+TR+'</span><span class="dt-dlv-t"><b>'+top+'</b><span>'+sub+' Doručujeme přes PPL a Zásilkovnu.</span></span>';
   }
   function cards(){var c=calc();var dd=(dstr(c.del,c.t)==='zítra'?'zítra':DV[c.del.getDay()]),s='Skladem · doručíme '+dd,hh='Skladem<span class="dt-av-sep"> · </span><span class="dt-av-d">doručíme\u00a0'+dd.replace(' ','\u00a0')+'</span>';
@@ -1553,6 +1559,8 @@ boot(function(){textNodes(document.getElementById('content')||document.body,'a,s
    ['Proč se plíseň kolem oken pořád vrací?','Nejčastěji za tím je vlhkost – v zimě se teplý vzduch setkává s chladným povrchem a voda kondenzuje. Větrejte krátce a intenzivně několikrát denně, udržujte vlhkost zhruba 40–60 % a napadená místa ošetřete.','/detecha-detastop/','Detastop']];
   function run(){var nw=document.getElementById('newsWrapper');var host=nw?(nw.closest('.content-inner')||nw.parentNode):document.querySelector('#content .content-inner');if(!host)return;
     host.appendChild(faqSection('dt-porfaq',Q.map(function(q,i){return '<details'+(i===0?' open':'')+'><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+' <a class="dt-porfaq-a" href="'+q[2]+'">'+esc(q[3])+' →</a></p></details>';}).join('')));
+    /* zmínka o biocidech (Detastop, Karbolineum extra) = reklama na biocid: povinná věta podle čl. 72 nařízení (EU) 528/2012 */
+    var bp=el('p','dt-biocid','Biocidní přípravky používejte bezpečně. Před použitím si vždy přečtěte údaje na obalu a připojené informace o přípravku.');var fs=host.querySelector('.dt-porfaq');if(fs)fs.appendChild(bp);
     faqLd(Q);}
   ready(run);
 })();
@@ -1577,7 +1585,7 @@ boot(function(){textNodes(document.getElementById('content')||document.body,'a,s
     var card=b.closest('.product,.p');var info={};
     if(card&&!b.closest('#product-detail-form')&&!b.closest('.dt-sbar')){var a=card.querySelector('a.name,a[href*="/detecha-"]');info.slug=cardSlug(card);info.name=txt(card.querySelector('.dt-cname,[data-testid=productCardName]')||a);var im=card.querySelector('img');info.img=im&&(im.currentSrc||im.src);}
     else{info.slug=slugOf(location.pathname);var h=document.querySelector('.p-detail-inner-header h1');info.name=h?(h.firstChild&&h.firstChild.nodeType===3?h.firstChild.textContent:h.textContent):'';var on=document.querySelector('#product-detail-form .dt-pack.is-on');var sh=document.querySelector('#product-detail-form .dt-shade.is-on, #product-detail-form .dt-shade[aria-pressed=true], #product-detail-form .dt-shade[aria-checked=true]');
-      var pk=on?(on.textContent.match(/\d+(?:[.,]\d+)?\s*(?:kg|g|l|ml)/i)||[''])[0]:'';var shn=sh?(sh.getAttribute('aria-label')||sh.getAttribute('data-name')||sh.getAttribute('title')||sh.textContent||'').replace(/\s+/g,' ').replace(/\u00ad/g,'').trim():'';if(shn.length>30)shn='';info.variant=[shn,pk].filter(Boolean).join(' · ');var mi=document.querySelector('.p-image img');info.img=mi&&(mi.currentSrc||mi.src);}
+      var pk=on?(on.textContent.match(/\d+(?:[.,]\d+)?\s*(?:kg|g|l|ml)/i)||[''])[0]:'';var shn=sh?(sh.getAttribute('aria-label')||sh.getAttribute('data-name')||sh.getAttribute('title')||sh.textContent||'').replace(/\s+/g,' ').replace(/\u00ad/g,'').trim():'';if(shn.length>30)shn='';var qi=document.querySelector('#product-detail-form input[name=amount]'),qn=qi?parseInt(qi.value,10):1;info.variant=(qn>1?qn+'× ':'')+[shn,pk].filter(Boolean).join(' · ');var mi=document.querySelector('.p-image img');info.img=mi&&(mi.currentSrc||mi.src);}
     info.name=String(info.name||'').replace(/\s+/g,' ').trim().replace(/^Detecha\s+/,'');pend={info:info,t:Date.now()};},true);
   function total(){var e=document.querySelector('#header a.cart-count .cart-price, [data-testid=headerCartPrice]');var m=e&&e.textContent.replace(/\s| /g,'').match(/(\d+)Kč/);return m?+m[1]:0;}
   function close(d){d.classList.remove('is-on');document.documentElement.classList.remove('dt-noscroll');setTimeout(function(){d.remove();},200);}
