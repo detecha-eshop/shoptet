@@ -182,8 +182,12 @@ function calculator(){
   /* jeden druh balení, nejvýš 3 kusy; když to nestačí, největší balení */
   function best(need){var o=packs.map(function(p,j){var n=Math.ceil(need/p-1e-9);return {p:p,n:n,kg:n*p,pr:havePR?n*PR[j]:0};}),ok=o.filter(function(x){return x.n<=3;});
     return (ok.length?ok:o.slice(-1)).sort(function(x,y){return (havePR?x.pr-y.pr:x.kg-y.kg)||(x.n-y.n);})[0];}
-  /* levnější kombinace dvou různých balení */
-  function combo(need){var bm=null;packs.forEach(function(pi,i){for(var j=i+1;j<packs.length;j++)for(var a=1;a<=Math.ceil(need/pi)+1;a++){var b=Math.ceil((need-a*pi)/packs[j]-1e-9);if(b<1)continue;var pr=a*PR[i]+b*PR[j];if(!bm||pr<bm.pr)bm={pr:pr,a:a,i:i,b:b,j:j,kg:a*pi+b*packs[j]};}});return bm;}
+  /* nejlevnější kombinace libovolných balení (pokrytí potřeby po 0,1 kg, dynamické programování) */
+  function combo(need){var U=Math.ceil(need*10-1e-9);if(!(U>0)||U>20000)return null;var S=packs.map(function(p){return Math.max(1,Math.round(p*10));}),dp=[0],ch=[-1];
+    for(var x=1;x<=U;x++){var bc=Infinity,bj=-1;for(var j=0;j<S.length;j++){var v=PR[j]+dp[Math.max(0,x-S[j])];if(v<bc-1e-9||(Math.abs(v-bc)<1e-9&&bj>=0&&S[j]>S[bj])){bc=v;bj=j;}}dp[x]=bc;ch[x]=bj;}
+    var n=packs.map(function(){return 0;}),y=U;while(y>0){var j=ch[y];n[j]++;y=Math.max(0,y-S[j]);}
+    var parts=[];for(var k=packs.length-1;k>=0;k--)if(n[k])parts.push({i:k,n:n[k]});var kg=parts.reduce(function(t,q){return t+q.n*packs[q.i];},0);
+    return {pr:dp[U],parts:parts,kg:kg};}
   function fmt(v){return (Math.round(v*10)/10).toLocaleString('cs-CZ',{maximumFractionDigits:1});}
   function cz(n){return n.toLocaleString('cs-CZ')+' Kč';}
   function choose(kg,n){var f=document.getElementById('product-detail-form'),b=packBtns().filter(function(x){return kgOf(x)===kg;})[0];if(b)b.click();var q=f.querySelector('.quantity input, input[name=amount]');if(q){q.value=n;q.dispatchEvent(new Event('change',{bubbles:true}));f.dataset.dtQty=n;}c.querySelector('details').open=false;var miss=f.querySelector('.variant-list .dt-step:not(.is-done)'),cb=miss||f.querySelector('.p-to-cart-block');if(cb)cb.scrollIntoView({behavior:'smooth',block:'center'});}
@@ -197,11 +201,13 @@ function calculator(){
     var need=a*lI.value/cov,r=packs.length?best(need):null,m=r&&r.pr?combo(need):null;if(m&&!(m.pr<r.pr*0.97))m=null;var h='<div class="dt-calc-need"><span>Potřebujete přibližně</span><strong>'+fmt(Math.ceil(need*10-1e-9)/10)+' kg</strong></div>';
     if(r){h+='<div class="dt-calc-rec"><span>'+(m?'Jedním druhem balení':'Doporučená balení')+'</span><ul><li><b>'+r.n+'×</b> '+fmt(r.p)+' kg</li></ul><span class="dt-calc-tot">celkem '+fmt(r.kg)+' kg'+(r.pr?' · '+(vary?'od ':'')+cz(r.pr):'')+'</span></div>';
       if(r.pr){packs.some(function(p,k){if(p<=r.kg+1e-9||PR[k]>r.pr*1.1)return false;var d=PR[k]-r.pr;h+='<p class="dt-calc-tip">'+(d<=0?'Výhodnější je 1× '+fmt(p)+' kg za '+cz(PR[k])+'.':'Za +'+cz(d)+' máte 1× '+fmt(p)+' kg – o '+fmt(p-r.kg)+' kg víc.')+' <button type="button" class="dt-calc-alt" data-kg="'+p+'">Vybrat '+fmt(p)+' kg</button></p>';return true;});
-        if(m)h+='<p class="dt-calc-tip dt-calc-cheap"><b>Nejlevněji:</b> '+m.b+'× '+fmt(packs[m.j])+' kg + '+m.a+'× '+fmt(packs[m.i])+' kg = '+fmt(m.kg)+' kg za '+cz(m.pr)+' (ušetříte '+cz(r.pr-m.pr)+'). Do košíku přidejte obě balení postupně.</p>';}
+        if(m){var f0=m.parts[0];h+='<p class="dt-calc-tip dt-calc-cheap"><b>Nejlevněji:</b> '+m.parts.map(function(q){return q.n+'×\u00a0'+fmt(packs[q.i])+'\u00a0kg';}).join(' +\u00a0')+' =\u00a0'+fmt(m.kg)+'\u00a0kg za\u00a0'+cz(m.pr)+' (ušetříte '+cz(r.pr-m.pr)+').'+(m.parts.length>1?' Do košíku přidejte balení postupně.':'')+' <button type="button" class="dt-calc-alt dt-calc-m" data-kg="'+packs[f0.i]+'" data-n="'+f0.n+'">Vybrat '+f0.n+'× '+fmt(packs[f0.i])+' kg</button></p>';}}
       h+='<button type="button" class="dt-calc-pick">Vybrat '+r.n+'× '+fmt(r.p)+' kg</button>';}
     out.innerHTML=h;
-    var alt=out.querySelector('.dt-calc-alt'),pick=out.querySelector('.dt-calc-pick');
-    if(alt)alt.addEventListener('click',function(){choose(+alt.dataset.kg,1);});if(pick)pick.addEventListener('click',function(){choose(r.p,r.n);});}
+    var pick=out.querySelector('.dt-calc-pick');
+    out.querySelectorAll('.dt-calc-alt').forEach(function(b){b.addEventListener('click',function(){choose(+b.dataset.kg,+(b.dataset.n||1));});});if(pick)pick.addEventListener('click',function(){choose(r.p,r.n);});}
+  /* Enter v poli plochy nesmí odeslat formulář produktu (vložil by zboží do košíku) */
+  aI.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();calc();}});
   aI.addEventListener('input',calc);lI.addEventListener('change',calc);calc();
   document.addEventListener('change',function(e){if(e.target.closest('#product-detail-form .variant-list'))setTimeout(function(){prices();calc();},60);});
   var anchor=document.querySelector('.dt-packs');if(anchor)after(anchor,c);
@@ -1192,7 +1198,7 @@ var noOrphans;
 (function(){
   var SKIP='script,style,textarea,input,code,pre,noscript,svg,option,[contenteditable]';
   var PREP=/(^|[\s („"])([aiouvkszAIOUVKSZ]|na|Na|do|Do|od|Od|po|Po|za|Za|ve|Ve|ke|Ke|ze|Ze|se|Se) +(?=\S)/g;
-  var UNIT=/(\d)\s(m²|m2|Kč|kg|g|l|ml|%|°C|mm|µm|odstín(?:ů|y|u)?|vrstv(?:y|a|ách)?|let|dnů|dny|dní|dnech|ks|pracovních|kalendářních|měsíců|týdnů|hodin|minut)(?=[\s.,;:)!?]|$)/g;
+  var UNIT=/(\d)\s(m²|m2|Kč|kg|g|l|ml|%|°C|mm|µm|odstín(?:ů|y|u)?|vrstv(?:y|a|u|ami|ách)?|g\/m²|h|let|dnů|dny|dní|dnech|ks|pracovních|kalendářních|měsíců|týdnů|hodin|minut)(?=[\s.,;:)!?]|$)/g;
   var SEL='#content p,#content li,#content td,#content figcaption,#content summary,#content small,#content h1,#content h2,#content h3,#content strong,.dt-hp p,.dt-hp h2,.dt-hp h3,.dt-tipc,.dt-tip p,.dt-cinfo,.dt-pref-t,.dt-pref-p,.dt-cat-s,.dt-post p,.dt-post h3,.dt-acc-new li,.dt-kp p,#footer p,.dt-clpsec p,.dt-cmp-note,.p-short-description p';
   var SENT=/([.!?]) ([A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][a-záčďéěíňóřšťúůýž]{0,10}[,;:]?|[A-Z]{1,3}\d[\dA-Z+]*) /g;
   noOrphans=function(root){textNodes(root,SKIP).forEach(function(n){var v=n.nodeValue;if(!/[ ]|\d\s/.test(v))return;
@@ -1560,7 +1566,7 @@ boot(function(){textNodes(document.getElementById('content')||document.body,'a,s
   function run(){var nw=document.getElementById('newsWrapper');var host=nw?(nw.closest('.content-inner')||nw.parentNode):document.querySelector('#content .content-inner');if(!host)return;
     host.appendChild(faqSection('dt-porfaq',Q.map(function(q,i){return '<details'+(i===0?' open':'')+'><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+' <a class="dt-porfaq-a" href="'+q[2]+'">'+esc(q[3])+' →</a></p></details>';}).join('')));
     /* zmínka o biocidech (Detastop, Karbolineum extra) = reklama na biocid: povinná věta podle čl. 72 nařízení (EU) 528/2012 */
-    var bp=el('p','dt-biocid','Biocidní přípravky používejte bezpečně. Před použitím si vždy přečtěte údaje na obalu a připojené informace o přípravku.');var fs=host.querySelector('.dt-porfaq');if(fs)fs.appendChild(bp);
+    var bp=el('p','dt-biocid','Používejte biocidní přípravky bezpečně. Před použitím si vždy přečtěte označení a informace o přípravku.');var fs=host.querySelector('.dt-porfaq');if(fs)fs.appendChild(bp);
     faqLd(Q);}
   ready(run);
 })();

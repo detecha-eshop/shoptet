@@ -329,7 +329,7 @@
   {
     "title": "Prodejna MOTOZEM Plzeň",
     "place": "Plzeň",
-    "text": "Foto od realizace až po finální otevření.\n\nEpoxyban světle šedý RAL 7035. Strojně hlazený beton. Penetrovali.",
+    "text": "Foto od realizace až po finální otevření.\n\nEpoxyban světle šedý RAL 7035. Strojně hlazený beton, před nátěrem penetrovaný.",
     "products": [
       "epoxyban"
     ],
@@ -360,10 +360,6 @@
       },
       {
         "url": "https://www.detecha.cz/wp-content/uploads/IMG-20220930-WA0010.jpg",
-        "role": "foto"
-      },
-      {
-        "url": "https://www.detecha.cz/wp-content/uploads/IMG-20220930-WA0012.jpg",
         "role": "foto"
       }
     ],
@@ -554,7 +550,7 @@
   {
     "title": "Rodný dům Sigmunda Freuda v Příboru",
     "place": "Příbor",
-    "text": "Pravidelná obnova nátěru po 6 letech. Již po třetí za sebou použito Karbolineum extra, odstín palisandr.",
+    "text": "Pravidelná obnova nátěru po 6 letech. Již potřetí za sebou použito Karbolineum extra, odstín palisandr.",
     "products": [
       "karbolineum-extra"
     ],
@@ -1181,7 +1177,7 @@
   {
     "title": "Rekonstrukce koupaliště – Lomnice nad Popelkou",
     "place": "Lomnice nad Popelkou",
-    "text": "Použita nátěrová hmota IZOBAN odstín MODRÝ. Aplikace: duben – květen 2019",
+    "text": "Použita nátěrová hmota IZOBAN odstín MODRÝ. Aplikace: duben–květen 2019",
     "products": [
       "izoban"
     ],

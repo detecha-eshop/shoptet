@@ -2629,3 +2629,11 @@ ul.dt-mega-all .dt-mega-tn{white-space:normal;text-wrap:balance}
 .dt-calc-out>.dt-calc-tip{grid-column:1/-1}
 .dt-porfaq .dt-biocid{margin:16px 0 0;font-size:14px;color:var(--dt-muted)}
 @media (max-width:767px){.dt-porfaq .dt-biocid{font-size:15px}}
+/* v166: vyhledávání – karty lícují s okrajem jako v kategoriích, seznam kategorií bez puntíků */
+html.dt-search #products.products-block>.product{padding:0!important}
+html.dt-search .search-results-group-list ul,html.dt-search ul.search-results-group-list,html.dt-search .search-results-group-list>ul{list-style:none!important;padding-left:0!important}
+html.dt-search .search-results-group-list li{list-style:none!important}
+/* v166: mobilní vyhledávání – formulář roste s paddingem, pole se nevylévá z panelu */
+@media (max-width:767px){html.dt-mh.dt-sopen form.dt-msearch{height:auto!important}}
+/* v166: galerie reference lícuje s nadpisem a textem */
+.dt-refm-g{justify-content:flex-start!important}
