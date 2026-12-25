@@ -2637,3 +2637,26 @@ html.dt-search .search-results-group-list li{list-style:none!important}
 @media (max-width:767px){html.dt-mh.dt-sopen form.dt-msearch{height:auto!important}}
 /* v166: galerie reference lícuje s nadpisem a textem */
 .dt-refm-g{justify-content:flex-start!important}
+
+/* kontrola 25. 12.: karta bez odstínů má neviditelný řádek odstínů, štítky a povrch sedí se sousedními kartami */
+.dt-cshades-empty{visibility:hidden}
+/* kontrola 25. 12.: prázdný košík – seznam kategorií bez puntíků s dostatečně velkými odkazy, „Potřebujete pomoc?“ stejně jako sousední nadpisy */
+.cart-empty .empty-cart-boxes ul{list-style:none!important;padding:0!important;margin:0!important}
+.cart-empty .empty-cart-boxes ul li{list-style:none!important;margin:0!important;padding:0!important}
+.cart-empty .empty-cart-boxes ul li a{display:inline-flex;align-items:center;min-height:40px}
+.cart-empty .cart-content>h2.h4{font-size:20px!important;line-height:22px!important;margin-top:20px!important}
+/* kontrola 25. 12.: tip v kalkulačce má tlačítko na vlastním řádku, nevkládá se do věty */
+.dt-calc-tip .dt-calc-alt{display:flex;align-items:center;margin:8px 0 0!important}
+/* kontrola 25. 12.: obrysová tlačítka na titulce zezelenají při najetí stejně jako ostatní */
+.dt-hp-head .dt-more:hover,.dt-sec-head .dt-more:hover,.dt-sec-head .dt-ghost:hover{border-color:var(--dt-green)!important;color:var(--dt-green)!important}
+/* kontrola 25. 12.: patička – clearfix z Bootstrapu ve flexu nepřidává mezeru, odkaz na cookies po zalomení lícuje vlevo */
+.footer-bottom .container::before,.footer-bottom .container::after{content:none!important;display:none!important}
+@media (max-width:767px){
+  .footer-bottom .copyright a.cookies-settings{margin-left:0!important}
+  /* „Hodí se k tomu“: karta souvisejícího produktu s nízkým obrázkem místo čtverce přes celou šířku */
+  .dt-relband .products-block .p a.image{aspect-ratio:auto!important;height:180px!important;display:flex!important;align-items:center;justify-content:center}
+  .dt-relband .products-block .p a.image>img:not(.dt-img2){position:static!important;inset:auto!important;transform:none!important;width:auto!important;height:auto!important;max-height:150px!important;max-width:76%!important}
+  .dt-relband{padding:40px 0!important;margin-top:40px!important}
+  .dt-clpsec{margin-top:40px!important}
+}
+@media (min-width:768px){.footer-bottom .container{padding-left:20px!important;padding-right:20px!important}}

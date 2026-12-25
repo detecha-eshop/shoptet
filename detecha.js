@@ -280,7 +280,7 @@ ready(function(){
   function run(){
     var tb=document.querySelector('.top-navigation-bar .container');
     if(tb&&!tb.querySelector('.dt-ship'))tb.insertAdjacentHTML('beforeend',SHIP);
-    var inp=document.querySelector('#header .search-input');if(inp)inp.placeholder='Hledat barvu nebo povrch';
+    var inp=document.querySelector('#header .search-input');if(inp)inp.placeholder='Hledejte produkt nebo povrch';
     var btn=document.querySelector('#header .search-button');if(btn&&!btn.querySelector('svg')){btn.innerHTML=SVG_SEARCH+'<span class="sr-only">Hledat</span>';}
     var nb=document.querySelector('.navigation-buttons');
     if(nb&&!nb.querySelector('.dt-user')){var u=el('a','dt-user');u.href='/login/';u.setAttribute('aria-label','Přihlásit');u.innerHTML=SVG_USER;var cart=nb.querySelector('.cart-count');nb.insertBefore(u,cart||null);}
@@ -738,7 +738,7 @@ ready(function(){document.querySelectorAll('#footer a[href^="http"]').forEach(fu
   var FAQ=[
     ['Jak rychle zboží odešlete?','Objednávky odesíláme do 3 pracovních dnů. Při nákupu od 2 500 Kč máte dopravu zdarma. Možnosti dopravy a ceny najdete na stránce <a href="/doprava-a-platba/">Doprava a platba</a>.'],
     ['Kolik barvy potřebuji?','Na stránce každé barvy je kalkulačka spotřeby. Zadáte plochu a počet vrstev a ukáže vám, jaké balení koupit. Na savém nebo starém podkladu počítejte s větší spotřebou.'],
-    ['Jakou barvu zvolit na můj povrch?','Napište nám, co natíráte. Fotku povrchu můžete poslat na eshop@detecha.cz. Poradíme vám konkrétní nátěr i postup. Návody krok za krokem najdete také v <a href="/poradna/">Poradně</a>.'],
+    ['Jakou barvu zvolit na můj povrch?','Napište nám, co natíráte. Fotku povrchu můžete poslat na eshop@detecha.cz. Poradíme vám konkrétní nátěr i postup. Návody krok za krokem najdete také v&nbsp;<a href="/poradna/">Poradně</a>.'],
     ['Kde najdu technický a bezpečnostní list?','U každého produktu v záložce <strong>Ke stažení</strong>. Najdete tam technický list, bezpečnostní list a další dokumenty ke stažení v PDF.'],
     ['Jak můžu vrátit zboží?','Zboží můžete vrátit do 14 dnů od převzetí bez udání důvodu. Postup a formulář najdete na stránce <a href="/odstoupeni-od-smlouvy/">Odstoupení od smlouvy</a>.']
   ];
@@ -826,7 +826,7 @@ var SHADES,CLEAR='repeating-conic-gradient(#DCDCD4 0 25%,#fff 0 50%) 0 0/8px 8px
   function run(){
     document.querySelectorAll('.product .p a.name').forEach(function(a){
       var box=a.parentNode;if(!box||box.querySelector('.dt-cshades'))return;
-      var s=slugOf(a.getAttribute('href')),L=SHADES[s];if(!L)return;var mob=window.innerWidth<768,st=mob?27:30,cw=box.clientWidth,cs=getComputedStyle(box);cw-=(parseFloat(cs.paddingLeft)||0)+(parseFloat(cs.paddingRight)||0);var max=cw>80?Math.max(3,Math.floor((cw+(mob?5:6))/st)):(mob?6:9),h='';
+      var s=slugOf(a.getAttribute('href')),L=SHADES[s];if(!L){/* karta bez odstínů drží řádky ve stejné výšce jako sousední karty */var e=el('div','dt-cshades dt-cshades-empty');e.setAttribute('aria-hidden','true');e.innerHTML='<span class="dt-cshade"></span>';var i0=box.querySelector('.dt-cinfo');(i0||a).insertAdjacentElement('afterend',e);return;}var mob=window.innerWidth<768,st=mob?27:30,cw=box.clientWidth,cs=getComputedStyle(box);cw-=(parseFloat(cs.paddingLeft)||0)+(parseFloat(cs.paddingRight)||0);var max=cw>80?Math.max(3,Math.floor((cw+(mob?5:6))/st)):(mob?6:9),h='';
       L.slice(0,L.length>max?max-1:max).forEach(function(x){var img=s==='karbolineum-extra'?'url('+IMG+'odstiny/detecha-'+s+'-'+slugify(x[0])+'.webp) center/cover,':'';var bg=(!img&&/bezbarv|transparent/.test(x[0]))?CLEAR:img+x[1];h+='<span class="dt-cshade" title="'+x[0]+'" style="background:'+bg+'"></span>';});
       if(L.length>max)h+='<span class="dt-cshade-more">+'+(L.length-max+1)+'</span>';
       var d=el('div','dt-cshades');d.setAttribute('aria-label','Odstíny: '+L.map(function(x){return x[0];}).join(', '));d.innerHTML=h;d.setAttribute('data-n',L.length);
@@ -1556,7 +1556,7 @@ boot(function(){textNodes(document.getElementById('content')||document.body,'a,s
    ['Můžu natřít dřevo přes starý nátěr nebo lazuru?','Ano, pokud se původní nátěr neloupe – potíže dělají hlavně laky a silnovrstvé lazury, které tvoří odlupující se film. Přes tenkovrstvou lazuru stačí odstranit prach, nečistoty, mech a lišejníky a povrch lehce přebrousit. Počítejte se 2 vrstvami.','/detecha-karbolineum-extra/','Karbolineum extra'],
    ['Kolik vrstev dát na nové dřevo?','Na nové, neošetřené dřevo dejte 2 vrstvy. Vlhkost dřeva by neměla přesáhnout 15 % – čerstvé trámy proto nechte nejdřív co nejdéle vyschnout.','/detecha-karbolineum-extra/','Karbolineum extra'],
    ['Za jakého počasí natírat dřevo?','Pevný teplotní limit není – barva musí mít dobrý rozliv a dřevo nemá být rozpálené ani vlhké. Nenatírejte před deštěm ani ve velkém chladu. Září a začátek podzimu bývají ideální.','/detecha-karbolineum-extra/','Karbolineum extra'],
-   ['Čím natřít podlahu v garáži nebo dílně?','Doporučujeme Epoxyban. Je odolnější vůči posypovým solím, otěru i běžným rozpouštědlům, jako je benzín, nafta nebo brzdová kapalina.','/detecha-epoxyban/','Epoxyban'],
+   ['Čím natřít podlahu v garáži nebo dílně?','Na běžnou garáž stačí vodou ředitelný Ekoban forte plus. Kde se pojíždí s posypovou solí, na dílnu a při kontaktu s benzínem, naftou nebo brzdovou kapalinou zvolte odolnější Epoxyban.','/detecha-epoxyban/','Epoxyban'],
    ['Kolik barvy budu potřebovat na podlahu?','Orientačně: na garáž o ploše necelých 22 m² cca 7–10 kg Izobanu (penetrace a 2 vrstvy), na podlahu o ploše 31 m² zhruba 12 kg Epoxybanu. Hodně záleží na savosti podkladu. Přesněji spočítáte v kalkulačce u každé barvy.','/natery-na-beton-a-podlahy/','Nátěry na beton a podlahy'],
    ['Jak dlouho po dešti můžu natírat beton?','Maximální vlhkost podkladu je cca 15 %. Bez vlhkoměru počkejte na slunečné počasí a natírejte alespoň 3 dny po dešti. Po natření by mělo minimálně 24 hodin nepršet.','/detecha-izoban/','Izoban'],
    ['Jak natřít pozinkovanou plechovou střechu?','Plech bez rzi můžete natírat přímo – nejdřív ho očistěte a odmastěte vodou se saponátem a opláchněte čistou vodou. Doporučujeme 2 neředěné vrstvy, ideální teplota je cca 20 °C.','/detecha-superfest/','Superfest'],
