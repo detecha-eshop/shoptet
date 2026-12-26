@@ -1688,6 +1688,8 @@ input[aria-invalid=true]{border-color:#B3261E!important}
 .products-block .p .availability.dt-av-dlv,.products-page .p .availability.dt-av-dlv{text-align:left!important;justify-content:flex-start!important;width:100%;margin-left:0!important}
 @media (max-width:767px){
   .products-block .p .dt-flags-m,.products-page .p .dt-flags-m,.products-block .p .image .flags .flag:nth-child(n+2),.products-page .p .image .flags .flag:nth-child(n+2){display:none!important}
+  .products-block .p .image .flags .flag-custom2:not(:only-child),.products-page .p .image .flags .flag-custom2:not(:only-child){display:none!important}
+  .products-block .p .image .flags .flag-custom2:first-child+.flag,.products-page .p .image .flags .flag-custom2:first-child+.flag{display:inline-flex!important}
   .products-block .p a.image,.products-page .p a.image{position:relative!important;display:block!important;aspect-ratio:1/1;height:auto!important}
   .products-block .p a.image>img:not(.dt-img2),.products-page .p a.image>img:not(.dt-img2){position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain;transform:scale(1.12);transform-origin:50% 55%}
   .products-block .p .image .flags,.products-page .p .image .flags{display:flex!important;position:absolute!important;left:8px!important;top:8px!important;right:auto!important;z-index:2;flex-wrap:wrap;gap:4px;max-width:calc(100% - 16px)}
@@ -2660,3 +2662,7 @@ html.dt-search .search-results-group-list li{list-style:none!important}
   .dt-clpsec{margin-top:40px!important}
 }
 @media (min-width:768px){.footer-bottom .container{padding-left:20px!important;padding-right:20px!important}}
+
+/* v168: CLP – mezera mezi H a P větami na mobilu; Hodí se k tomu bez rezervy pod popisem */
+@media (max-width:991px){.dt-clpsec .dt-clp .dt-clp-cc{margin-top:12px!important}}
+@media (max-width:767px){.dt-relband .products-block>.product:only-child .product-appendix,.dt-relband .products-block>.product:only-child .dt-cinfo{min-height:0!important}}
