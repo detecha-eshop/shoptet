@@ -175,7 +175,7 @@ function calculator(){
   function prices(){vary=false;PR=packs.map(function(kg){var b=packBtns().filter(function(x){return kgOf(x)===kg;})[0],ps=b&&b.dataset.v?packPrices(b.dataset.v).filter(Boolean):[];if(!ps.length)return 0;var mn=Math.min.apply(null,ps);if(mn<Math.max.apply(null,ps))vary=true;return mn;});havePR=PR.length&&PR.every(Boolean);}
   prices();
   c.innerHTML='<details class="dt-calc-box"><summary><span class="dt-calc-h">Kolik barvy potřebuji?</span><span class="dt-calc-t"><span class="dt-o">Spočítat</span><span class="dt-c">Zavřít</span></span></summary><div class="dt-calc-in">'+
-    '<label>Plocha (m²)<input type="number" min="1" step="1" value="20" class="dt-calc-a"></label>'+
+    '<label>Plocha (m²)<input type="number" inputmode="decimal" min="1" step="1" value="20" class="dt-calc-a"></label>'+
     '<label>Počet vrstev<select class="dt-calc-l"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>'+
     '<div class="dt-calc-out"></div><p class="dt-calc-note">Vydatnost '+String(cov).replace('.',',')+' m² z 1 kg na jednu vrstvu. Skutečná spotřeba závisí na savosti podkladu.</p></div></details>';
   var aI=c.querySelector('.dt-calc-a'),lI=c.querySelector('.dt-calc-l'),out=c.querySelector('.dt-calc-out');lI.value=String(parseInt(c.dataset.layers||'2',10));
@@ -458,7 +458,7 @@ var loadProducts;
 (function(){
   if(!CATEGORY)return;
   var B=document.body;
-  function total(){if(document.documentElement.getAttribute('data-dtbarva'))return document.querySelectorAll('#products .product:not(.dt-chide)').length;var s=document.querySelectorAll('.category-header-pagination strong');if(s.length)return parseInt(txt(s[s.length-1]).replace(/\D/g,''),10)||0;var c=document.querySelector('.filter-total-count strong');return c?parseInt(txt(c),10)||0:document.querySelectorAll('#products .product').length;}
+  function total(){if(document.documentElement.getAttribute('data-dtbarva'))return document.querySelectorAll('#products .product:not(.dt-chide)').length;var s=document.querySelectorAll('.category-header-pagination strong');if(s.length){var k=parseInt(txt(s[s.length-1]).replace(/\D/g,''),10);if(k)return k;}var c=document.querySelector('.filter-total-count strong');return (c&&parseInt(txt(c),10))||document.querySelectorAll('#products .product').length;}
   function active(){var f=document.getElementById('filters');if(!f)return 0;var n=f.querySelectorAll('input[type=checkbox]:checked').length;var cb=document.documentElement.getAttribute('data-dtbarva');if(cb)n+=cb.split(',').length;if(/[?&](priceMin|priceMax|pv\d|dd|stock)/.test(location.search))n=Math.max(n,1);return n;}
   function head(){
     var cw=document.getElementById('content-wrapper');if(!cw)return;
@@ -1198,7 +1198,7 @@ var noOrphans;
 (function(){
   var SKIP='script,style,textarea,input,code,pre,noscript,svg,option,[contenteditable]';
   var PREP=/(^|[\s („"])([aiouvkszAIOUVKSZ]|na|Na|do|Do|od|Od|po|Po|za|Za|ve|Ve|ke|Ke|ze|Ze|se|Se) +(?=\S)/g;
-  var UNIT=/(\d)\s(m²|m2|Kč|kg|g|l|ml|%|°C|mm|µm|odstín(?:ů|y|u)?|vrstv(?:y|a|u|ami|ách)?|g\/m²|h|let|dnů|dny|dní|dnech|ks|pracovních|kalendářních|měsíců|týdnů|hodin|minut)(?=[\s.,;:)!?]|$)/g;
+  var UNIT=/(\d)\s(m²|m2|Kč|kg|g|l|ml|%|°C|mm|µm|odstín(?:ů|y|u)?|vrstv(?:y|a|u|ami|ách)?|g\/m²|h|let|dnů|dny|dní|dnech|ks|pracovních|kalendářních|měsíců|týdnů|hodin|minut)(?=[\s.,;:)!?/]|$)/g;
   var SEL='#content p,#content li,#content td,#content figcaption,#content summary,#content small,#content h1,#content h2,#content h3,#content strong,.dt-hp p,.dt-hp h2,.dt-hp h3,.dt-tipc,.dt-tip p,.dt-cinfo,.dt-pref-t,.dt-pref-p,.dt-cat-s,.dt-post p,.dt-post h3,.dt-acc-new li,.dt-kp p,#footer p,.dt-clpsec p,.dt-cmp-note,.p-short-description p';
   var SENT=/([.!?]) ([A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][a-záčďéěíňóřšťúůýž]{0,10}[,;:]?|[A-Z]{1,3}\d[\dA-Z+]*) /g;
   noOrphans=function(root){textNodes(root,SKIP).forEach(function(n){var v=n.nodeValue;if(!/[ ]|\d\s/.test(v))return;
@@ -1356,7 +1356,7 @@ var noOrphans;
 })();
 
 /* kategorie s nejvýš 3 produkty: bez filtrů */
-if(CATEGORY)boot(function(){var n=document.querySelectorAll('.products-page .product, #products .product').length;if(n&&n<=3)document.body.classList.add('dt-fewp');},[800]);
+if(CATEGORY)boot(function(){var n=document.querySelectorAll('.products-page .product, #products .product').length;if(n&&n<=3&&!/[?&](priceMin|priceMax|pv\d|dd|stock)/.test(location.search)&&!document.querySelector('#filters input:checked'))document.body.classList.add('dt-fewp');},[800]);
 
 /* detail: realizace zákazníků, tipy specialistů a časté dotazy z data/pdp.json a data/faq.json */
 (function(){
@@ -1422,6 +1422,8 @@ if(CATEGORY)boot(function(){var n=document.querySelectorAll('.products-page .pro
     [/Vsyp je možné použít do epoxidových, syntetických polyuretanových/g,'Přísadu lze použít do epoxidových, syntetických, polyuretanových'],
     [/Kam auto zanáší vodu a sníh, je vhodnější Izoban/g,'Kam auto zanáší vodu, sníh a posypovou sůl, je vhodnější Epoxyban'],
     [/předáme Detechu\b/g,'předáme výrobci Detecha'],[/(\d{1,2})\.(\d{1,2})\.(\d{4})/g,'$1. $2. $3']];
+  /* typografie (noOrphans) mezitím vloží pevné mezery: mezera ve vzoru platí pro jakoukoli */
+  FIX=FIX.map(function(f){return [new RegExp(f[0].source.replace(/ /g,'[\\s\\u00a0\\u2060]+'),f[0].flags),f[1]];});
   function run(){textNodes(document.getElementById('content')||document.body).forEach(function(n){var v=n.nodeValue,o=v;FIX.forEach(function(f){v=v.replace(f[0],f[1]);});if(v!==o)n.nodeValue=v;});
     document.querySelectorAll('form .sr-only').forEach(function(s){s.setAttribute('aria-hidden','true');});}
   boot(run,[2500,5000],true);
@@ -1579,7 +1581,7 @@ boot(function(){textNodes(document.getElementById('content')||document.body,'a,s
     'fest-primer':[['superkov-satin','Vrchní barvu naneste 2–24 hodin po základu.'],['superkov','Vrchní barvu naneste 2–24 hodin po základu.']],
     'tlumex-plast':[['fest-primer','Na zkorodovaný povrch dejte jako základ Fest primer.']],
     'tlumex-plast-plus':[['fest-primer','Na zkorodovaný povrch dejte jako základ Fest primer.']],
-    'karbolineum-extra':[['detastop-koncentrat','Mech a lišejníky před natíráním odstraňte Detastopem koncentrátem.']],
+    'karbolineum-extra':[['detastop-koncentrat','Mech a lišejníky před natíráním odstraňte přípravkem Detastop koncentrát.']],
     'epoxyban':[['protiskluzova-prisada','Přidejte do poslední vrstvy a podlaha bude méně klouzat.']],
     'izoban':[['protiskluzova-prisada','Přidejte do poslední vrstvy a podlaha bude méně klouzat.']],
     'protiskluzova-prisada':[['epoxyban','Přísada se přidává do poslední vrstvy Epoxybanu nebo Izobanu.']],

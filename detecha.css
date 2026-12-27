@@ -2666,3 +2666,11 @@ html.dt-search .search-results-group-list li{list-style:none!important}
 /* v168: CLP – mezera mezi H a P větami na mobilu; Hodí se k tomu bez rezervy pod popisem */
 @media (max-width:991px){.dt-clpsec .dt-clp .dt-clp-cc{margin-top:12px!important}}
 @media (max-width:767px){.dt-relband .products-block>.product:only-child .product-appendix,.dt-relband .products-block>.product:only-child .dt-cinfo{min-height:0!important}}
+
+/* v169: odkazy v textu při najetí zůstanou zelené (ne šedé Shoptetu); přechod slideru referencí nezakrývá poslední celou kartu; Hodí se k tomu bez prázdného řádku odstínů; patička na mobilu přes celou šířku */
+#content p a:hover,#content li a:hover,#content td a:hover,.dt-cmp-note a:hover,.consents a:hover,.dt-ask-photo a:hover{color:#00561F!important;text-decoration:underline!important;text-decoration-thickness:2px!important}
+@media (min-width:768px){.dt-prefs-wrap::after{width:24px}}
+@media (max-width:767px){
+  .dt-relband .products-block>.product:only-child .dt-cshades-empty{display:none!important}
+  .dt-foot2 .dt-f-brand p{max-width:none;text-wrap:pretty}
+}
