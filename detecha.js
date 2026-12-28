@@ -450,6 +450,7 @@ var loadProducts;
     document.addEventListener('click',function(e){if(panel&&panel.classList.contains('is-open')&&!panel.contains(e.target)&&!trig.some(function(t){return t.a.contains(e.target);}))close();});
     /* produkty pro megamenu stahovat až při najetí myší na hlavičku, ne při každém načtení stránky */
     if(trig.length&&hov&&hb){var hd=document.querySelector('#header')||hb;hd.addEventListener('mouseenter',function(){if(window.innerWidth>=1100)load();},{once:true});document.addEventListener('mousemove',function mm(){document.removeEventListener('mousemove',mm);if(window.innerWidth>=1100)load();},{passive:true});}
+    if(trig.length&&hb){var idle=window.requestIdleCallback?function(f){requestIdleCallback(f,{timeout:4000});}:function(f){setTimeout(f,2500);};idle(function(){if(window.innerWidth>=1100)load();});}
   }
   ready(run);
 })();
@@ -497,7 +498,7 @@ var loadProducts;
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&B.classList.contains('dt-fopen'))fopen(false);});
   }
   function fopen(v){drawer();B.classList.toggle('dt-fopen',v);var b=document.querySelector('.dt-fbtn');if(b)b.setAttribute('aria-expanded',v?'true':'false');upd();if(v){var x=dh.querySelector('.dt-fx');if(x)x.focus();}}
-  function upd(){if(!df)return;var n=total();df.querySelector('.dt-fshow').textContent='Zobrazit '+n+' '+plural(n);df.querySelector('.dt-fclear').style.display=active()?'':'none';}
+  function upd(){if(!df)return;var n=total();df.querySelector('.dt-fshow').textContent='Zobrazit '+n+' '+plural(n);df.querySelector('.dt-fclear').style.display=active()?'':'none';df.classList.toggle('dt-fnoclr',!active());}
   function fhead(){var f=document.getElementById('filters');if(!f)return;var w=f.parentNode;
     var h=w.querySelector('.dt-fh');if(!h){h=el('div','dt-fh');h.innerHTML='<h2>Filtrovat</h2><a class="dt-fclear" href="'+location.pathname+'">Zrušit vše</a>';w.insertBefore(h,f);}
     h.querySelector('.dt-fclear').hidden=!active();}
@@ -839,7 +840,10 @@ var SHADES,CLEAR='repeating-conic-gradient(#DCDCD4 0 25%,#fff 0 50%) 0 0/8px 8px
     more=el('span','dt-cshade-more');d.appendChild(more);
     var shown=dots.length;if(shown===n){shown--;dots[shown].style.display='none';}
     while(shown>1){more.textContent='+'+(n-shown);if(d.scrollWidth<=d.clientWidth+1)break;shown--;dots[shown].style.display='none';}}
-  function fitAll(){document.querySelectorAll('.dt-cshades').forEach(fit);}
+  function fitAll(){document.querySelectorAll('.dt-cshades').forEach(fit);rows();}
+  /* prázdný řádek odstínů jen tam, kde má karta v řádku souseda s odstíny (jinak 40 px díra) */
+  function rows(){var R={};document.querySelectorAll('.products-page .product, .products-block .product').forEach(function(p){if(!p.offsetParent)return;var t=Math.round(p.getBoundingClientRect().top+scrollY);(R[t]=R[t]||[]).push(p);});
+    Object.keys(R).forEach(function(k){var r=R[k],has=r.some(function(p){return p.querySelector('.dt-cshades:not(.dt-cshades-empty)');});r.forEach(function(p){var e=p.querySelector('.dt-cshades-empty');if(e)e.style.display=has?'':'none';});});}
   function go(){run();fitAll();}
   ready(go);
   window.addEventListener('load',fitAll);window.addEventListener('resize',debounce(fitAll,150));
@@ -1411,7 +1415,8 @@ if(CATEGORY)boot(function(){var n=document.querySelectorAll('.products-page .pro
     if(anchor)anchor.parentNode.insertBefore(sec,anchor);else if(host)after(host,sec);else return;
     var all=r.querySelectorAll('details');if(all.length>8){[].slice.call(all,8).forEach(function(d){d.classList.add('dt-faq-hid');});var b=el('button');b.type='button';b.className='dt-faq-all';b.textContent='Zobrazit další dotazy ('+(all.length-8)+')';var hid=[].slice.call(all,8),open=false;b.addEventListener('click',function(){open=!open;hid.forEach(function(d){d.classList.toggle('dt-faq-hid',!open);});b.textContent=open?'Zobrazit méně':'Zobrazit další dotazy ('+hid.length+')';if(!open)sec.scrollIntoView({behavior:'smooth',block:'start'});});r.appendChild(b);}
     faqLd(list);}
-  function go(){Promise.all(['pdp','faq'].map(function(n){return fetch(BASE+'data/'+n+'.json').then(function(r){return r.json();});})).then(function(a){var p=a[0][slug];step(function(){refs(p.refs);});step(function(){faq(a[1][slug]);});step(function(){tips(p.tips);});});}
+  function get(n){var f=function(){return fetch(BASE+'data/'+n+'.json').then(function(r){if(!r.ok)throw r.status;return r.json();});};return f().catch(function(){return new Promise(function(r){setTimeout(r,1500);}).then(f);}).catch(function(){return {};});}
+  function go(){Promise.all([get('pdp'),get('faq')]).then(function(a){var p=a[0][slug]||{};step(function(){if(p.refs)refs(p.refs);});step(function(){faq(a[1][slug]);});step(function(){if(p.tips)tips(p.tips);});});}
   setTimeout(go,900);
 })();
 
@@ -1420,8 +1425,10 @@ if(CATEGORY)boot(function(){var n=document.querySelectorAll('.products-page .pro
   var FIX=[[/kotvící/g,'kotvicí'],[/tlumícími/g,'tlumicími'],[/\bchlór/g,'chlor'],
     [/Non-Slip efekt eliminuje hluk z pneumatik[^.]*\./g,'Zdrsněný povrch snižuje hluk pneumatik při parkování.'],
     [/Vsyp je možné použít do epoxidových, syntetických polyuretanových/g,'Přísadu lze použít do epoxidových, syntetických, polyuretanových'],
-    [/Kam auto zanáší vodu a sníh, je vhodnější Izoban/g,'Kam auto zanáší vodu, sníh a posypovou sůl, je vhodnější Epoxyban'],
-    [/předáme Detechu\b/g,'předáme výrobci Detecha'],[/(\d{1,2})\.(\d{1,2})\.(\d{4})/g,'$1. $2. $3']];
+    [/Kam auto zanáší vodu a sníh, je vhodnější Izoban\. Na extrémní zátěž epoxidový Epoxyban\./g,'Kam\u00A0auto zanáší vodu, sníh a\u00A0posypovou sůl, nebo na\u00A0extrémní zátěž zvolte epoxidový Epoxyban.'],
+    [/Kam auto zanáší vodu a sníh, je vhodnější Izoban/g,'Kam\u00A0auto zanáší vodu, sníh a\u00A0posypovou sůl, je vhodnější Epoxyban'],
+    [/předáme Detechu\b/g,'předáme výrobci Detecha'],
+    [/100 % voděodolný/g,'100% voděodolný'],[/Nejdřív štětcem okraje/g,'Nejdřív\u00A0štětcem okraje'],[/Odolnost vodě a olejům/g,'Odolnost vůči vodě a olejům'],[/Odolnost povětrnostním vlivům/g,'Odolnost vůči povětrnostním vlivům'],[/(\d{1,2})\.(\d{1,2})\.(\d{4})/g,'$1. $2. $3']];
   /* typografie (noOrphans) mezitím vloží pevné mezery: mezera ve vzoru platí pro jakoukoli */
   FIX=FIX.map(function(f){return [new RegExp(f[0].source.replace(/ /g,'[\\s\\u00a0\\u2060]+'),f[0].flags),f[1]];});
   function run(){textNodes(document.getElementById('content')||document.body).forEach(function(n){var v=n.nodeValue,o=v;FIX.forEach(function(f){v=v.replace(f[0],f[1]);});if(v!==o)n.nodeValue=v;});

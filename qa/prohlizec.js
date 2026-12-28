@@ -19,7 +19,7 @@ module.exports=Object.assign(async kontrola=>{
   await Promise.all(Object.entries(SIRKY).map(async([nazev,sirka])=>{
     const c=await b.newContext(sirka),fronta=CESTY.slice();
     await c.addCookies([{name:'dt_pass',value:'1',domain:new URL(WEB).hostname,path:'/'}]);
-    await c.route(u=>/cdn\.myshoptet\.com|myshoptet\.com\//.test(u.href)&&!/shoptet@[0-9a-f]{40}/.test(u.href),opakuj);
+    await c.route(u=>/cdn\.myshoptet\.com|myshoptet\.com\/|cdn\.jsdelivr\.net/.test(u.href),opakuj);
     await c.route(/twitter|facebook|google|ytimg|youtube|gopay|zasilkovna|unsplash/,r=>r.abort());
     if(KOD)await c.route(/shoptet@[0-9a-f]{40}\/detecha\.(css|js)/,r=>r.fulfill({path:path.join(KOD,path.basename(new URL(r.request().url()).pathname))}));
     await Promise.all([1,2,3].map(async()=>{const p=await c.newPage();let u;

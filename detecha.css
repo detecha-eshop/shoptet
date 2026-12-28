@@ -2674,3 +2674,13 @@ html.dt-search .search-results-group-list li{list-style:none!important}
   .dt-relband .products-block>.product:only-child .dt-cshades-empty{display:none!important}
   .dt-foot2 .dt-f-brand p{max-width:none;text-wrap:pretty}
 }
+/* noční kontrola 28. 12. */
+#content .dt-porfaq .dt-biocid{margin:16px 0 0}
+.dt-ci-d{font-style:normal}
+#p-detail-tabs .shp-tab-link:hover,#p-detail-tabs .shp-tab-link:hover *{text-decoration:none!important}
+@media (max-width:767px){
+  .products-page .p .dt-cinfo,.products-block .p .dt-cinfo{min-height:calc(2.7em + 6px)}
+  .dt-fopen .dt-fdh{padding-right:20px}
+  .dt-fdf.dt-fnoclr .dt-fshow{max-width:none;margin-left:0}
+  .dt-sec-head .dt-ghost{align-self:stretch!important;justify-content:center}
+}
