@@ -956,11 +956,15 @@ var SHADES,CLEAR='repeating-conic-gradient(#DCDCD4 0 25%,#fff 0 50%) 0 0/8px 8px
   var bar,blk,vis=false;
   function price(){if(form&&!form.classList.contains('is-ready')){var pk=form.querySelector('.dt-pack.is-on .dt-pack-p');if(pk&&txt(pk))return txt(pk).replace(/\s+/g,' ');}var c=[].slice.call(document.querySelectorAll('.p-final-price-wrapper .price-final-holder, .p-final-price-wrapper .price-final, .price-final-holder'));
     var v=c.filter(function(e){return !e.closest('.noDisplay,.no-display')&&!e.querySelector('.price-final-holder');})[0]||c[0];var t=txt(v);var m=t.match(/(od\s*)?\d[\d\s\u00a0]*Kč/i);return m?m[0].replace(/^od\s*/i,'od ').replace(/\s+/g,' '):t;}
+  /* hlavní cena v boxu ukazuje cenu vybraného balení stejně jako lišta (dokud není vybraný i odstín) */
+  function main(){var d=form&&form.querySelector('.p-final-price-wrapper .price-final-holder.default-variant');if(!d)return;if(d.dataset.dtOrig==null)d.dataset.dtOrig=d.innerHTML;
+    var pk=!form.classList.contains('is-ready')&&form.querySelector('.dt-pack.is-on .dt-pack-p'),t=pk&&txt(pk).replace(/\s+/g,'\u00A0');
+    if(t){if(d.dataset.dtPk!==t){d.dataset.dtPk=t;d.innerHTML='<span class="nowrap">'+t+'</span>';}}else if(d.dataset.dtPk){delete d.dataset.dtPk;d.innerHTML=d.dataset.dtOrig;}}
   function upd(){if(!bar||!form)return;var ready=form.classList.contains('is-ready');var steps=[].slice.call(form.querySelectorAll('.variant-list .dt-step'));
     var vals=steps.map(function(l){var v=l.querySelector('.dt-stepv');return txt(v).replace(/^·\s*/,'');}).filter(Boolean);
     var miss=steps.filter(function(l){return !l.classList.contains('is-done');}).map(function(l){return /odstín/i.test(txt(l))?'odstín':'balení';});
     var v=ready||!steps.length?vals.join(' · '):(miss.length===steps.length?'Vyberte '+miss.join(' a '):'Ještě vyberte '+miss.join(' a '));
-    bar.querySelector('.dt-sb-p').textContent=price();bar.querySelector('.dt-sb-v').textContent=v;bar.querySelector('.dt-sb-b').textContent=ready||!steps.length?'Do košíku':'Vybrat';}
+    bar.querySelector('.dt-sb-p').textContent=price();main();bar.querySelector('.dt-sb-v').textContent=v;bar.querySelector('.dt-sb-b').textContent=ready||!steps.length?'Do košíku':'Vybrat';}
   function show(v){if(!bar||v===vis)return;vis=v;bar.classList.toggle('is-on',v);bar.setAttribute('aria-hidden',v?'false':'true');document.documentElement.classList.toggle('dt-sb-on',v);if(v)upd();}
   function sticky(){if(bar||!form)return;blk=form.querySelector('.p-to-cart-block');var btn=form.querySelector('.add-to-cart-button');if(!blk||!btn)return;
     bar=el('div','dt-sbar');bar.setAttribute('aria-hidden','true');

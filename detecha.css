@@ -121,7 +121,7 @@ a,#navigation .menu-level-1>li>a:hover{color:var(--dt-green)}
 .dt-sec-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .dt-sec-head h2{margin:0}
 /* hero */
-.dt-hero{background:#F5F4EF;margin:0 calc(50% - 50vw);padding:0 calc(50vw - 50%)}
+.dt-hero{background:#F5F4EF;box-shadow:0 0 0 100vmax #F5F4EF;clip-path:inset(0 -100vmax)}
 .dt-hero-in{display:flex;align-items:center;gap:48px;padding:52px 0}
 .dt-hero-txt{flex:1 1 520px;display:flex;flex-direction:column;gap:20px;align-items:flex-start}
 .dt-hero h1{font-size:52px;line-height:1.08;font-weight:600;margin:0}
@@ -2656,8 +2656,8 @@ html.dt-search .search-results-group-list li{list-style:none!important}
 @media (max-width:767px){
   .footer-bottom .copyright a.cookies-settings{margin-left:0!important}
   /* „Hodí se k tomu“: karta souvisejícího produktu s nízkým obrázkem místo čtverce přes celou šířku */
-  .dt-relband .products-block .p a.image{aspect-ratio:auto!important;height:180px!important;display:flex!important;align-items:center;justify-content:center}
-  .dt-relband .products-block .p a.image>img:not(.dt-img2){position:static!important;inset:auto!important;transform:none!important;width:auto!important;height:auto!important;max-height:150px!important;max-width:76%!important}
+  .dt-relband .products-block .p a.image{aspect-ratio:auto!important;height:220px!important;display:flex!important;align-items:center;justify-content:center}
+  .dt-relband .products-block .p a.image>img:not(.dt-img2){position:static!important;inset:auto!important;transform:none!important;width:auto!important;height:auto!important;max-height:210px!important;max-width:76%!important}
   .dt-relband{padding:40px 0!important;margin-top:40px!important}
   .dt-clpsec{margin-top:40px!important}
 }
@@ -2684,3 +2684,26 @@ html.dt-search .search-results-group-list li{list-style:none!important}
   .dt-fdf.dt-fnoclr .dt-fshow{max-width:none;margin-left:0}
   .dt-sec-head .dt-ghost{align-self:stretch!important;justify-content:center}
 }
+/* přihlášení: bez drobečků jako registrace, přepínač Přihlášení/Registrace při přepnutí neposkočí */
+body:has(#content form.login-form) .breadcrumbs,body:has(#content form.login-form) .breadcrumbs-wrapper{display:none!important}
+/* detail: pevná šířka sloupce popisků (Použití, Spotřeba, Ředidlo, Nanášení) – po načtení písma se pravý sloupec neposune (CLS) */
+.dt-usetop{grid-template-columns:76px minmax(0,1fr)!important}
+.dt-usetop-l{white-space:nowrap}
+@media (max-width:767px){.dt-usetop{grid-template-columns:82px minmax(0,1fr)!important}}
+/* megamenu: panely kategorií stejně vysoké, spodní hrana při přejíždění necuká */
+@media (min-width:992px){.dt-mega:has(ul.dt-mega-cat){min-height:363px}}
+/* našeptávač hledání: produkty pod sebou (fotka, název s popisem, cena), ne úzké sloupce po 100 px */
+.searchWhisperer .searchWhisperer__products__list{display:flex!important;flex-direction:column!important;gap:4px!important;margin:0!important;padding:0!important}
+.searchWhisperer .searchWhisperer__products__listItem{flex:none!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important}
+.searchWhisperer a.searchWhisperer__product{display:grid!important;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:4px 14px;padding:8px!important;border-radius:12px;text-align:left!important;text-decoration:none!important}
+.searchWhisperer a.searchWhisperer__product:hover{background:#F5F4EF}
+.searchWhisperer .searchWhisperer__product__image{width:64px!important;height:64px!important;margin:0!important;display:flex;align-items:center;justify-content:center}
+.searchWhisperer .searchWhisperer__product__image img{max-width:64px!important;max-height:64px!important;width:auto!important;height:auto!important}
+.searchWhisperer .searchWhisperer__product__infoWrapper{min-width:0;text-align:left!important;margin:0!important}
+.searchWhisperer .searchWhisperer__product__name{font-weight:700;color:#1F2A1C;line-height:1.3}
+.searchWhisperer .searchWhisperer__product__name .product-appendix{display:block;font-weight:400;color:#5B6157;font-size:14px;line-height:1.35;margin-top:2px}
+.searchWhisperer .searchWhisperer__product__availability{font-size:14px;margin-top:2px}
+.searchWhisperer .searchWhisperer__product__price{white-space:nowrap;font-weight:700;color:#1F2A1C;margin:0!important;text-align:right}
+@media (max-width:767px){.searchWhisperer .searchWhisperer__product__name .product-appendix,.searchWhisperer .searchWhisperer__product__availability{font-size:15px}}
+/* srovnávací tabulka v kategorii: na užších displejích je širší než obrazovka – nápověda, že jde posunout */
+@media (max-width:859px){.dt-cmp-head::after{content:"Tabulku posuňte do strany →";display:block;margin-top:8px;font-size:15px;color:#5B6157}}
