@@ -171,8 +171,8 @@ function calculator(){
   function packBtns(){return [].slice.call(document.querySelectorAll('.dt-pack'));}
   function kgOf(b){return /kartu[šs]/i.test(b.textContent)?0:parseFloat(b.textContent.replace(',','.'));}
   var packs=packBtns().map(kgOf).filter(function(v,i,a){return v&&a.indexOf(v)===i;}).sort(function(a,b){return a-b;});
-  var PR,havePR,vary;
-  function prices(){vary=false;PR=packs.map(function(kg){var b=packBtns().filter(function(x){return kgOf(x)===kg;})[0],ps=b&&b.dataset.v?packPrices(b.dataset.v).filter(Boolean):[];if(!ps.length)return 0;var mn=Math.min.apply(null,ps);if(mn<Math.max.apply(null,ps))vary=true;return mn;});havePR=PR.length&&PR.every(Boolean);}
+  var PR,havePR,vary,VR=[];
+  function prices(){vary=false;VR=[];PR=packs.map(function(kg){var b=packBtns().filter(function(x){return kgOf(x)===kg;})[0],ps=b&&b.dataset.v?packPrices(b.dataset.v).filter(Boolean):[];if(!ps.length)return 0;var mn=Math.min.apply(null,ps);if(mn<Math.max.apply(null,ps)){vary=true;VR[packs.indexOf(kg)]=1;}return mn;});havePR=PR.length&&PR.every(Boolean);}
   prices();
   c.innerHTML='<details class="dt-calc-box"><summary><span class="dt-calc-h">Kolik barvy potřebuji?</span><span class="dt-calc-t"><span class="dt-o">Spočítat</span><span class="dt-c">Zavřít</span></span></summary><div class="dt-calc-in">'+
     '<label>Plocha (m²)<input type="number" inputmode="decimal" min="1" step="1" value="20" class="dt-calc-a"></label>'+
@@ -199,9 +199,9 @@ function calculator(){
   document.addEventListener('click',function(e){if(e.isTrusted&&e.target.closest&&e.target.closest('#product-detail-form .quantity .increase, #product-detail-form .quantity .decrease')){var f=document.getElementById('product-detail-form');if(f)delete f.dataset.dtQty;}});
   function calc(){var a=parseFloat(String(aI.value).replace(',','.'));if(!(a>0)){out.innerHTML=aI.value===''?'':'<p class="dt-calc-tip">Zadejte plochu větší než 0 m².</p>';return;}
     var need=a*lI.value/cov,r=packs.length?best(need):null,m=r&&r.pr?combo(need):null;if(m&&!(m.pr<r.pr*0.97))m=null;var h='<div class="dt-calc-need"><span>Potřebujete přibližně</span><strong>'+fmt(Math.ceil(need*10-1e-9)/10)+' kg</strong></div>';
-    if(r){h+='<div class="dt-calc-rec"><span>'+(m?'Jedním druhem balení':'Doporučená balení')+'</span><ul><li><b>'+r.n+'×</b> '+fmt(r.p)+' kg</li></ul><span class="dt-calc-tot">celkem '+fmt(r.kg)+' kg'+(r.pr?' · '+(vary?'od ':'')+cz(r.pr):'')+'</span></div>';
+    if(r){h+='<div class="dt-calc-rec"><span>'+(m?'Jedním druhem balení':'Doporučená balení')+'</span><ul><li><b>'+r.n+'×</b> '+fmt(r.p)+' kg</li></ul><span class="dt-calc-tot">celkem '+fmt(r.kg)+' kg'+(r.pr?' · '+(VR[packs.indexOf(r.p)]?'od ':'')+cz(r.pr):'')+'</span></div>';
       if(r.pr){packs.some(function(p,k){if(p<=r.kg+1e-9||PR[k]>r.pr*1.1)return false;var d=PR[k]-r.pr;h+='<p class="dt-calc-tip">'+(d<=0?'Výhodnější je 1× '+fmt(p)+' kg za '+cz(PR[k])+'.':'Za +'+cz(d)+' máte 1× '+fmt(p)+' kg – o '+fmt(p-r.kg)+' kg víc.')+' <button type="button" class="dt-calc-alt" data-kg="'+p+'">Vybrat '+fmt(p)+' kg</button></p>';return true;});
-        if(m){var f0=m.parts[0];h+='<p class="dt-calc-tip dt-calc-cheap"><b>Nejlevněji:</b> '+m.parts.map(function(q){return q.n+'×\u00a0'+fmt(packs[q.i])+'\u00a0kg';}).join(' +\u00a0')+' =\u00a0'+fmt(m.kg)+'\u00a0kg za\u00a0'+cz(m.pr)+' (ušetříte '+cz(r.pr-m.pr)+').'+(m.parts.length>1?' Do košíku přidejte balení postupně.':'')+' <button type="button" class="dt-calc-alt dt-calc-m" data-kg="'+packs[f0.i]+'" data-n="'+f0.n+'">Vybrat '+f0.n+'× '+fmt(packs[f0.i])+' kg</button></p>';}}
+        if(m){var f0=m.parts[0];h+='<p class="dt-calc-tip dt-calc-cheap"><b>Nejlevněji:</b> '+m.parts.map(function(q){return q.n+'×\u00a0'+fmt(packs[q.i])+'\u00a0kg';}).join(' +\u00a0')+' =\u00a0'+fmt(m.kg)+'\u00a0kg '+(m.parts.some(function(q){return VR[q.i];})?'od':'za')+'\u00a0'+cz(m.pr)+' (ušetříte '+cz(r.pr-m.pr)+').'+(m.parts.length>1?' Do košíku přidejte balení postupně.':'')+' <button type="button" class="dt-calc-alt dt-calc-m" data-kg="'+packs[f0.i]+'" data-n="'+f0.n+'">Vybrat '+f0.n+'× '+fmt(packs[f0.i])+' kg</button></p>';}}
       h+='<button type="button" class="dt-calc-pick">Vybrat '+r.n+'× '+fmt(r.p)+' kg</button>';}
     out.innerHTML=h;
     var pick=out.querySelector('.dt-calc-pick');
@@ -769,7 +769,7 @@ ready(function(){document.querySelectorAll('#footer a[href^="http"]').forEach(fu
       '<div><h3>Prodávající a provozovatel e-shopu</h3><p>KVADRANT ČÁSLAV, s.r.o.<br>Husova 215/37<br>286 01 Čáslav<br>IČO 26482967, DIČ CZ26482967</p><p class="dt-kp-co-n">Vyřizuje objednávky, platby, dopravu, reklamace i vrácení zboží. Zapsaná u Městského soudu v Praze, oddíl C, vložka 85103.</p></div>'+
       '<div><h3>Adresa pro vrácení zboží</h3><p>KVADRANT ČÁSLAV, s.r.o.<br>Husova 215/37<br>286 01 Čáslav</p><p class="dt-kp-co-n">Než zboží pošlete, dejte nám prosím vědět – poradíme, jak hořlavé zboží bezpečně zabalit.</p></div>'+
       '<div><h3>Výrobce a vlastník značky</h3><p>DETECHA, chemické výrobní družstvo<br>Husovo náměstí 1208<br>549 01 Nové Město nad Metují<br>IČO 00029785</p><p class="dt-kp-co-n">Barvy a nátěry vyrábíme od roku 1954.</p></div></section></div>';
-    host.innerHTML='';host.appendChild(w);faqLd(FAQ.map(function(q){return [q[0].replace(/<[^>]+>/g,'').trim(),q[1].replace(/<[^>]+>/g,'').trim()];}));
+    host.innerHTML='';host.appendChild(w);faqLd(FAQ.map(function(q){var t=function(h){var d=document.createElement('div');d.innerHTML=h;return d.textContent.replace(/\u2060/g,'').trim();};return [t(q[0]),t(q[1])];}));
     if(location.hash==='#napiste-nam'){var go=function(){var t=document.getElementById('napiste-nam');if(t)window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--dt-hoff'))||72)-16});};setTimeout(go,80);setTimeout(go,700);}if(h1&&!w.contains(h1))h1.style.display='none';
     document.body.classList.add('dt-kontakty');
     var box=w.querySelector('.dt-kp-formbox');
@@ -1262,9 +1262,9 @@ var noOrphans;
   function run(){var w=document.querySelector('#header .header-top-wrapper'),nb=w&&w.querySelector('.navigation-buttons');if(!w||!nb||w.dataset.dtMh)return;
     var burger=nb.querySelector('a.toggle-window[data-target="navigation"]');if(!burger){var bs=[].filter.call(nb.querySelectorAll('a.toggle-window'),function(a){return !a.classList.contains('cart-count')&&a.offsetWidth;});burger=bs[bs.length-1];}if(!burger)return;w.dataset.dtMh='1';
     burger.classList.add('dt-burger-orig');var px=el('a');px.href='#';px.className='dt-burger';px.setAttribute('aria-label','Menu');px.innerHTML='<span class="dt-burger-i"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="dt-burger-l">Menu</span>';
-    px.addEventListener('click',function(e){e.preventDefault();document.documentElement.classList.remove('dt-sopen');burger.click();});w.insertBefore(px,w.firstChild);
+    px.addEventListener('click',function(e){e.preventDefault();document.documentElement.classList.remove('dt-sopen');var mi=document.querySelector('#header .dt-msico');if(mi)mi.setAttribute('aria-expanded','false');burger.click();});w.insertBefore(px,w.firstChild);
     var f=document.querySelector('form.dt-msearch');if(f){var s=el('a');s.href='#';s.className='dt-msico';s.setAttribute('aria-label','Hledat');s.setAttribute('aria-expanded','false');s.innerHTML=SV;var u=nb.querySelector('.dt-user');nb.insertBefore(s,u||nb.firstChild);
-      s.addEventListener('click',function(e){e.preventDefault();var on=!document.documentElement.classList.contains('dt-sopen');document.documentElement.classList.toggle('dt-sopen',on);s.setAttribute('aria-expanded',on?'true':'false');if(on){var i=f.querySelector('input[type=search],input[name=string],input:not([type=hidden])');if(i)setTimeout(function(){i.focus();},50);}});
+      s.addEventListener('click',function(e){e.preventDefault();var on=!document.documentElement.classList.contains('dt-sopen');if(on&&document.body.classList.contains('navigation-window-visible'))burger.click();document.documentElement.classList.toggle('dt-sopen',on);s.setAttribute('aria-expanded',on?'true':'false');if(on){var i=f.querySelector('input[type=search],input[name=string],input:not([type=hidden])');if(i)setTimeout(function(){i.focus();},50);}});
       document.addEventListener('click',function(e){if(!document.documentElement.classList.contains('dt-sopen'))return;if(e.target.closest('form.dt-msearch')||e.target.closest('.dt-msico'))return;document.documentElement.classList.remove('dt-sopen');s.setAttribute('aria-expanded','false');});}
     document.documentElement.classList.add('dt-mh');}
   boot(run,[800]);
@@ -1431,11 +1431,11 @@ if(CATEGORY)boot(function(){var n=document.querySelectorAll('.products-page .pro
     [/Vsyp je možné použít do epoxidových, syntetických polyuretanových/g,'Přísadu lze použít do epoxidových, syntetických, polyuretanových'],
     [/Kam auto zanáší vodu a sníh, je vhodnější Izoban\. Na extrémní zátěž epoxidový Epoxyban\./g,'Kam\u00A0auto zanáší vodu, sníh a\u00A0posypovou sůl, nebo na\u00A0extrémní zátěž zvolte epoxidový Epoxyban.'],
     [/Kam auto zanáší vodu a sníh, je vhodnější Izoban/g,'Kam\u00A0auto zanáší vodu, sníh a\u00A0posypovou sůl, je vhodnější Epoxyban'],
-    [/předáme Detechu\b/g,'předáme výrobci Detecha'],
+    [/předáme Detechu\b/g,'předáme výrobci Detecha'],[/nečistot a starých nátěrů\. Savé /g,'nečistot a\u00A0odlupujících se starých nátěrů. Savé\u00A0'],[/Odstraňte prach, staré nátěry a mastné skvrny\./g,'Odstraňte prach, mastné skvrny a\u00A0starý nátěr, který se odlupuje.'],
     [/100 % voděodolný/g,'100% voděodolný'],[/Nejdřív štětcem okraje/g,'Nejdřív\u00A0štětcem okraje'],[/Odolnost vodě a olejům/g,'Odolnost vůči vodě a olejům'],[/Odolnost povětrnostním vlivům/g,'Odolnost vůči povětrnostním vlivům'],[/(\d{1,2})\.(\d{1,2})\.(\d{4})/g,'$1. $2. $3']];
   /* typografie (noOrphans) mezitím vloží pevné mezery: mezera ve vzoru platí pro jakoukoli */
   FIX=FIX.map(function(f){return [new RegExp(f[0].source.replace(/ /g,'[\\s\\u00a0\\u2060]+'),f[0].flags),f[1]];});
-  function run(){textNodes(document.getElementById('content')||document.body).forEach(function(n){var v=n.nodeValue,o=v;FIX.forEach(function(f){v=v.replace(f[0],f[1]);});if(v!==o)n.nodeValue=v;});
+  function run(){var ct=document.getElementById('content')||document.body;[ct].concat([].slice.call(document.querySelectorAll('.dt-faq')).filter(function(x){return !ct.contains(x);})).forEach(function(rt){textNodes(rt).forEach(function(n){var v=n.nodeValue,o=v;FIX.forEach(function(f){v=v.replace(f[0],f[1]);});if(v!==o)n.nodeValue=v;});});
     document.querySelectorAll('form .sr-only').forEach(function(s){s.setAttribute('aria-hidden','true');});}
   boot(run,[2500,5000],true);
 })();

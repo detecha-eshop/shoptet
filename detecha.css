@@ -440,7 +440,7 @@ form.dt-buy .add-to-cart-button{width:100%!important;min-height:52px;border-radi
   .p-detail-inner-header h1{font-size:30px}
   .p-detail-inner-header .product-appendix{font-size:18px!important}
   .type-detail .p-image{border-radius:14px}
-  form.dt-buy{border-radius:16px;margin:0 -4px}
+  form.dt-buy{border-radius:16px;margin:0}
   form.dt-buy .price-final,form.dt-buy .price-final-holder{font-size:28px!important}
 }
 /* kalkulačka */
@@ -2707,3 +2707,25 @@ body:has(#content form.login-form) .breadcrumbs,body:has(#content form.login-for
 @media (max-width:767px){.searchWhisperer .searchWhisperer__product__name .product-appendix,.searchWhisperer .searchWhisperer__product__availability{font-size:15px}}
 /* srovnávací tabulka v kategorii: na užších displejích je širší než obrazovka – nápověda, že jde posunout */
 @media (max-width:859px){.dt-cmp-head::after{content:"Tabulku posuňte do strany →";display:block;margin-top:8px;font-size:15px;color:#5B6157}}
+/* našeptávač (desktop): kategorie a články pod produkty přes celou šířku panelu, ne úzký sloupec s prázdným místem vpravo; panel nepřesáhne obrazovku */
+@media (min-width:768px){
+  .searchWhisperer:not(:empty){display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;max-height:calc(100vh - 130px);overflow-y:auto}
+  .searchWhisperer .searchWhisperer__products{order:1;flex:none!important;width:100%!important;max-width:none!important}
+  .searchWhisperer .searchWhisperer__additionalResults{order:2;flex:none!important;width:100%!important;max-width:none!important;border-right:0!important;border-top:1px solid #D3D8CF!important;margin:16px 0 0!important;padding:16px 0 0!important}
+}
+/* mobil: aktivní kategorie v menu zeleně a tučně */
+@media (max-width:991px){html.dt-mh2 #navigation .menu-level-1>li.dt-on>a{color:var(--dt-green)!important;font-weight:700!important}}
+/* kalkulačka: po „Spočítat“ není horní hrana schovaná pod hlavičkou */
+.dt-calc{scroll-margin-top:calc(var(--dt-hoff,0px) + 16px)}
+/* přihlášení = registrace: stejný přepínač a nadpis, při přepnutí záložky nic neposkočí */
+body:has(#content form.login-form) .dt-acc-tabs{margin:0 0 12px!important;padding:3px!important}
+body:has(#content form.login-form) .dt-acc-tabs a{min-height:38px!important}
+body:has(#content form.login-form) #content h1{font-size:30px!important;line-height:1.15!important;margin:0 0 6px!important}
+@media (max-width:767px){body:has(#content form.login-form) #content h1{font-size:28px!important}}
+body:has(#content form.login-form) .dt-acc-lead{margin:0 0 14px!important}
+/* mobil: „Kolik barvy potřebuji?“ v boxu nákupu na jeden řádek (box je od 30. 12. zarovnaný na 20/370, o 8 px užší) */
+@media (max-width:767px){
+  form.dt-buy .dt-calc-box summary{gap:6px!important;padding-left:10px!important;padding-right:10px!important}
+  form.dt-buy .dt-calc-h::before{margin:0 2px 0 4px!important}
+  form.dt-buy .dt-calc-t{padding:0 10px}
+}
