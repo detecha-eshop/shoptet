@@ -35,7 +35,11 @@ function jsonLd(o){var s=el('script');s.type='application/ld+json';s.text=JSON.s
 function faqLd(list){if(window.dtFaqLd)return;window.dtFaqLd=1;jsonLd({"@context":"https://schema.org","@type":"FAQPage","mainEntity":list.map(function(q){return {"@type":"Question","name":q[0],"acceptedAnswer":{"@type":"Answer","text":q[1]}};})});}
 function faqSection(cls,items){var s=el('section','dt-faq dt-faq2 '+cls,'<div class="dt-faq-l"><h2>Časté dotazy</h2><p class="dt-faq-more">Odpovídají specialisté Detechy. Nenašli jste odpověď? <a href="/kontakty/#napiste-nam">Napište nám</a>.</p></div><div class="dt-faq-r">'+items+'</div>');s.id='caste-dotazy';return s;}
 function textNodes(root,skip){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n,a=[];while((n=w.nextNode()))if(!skip||!n.parentNode.closest(skip))a.push(n);return a;}
-function searchQuery(){var q=(location.search.match(/[?&]string=([^&]*)/)||[,''])[1];try{return decodeURIComponent(q.replace(/\+/g,' '));}catch(e){return q;}}
+function searchQuery(){var q=(location.search.match(/[?&]string=([^&]*)/)||[,''])[1];try{q=decodeURIComponent(q.replace(/\+/g,' '));}catch(e){}
+  if(!q){var i=document.querySelector('#content input[name="string"], input[name="string"]');if(i&&i.value)q=i.value;}
+  if(!q){var h=document.querySelector('#content h1');var m=h&&h.textContent.match(/["„“]([^"„“”]+)["“”]/);if(m)q=m[1];}return (q||'').trim();}
+/* výsledky hledání: /vyhledavani/ i /action/ProductSearch/prepareString/ (Enter v hlavičce) */
+function isSearch(){return /^\/vyhledavani\//.test(location.pathname)||!!(document.body&&document.body.classList.contains('type-search'));}
 /* třída ceny varianty je „odstín-balení“, hodnota tlačítka balení je její konec */
 function packRe(v){return new RegExp('(^|-)'+v.replace(/[^\w-]/g,'')+'$');}
 /* ceny jednoho balení v Kč; když je vybraný odstín, jen pro něj */
@@ -567,7 +571,7 @@ var loadProducts;
       r.addEventListener('click',function(e){e.preventDefault();var acc=a.closest('.shp-accordion');if(!acc||!acc.classList.contains('active'))a.click();var tb=document.getElementById('p-detail-tabs')||acc;if(tb)setTimeout(function(){window.scrollTo({top:tb.getBoundingClientRect().top+scrollY-12,behavior:'smooth'});},acc?700:0);setTimeout(function(){var bb=rt.querySelector('.dt-rsum-add');if(bb)bb.click();},acc?900:500);});}});}
   function calcPos(){if(!form)return;var box=form.querySelector('.dt-calc-box');var cb=form.querySelector('.p-to-cart-block');if(!box||!cb)return;var host=box.closest('.dt-calc')||box;if(host.dataset.moved)return;host.dataset.moved='1';cb.parentNode.insertBefore(host,cb.nextSibling);host.classList.add('dt-calc-below');
     var steps=form.querySelectorAll('.dt-step');var l=[].filter.call(steps,function(x){return /balení/i.test(x.textContent);})[0];
-    if(l&&!l.querySelector('.dt-calc-link')){var a=el('a');a.href='#';a.className='dt-calc-link';a.textContent='Nevíte kolik? Spočítat';l.appendChild(a);a.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();box.open=true;box.scrollIntoView({behavior:'smooth',block:'center'});var i=box.querySelector('input');if(i)setTimeout(function(){i.focus({preventScroll:true});},400);});}}
+    if(l&&!l.querySelector('.dt-calc-link')){var a=el('a');a.href='#';a.className='dt-calc-link';a.textContent='Nevíte kolik? Spočítat';l.appendChild(a);a.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();box.open=true;var hd=document.querySelector('#header');var hh=hd?Math.max(0,hd.getBoundingClientRect().bottom):0;window.scrollTo({top:box.getBoundingClientRect().top+scrollY-hh-12,behavior:'smooth'});var i=box.querySelector('input');if(i)setTimeout(function(){i.focus({preventScroll:true});},400);});}}
   function run(){form=document.getElementById('product-detail-form');step(paint);step(keys);step(rating);step(calcPos);}
   ready(function(){run();document.addEventListener('click',guard,true);
     if(form){form.addEventListener('click',function(){setTimeout(paint,60);setTimeout(paint,400);});form.addEventListener('change',function(){setTimeout(paint,60);});
@@ -627,7 +631,7 @@ var loadProducts;
     }
     if(/^\/(kosik|objednavka)\//.test(location.pathname)&&!document.querySelector('.dt-seller')){
       var anchor=document.querySelector('.cart-summary, #checkoutSidebar, .order-summary, .cart-content .summary, .price-wrapper')||document.querySelector('.next-step');
-      var d=el('p','dt-seller','Prodávající: KVADRANT ČÁSLAV, s.r.o.');
+      var d=el('p','dt-seller','Prodávající: KVADRANT ČÁSLAV, s.r.o. · Výrobce: DETECHA, chemické výrobní družstvo');
       var nx=document.querySelector('.next-step-forward, .next-step-button, .btn-conversion');
       var host=nx?(nx.closest('.next-step')||nx.parentElement):anchor;if(host&&host.parentNode)host.parentNode.insertBefore(d,host.nextSibling);
     }
@@ -943,6 +947,7 @@ var SHADES,CLEAR='repeating-conic-gradient(#DCDCD4 0 25%,#fff 0 50%) 0 0/8px 8px
     h+='</tbody></table></div><p class="dt-cmp-note">Vydatnost je orientační, záleží na podkladu. Přesné údaje jsou v technickém listu u každého produktu. Nevíte si rady? <a href="#pruvodce">Pomůžeme s výběrem</a>.</p></section>';
     var w=el('div');w.innerHTML=h;var sec=w.firstChild;var faq=cw.querySelector(':scope > .dt-faq2');
     if(faq)cw.insertBefore(sec,faq);else ins.parentNode.insertBefore(sec,ins.nextSibling);}
+  on('ShoptetDOMPageContentLoaded',function(){setTimeout(run,50);setTimeout(run,600);});
   function run(){try{build();var s=document.getElementById('dt-srovnani'),cw=document.getElementById('content-wrapper'),faq=cw&&cw.querySelector(':scope > .dt-faq2');if(s&&faq&&s.nextElementSibling!==faq)cw.insertBefore(s,faq);}catch(e){}}
   boot(run,[600,1500]);
 })();
@@ -1059,7 +1064,7 @@ var SHADES,CLEAR='repeating-conic-gradient(#DCDCD4 0 25%,#fff 0 50%) 0 0/8px 8px
   ];
   function tiles(){return '<div class="dt-nf-cats">'+CATS.map(function(c){return '<a href="'+c[0]+'">'+c[1]+'</a>';}).join('')+'<a href="/vsechny-produkty/">Všechny produkty</a></div>';}
   function help(){return '<div class="dt-nf-help"><a class="dt-btn" href="#pruvodce">Vybrat nátěr ve 2 krocích</a><a class="dt-ghost" href="/kontakty/#napiste-nam">Napsat dotaz</a></div>';}
-  function search(){if(!/^\/vyhledavani\//.test(location.pathname)||document.querySelector('.dt-nf'))return;var q=searchQuery();
+  function search(){if(!isSearch()||document.querySelector('.dt-nf'))return;var q=searchQuery();
     if(document.querySelector('#products .product, .products-page .product'))return;var c=document.getElementById('content');if(!c)return;
     var hit=SYN.filter(function(s){return s[0].test(q);});var h='<section class="dt-nf"><h2>'+(hit.length?'Možná hledáte':'Nenašli jste, co hledáte?')+'</h2>';
     hit.slice(0,2).forEach(function(s){h+='<p class="dt-nf-k">'+s[1]+'</p><div class="dt-nf-list">'+s[2].map(function(x){return '<a href="'+x[0]+'"><b>Detecha '+x[1]+'</b><span>'+x[2]+'</span></a>';}).join('')+'</div>';});
@@ -1074,13 +1079,13 @@ var SHADES,CLEAR='repeating-conic-gradient(#DCDCD4 0 25%,#fff 0 50%) 0 0/8px 8px
 
 /* výsledky hledání: nadpis a předvyplněné pole; kroky pokladny s „a“ místo „&“ */
 (function(){
-  function srch(){if(!/^\/vyhledavani\//.test(location.pathname))return;document.documentElement.classList.add('dt-search');
+  function srch(){if(!isSearch())return;document.documentElement.classList.add('dt-search');
     var q=searchQuery();
-    var h1=document.querySelector('#content h1');if(h1&&!h1.dataset.dt&&q){h1.dataset.dt='1';h1.textContent='Výsledky hledání „'+q+'“';}
+    var h1=document.querySelector('#content h1')||[].filter.call(document.querySelectorAll('#content h2'),function(h){return /^Výsledky vyhledávání/.test(h.textContent.trim());})[0];if(h1&&!h1.dataset.dt&&q){h1.dataset.dt='1';h1.textContent='Výsledky hledání „'+q+'“';}
     document.querySelectorAll('input[name="string"]').forEach(function(i){if(!i.value&&q)i.value=q;});}
   function steps(){document.querySelectorAll('.cart-header .step, .cart-header li, [class*="step"] strong, [class*="step"] span').forEach(function(e){if(!e.children.length&&/&/.test(e.textContent))e.textContent=e.textContent.replace(/\s*&\s*/,' a ');});}
   function run(){step(srch);step(steps);}
-  boot(run,[800]);
+  boot(run,[800]);on('ShoptetDOMCartContentLoaded ShoptetCartUpdated ShoptetDOMPageContentLoaded',function(){setTimeout(steps,50);setTimeout(steps,600);});
 })();
 
 /* produkt bez variant: prázdný blok variant pryč */
@@ -1431,8 +1436,8 @@ if(CATEGORY)boot(function(){var n=document.querySelectorAll('.products-page .pro
     [/Vsyp je možné použít do epoxidových, syntetických polyuretanových/g,'Přísadu lze použít do epoxidových, syntetických, polyuretanových'],
     [/Kam auto zanáší vodu a sníh, je vhodnější Izoban\. Na extrémní zátěž epoxidový Epoxyban\./g,'Kam\u00A0auto zanáší vodu, sníh a\u00A0posypovou sůl, nebo na\u00A0extrémní zátěž zvolte epoxidový Epoxyban.'],
     [/Kam auto zanáší vodu a sníh, je vhodnější Izoban/g,'Kam\u00A0auto zanáší vodu, sníh a\u00A0posypovou sůl, je vhodnější Epoxyban'],
-    [/předáme Detechu\b/g,'předáme výrobci Detecha'],[/nečistot a starých nátěrů\. Savé /g,'nečistot a\u00A0odlupujících se starých nátěrů. Savé\u00A0'],[/Odstraňte prach, staré nátěry a mastné skvrny\./g,'Odstraňte prach, mastné skvrny a\u00A0starý nátěr, který se odlupuje.'],
-    [/100 % voděodolný/g,'100% voděodolný'],[/Nejdřív štětcem okraje/g,'Nejdřív\u00A0štětcem okraje'],[/Odolnost vodě a olejům/g,'Odolnost vůči vodě a olejům'],[/Odolnost povětrnostním vlivům/g,'Odolnost vůči povětrnostním vlivům'],[/(\d{1,2})\.(\d{1,2})\.(\d{4})/g,'$1. $2. $3']];
+    [/předáme Detechu\b/g,'předáme výrobci Detecha'],[/nečistot a starých nátěrů\. Savé /g,'nečistot a\u00A0odlupujících se starých nátěrů. Savé\u00A0'],[/Odstraňte prach, staré nátěry a mastné skvrny( od oleje)?\./g,'Odstraňte prach, mastné skvrny$1 a\u00A0starý nátěr, který se odlupuje.'],
+    [/100 % voděodolný/g,'100% voděodolný'],[/Nejdřív štětcem okraje/g,'Nejdřív\u00A0štětcem okraje'],[/Odolnost vodě a olejům/g,'Odolnost vůči vodě a olejům'],[/Odolnost vodě, olejům/g,'Odolnost vůči vodě, olejům'],[/Odolnost povětrnostním vlivům/g,'Odolnost vůči povětrnostním vlivům'],[/(\d{1,2})\.(\d{1,2})\.(\d{4})/g,'$1. $2. $3']];
   /* typografie (noOrphans) mezitím vloží pevné mezery: mezera ve vzoru platí pro jakoukoli */
   FIX=FIX.map(function(f){return [new RegExp(f[0].source.replace(/ /g,'[\\s\\u00a0\\u2060]+'),f[0].flags),f[1]];});
   function run(){var ct=document.getElementById('content')||document.body;[ct].concat([].slice.call(document.querySelectorAll('.dt-faq')).filter(function(x){return !ct.contains(x);})).forEach(function(rt){textNodes(rt).forEach(function(n){var v=n.nodeValue,o=v;FIX.forEach(function(f){v=v.replace(f[0],f[1]);});if(v!==o)n.nodeValue=v;});});

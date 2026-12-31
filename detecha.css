@@ -2729,3 +2729,9 @@ body:has(#content form.login-form) .dt-acc-lead{margin:0 0 14px!important}
   form.dt-buy .dt-calc-h::before{margin:0 2px 0 4px!important}
   form.dt-buy .dt-calc-t{padding:0 10px}
 }
+/* mobil: náhledy fotek lícují s hlavní fotkou (20/370) */
+@media (max-width:767px){.type-detail .p-thumbnails-wrapper{padding:0 10px!important}}
+/* našeptávač: „Zobrazit všechny výsledky“ jako ostatní tlačítka (bílý text, zaoblení) a vždy vidět dole */
+.searchWhisperer .searchWhisperer__button{color:#fff!important;background:var(--dt-green)!important;border:0!important;border-radius:8px!important;font-family:inherit!important;font-weight:700!important;font-size:16px!important;min-height:48px;width:100%!important;max-width:none!important}
+.searchWhisperer .searchWhisperer__button:hover{background:var(--dt-green-d)!important}
+@media (min-width:768px){.searchWhisperer .searchWhisperer__buttonWrapper{order:3;position:sticky;bottom:-20px;z-index:2;background:#fff;margin:12px -20px -20px!important;padding:12px 20px 20px!important;width:auto!important}}
