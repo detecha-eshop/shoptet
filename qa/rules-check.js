@@ -11,7 +11,7 @@ const zmer=(mob)=>{const vis=e=>{if(e.checkVisibility&&!e.checkVisibility())retu
    tw(f,e=>{if(vis(e)&&solid(e)){const r=e.getBoundingClientRect();if(r.width<innerWidth-4)inner=Math.min(inner,r.top+scrollY);}});
    tw(document.body,e=>{if(f.contains(e)||!vis(e)||!solid(e))return;let q=e;while(q&&q!==document.body){const s=getComputedStyle(q);if(s.position==='fixed'||(s.position==='absolute'&&q.closest('header,#header,.popup-widget,.dt-mega')))return;q=q.parentElement;}
     const r=e.getBoundingClientRect(),y=r.bottom+scrollY;if(y<=ft+2&&y>bot){bot=y;be=e;}});
-   const band=be&&be.getBoundingClientRect().width>=document.documentElement.clientWidth-2||(be&&be.matches('.dt-kp-band'));
+   const band=be&&be.getBoundingClientRect().width>=document.documentElement.clientWidth-2||(be&&be.matches('.dt-kp-band,.dt-artmore'));
    const small={};tw(document.body,e=>{if(!vis(e)||e.closest('.siteCookies,script,style,.sr-only,svg'))return;const t=[...e.childNodes].filter(k=>k.nodeType===3).map(k=>k.nodeValue.trim()).join(' ').trim();if(!t)return;const s=getComputedStyle(e),z=parseFloat(s.fontSize);const lim=e.closest('.flag,.dt-num,.dt-pref-img,.dt-pref-ba')?13:e.matches('.dt-burger-l')||s.textTransform==='uppercase'?14:mob?15:14;if(z>=lim-0.01)return;
      const key=z+'px '+e.tagName.toLowerCase()+'.'+String(e.className.baseVal||e.className).trim().split(/\s+/).join('.');small[key]=small[key]||t.slice(0,40);});
    const mails=[...new Set((document.documentElement.outerHTML.match(/[\w.+-]+@[\w-]+\.[a-z]{2,}(?:\.[a-z]{2,})?/gi)||[]))].filter(x=>x!=='eshop@detecha.cz'&&!/@example\.com$/.test(x));

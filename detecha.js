@@ -204,7 +204,7 @@ function calculator(){
   function calc(){var a=parseFloat(String(aI.value).replace(',','.'));if(!(a>0)){out.innerHTML=aI.value===''?'':'<p class="dt-calc-tip">Zadejte plochu větší než 0 m².</p>';return;}
     var need=a*lI.value/cov,r=packs.length?best(need):null,m=r&&r.pr?combo(need):null;if(m&&!(m.pr<r.pr*0.97))m=null;var h='<div class="dt-calc-need"><span>Potřebujete přibližně</span><strong>'+fmt(Math.ceil(need*10-1e-9)/10)+' kg</strong></div>';
     if(r){h+='<div class="dt-calc-rec"><span>'+(m?'Jedním druhem balení':'Doporučená balení')+'</span><ul><li><b>'+r.n+'×</b> '+fmt(r.p)+' kg</li></ul><span class="dt-calc-tot">celkem '+fmt(r.kg)+' kg'+(r.pr?' · '+(VR[packs.indexOf(r.p)]?'od ':'')+cz(r.pr):'')+'</span></div>';
-      if(r.pr){packs.some(function(p,k){if(p<=r.kg+1e-9||PR[k]>r.pr*1.1)return false;var d=PR[k]-r.pr;h+='<p class="dt-calc-tip">'+(d<=0?'Výhodnější je 1× '+fmt(p)+' kg za '+cz(PR[k])+'.':'Za +'+cz(d)+' máte 1× '+fmt(p)+' kg – o '+fmt(p-r.kg)+' kg víc.')+' <button type="button" class="dt-calc-alt" data-kg="'+p+'">Vybrat '+fmt(p)+' kg</button></p>';return true;});
+      if(r.pr){packs.some(function(p,k){if(p<=r.kg+1e-9||PR[k]>r.pr*1.1)return false;var d=PR[k]-r.pr;h+='<p class="dt-calc-tip">'+(d<=0?'Výhodnější je 1× '+fmt(p)+' kg za '+cz(PR[k])+'.':'Za +'+cz(d)+' máte 1× '+fmt(p)+' kg – o '+fmt(p-r.kg)+' kg víc.')+' <button type="button" class="dt-calc-alt" data-kg="'+p+'">Vybrat 1×\u00a0'+fmt(p)+'\u00a0kg</button></p>';return true;});
         if(m){var f0=m.parts[0];h+='<p class="dt-calc-tip dt-calc-cheap"><b>Nejlevněji:</b> '+m.parts.map(function(q){return q.n+'×\u00a0'+fmt(packs[q.i])+'\u00a0kg';}).join(' +\u00a0')+' =\u00a0'+fmt(m.kg)+'\u00a0kg '+(m.parts.some(function(q){return VR[q.i];})?'od':'za')+'\u00a0'+cz(m.pr)+' (ušetříte '+cz(r.pr-m.pr)+').'+(m.parts.length>1?' Do košíku přidejte balení postupně.':'')+' <button type="button" class="dt-calc-alt dt-calc-m" data-kg="'+packs[f0.i]+'" data-n="'+f0.n+'">Vybrat '+f0.n+'× '+fmt(packs[f0.i])+' kg</button></p>';}}
       h+='<button type="button" class="dt-calc-pick">Vybrat '+r.n+'× '+fmt(r.p)+' kg</button>';}
     out.innerHTML=h;
@@ -629,12 +629,13 @@ var loadProducts;
       document.addEventListener('dt:added',function(){setTimeout(done,50);});
       document.addEventListener('dt:addfail',function(){if(!armed||!form)return;armed=false;box();st.className='dt-buystatus is-err';st.textContent='Zboží se nepodařilo přidat do košíku. Zkuste to prosím znovu.';});
     }
-    if(/^\/(kosik|objednavka)\//.test(location.pathname)&&!document.querySelector('.dt-seller')){
+    function seller(){if(document.querySelector('.dt-seller'))return;
       var anchor=document.querySelector('.cart-summary, #checkoutSidebar, .order-summary, .cart-content .summary, .price-wrapper')||document.querySelector('.next-step');
       var d=el('p','dt-seller','Prodávající: KVADRANT ČÁSLAV, s.r.o. · Výrobce: DETECHA, chemické výrobní družstvo');
       var nx=document.querySelector('.next-step-forward, .next-step-button, .btn-conversion');
       var host=nx?(nx.closest('.next-step')||nx.parentElement):anchor;if(host&&host.parentNode)host.parentNode.insertBefore(d,host.nextSibling);
     }
+    if(/^\/(kosik|objednavka)\//.test(location.pathname)){seller();onDom(seller,300);}
   });
 })();
 
@@ -1162,11 +1163,11 @@ ready(function(){var f=document.getElementById('product-detail-form');if(f&&!f.q
   function hol(d){var k=(d.getMonth()+1)+'-'+d.getDate();return HOL.indexOf(k)>=0||HOL.indexOf(d.getFullYear()+'-'+k)>=0;}
   function work(d){var w=d.getDay();return w>0&&w<6&&!hol(d);}
   function next(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);while(!work(x))x.setDate(x.getDate()+1);return x;}
-  var DV=['v neděli','v pondělí','v úterý','ve středu','ve čtvrtek','v pátek','v sobotu'];
+  var DV=['v\u00a0neděli','v\u00a0pondělí','v\u00a0úterý','ve\u00a0středu','ve\u00a0čtvrtek','v\u00a0pátek','v\u00a0sobotu'];
   function same(a,b){return a.toDateString()===b.toDateString();}
   function calc(){var n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate());var today=work(t)&&n.getHours()<DLV.cut;var ship=today?t:next(t);var del=ship;for(var i=0;i<DLV.transit;i++)del=next(del);
     var left=today?(DLV.cut*60-(n.getHours()*60+n.getMinutes())):0;return {t:t,today:today,ship:ship,del:del,left:left};}
-  function dstr(d,t){var tm=new Date(t.getFullYear(),t.getMonth(),t.getDate()+1);if(same(d,tm))return 'zítra';return DV[d.getDay()]+' '+d.getDate()+'. '+(d.getMonth()+1)+'.';}
+  function dstr(d,t){var tm=new Date(t.getFullYear(),t.getMonth(),t.getDate()+1);if(same(d,tm))return 'zítra';return DV[d.getDay()]+'\u00a0'+d.getDate()+'.\u00a0'+(d.getMonth()+1)+'.';}
   function lft(m){var h=Math.floor(m/60),mm=m%60;return (h?h+' h ':'')+mm+' min';}
   var TR=svg(22,1.8,'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/>');
   function pdp(){var f=document.getElementById('product-detail-form');if(!f)return;var c=calc();
@@ -1437,7 +1438,7 @@ if(CATEGORY)boot(function(){var n=document.querySelectorAll('.products-page .pro
     [/Kam auto zanáší vodu a sníh, je vhodnější Izoban\. Na extrémní zátěž epoxidový Epoxyban\./g,'Kam\u00A0auto zanáší vodu, sníh a\u00A0posypovou sůl, nebo na\u00A0extrémní zátěž zvolte epoxidový Epoxyban.'],
     [/Kam auto zanáší vodu a sníh, je vhodnější Izoban/g,'Kam\u00A0auto zanáší vodu, sníh a\u00A0posypovou sůl, je vhodnější Epoxyban'],
     [/předáme Detechu\b/g,'předáme výrobci Detecha'],[/nečistot a starých nátěrů\. Savé /g,'nečistot a\u00A0odlupujících se starých nátěrů. Savé\u00A0'],[/Odstraňte prach, staré nátěry a mastné skvrny( od oleje)?\./g,'Odstraňte prach, mastné skvrny$1 a\u00A0starý nátěr, který se odlupuje.'],
-    [/100 % voděodolný/g,'100% voděodolný'],[/Nejdřív štětcem okraje/g,'Nejdřív\u00A0štětcem okraje'],[/Odolnost vodě a olejům/g,'Odolnost vůči vodě a olejům'],[/Odolnost vodě, olejům/g,'Odolnost vůči vodě, olejům'],[/Odolnost povětrnostním vlivům/g,'Odolnost vůči povětrnostním vlivům'],[/(\d{1,2})\.(\d{1,2})\.(\d{4})/g,'$1. $2. $3']];
+    [/100 % voděodolný/g,'100% voděodolný'],[/Věnujte ji prosím/g,'Věnujte jí prosím'],[/Nejdřív štětcem okraje/g,'Nejdřív\u00A0štětcem okraje'],[/Odolnost vodě a olejům/g,'Odolnost vůči vodě a olejům'],[/Odolnost vodě, olejům/g,'Odolnost vůči vodě, olejům'],[/Odolnost povětrnostním vlivům/g,'Odolnost vůči povětrnostním vlivům'],[/(\d{1,2})\.(\d{1,2})\.(\d{4})/g,'$1. $2. $3']];
   /* typografie (noOrphans) mezitím vloží pevné mezery: mezera ve vzoru platí pro jakoukoli */
   FIX=FIX.map(function(f){return [new RegExp(f[0].source.replace(/ /g,'[\\s\\u00a0\\u2060]+'),f[0].flags),f[1]];});
   function run(){var ct=document.getElementById('content')||document.body;[ct].concat([].slice.call(document.querySelectorAll('.dt-faq')).filter(function(x){return !ct.contains(x);})).forEach(function(rt){textNodes(rt).forEach(function(n){var v=n.nodeValue,o=v;FIX.forEach(function(f){v=v.replace(f[0],f[1]);});if(v!==o)n.nodeValue=v;});});

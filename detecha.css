@@ -1402,7 +1402,8 @@ form.dt-buy.dt-novar .p-to-cart-block{border-top:0!important;padding-top:0!impor
 .dt-art .dt-checks.dt-checks--x li::before{content:"×"!important;background:none!important;-webkit-mask:none!important;mask:none!important;border:0!important;transform:none!important;width:auto!important;height:auto!important;color:#B3261E!important;font-weight:700!important;font-size:20px!important;line-height:1!important;top:2px!important;left:4px!important}
 @media (max-width:767px){
   .dt-art table{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
-  .dt-art table th,.dt-art table td{min-width:120px}
+  .dt-art table{display:block}
+  .dt-art table th,.dt-art table td{min-width:0;padding:10px 8px!important}
 }
 .products-page .p .name,.products-block .p .name{display:block}
 .products-page .p .product-appendix{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
@@ -2391,7 +2392,7 @@ body:has(.dt-porfaq) .listingControls:not(:has(a)){display:none!important}
 .dt-atc-card:hover .dt-atc-cg{background:#2C5C1B;color:#fff}
 @media (max-width:767px){
   .dt-atc{align-items:flex-end;padding:0}
-  .dt-atc-in{width:100%;border-radius:22px 22px 0 0;padding:24px 16px 20px;transform:translateY(40px)}
+  .dt-atc-in{width:100%;border-radius:22px 22px 0 0;padding:24px 20px calc(20px + env(safe-area-inset-bottom));transform:translateY(40px)}
   .dt-atc-head h2{font-size:22px!important}
   .dt-atc-cg{display:none}
 }
@@ -2735,3 +2736,10 @@ body:has(#content form.login-form) .dt-acc-lead{margin:0 0 14px!important}
 .searchWhisperer .searchWhisperer__button{color:#fff!important;background:var(--dt-green)!important;border:0!important;border-radius:8px!important;font-family:inherit!important;font-weight:700!important;font-size:16px!important;min-height:48px;width:100%!important;max-width:none!important}
 .searchWhisperer .searchWhisperer__button:hover{background:var(--dt-green-d)!important}
 @media (min-width:768px){.searchWhisperer .searchWhisperer__buttonWrapper{order:3;position:sticky;bottom:-20px;z-index:2;background:#fff;margin:12px -20px -20px!important;padding:12px 20px 20px!important;width:auto!important}}
+
+/* noční kontrola 2. 1.: cookie lišta na desktopu při scrollu nemění tvar (Shoptet siteCookies--scrolled, CLS ~0,05 na změnu směru) */
+@media (min-width:768px){.siteCookies.siteCookies--bottom.siteCookies--scrolled{left:50%!important;right:auto!important;width:670px!important;max-width:calc(100% - 40px)!important;margin-left:-335px!important}}
+@media (max-width:767px){.siteCookies__form{padding-left:20px!important;padding-right:20px!important}}
+/* košík: bez tlačítka Košík ikona účtu lícuje s pravým okrajem; Pokračovat tučně jako ostatní primární tlačítka */
+.in-kosik #header .navigation-buttons a.dt-user{margin-right:0!important}
+.ordering-process .btn-conversion .order-button-text{font-weight:inherit!important}
